@@ -1,0 +1,29 @@
+{
+  "permalink": "/percentil.html",
+  "title": "Calculadora percentil bebé peso y altura · Tablas OMS · babyFAQ",
+  "description": "Calcula el percentil de peso y altura de tu bebé con los patrones de crecimiento de la OMS 2006, de 0 a 5 años. Con las tablas oficiales enlazadas.",
+  "ultimaRevision": "2026-11-29",
+  "pwa": true,
+  "faq": [
+    {
+      "q": "¿Qué es el percentil de un bebé?",
+      "a": "Es la posición de una medida de tu bebé dentro de una tabla de referencia de niños de su mismo sexo y edad. Un percentil 75 de peso significa que, según la tabla de la OMS, el 75 % de los niños de esa edad y sexo pesa lo mismo o menos que tu bebé. Por sí solo no valora la salud de tu bebé: para eso está tu pediatra."
+    },
+    {
+      "q": "¿Qué tablas usa esta calculadora?",
+      "a": "Usa los patrones de crecimiento infantil de la OMS de 2006: peso para la edad de 0 a 5 años y, para la altura, la tabla de longitud para la edad hasta los 23 meses y la de altura para la edad desde los 24 meses. Los enlaces están en «Fuentes consultadas». Son tablas de un organismo internacional, publicadas en inglés, y no una normativa española."
+    },
+    {
+      "q": "¿Por qué el percentil de mi pediatra puede ser distinto?",
+      "a": "Cada tabla de referencia puede dar un percentil distinto para el mismo niño. Además, esta calculadora da una estimación de babyFAQ calculada con los valores L, M y S de la OMS, con una diferencia posible de un punto de percentil. Si tu pediatra usa otra tabla, los números pueden no coincidir: pregúntale cuál usa. No hemos comparado esta calculadora con otras tablas."
+    },
+    {
+      "q": "¿Cada cuánto hay que calcular el percentil?",
+      "a": "Esta herramienta no fija una frecuencia, porque no hay una fuente oficial en la que apoyarla. Tu pediatra te indicará cuándo medir a tu bebé y cómo interpretar los resultados. Las medidas que tomes en casa son orientativas."
+    },
+    {
+      "q": "¿Qué hago si algún valor sale por debajo de P3 o por encima de P97?",
+      "a": "La calculadora te lo avisa y te sugiere comentarlo con tu pediatra. No puede decir nada más: no diagnostica, y un resultado aislado no basta para valorar el crecimiento de tu bebé."
+    }
+  ]
+}
