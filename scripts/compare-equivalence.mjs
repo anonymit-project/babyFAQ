@@ -123,13 +123,15 @@ if (cfg.cssExacto) {
   if (problemas.length) fail(`CSS distinto del original:\n      ${problemas.join('\n      ')}`);
   else ok(`CSS: las ${rA.length} reglas del original están en el generado; ${resto.length} reglas de más, todas del layout y sin fugas`);
 }
-cmpList(medias(css(A)), medias(css(B)), 'media queries');
+const mediaExtra = cfg.mediaSoloEnGenerado || [];
+cmpList([...medias(css(A)), ...mediaExtra].sort(), medias(css(B)), `media queries (${mediaExtra.length} del layout declarada(s))`);
 
 // ── Estructura ──
 const ids = h => [...body(h).matchAll(/\sid="([^"]+)"/g)].map(m => m[1]).sort();
 const aria = h => [...body(h).matchAll(/aria-label="([^"]+)"/g)].map(m => m[1]).sort();
 cmpList(ids(A), ids(B), 'ids');
-cmpList(aria(A), aria(B), 'aria-labels');
+const ariaExtra = cfg.ariaSoloEnGenerado || [];
+cmpList([...aria(A), ...ariaExtra].sort(), aria(B), `aria-labels (${ariaExtra.length} añadido(s) declarado(s))`);
 
 // ── Texto ──
 const text = h => norm(body(h).replace(/<script[\s\S]*?<\/script>/gi, ' ').replace(/<style[\s\S]*?<\/style>/gi, ' ').replace(/<[^>]+>/g, ' ').replace(/&nbsp;/g, ' '));
