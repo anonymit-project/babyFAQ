@@ -2,7 +2,7 @@ import { test, expect } from '@playwright/test';
 import { pathToFileURL } from 'node:url';
 import path from 'node:path';
 
-const URL_PAGE = pathToFileURL(path.resolve('percentil.html')).href;
+const URL_PAGE = pathToFileURL(path.resolve('_site/percentil.html')).href;
 
 async function open(page) {
   // Bloquea Analytics y fuentes: los tests no deben contar como visitas en GA4.
@@ -54,4 +54,48 @@ test('percentiles en -2 DE, mediana y +2 DE a 60 meses, y mediana de longitud (2
     if (Math.abs(pct - esperado) > 1) fallos.push(`${t} ${x} a ${m} meses: esperaba P${esperado}, dio P${pct}`);
   }
   expect(fallos, fallos.join('\n')).toEqual([]);
+});
+
+// ── Migración y limpieza del texto (D37) ──
+const FUENTES_OMS = [
+  'https://cdn.who.int/media/docs/default-source/child-growth/child-growth-standards/indicators/weight-for-age/wfa-girls-0-5-zscores.pdf?sfvrsn=810222cc_11',
+  'https://cdn.who.int/media/docs/default-source/child-growth/child-growth-standards/indicators/weight-for-age/wfa-boys-0-5-zscores.pdf?sfvrsn=be07c977_11',
+  'https://cdn.who.int/media/docs/default-source/child-growth/child-growth-standards/indicators/length-height-for-age/lfa_girls_0_2_zscores.pdf?sfvrsn=af7d2671_11',
+  'https://cdn.who.int/media/docs/default-source/child-growth/child-growth-standards/indicators/length-height-for-age/hfa_girls_2_5_zscores.pdf?sfvrsn=9d3a6c08_9',
+  'https://cdn.who.int/media/docs/default-source/child-growth/child-growth-standards/indicators/length-height-for-age/lfa_boys_0_2_zscores.pdf?sfvrsn=cc17e50a_14',
+  'https://cdn.who.int/media/docs/default-source/child-growth/child-growth-standards/indicators/length-height-for-age/hfa_boys_2_5_zscoresba2ba0820f064f4abf5915abac01e894.pdf?sfvrsn=4d77e340_9',
+];
+const txt = async (page, sel) => (await page.locator(sel).innerText()).replace(/\s+/g, ' ').trim();
+
+test('tramos: solo rangos numéricos, sin Bajo/Normal/Alto', async ({ page }) => {
+  await open(page);
+  const etiquetas = await page.evaluate(() => [1, 10, 50, 90, 99].map(p => getBand(p).label));
+  expect(etiquetas).toEqual(['Por debajo de P3', 'Entre P3 y P15', 'Entre P15 y P85', 'Entre P85 y P97', 'Por encima de P97']);
+  await page.evaluate(() => { sex = 'M'; ageIdx = 6; syncDefaults(); render(); });
+  expect(await txt(page, '#band-wt')).toBe('Entre P15 y P85');
+});
+
+test('P0 y P100 se muestran como <P1 y >P99', async ({ page }) => {
+  await open(page);
+  await page.evaluate(() => { sex = 'M'; ageIdx = 60; wtIdx = 0; render(); });
+  expect(await txt(page, '#pct-wt')).toBe('<P1');
+  await page.evaluate(() => { ageIdx = 0; wtIdx = WT_VALUES.length - 1; render(); });
+  expect(await txt(page, '#pct-wt')).toBe('>P99');
+});
+
+test('página: fuentes enlazadas, revisión, FAQ idéntica al JSON-LD, PWA y textos retirados', async ({ page }) => {
+  await open(page);
+  for (const u of FUENTES_OMS) expect(await page.locator(`a[href="${u}"]`).count(), u).toBe(1);
+  const body = (await page.locator('body').innerText()).replace(/\s+/g, ' ');
+  expect(body).toContain('Última revisión: 29 de noviembre de 2026');
+  expect(body).toContain('no sustituye');
+  expect(body).not.toMatch(/Orbegozo|talla diana|AEP|sistemas sanitarios|rango normal|niño sano|próxima visita|más positivo/);
+  expect(await page.locator('button:not([aria-label])').count()).toBe(0);
+  await expect(page.locator('link[rel="manifest"]')).toHaveCount(1);
+  const faq = await page.evaluate(() => {
+    const d = [...document.querySelectorAll('script[type="application/ld+json"]')].map(s => JSON.parse(s.textContent)).find(x => x['@type'] === 'FAQPage');
+    return d.mainEntity.map(q => ({ q: q.name, a: q.acceptedAnswer.text }));
+  });
+  const visibles = await page.locator('.faq-item').evaluateAll(els => els.map(e => ({ q: e.querySelector('h3').innerText.trim(), a: e.querySelector('p').innerText.trim() })));
+  expect(visibles).toEqual(faq);
 });
