@@ -16,6 +16,7 @@ Quinta migración (2026-11-25): `juguetes-edad` (D32a–D32f). `compare-equivale
 Sexta migración (2026-11-25): `porteo` (D33a–D33f). Sin cambios en `compare-equivalence.mjs`: usa `metaSustituciones` (og:title y og:description, porque el layout toma ambos del `<title>` y de `ogDescription`), `jsSinDatos` y `jsConteos`. El CSS original de `porteo` declara las mismas propiedades que el layout en los selectores comunes, así que no hizo falta `cssPropsAdmitidas` ni `cssSelectoresAdmitidos`.
 Séptima migración (2026-11-26): `checker-productos` (D34a–D34e). `compare-equivalence.mjs` admite `jsonLdSustituciones` (sustituciones declaradas en el JSON-LD del original, salvo el FAQPage) además de `metaSustituciones`, `jsSinDatos` y `jsConteos`. Última herramienta de Nivel 3 con web propia migrada.
 Octava migración (2026-11-29): `percentil`, primera de Nivel 2 (D37a–D37e). `compare-equivalence.mjs` admite `ariaSoloEnGenerado` (aria-labels añadidos) y `mediaSoloEnGenerado` (media queries que aporta el layout); el layout acepta `pwa: true`. `validate.yml` construye con Eleventy antes de `test:e2e` porque el test de `percentil` lee `_site`. El JS de datos (tablas LMS) debe seguir idéntico al original.
+Retoques de Nivel 3 (2026-11-29, D38a): `compare-equivalence.mjs` admite `tituloSustitucion` ([de, a]) para declarar un cambio del `<title>` del original, que antes se comparaba de forma estricta.
 
 ## Capa 2 — agentes con IA (solo con cuenta de API y presupuesto)
 - **Verificador de fuentes:** prepara PR con tabla "dato actual / dato en la fuente / enlace / cita".
