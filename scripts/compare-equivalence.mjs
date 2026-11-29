@@ -32,7 +32,10 @@ const cmpList = (a, b, nombre) =>
 
 // ── Cabecera ──
 cmpList([/<html[^>]*\blang="es"/.test(A)], [/<html[^>]*\blang="es"/.test(B)], 'lang="es"');
-cmpList([norm((A.match(/<title>([\s\S]*?)<\/title>/i) || [])[1] || '')], [norm((B.match(/<title>([\s\S]*?)<\/title>/i) || [])[1] || '')], 'title');
+const titleOf = h => norm((h.match(/<title>([\s\S]*?)<\/title>/i) || [])[1] || '');
+const tSust = cfg.tituloSustitucion; // [de, a]: cambio declarado del <title> del original (D38a)
+if (tSust && titleOf(A) !== norm(tSust[0])) fail(`el title del original ya no es el sustituido: "${titleOf(A).slice(0, 60)}…"`);
+cmpList([tSust ? norm(tSust[1]) : titleOf(A)], [titleOf(B)], tSust ? 'title (1 sustitución declarada)' : 'title');
 const metaExtra = (cfg.metaSoloEnGenerado || []).map(norm);
 const metaSust = (cfg.metaSustituciones || []).map(([de, a]) => [norm(de), norm(a)]);
 const metaA = tagsOf(A, 'meta');
