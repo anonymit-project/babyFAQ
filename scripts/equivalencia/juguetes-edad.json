@@ -11,6 +11,12 @@
     ]
   ],
   "jsSustituciones": [],
+  "jsonLdSustituciones": [
+    [
+      "Guía de juguetes recomendados para cada etapa del bebé de 0 a 3 años, con los beneficios reales para el desarrollo motor, cognitivo y del lenguaje.",
+      "Ideas de juguetes para cada etapa del bebé de 0 a 3 años, con sugerencias prácticas para jugar juntos."
+    ]
+  ],
   "jsSinDatos": ["const STAGES = [", "// ── State"],
   "jsConteos": ["id: 's", "essential:"],
   "cssSelectoresAdmitidos": ["*"],
