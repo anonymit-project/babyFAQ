@@ -1,0 +1,79 @@
+{
+  "zonaHasta": "¿Qué es el percentil y cómo se interpreta?",
+  "sustituciones": [
+    [
+      "Esta herramienta es orientativa. Tu pediatra valora la tendencia a lo largo del tiempo, no un valor aislado.",
+      "Esta herramienta es orientativa y no sustituye la valoración de un profesional sanitario. Ante cualquier duda, consulta con tu pediatra."
+    ]
+  ],
+  "metaSustituciones": [
+    [
+      "Calcula el percentil de peso y talla de tu bebé según las tablas de la OMS. Para niños y niñas de 0 a 5 años.",
+      "Calcula el percentil de peso y altura de tu bebé con los patrones de crecimiento de la OMS 2006, de 0 a 5 años. Con las tablas oficiales enlazadas."
+    ]
+  ],
+  "ariaSoloEnGenerado": [
+    "Seleccionar niño",
+    "Seleccionar niña",
+    "Reducir edad",
+    "Aumentar edad",
+    "Reducir peso",
+    "Aumentar peso",
+    "Reducir altura",
+    "Aumentar altura"
+  ],
+  "mediaSoloEnGenerado": [
+    "@media (min-width: 480px)",
+    "@media (min-width: 640px)"
+  ],
+  "jsSustituciones": [
+    [
+      "function getBand(pct){if(pct<3)return{cls:'low',label:'Por debajo del rango'};if(pct<15)return{cls:'low-n',label:'Bajo'};if(pct<=85)return{cls:'normal',label:'Normal'};if(pct<=97)return{cls:'high-n',label:'Alto'};return{cls:'high',label:'Por encima del rango'};}",
+      "function getBand(pct){if(pct<3)return{cls:'low',label:'Por debajo de P3'};if(pct<15)return{cls:'low-n',label:'Entre P3 y P15'};if(pct<=85)return{cls:'normal',label:'Entre P15 y P85'};if(pct<=97)return{cls:'high-n',label:'Entre P85 y P97'};return{cls:'high',label:'Por encima de P97'};}function pctTxt(p){return p<1?'&lt;P1':p>99?'&gt;P99':'P'+p;}"
+    ],
+    [
+      "document.getElementById('pct-wt').innerHTML=`P${pctW}`;",
+      "document.getElementById('pct-wt').innerHTML=pctTxt(pctW);"
+    ],
+    [
+      "document.getElementById('pct-ht').innerHTML=`P${pctH}`;",
+      "document.getElementById('pct-ht').innerHTML=pctTxt(pctH);"
+    ],
+    [
+      "por debajo del percentil 3. Comenta este resultado con tu pediatra en la próxima visita.",
+      "por debajo del percentil 3. Comenta este resultado con tu pediatra."
+    ],
+    [
+      "por encima del percentil 97. Comenta este resultado con tu pediatra en la próxima visita.",
+      "por encima del percentil 97. Comenta este resultado con tu pediatra."
+    ],
+    [
+      "return'<strong>Recuerda:</strong> Lo más importante no es el percentil de hoy, sino que la curva de crecimiento sea <em>consistente</em> a lo largo del tiempo. Un percentil 15 que se mantiene estable es más positivo que un percentil 50 que baja bruscamente.';",
+      "return'<strong>Recuerda:</strong> Un percentil aislado dice poco por sí solo. Comenta con tu pediatra la evolución de las medidas entre revisiones.';"
+    ]
+  ],
+  "cssPropsAdmitidas": { ".subtitle": ["text-align"] },
+  "cssSelectoresAdmitidos": [".sources", ".sources-title", ".sources ul", ".sources li", ".sources a", ".sources a:hover"],
+  "textosObligatorios": [
+    "Última revisión:",
+    "Fuentes consultadas",
+    "Preguntas frecuentes sobre percentiles",
+    "no sustituye"
+  ],
+  "retirados": [
+    "AEP", "Asociación Española de Pediatría", "Orbegozo", "talla diana", "sistemas sanitarios",
+    "seis países", "condiciones óptimas", "rango normal", "niño sano", "próxima visita",
+    "más positivo", "Normal", "Bajo", "Alto", "Por debajo del rango", "Por encima del rango"
+  ],
+  "portadas": [],
+  "enlacesObligatorios": [
+    "https://cdn.who.int/media/docs/default-source/child-growth/child-growth-standards/indicators/weight-for-age/wfa-girls-0-5-zscores.pdf?sfvrsn=810222cc_11",
+    "https://cdn.who.int/media/docs/default-source/child-growth/child-growth-standards/indicators/weight-for-age/wfa-boys-0-5-zscores.pdf?sfvrsn=be07c977_11",
+    "https://cdn.who.int/media/docs/default-source/child-growth/child-growth-standards/indicators/length-height-for-age/lfa_girls_0_2_zscores.pdf?sfvrsn=af7d2671_11",
+    "https://cdn.who.int/media/docs/default-source/child-growth/child-growth-standards/indicators/length-height-for-age/hfa_girls_2_5_zscores.pdf?sfvrsn=9d3a6c08_9",
+    "https://cdn.who.int/media/docs/default-source/child-growth/child-growth-standards/indicators/length-height-for-age/lfa_boys_0_2_zscores.pdf?sfvrsn=cc17e50a_14",
+    "https://cdn.who.int/media/docs/default-source/child-growth/child-growth-standards/indicators/length-height-for-age/hfa_boys_2_5_zscoresba2ba0820f064f4abf5915abac01e894.pdf?sfvrsn=4d77e340_9"
+  ],
+  "metaSoloEnGenerado": [],
+  "cssExacto": false
+}
