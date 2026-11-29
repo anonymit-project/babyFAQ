@@ -21,7 +21,7 @@ jobs:
       - name: Construir con Eleventy
         run: npx --yes @11ty/eleventy@3.0.0
       - name: Validar herramientas migradas (salida de _site)
-        run: node scripts/validate-static.mjs _site/talla-zapato.html _site/talla-panal.html _site/tallas-ropa.html _site/bolsa-hospital.html _site/juguetes-edad.html _site/porteo.html _site/checker-productos.html
+        run: node scripts/validate-static.mjs _site/talla-zapato.html _site/talla-panal.html _site/tallas-ropa.html _site/bolsa-hospital.html _site/juguetes-edad.html _site/porteo.html _site/checker-productos.html _site/percentil.html
       - name: Equivalencia con el HTML original (talla-zapato)
         run: node scripts/compare-equivalence.mjs talla-zapato
       - name: Equivalencia con el HTML original (talla-panal)
@@ -36,6 +36,8 @@ jobs:
         run: node scripts/compare-equivalence.mjs porteo
       - name: Equivalencia con el HTML original (checker-productos)
         run: node scripts/compare-equivalence.mjs checker-productos
+      - name: Equivalencia con el HTML original (percentil)
+        run: node scripts/compare-equivalence.mjs percentil
         
   fuentes-y-tests:
     runs-on: ubuntu-latest
@@ -47,4 +49,6 @@ jobs:
       - run: npm install --no-audit --no-fund
       - run: npx playwright install --with-deps chromium
       - run: npm run validate:sources
+      - name: Construir con Eleventy (los tests de percentil leen _site)
+        run: npx --yes @11ty/eleventy@3.0.0
       - run: npm run test:e2e
