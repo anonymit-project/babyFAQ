@@ -278,7 +278,7 @@
       "ultima_revision": "2026-11-30",
       "relacionadas": ["introduccion-solidos", "solidos-agua", "tomas-leche"],
       "afiliados_prioridad": false
-    };
+    },
     {
       "slug": "introduccion-solidos",
       "archivo": "introduccion-solidos.html",
