@@ -1,0 +1,66 @@
+import { test, expect } from '@playwright/test';
+import { pathToFileURL } from 'node:url';
+import path from 'node:path';
+
+const URL_PAGE = pathToFileURL(path.resolve('introduccion-solidos.html')).href;
+const AEP = 'https://www.aeped.es/sites/default/files/documentos/recomendaciones_aep_sobre_alimentacio_n_complementaria_nov2018_v3_final.pdf';
+
+async function open(page) {
+  // Bloquea Analytics y fuentes: los tests no deben contar como visitas en GA4.
+  await page.route(/googletagmanager\.com|google-analytics\.com|fonts\.(googleapis|gstatic)\.com/, r => r.abort());
+  await page.goto(URL_PAGE, { waitUntil: 'domcontentloaded' });
+}
+const txt = async (page, sel) => (await page.locator(sel).innerText()).replace(/\s+/g, ' ').trim();
+const chip = (page, id, inicio) =>
+  page.evaluate(([i, n]) => STAGES.find(s => s.id === i).foods.find(f => f.name.startsWith(n))?.type, [id, inicio]);
+
+test('etapas: 4 etapas, sin cifras de comidas, cucharadas ni tomas', async ({ page }) => {
+  await open(page);
+  const r = await page.evaluate(() => ({
+    ids: STAGES.map(s => s.id),
+    claves: [...new Set(STAGES.flatMap(s => Object.keys(s)))].sort(),
+  }));
+  expect(r.ids).toEqual(['6m', '7-8m', '9-11m', '12m']);
+  expect(r.claves).toEqual(['foods', 'icon', 'id', 'label', 'milk', 'sub', 'texture', 'tip', 'title']);
+  const todo = await page.evaluate(() => JSON.stringify(STAGES) + JSON.stringify(METHODS));
+  expect(todo).not.toMatch(/cucharada|tomas\b|snack|pescado azul|gagging|arcadas|ESPGHAN/i);
+});
+
+test('yogur y queso: no a los 7–8 meses y sí a los 9–11 (coherente con alimentos-edad)', async ({ page }) => {
+  await open(page);
+  expect(await chip(page, '7-8m', 'Yogur')).toBe('no');
+  expect(await chip(page, '9-11m', 'Yogur')).toBe('ok');
+  expect(await chip(page, '12m', 'Leche de vaca')).toBe('ok');
+  expect(await chip(page, '6m', 'Leche de vaca')).toBe('no');
+});
+
+test('selector de etapa y de método cambian el contenido', async ({ page }) => {
+  await open(page);
+  await page.locator('#age-nav button', { hasText: '9–11 meses' }).click();
+  expect(await txt(page, '#stage-output')).toContain('Yogur natural y queso');
+  await page.click('#tab-pure');
+  expect(await txt(page, '#method-body')).toMatch(/8[–-]9 meses/);
+  await page.click('#tab-blw');
+  expect(await txt(page, '#method-body')).toContain('Posibles ventajas');
+});
+
+test('página: fuente AEP enlazada una vez, revisión, enlace a primeros auxilios y textos retirados', async ({ page }) => {
+  await open(page);
+  expect(await page.locator(`a[href="${AEP}"]`).count()).toBe(1);
+  expect(await page.locator('a[href="/primeros-auxilios.html"]').count()).toBeGreaterThan(0);
+  const body = (await page.locator('body').innerText()).replace(/\s+/g, ' ');
+  expect(body).toContain('Última revisión: 2 de diciembre de 2026');
+  expect(body).toContain('No sustituye');
+  expect(body).not.toMatch(/amilasa|contraindicado|reflejo de gag|2–3 días|ESPGHAN|\bAAP\b|presión social|cucharadas/i);
+  expect(await page.locator('button:not([aria-label])').count()).toBe(0);
+});
+
+test('FAQ visible idéntica al JSON-LD', async ({ page }) => {
+  await open(page);
+  const faq = await page.evaluate(() => {
+    const d = [...document.querySelectorAll('script[type="application/ld+json"]')].map(s => JSON.parse(s.textContent)).find(x => x['@type'] === 'FAQPage');
+    return d.mainEntity.map(q => ({ q: q.name, a: q.acceptedAnswer.text }));
+  });
+  const visibles = await page.locator('.faq-item').evaluateAll(els => els.map(e => ({ q: e.querySelector('h3').innerText.trim(), a: e.querySelector('p').innerText.trim() })));
+  expect(visibles).toEqual(faq);
+});
