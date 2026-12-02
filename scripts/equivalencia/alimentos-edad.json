@@ -1,0 +1,20 @@
+{
+  "sustituciones": [],
+  "cssPropsAdmitidas": { ".subtitle": ["text-align"] },
+  "textosObligatorios": [
+    "Última revisión:",
+    "Fuentes consultadas",
+    "Preguntas frecuentes sobre alimentos",
+    "No sustituye"
+  ],
+  "retirados": [
+    "más de 150", "botulismo", "celiaqu", "120 ml", "cada 3 días", "ESPGHAN", "EFSA", "Salmonella"
+  ],
+  "portadas": [],
+  "enlacesObligatorios": [
+    "https://www.aeped.es/sites/default/files/documentos/recomendaciones_aep_sobre_alimentacio_n_complementaria_nov2018_v3_final.pdf",
+    "https://www.aesan.gob.es/dam/jcr:37655af5-1ba6-4a9e-a756-79a51810aac7/RECOMENDACIONES_consumo_pescado_MERCURIO_AESAN_WEB.pdf"
+  ],
+  "metaSoloEnGenerado": [],
+  "cssExacto": false
+}
