@@ -287,25 +287,32 @@
       "categoria": "Alimentación",
       "nivel_riesgo": 1,
       "prioridad_seo": "P3",
-      "metricas_90d_google_organico": {
-        "clics": 0,
-        "impresiones": 0,
-        "posicion_media": null,
-        "periodo": "2026-08-06 a 2026-11-03"
-      },
-      "organismos_candidatos": [
-        "AEP",
-        "OMS",
-        "ESPGHAN"
+      "metricas_90d_google_organico": { "clics": 0, "impresiones": 0, "posicion_media": null, "periodo": "2026-08-06 a 2026-11-03" },
+      "organismos_candidatos": ["AEP", "OMS", "ESPGHAN"],
+      "fuentes": [
+        { "fuente_organismo": "AEP (Comité de Nutrición y Lactancia Materna, «Recomendaciones sobre la alimentación complementaria», nov. 2018; PDF)", "fuente_url": "https://www.aeped.es/sites/default/files/documentos/recomendaciones_aep_sobre_alimentacio_n_complementaria_nov2018_v3_final.pdf", "fecha_consulta": "2026-12-02", "cita_literal_breve": "mantener la lactancia materna (LM) de forma exclusiva durante los 6 primeros meses" },
+        { "fuente_organismo": "AEP (recomendaciones sobre alimentación complementaria, 2018)", "fuente_url": "https://www.aeped.es/sites/default/files/documentos/recomendaciones_aep_sobre_alimentacio_n_complementaria_nov2018_v3_final.pdf", "fecha_consulta": "2026-12-02", "cita_literal_breve": "nunca comenzar antes del cuarto mes" },
+        { "fuente_organismo": "AEP (recomendaciones sobre alimentación complementaria, 2018)", "fuente_url": "https://www.aeped.es/sites/default/files/documentos/recomendaciones_aep_sobre_alimentacio_n_complementaria_nov2018_v3_final.pdf", "fecha_consulta": "2026-12-02", "cita_literal_breve": "La desaparición del reflejo de extrusión" },
+        { "fuente_organismo": "AEP (recomendaciones sobre alimentación complementaria, 2018)", "fuente_url": "https://www.aeped.es/sites/default/files/documentos/recomendaciones_aep_sobre_alimentacio_n_complementaria_nov2018_v3_final.pdf", "fecha_consulta": "2026-12-02", "cita_literal_breve": "Ser capaz de coger comida con la mano y llevarla a la boca." },
+        { "fuente_organismo": "AEP (recomendaciones sobre alimentación complementaria, 2018)", "fuente_url": "https://www.aeped.es/sites/default/files/documentos/recomendaciones_aep_sobre_alimentacio_n_complementaria_nov2018_v3_final.pdf", "fecha_consulta": "2026-12-02", "cita_literal_breve": "Se desaconseja demorar el inicio de la AC por encima de las 26 semanas" },
+        { "fuente_organismo": "AEP (recomendaciones sobre alimentación complementaria, 2018)", "fuente_url": "https://www.aeped.es/sites/default/files/documentos/recomendaciones_aep_sobre_alimentacio_n_complementaria_nov2018_v3_final.pdf", "fecha_consulta": "2026-12-02", "cita_literal_breve": "introducir los alimentos de uno en uno, con intervalos de unos días" },
+        { "fuente_organismo": "AEP (recomendaciones sobre alimentación complementaria, 2018)", "fuente_url": "https://www.aeped.es/sites/default/files/documentos/recomendaciones_aep_sobre_alimentacio_n_complementaria_nov2018_v3_final.pdf", "fecha_consulta": "2026-12-02", "cita_literal_breve": "retrasar la introducción de alimentos potencialmente alergénicos más allá de los 6 meses" },
+        { "fuente_organismo": "AEP (recomendaciones sobre alimentación complementaria, 2018)", "fuente_url": "https://www.aeped.es/sites/default/files/documentos/recomendaciones_aep_sobre_alimentacio_n_complementaria_nov2018_v3_final.pdf", "fecha_consulta": "2026-12-02", "cita_literal_breve": "introducir el gluten entre los 4 y los 11 meses de edad" },
+        { "fuente_organismo": "AEP (recomendaciones sobre alimentación complementaria, 2018)", "fuente_url": "https://www.aeped.es/sites/default/files/documentos/recomendaciones_aep_sobre_alimentacio_n_complementaria_nov2018_v3_final.pdf", "fecha_consulta": "2026-12-02", "cita_literal_breve": "ofrecer de manera prioritaria alimentos ricos en hierro y zinc" },
+        { "fuente_organismo": "AEP (recomendaciones sobre alimentación complementaria, 2018)", "fuente_url": "https://www.aeped.es/sites/default/files/documentos/recomendaciones_aep_sobre_alimentacio_n_complementaria_nov2018_v3_final.pdf", "fecha_consulta": "2026-12-02", "cita_literal_breve": "nunca más tarde de los 8-9 meses" },
+        { "fuente_organismo": "AEP (recomendaciones sobre alimentación complementaria, 2018)", "fuente_url": "https://www.aeped.es/sites/default/files/documentos/recomendaciones_aep_sobre_alimentacio_n_complementaria_nov2018_v3_final.pdf", "fecha_consulta": "2026-12-02", "cita_literal_breve": "ningún método respetuoso con el bebé es mejor que otro" },
+        { "fuente_organismo": "AEP (recomendaciones sobre alimentación complementaria, 2018)", "fuente_url": "https://www.aeped.es/sites/default/files/documentos/recomendaciones_aep_sobre_alimentacio_n_complementaria_nov2018_v3_final.pdf", "fecha_consulta": "2026-12-02", "cita_literal_breve": "la leche materna sigue siendo el alimento principal" },
+        { "fuente_organismo": "AEP (recomendaciones sobre alimentación complementaria, 2018)", "fuente_url": "https://www.aeped.es/sites/default/files/documentos/recomendaciones_aep_sobre_alimentacio_n_complementaria_nov2018_v3_final.pdf", "fecha_consulta": "2026-12-02", "cita_literal_breve": "yogur natural o queso desde los 9 meses" },
+        { "fuente_organismo": "AEP (recomendaciones sobre alimentación complementaria, 2018)", "fuente_url": "https://www.aeped.es/sites/default/files/documentos/recomendaciones_aep_sobre_alimentacio_n_complementaria_nov2018_v3_final.pdf", "fecha_consulta": "2026-12-02", "cita_literal_breve": "no debe añadirse sal a la AC de los bebés" },
+        { "fuente_organismo": "AEP (recomendaciones sobre alimentación complementaria, 2018)", "fuente_url": "https://www.aeped.es/sites/default/files/documentos/recomendaciones_aep_sobre_alimentacio_n_complementaria_nov2018_v3_final.pdf", "fecha_consulta": "2026-12-02", "cita_literal_breve": "Para comer el bebé debe estar erguido, nunca recostado." },
+        { "fuente_organismo": "AEP (recomendaciones sobre alimentación complementaria, 2018)", "fuente_url": "https://www.aeped.es/sites/default/files/documentos/recomendaciones_aep_sobre_alimentacio_n_complementaria_nov2018_v3_final.pdf", "fecha_consulta": "2026-12-02", "cita_literal_breve": "Nunca se puede dejar a un bebé que está comiendo sin supervisión." },
+        { "fuente_organismo": "AEP (recomendaciones sobre alimentación complementaria, 2018)", "fuente_url": "https://www.aeped.es/sites/default/files/documentos/recomendaciones_aep_sobre_alimentacio_n_complementaria_nov2018_v3_final.pdf", "fecha_consulta": "2026-12-02", "cita_literal_breve": "No se deben ofrecer comidas con alto riesgo de atragantamiento" },
+        { "fuente_organismo": "AEP (recomendaciones sobre alimentación complementaria, 2018)", "fuente_url": "https://www.aeped.es/sites/default/files/documentos/recomendaciones_aep_sobre_alimentacio_n_complementaria_nov2018_v3_final.pdf", "fecha_consulta": "2026-12-02", "cita_literal_breve": "hasta 10-15 ocasiones para conseguir la aceptación" }
       ],
-      "fuentes": [],
-      "estado_verificacion": "pendiente",
-      "ultima_revision": null,
-      "relacionadas": [
-        "alimentos-edad",
-        "solidos-agua",
-        "primeros-auxilios"
-      ],
+      "estado_verificacion": "verificado",
+      "notas_verificacion": "Auditoría de datos 2026-12-02 (D41a–D41d). Fuente única: AEP 2018 (PDF; texto completo leído por Claude el 2026-12-02; citas copiadas del texto extraído, comprobación manual pendiente). Retirado por falta de fuente: atribución a la OMS, ESPGHAN y AAP (portadas), «antes de los 4 meses contraindicado» y la explicación de amilasa, barrera intestinal e inmunidad, «entre 4 y 6 meses solo si el pediatra lo indica», «muchos bebés de 4 meses miran los platos», comidas al día, cucharadas y tomas por etapa, pescado azul 1×/semana, yema y frutos secos molidos a los 7–8 meses, yogur y queso a los 7–8 meses (contradecía alimentos-edad: la AEP los sitúa desde los 9 meses), un alimento nuevo cada 2–3 días, lista de alérgenos con cacahuete, «ofrece el pecho antes de los sólidos», pros y contras de purés y mixto, pinza fina, «esperar a los dientes no es recomendable», snacks, y toda la sección de arcadas (gag). La AEP no describe las arcadas: la página lo dice y remite a primeros-auxilios y al pediatra. Coherencia con alimentos-edad: todo desde 6 meses, con nota de que con fórmula la AEP admite 4–6 (D39b); yogur y queso a 9 meses (la tabla de la AEP dice 9 o 10: se avisa en pantalla). Pescados grandes depredadores: solo «limitar» (AEP); el criterio de la AESAN (hasta 10 años) vive en alimentos-edad y no se usa aquí. Pendiente de aprobación del autor (Nivel 1). Sin afiliados. Cubierto por validador de Capa 1 y tests Playwright. Migración a Eleventy en otro chat (D36b).",
+      "ultima_revision": "2026-12-02",
+      "relacionadas": ["alimentos-edad", "solidos-agua", "primeros-auxilios"],
       "afiliados_prioridad": false
     },
     {
