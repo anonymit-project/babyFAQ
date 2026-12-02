@@ -39,6 +39,7 @@ jobs:
           test -f _site/juguetes-edad.html
           test -f _site/porteo.html
           test -f _site/checker-productos.html
+          test -f _site/alimentos-edad.html
           test -f _site/percentil.html          
           for f in *.html; do
             [ -e "_site/$f" ] || cp "$f" _site/
