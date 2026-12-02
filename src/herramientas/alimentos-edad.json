@@ -1,0 +1,36 @@
+{
+  "permalink": "/alimentos-edad.html",
+  "title": "Alimentos para bebés por edad · ¿Cuándo puede comerlo? · babyFAQ",
+  "description": "Más de 200 alimentos con su regla por edad según la AEP y la AESAN: desde cuándo, cuáles evitar y por qué. Busca el alimento concreto de tu bebé.",
+  "ultimaRevision": "2026-11-30",
+  "faq": [
+    {
+      "q": "¿Cuándo se puede empezar con la alimentación complementaria?",
+      "a": "Según la AEP, la lactancia materna se mantiene de forma exclusiva durante los 6 primeros meses. Con lactancia artificial la recomendación es menos unánime, aunque nunca se empieza antes del cuarto mes. Esta página muestra los alimentos a partir de los 6 meses."
+    },
+    {
+      "q": "¿Hay que introducir los alimentos de uno en uno?",
+      "a": "La AEP recomienda introducir los alimentos de uno en uno, con intervalos de unos días, y señala que retrasar la introducción de ciertos alimentos más allá de los 6 meses no previene la alergia. Si tu bebé tiene una alergia diagnosticada, sigue las indicaciones de su pediatra."
+    },
+    {
+      "q": "¿Cuándo pueden tomar yogur, queso y leche de vaca?",
+      "a": "Según la AEP, el yogur natural y el queso se pueden ofrecer desde los 9 meses y la leche de vaca entera a partir de los 12 meses."
+    },
+    {
+      "q": "¿Qué verduras conviene evitar en el primer año?",
+      "a": "La AEP aconseja evitar durante el primer año de vida las verduras de hoja verde con alto contenido en nitratos, como la acelga, la espinaca y la borraja. Después y hasta los 3 años, como máximo una ración al día y sin que ocupen más del 20 % del plato."
+    },
+    {
+      "q": "¿Pueden tomar sal, azúcar, miel o cacao?",
+      "a": "Según la AEP, no se debe añadir sal y hasta los 12 meses el total diario debe ser inferior a 1 g. Los azúcares, la miel, el cacao, los embutidos y la bollería se sitúan a partir de los 12 meses, cuanto más tarde y en menor cantidad, mejor."
+    },
+    {
+      "q": "¿Qué pescados debe evitar un niño pequeño?",
+      "a": "La AESAN recomienda que los niños de 0 a 10 años eviten el pez espada o emperador, el tiburón (cazón, marrajo, tintorera), el atún rojo y el lucio por su contenido en mercurio. La AEP añade que conviene limitar el atún."
+    },
+    {
+      "q": "¿Qué alimentos son un riesgo de atragantamiento?",
+      "a": "La AEP sitúa por encima de los 3 años los sólidos con riesgo de atragantamiento, como los frutos secos enteros, las palomitas, las uvas enteras o las salchichas en rodajas."
+    }
+  ]
+}
