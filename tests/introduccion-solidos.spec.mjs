@@ -2,7 +2,7 @@ import { test, expect } from '@playwright/test';
 import { pathToFileURL } from 'node:url';
 import path from 'node:path';
 
-const URL_PAGE = pathToFileURL(path.resolve('introduccion-solidos.html')).href;
+const URL_PAGE = pathToFileURL(path.resolve('_site/introduccion-solidos.html')).href;
 const AEP = 'https://www.aeped.es/sites/default/files/documentos/recomendaciones_aep_sobre_alimentacio_n_complementaria_nov2018_v3_final.pdf';
 
 async function open(page) {
