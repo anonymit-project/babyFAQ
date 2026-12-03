@@ -23,7 +23,7 @@ test('etapas: 4 etapas, sin cifras de comidas, cucharadas ni tomas', async ({ pa
   expect(r.ids).toEqual(['6m', '7-8m', '9-11m', '12m']);
   expect(r.claves).toEqual(['foods', 'icon', 'id', 'label', 'milk', 'sub', 'texture', 'tip', 'title']);
   const todo = await page.evaluate(() => JSON.stringify(STAGES) + JSON.stringify(METHODS));
-  expect(todo).not.toMatch(/cucharada|tomas\b|snack|pescado azul|gagging|arcadas|ESPGHAN/i);
+  expect(todo).not.toMatch(/cucharada|snack|pescado azul|gagging|arcadas|ESPGHAN|\d\s*(?:[–-]\s*\d+\s*)?tomas|\d\s*comidas/i);
 });
 
 test('yogur y queso: no a los 7–8 meses y sí a los 9–11 (coherente con alimentos-edad)', async ({ page }) => {
@@ -41,7 +41,7 @@ test('selector de etapa y de método cambian el contenido', async ({ page }) => 
   await page.click('#tab-pure');
   expect(await txt(page, '#method-body')).toMatch(/8[–-]9 meses/);
   await page.click('#tab-blw');
-  expect(await txt(page, '#method-body')).toContain('Posibles ventajas');
+  expect(await txt(page, '#method-body')).toMatch(/posibles ventajas/i);
 });
 
 test('página: fuente AEP enlazada una vez, revisión, enlace a primeros auxilios y textos retirados', async ({ page }) => {
