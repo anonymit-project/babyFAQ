@@ -79,7 +79,7 @@ Actualizar al terminar cada sesión. Última actualización: 2026-12-02.
 1. `percentil` (D37a–D37e) aprobada el 2026-12-02. Queda abierto el bloque 2: comprobar a mano las filas de los 6 PDF de la OMS.
 2. D27a (`tomas-leche`, Nivel 1) aprobada el 2026-12-02.
 3. Pendiente de tu aprobación (Nivel 1): D39a–D39e y D40a–D40c (`alimentos-edad`), cuando el CI de `main` esté en verde; antes, comprobar a mano las citas de la AESAN y de R7 (bloque 2) y las filas de la AEP. Después, por orden: auditoría del resto de Nivel 1 (`introduccion-solidos`, `solidos-agua`, `contracciones`, `ruido-bebe`, `silla-coche`); Nivel 2 con tráfico (`vacunas`). D38b–D38c (retoques de Nivel 3) aprobadas el 2026-12-02.
-3b. Pendiente de tu aprobación (Nivel 1): D41a–D41d (`introduccion-solidos`), cuando el CI de `main` esté en verde; antes, comprobar a mano las citas de la AEP (bloque 2). Siguiente tarea propuesta: migrar `introduccion-solidos` a Eleventy (D36b), o auditar `solidos-agua`.
+3b. D41a–D41d (`introduccion-solidos`) aprobadas el 2026-12-02 con el CI en verde; quedan por comprobar a mano sus citas de la AEP (bloque 2). Siguiente tarea: migrarla a Eleventy (D36b).
 4. Fase 4 (backlinks) en paralelo.
 5. Repaso de documentación (D21c): último completo el 2026-11-26; el siguiente, antes del 2026-12-26. Al cerrar cada tarea, repaso corto de lo tocado.
 6. Decisiones abiertas sin tarea: página «Cómo verificamos la información»; decimales con coma o punto y `text-align: justify` (`03`); protección de rama (bloque 4); comprobar `index.html` (nota de afiliados) y `sw.js` (precache de `primeros-auxilios` y `cuando-urgencias`, versión de caché).
