@@ -1,0 +1,20 @@
+{
+  "sustituciones": [],
+  "cssPropsAdmitidas": { ".subtitle": ["text-align"] },
+  "textosObligatorios": [
+    "Última revisión:",
+    "Fuentes consultadas",
+    "Preguntas frecuentes sobre los sólidos",
+    "No sustituye"
+  ],
+  "retirados": [
+    "amilasa", "contraindicado", "reflejo de gag", "gagging", "2–3 días", "ESPGHAN", "OMS", "AAP",
+    "presión social", "cucharada", "pescado azul"
+  ],
+  "portadas": [],
+  "enlacesObligatorios": [
+    "https://www.aeped.es/sites/default/files/documentos/recomendaciones_aep_sobre_alimentacio_n_complementaria_nov2018_v3_final.pdf"
+  ],
+  "metaSoloEnGenerado": [],
+  "cssExacto": false
+}
