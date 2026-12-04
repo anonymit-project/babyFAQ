@@ -88,6 +88,14 @@ Actualizar al terminar cada sesión. Última actualización: 2026-12-03.
 ## Por confirmar
 Reestructurada el 2026-11-19 (D18b) en 4 bloques.
 
+### 0. Pendientes del autor (se preguntan con botones al abrir cada chat; la más importante primero)
+1. Aprobar `introduccion-solidos` migrada (D42a–D42c, Nivel 1): cuando el CI de su PR esté en verde.
+2. Aprobar `alimentos-edad` (D39a–D39e y D40a–D40c, Nivel 1): antes, comprobar a mano las citas de la AESAN y de R7 (bloque 2).
+3. Confirmar D42b (`ogTitle` en el layout).
+4. Comprobar a mano las 18 citas de la AEP de `introduccion-solidos` (bloque 2).
+5. Decisiones abiertas sin tarea: página «Cómo verificamos la información», decimales con coma o punto, protección de rama de `main` (bloque 4).
+Al cerrar cada tarea, esta lista se actualiza y su contenido va primero en el prompt de relevo.
+
 ### 1. Aprobaciones del autor (ronda por lotes, D18a)
 Un chat por lote, en este orden (Nivel 1 por tráfico). Cada lote trae una tabla «dato / fuente / enlace» y una respuesta por decisión: OK o ajustar. Nivel 1 nunca se fusiona sin aprobación.
 
