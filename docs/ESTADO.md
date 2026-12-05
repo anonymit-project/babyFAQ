@@ -1,6 +1,6 @@
 # Estado actual — babyFAQ
 
-Actualizar al terminar cada sesión. Última actualización: 2026-12-03.
+Actualizar al terminar cada sesión. Última actualización: 2026-12-05.
 
 ## Línea base real (periodo 2026-08-06 a 2026-11-03, GA4 + Search Console)
 
@@ -75,6 +75,8 @@ Actualizar al terminar cada sesión. Última actualización: 2026-12-03.
 - Migración de `alimentos-edad` a Eleventy (2026-12-01, D40a–D40c): plantilla y JSON en `src/herramientas/`, original movido con `git mv` a `legacy/alimentos-edad.original.html`, config en `scripts/equivalencia/alimentos-edad.json` y una línea en `validate.yml` y `pages.yml`. Sin cambios de datos, textos ni JS: el comparador exige texto y JS idénticos al original (sin `zonaHasta` ni `jsSinDatos`). `alimentos-edad.html` sale de `DEFAULT_FILES` y se valida desde `_site`; el test lee `_site`. «Última revisión» sin cambios (30 de noviembre de 2026). Pendiente de checks en verde y de tu aprobación (D39a–D39e y D40a–D40c, Nivel 1). Siguen pendientes dos citas literales (AESAN y R7), que se comprueban a mano.
 - Auditoría de datos de `introduccion-solidos` (2026-12-02, D41a–D41d): fuente única la AEP 2018 (el mismo PDF de `alimentos-edad`; texto completo leído por Claude, comprobación manual pendiente). Retiradas las atribuciones a OMS, ESPGHAN y AAP, la explicación de amilasa e inmunidad, el «4–6 meses solo con pediatra», las cifras de comidas, cucharadas y tomas por etapa (D41a), la sección de arcadas, sustituida por las normas de seguridad de la AEP con enlace a `primeros-auxilios` (D41b), y los pros y contras de purés y mixto; la comparación de métodos queda con lo que dice la AEP (D41c). Yogur y queso pasan de 7–8 a 9 meses (contradecía a `alimentos-edad`). Añadidos FAQ de 5 preguntas con FAQPage, `og:url`, «Última revisión: 2 de diciembre de 2026» y test Playwright nuevo; añadida a `DEFAULT_FILES` y a `validate-sources`; 18 citas en el inventario; estado «verificado». Pendiente de checks en verde y de tu aprobación (Nivel 1). Migración a Eleventy en otro chat.
 - Migración de `introduccion-solidos` a Eleventy (2026-12-03, D42a–D42c): plantilla y JSON (con 5 FAQ) en `src/herramientas/`, original movido con `git mv` a `legacy/introduccion-solidos.original.html`, config en `scripts/equivalencia/introduccion-solidos.json` y una línea en `validate.yml` y `pages.yml`. Sin cambios de datos, textos ni JS: el comparador no declara sustituciones. El layout gana `ogTitle` opcional (el original tenía un `og:title` distinto del `<title>`). `introduccion-solidos.html` sale de `DEFAULT_FILES` y se valida desde `_site`; el test lee `_site`. «Última revisión» sin cambios (2 de diciembre de 2026). Pendiente de checks en verde y de tu aprobación (D42a–D42c, Nivel 1). Siguen pendientes de comprobación manual las 18 citas de la AEP (bloque 2).
+- Aprobaciones del 2026-12-05 (D44a–D44b): `introduccion-solidos` migrada aprobada (D42a y D42c, CI en verde) y `alimentos-edad` aprobada (D39a–D39e y D40a–D40c). Las citas de la AESAN (documento de una página tipo cartel) y de R7 (tabla de la pág. 7, columna «>2 años») se registran como «dato de tabla, sin frase literal». Queda por contrastar R7: la página dice «por encima de los 3 años» y la tabla pone la fila en «>2 años» (se mantienen 3 años por el principio 4 de `05`).
+- Auditoría de datos de `solidos-agua` (2026-12-05, D45a–D45c): fuente única la AEP 2018 (14 citas reutilizadas de `alimentos-edad` e `introduccion-solidos`, comprobación manual pendiente). Página sustituida entera: sin OMS, ESPGHAN ni AESAN, sin cifras de agua (D45b, el autor decidió no buscar «agua» en el PDF) y con las contradicciones corregidas (7 → 6 meses, yogur y queso 8 → 9 meses, sin tope de 500 ml de leche). Etapas 0–3, 4–5, 6, 7–8, 9–11 y 12–24 meses. FAQ de 5 preguntas, test Playwright nuevo, añadida a `DEFAULT_FILES` y a `validate-sources`; estado «verificado», pendiente de CI en verde y de tu aprobación (Nivel 1). Migración a Eleventy en otro chat.
 
 ## Siguiente
 1. `percentil` (D37a–D37e) aprobada el 2026-12-02. Queda abierto el bloque 2: comprobar a mano las filas de los 6 PDF de la OMS.
@@ -89,12 +91,11 @@ Actualizar al terminar cada sesión. Última actualización: 2026-12-03.
 Reestructurada el 2026-11-19 (D18b) en 4 bloques.
 
 ### 0. Pendientes del autor (se preguntan con botones al abrir cada chat; la más importante primero)
-1. Aprobar `introduccion-solidos` migrada (D42a–D42c, Nivel 1): cuando el CI de su PR esté en verde.
-2. Aprobar `alimentos-edad` (D39a–D39e y D40a–D40c, Nivel 1): antes, comprobar a mano las citas de la AESAN y de R7 (bloque 2).
-3. Traer al chat las dos citas literales (AESAN y R7) comprobadas con la guía de 2 pasos; con ellas se registran en el inventario y en `04`. (D42b ya está confirmada.)
-4. Comprobar a mano las 18 citas de la AEP de `introduccion-solidos` (bloque 2).
+1. Aprobar `solidos-agua` auditada (D45a–D45c, Nivel 1): cuando el CI de su PR esté en verde.
+2. Contrastar R7 de `alimentos-edad` (D44a–D44b): la página dice 3 años y la tabla de la pág. 7 pone la fila en la columna «>2 años».
+3. Opcional: buscar «agua» en el PDF de la AEP y, si da pauta, reincorporarla a `solidos-agua` con cita literal (D45b).
+4. Comprobar a mano las 18 citas de `introduccion-solidos` y las 14 de `solidos-agua` (bloque 2).
 5. Decisiones abiertas sin tarea: página «Cómo verificamos la información», decimales con coma o punto, protección de rama de `main` (bloque 4).
-Al cerrar cada tarea, esta lista se actualiza y su contenido va primero en el prompt de relevo.
 
 ### 1. Aprobaciones del autor (ronda por lotes, D18a)
 Un chat por lote, en este orden (Nivel 1 por tráfico). Cada lote trae una tabla «dato / fuente / enlace» y una respuesta por decisión: OK o ajustar. Nivel 1 nunca se fusiona sin aprobación.
