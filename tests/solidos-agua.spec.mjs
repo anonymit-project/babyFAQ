@@ -1,0 +1,95 @@
+import { test, expect } from '@playwright/test';
+import { pathToFileURL } from 'node:url';
+import path from 'node:path';
+
+const URL_PAGE = pathToFileURL(path.resolve('solidos-agua.html')).href;
+const AEP = 'https://www.aeped.es/sites/default/files/documentos/recomendaciones_aep_sobre_alimentacio_n_complementaria_nov2018_v3_final.pdf';
+
+async function open(page) {
+  // Bloquea Analytics y fuentes: los tests no deben contar como visitas en GA4.
+  await page.route(/googletagmanager\.com|google-analytics\.com|fonts\.(googleapis|gstatic)\.com/, r => r.abort());
+  await page.goto(URL_PAGE, { waitUntil: 'domcontentloaded' });
+}
+const txt = async (page, sel) => (await page.locator(sel).innerText()).replace(/\s+/g, ' ').trim();
+const fijar = (page, m) => page.evaluate(x => { ageIdx = x; render(); }, m);
+
+test('etapas contiguas de 0 a 24 meses, sin huecos ni solapes', async ({ page }) => {
+  await open(page);
+  const r = await page.evaluate(() => ({
+    ids: STAGES.map(s => `${s.monthStart}-${s.monthEnd}`),
+    fallos: Array.from({ length: 25 }, (_, m) => m).filter(m => { const s = getStage(m); return !(m >= s.monthStart && m <= s.monthEnd); }),
+  }));
+  expect(r.ids).toEqual(['0-3', '4-5', '6-6', '7-8', '9-11', '12-24']);
+  expect(r.fallos).toEqual([]);
+});
+
+test('yogur y queso: no antes de los 9 meses, sí desde los 9 (coherente con alimentos-edad)', async ({ page }) => {
+  await open(page);
+  const r = await page.evaluate(() => ({
+    a8: getStage(8).nuevo.join(' '),
+    a9: getStage(9).nuevo.join(' '),
+    a7: getStage(7).nuevo.join(' '),
+  }));
+  expect(r.a7).not.toMatch(/yogur|queso|pescado|carne roja/i);
+  expect(r.a8).not.toMatch(/yogur|queso/i);
+  expect(r.a9).toMatch(/yogur natural y queso/i);
+  await fijar(page, 6);
+  expect(await txt(page, '#new-pills')).toMatch(/Pescado y marisco/);
+});
+
+test('agua: ninguna etapa da cantidades y todas lo dicen', async ({ page }) => {
+  await open(page);
+  for (const m of [0, 4, 6, 8, 10, 12, 24]) {
+    await fijar(page, m);
+    const t = await txt(page, '#water-note');
+    expect(t, `${m} meses`).toContain('no da cantidades de agua');
+    expect(t, `${m} meses`).not.toMatch(/\d+\s*(?:-|–)?\s*\d*\s*ml/i);
+  }
+});
+
+test('selector de edad: nombre de etapa y bloque de alérgenos', async ({ page }) => {
+  await open(page);
+  await fijar(page, 6);
+  expect(await txt(page, '#st-name')).toBe('Inicio de la alimentación complementaria');
+  await expect(page.locator('#block-allergen')).toBeVisible();
+  await fijar(page, 9);
+  expect(await txt(page, '#st-name')).toBe('Trozos y nuevos lácteos');
+  await expect(page.locator('#block-allergen')).toBeHidden();
+  await fijar(page, 24);
+  expect(await txt(page, '#age-sub')).toContain('2 años');
+});
+
+test('sin textos ni cifras retiradas, ni en la página ni en los datos', async ({ page }) => {
+  await open(page);
+  const body = (await page.locator('body').innerText()).replace(/\s+/g, ' ');
+  const datos = await page.evaluate(() => JSON.stringify(STAGES));
+  const re = /ESPGHAN|\bOMS\b|AESAN|botulismo|hiponatremia|amilasa|contraindicado|3-5 días|3–5 días|20-30 veces|ml\/día|cacahuete|sésamo|doblado el peso|mira el plato/i;
+  expect(body).not.toMatch(re);
+  expect(datos).not.toMatch(re);
+});
+
+test('página: fuente AEP enlazada una vez, revisión, FAQ idéntica al JSON-LD y botones con aria-label', async ({ page }) => {
+  await open(page);
+  expect(await page.locator(`a[href="${AEP}"]`).count()).toBe(1);
+  const body = (await page.locator('body').innerText()).replace(/\s+/g, ' ');
+  expect(body).toContain('Última revisión: 5 de diciembre de 2026');
+  expect(body).toContain('No sustituye');
+  expect(await page.locator('button:not([aria-label])').count()).toBe(0);
+  const faq = await page.evaluate(() => {
+    const d = [...document.querySelectorAll('script[type="application/ld+json"]')].map(s => JSON.parse(s.textContent)).find(x => x['@type'] === 'FAQPage');
+    return d.mainEntity.map(q => ({ q: q.name, a: q.acceptedAnswer.text }));
+  });
+  const visibles = await page.locator('.faq-item').evaluateAll(els => els.map(e => ({ q: e.querySelector('h3').innerText.trim(), a: e.querySelector('p').innerText.trim() })));
+  expect(visibles).toEqual(faq);
+});
+
+test('mantener pulsado el selector de edad lo acelera', async ({ page }) => {
+  await open(page);
+  await fijar(page, 0);
+  const box = await page.locator('#age-plus').boundingBox();
+  await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2);
+  await page.mouse.down();
+  await page.waitForTimeout(1500);
+  await page.mouse.up();
+  expect(parseInt(await page.locator('#age-val').innerText(), 10)).toBeGreaterThan(5);
+});
