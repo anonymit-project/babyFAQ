@@ -21,7 +21,7 @@ jobs:
       - name: Construir con Eleventy
         run: npx --yes @11ty/eleventy@3.0.0
       - name: Validar herramientas migradas (salida de _site)
-        run: node scripts/validate-static.mjs _site/talla-zapato.html _site/talla-panal.html _site/tallas-ropa.html _site/bolsa-hospital.html _site/juguetes-edad.html _site/porteo.html _site/checker-productos.html _site/percentil.html _site/alimentos-edad.html _site/introduccion-solidos.html
+        run: node scripts/validate-static.mjs _site/talla-zapato.html _site/talla-panal.html _site/tallas-ropa.html _site/bolsa-hospital.html _site/juguetes-edad.html _site/porteo.html _site/checker-productos.html _site/percentil.html _site/alimentos-edad.html _site/introduccion-solidos.html _site/solidos-agua.html
       - name: Equivalencia con el HTML original (talla-zapato)
         run: node scripts/compare-equivalence.mjs talla-zapato
       - name: Equivalencia con el HTML original (talla-panal)
@@ -42,7 +42,9 @@ jobs:
         run: node scripts/compare-equivalence.mjs alimentos-edad
       - name: Equivalencia con el HTML original (introduccion-solidos)
         run: node scripts/compare-equivalence.mjs introduccion-solidos
-      
+      - name: Equivalencia con el HTML original (solidos-agua)
+        run: node scripts/compare-equivalence.mjs solidos-agua
+        
   fuentes-y-tests:
     runs-on: ubuntu-latest
     steps:
