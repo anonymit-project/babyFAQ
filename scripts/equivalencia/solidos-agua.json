@@ -1,0 +1,20 @@
+{
+  "sustituciones": [],
+  "cssPropsAdmitidas": { ".subtitle": ["text-align"] },
+  "textosObligatorios": [
+    "Última revisión:",
+    "Fuentes consultadas",
+    "Preguntas frecuentes sobre sólidos y agua",
+    "No sustituye"
+  ],
+  "retirados": [
+    "ESPGHAN", "OMS", "AESAN", "botulismo", "hiponatremia", "amilasa", "contraindicado",
+    "3-5 días", "3–5 días", "20-30 veces", "ml/día", "cacahuete", "sésamo", "doblado el peso", "mira el plato"
+  ],
+  "portadas": [],
+  "enlacesObligatorios": [
+    "https://www.aeped.es/sites/default/files/documentos/recomendaciones_aep_sobre_alimentacio_n_complementaria_nov2018_v3_final.pdf"
+  ],
+  "metaSoloEnGenerado": [],
+  "cssExacto": false
+}
