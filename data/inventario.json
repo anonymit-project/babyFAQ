@@ -159,12 +159,26 @@
         "periodo": "2026-08-06 a 2026-11-03"
       },
       "organismos_candidatos": [
-        "SEGO",
-        "Ministerio de Sanidad"
+        "Ministerio de Sanidad",
+        "Junta de Andalucía (Consejería de Salud y Familias)"
       ],
-      "fuentes": [],
-      "estado_verificacion": "pendiente",
-      "ultima_revision": null,
+      "fuentes": [
+        { "fuente_organismo": "Ministerio de Sanidad («Atención al Parto Normal. Guía dirigida a mujeres embarazadas…», 2010; PDF)", "fuente_url": "https://www.sanidad.gob.es/organizacion/sns/planCalidadSNS/pdf/equidad/guiaPracParMujer.pdf", "fecha_consulta": "2026-12-13", "cita_literal_breve": "El momento adecuado dependerá de los partos previos y de la distancia" },
+        { "fuente_organismo": "Ministerio de Sanidad (guía para mujeres, 2010)", "fuente_url": "https://www.sanidad.gob.es/organizacion/sns/planCalidadSNS/pdf/equidad/guiaPracParMujer.pdf", "fecha_consulta": "2026-12-13", "cita_literal_breve": "aconseja regresar al domicilio hasta que el parto esté claramente instaurado" },
+        { "fuente_organismo": "Ministerio de Sanidad (guía para mujeres, 2010)", "fuente_url": "https://www.sanidad.gob.es/organizacion/sns/planCalidadSNS/pdf/equidad/guiaPracParMujer.pdf", "fecha_consulta": "2026-12-13", "cita_literal_breve": "claramente establecido cuando el cuello tiene una dilatación de alrededor de 4 centímetros" },
+        { "fuente_organismo": "Ministerio de Sanidad (guía para mujeres, 2010)", "fuente_url": "https://www.sanidad.gob.es/organizacion/sns/planCalidadSNS/pdf/equidad/guiaPracParMujer.pdf", "fecha_consulta": "2026-12-13", "cita_literal_breve": "siendo infrecuente que se alargue más de 18 horas" },
+        { "fuente_organismo": "Ministerio de Sanidad (guía para mujeres, 2010)", "fuente_url": "https://www.sanidad.gob.es/organizacion/sns/planCalidadSNS/pdf/equidad/guiaPracParMujer.pdf", "fecha_consulta": "2026-12-13", "cita_literal_breve": "la duración esperada es de aproximadamente 5 horas" },
+        { "fuente_organismo": "Ministerio de Sanidad (guía para mujeres, 2010)", "fuente_url": "https://www.sanidad.gob.es/organizacion/sns/planCalidadSNS/pdf/equidad/guiaPracParMujer.pdf", "fecha_consulta": "2026-12-13", "cita_literal_breve": "se produce normalmente en el transcurso de 30 minutos tras el nacimiento" },
+        { "fuente_organismo": "Junta de Andalucía, Consejería de Salud y Familias («Documento de Salud de la Embarazada», 8.ª ed., 2020; PDF; fuente autonómica, no está en la lista de 05: uso secundario)", "fuente_url": "https://www.juntadeandalucia.es/export/drupaljda/PDF_Cartilla_embarazada_2020.pdf", "fecha_consulta": "2026-12-13", "cita_literal_breve": "contracciones cada 5 minutos durante 1 o 2 horas y es tu primer parto" },
+        { "fuente_organismo": "Junta de Andalucía (Documento de Salud de la Embarazada, 2020)", "fuente_url": "https://www.juntadeandalucia.es/export/drupaljda/PDF_Cartilla_embarazada_2020.pdf", "fecha_consulta": "2026-12-13", "cita_literal_breve": "contracciones cada 10 minutos durante 1 o 2 horas y no es tu primer parto" },
+        { "fuente_organismo": "Junta de Andalucía (Documento de Salud de la Embarazada, 2020)", "fuente_url": "https://www.juntadeandalucia.es/export/drupaljda/PDF_Cartilla_embarazada_2020.pdf", "fecha_consulta": "2026-12-13", "cita_literal_breve": "Cuando se produzca la rotura de la bolsa de aguas." },
+        { "fuente_organismo": "Junta de Andalucía (Documento de Salud de la Embarazada, 2020)", "fuente_url": "https://www.juntadeandalucia.es/export/drupaljda/PDF_Cartilla_embarazada_2020.pdf", "fecha_consulta": "2026-12-13", "cita_literal_breve": "pérdidas de sangre parecidas o superiores a las de una menstruación" },
+        { "fuente_organismo": "Junta de Andalucía (Documento de Salud de la Embarazada, 2020)", "fuente_url": "https://www.juntadeandalucia.es/export/drupaljda/PDF_Cartilla_embarazada_2020.pdf", "fecha_consulta": "2026-12-13", "cita_literal_breve": "Si se cuentan menos de 10 movimientos durante estas dos horas" },
+        { "fuente_organismo": "Junta de Andalucía (Documento de Salud de la Embarazada, 2020)", "fuente_url": "https://www.juntadeandalucia.es/export/drupaljda/PDF_Cartilla_embarazada_2020.pdf", "fecha_consulta": "2026-12-13", "cita_literal_breve": "temperatura corporal igual o superior a 38ºC" }
+      ],
+      "estado_verificacion": "verificado",
+      "notas_verificacion": "Auditoría de datos 2026-12-13 (D47a–D47f). Fuentes: guía del Ministerio de Sanidad para mujeres embarazadas (2010, PDF; fuente principal: fases, duraciones y «hable con su matrona») y Documento de Salud de la Embarazada de la Junta de Andalucía (8.ª ed., 2020, PDF; fuente secundaria autonómica, excepción en 05; lista «Cuándo debes acudir al hospital»). Ambos PDF leídos por Claude, citas copiadas del texto extraído, comprobación manual pendiente. El PDF de la SEGO aportado por el autor (diapositivas de un curso) no se usa. Ninguna fuente recoge la regla 5-1-1: se retira, y el contador ya no da veredicto («ve al hospital / prepárate / continúa en casa» ni los colores de intervalo); solo muestra datos y atribuye las referencias. Corregido: fase latente hasta 6 cm y activa de 6 a 10 cm (la guía dice hasta ~4 cm y de 4 a 10 cm). Retirado por falta de fuente: duraciones de 30–45 s y 60–90 s, intervalos de 10–20 min y 2–3 min, «4 min en multíparas», «placenta en 30 min» sin matiz, preeclampsia, desprendimiento de placenta, visión borrosa, «tapón mucoso», cifras de Braxton Hicks y los tranquilizadores, y las 4 portadas de fuentes (OMS, SEGO, Sanidad, ACOG). Braxton Hicks se mantiene como párrafo rotulado «orientación de babyFAQ, sin respaldo oficial», sin cifras. El intervalo «desde el inicio hasta el inicio» es criterio de babyFAQ y se dice. Alcance de la guía (gemelos, antes de la semana 37, problemas de salud) avisado en pantalla. FAQPage de 4 preguntas idéntica al texto visible. Añadidos og:url, «Última revisión» y «no sustituye». Edición de 2010 de la guía del Ministerio: comprobar si hay versión posterior. Pendiente de aprobación del autor (Nivel 1). Cubierto por validador de Capa 1 y tests Playwright. Migración a Eleventy en otro chat.",
+      "ultima_revision": "2026-12-13",
       "relacionadas": [
         "bolsa-hospital",
         "patadas",
