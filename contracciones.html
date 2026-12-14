@@ -4,10 +4,11 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Contador de contracciones del parto · babyFAQ</title>
-  <meta name="description" content="Cronometra tus contracciones y sabe cuándo ir al hospital. Registra duración e intervalo con un solo toque. Gratis, sin app, desde el móvil.">
+  <meta name="description" content="Cronometra la duración y el intervalo de tus contracciones con un toque y mira cuándo acudir al hospital según fuentes oficiales. Gratis y desde el móvil.">
   <meta property="og:title" content="Contador de contracciones del parto · babyFAQ">
-  <meta property="og:description" content="Mide la duración e intervalo de tus contracciones y descubre cuándo ir al hospital según la regla 5-1-1.">
+  <meta property="og:description" content="Mide la duración y el intervalo de tus contracciones y consulta qué dicen el Ministerio de Sanidad y la Junta de Andalucía sobre cuándo ir al hospital.">
   <meta property="og:type" content="website">
+  <meta property="og:url" content="https://babyfaq.es/contracciones.html">
   <meta name="theme-color" content="#fdf6ee">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="canonical" href="https://babyfaq.es/contracciones.html">
@@ -29,7 +30,7 @@
     "@context": "https://schema.org",
     "@type": "WebApplication",
     "name": "Contador de contracciones del parto",
-    "description": "Cronometra la duración e intervalo de tus contracciones y sabe cuándo ir al hospital con la regla 5-1-1.",
+    "description": "Cronometra la duración y el intervalo de tus contracciones y consulta qué dicen fuentes oficiales sobre cuándo acudir al hospital.",
     "url": "https://babyfaq.es/contracciones.html",
     "applicationCategory": "HealthApplication",
     "operatingSystem": "Web",
@@ -37,6 +38,35 @@
     "isPartOf": { "@type": "WebSite", "url": "https://babyfaq.es" },
     "offers": { "@type": "Offer", "price": "0", "priceCurrency": "EUR" },
     "publisher": { "@type": "Organization", "name": "babyFAQ", "url": "https://babyfaq.es" }
+  }
+  </script>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "¿Cada cuánto tienen que ser las contracciones para ir al hospital?",
+        "acceptedAnswer": { "@type": "Answer", "text": "La guía del Ministerio de Sanidad no da una cifra: dice que el momento adecuado depende de los partos previos y de la distancia a la maternidad, y recomienda hablarlo con tu matrona en las últimas semanas del embarazo. La Junta de Andalucía indica acudir con contracciones cada 5 minutos durante 1 o 2 horas si es tu primer parto, y cada 10 minutos durante 1 o 2 horas si no lo es. Otras comunidades y hospitales pueden dar pautas distintas: pregunta a tu matrona cuál es la tuya." }
+      },
+      {
+        "@type": "Question",
+        "name": "¿Qué es la regla 5-1-1 de las contracciones?",
+        "acceptedAnswer": { "@type": "Answer", "text": "Es una regla popular que habla de contracciones cada 5 minutos, de 1 minuto de duración, durante 1 hora. Ninguno de los dos documentos oficiales que usa esta página la recoge, así que el contador no la aplica ni te dice si debes ir al hospital: te muestra tus datos para que los comentes con tu matrona." }
+      },
+      {
+        "@type": "Question",
+        "name": "¿Cuánto puede durar la fase activa del parto?",
+        "acceptedAnswer": { "@type": "Answer", "text": "Según la guía del Ministerio de Sanidad, la fase activa de la primera etapa va de los 4 a los 10 centímetros de dilatación. En mujeres que van a tener su primer bebé suele ser de alrededor de 8 horas, siendo infrecuente que se alargue más de 18 horas. En mujeres que ya han tenido algún parto, la duración esperada es de aproximadamente 5 horas, aunque en algunas ocasiones puede prolongarse más de 12 horas." }
+      },
+      {
+        "@type": "Question",
+        "name": "¿Cuándo debo ir al hospital aunque las contracciones no sigan ese ritmo?",
+        "acceptedAnswer": { "@type": "Answer", "text": "Según la Junta de Andalucía, también debes acudir al hospital cuando se produzca la rotura de la bolsa de aguas (conviene fijarse en el color del líquido y en la hora), cuando tengas pérdidas de sangre parecidas o superiores a las de una menstruación, con fiebre de 38 °C o más y con un dolor de cabeza muy intenso. Cuando no se noten movimientos del bebé también figura en su lista; en caso de duda, propone contarlos durante las dos horas siguientes a las comidas y consultar con profesionales si son menos de 10." }
+      }
+    ]
   }
   </script>
 
@@ -49,15 +79,9 @@
       --deep: #3d2b1f;
       --mid: #7a5c4e;
       --soft: #c4a898;
-      /* Purple accent for parto/contracciones */
       --plum: #7c4d9e;
       --plum-light: #f0eaf8;
-      --plum-mid: #a97cc7;
-      --plum-pale: #f8f4fc;
       --plum-dark: #5c3478;
-      /* Status colors */
-      --ok-bg: #edf7f0; --ok: #2d7a4f;
-      --warn-bg: #fff8e6; --warn: #b07800;
       --alert-bg: #fdecea; --alert: #b82020;
     }
 
@@ -102,7 +126,6 @@
       .container { max-width: 860px; padding: 48px 40px 80px; }
     }
 
-    /* ── BACK LINK ── */
     .back-link {
       display: inline-flex; align-items: center; gap: 6px;
       font-size: 13px; color: var(--soft); text-decoration: none;
@@ -111,8 +134,7 @@
     .back-link:hover { color: var(--terracota); }
     .back-link svg { width: 14px; height: 14px; }
 
-    /* ── HEADER ── */
-    header { text-align: center; margin-bottom: 32px; animation: fadeUp 0.5s ease both; }
+    header { text-align: center; margin-bottom: 28px; animation: fadeUp 0.5s ease both; }
 
     .badge {
       display: inline-block; font-size: 11px; font-weight: 500;
@@ -138,7 +160,27 @@
     @media (min-width: 480px) { .subtitle { font-size: 14px; } }
     @media (min-width: 640px) { .subtitle { max-width: 560px; } }
 
-    /* ── DESKTOP LAYOUT ── */
+    /* ── ALERT CARD ── */
+    .alert-card {
+      background: var(--alert-bg);
+      border: 1px solid rgba(184, 32, 32, 0.25);
+      border-radius: 20px;
+      padding: 20px 20px 16px;
+      margin-bottom: 20px;
+      animation: fadeUp 0.5s 0.05s ease both;
+    }
+    .alert-card h2 {
+      font-family: 'Fraunces', serif; font-weight: 400;
+      font-size: 17px; color: var(--deep); margin-bottom: 10px; line-height: 1.3;
+    }
+    .alert-list { list-style: none; display: flex; flex-direction: column; gap: 8px; margin-bottom: 12px; }
+    .alert-list li {
+      font-size: 13px; color: var(--deep); line-height: 1.55;
+      padding-left: 16px; position: relative; text-align: justify;
+    }
+    .alert-list li::before { content: '•'; position: absolute; left: 2px; color: var(--alert); font-weight: 700; }
+    .alert-note { font-size: 12px; color: var(--mid); line-height: 1.6; text-align: justify; }
+
     @media (min-width: 640px) {
       .desktop-grid {
         display: grid;
@@ -146,11 +188,9 @@
         gap: 24px;
         align-items: start;
       }
-      .desktop-col-left { display: flex; flex-direction: column; gap: 16px; }
-      .desktop-col-right { display: flex; flex-direction: column; gap: 16px; }
+      .desktop-col-left, .desktop-col-right { display: flex; flex-direction: column; gap: 16px; }
     }
 
-    /* ── MAIN BUTTON ── */
     .main-btn-wrap {
       text-align: center;
       margin-bottom: 20px;
@@ -184,7 +224,7 @@
       box-shadow: 0 0 0 0 rgba(124, 77, 158, 0.4);
       animation: pulse-ring 1.8s ease infinite;
     }
-    .main-btn.active-contraction .btn-icon { filter: brightness(10); }
+    .main-btn.active-contraction .btn-icon { display: none; }
     .main-btn.active-contraction .btn-label { color: white; }
     .main-btn.active-contraction .btn-sub { color: rgba(255,255,255,0.75); }
 
@@ -211,9 +251,7 @@
       line-height: 1;
     }
     .main-btn.active-contraction .btn-live-timer { display: block; }
-    .main-btn.active-contraction .btn-icon { display: none; }
 
-    /* ── STATS ROW ── */
     .stats-row {
       display: grid;
       grid-template-columns: 1fr 1fr 1fr;
@@ -247,34 +285,17 @@
       margin-top: 3px;
     }
 
-    /* ── STATUS CARD ── */
-    .status-card {
-      border-radius: 16px;
-      padding: 16px 18px;
-      margin-bottom: 16px;
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      border: 1px solid transparent;
-      transition: background 0.4s, border-color 0.4s;
-      animation: fadeUp 0.5s 0.12s ease both;
+    .hint-card {
       background: var(--warm-white);
-      border-color: rgba(196,168,152,0.2);
+      border-radius: 16px;
+      border: 1px solid rgba(196,168,152,0.25);
       box-shadow: 0 2px 12px rgba(61,43,31,0.06);
+      padding: 14px 16px;
+      margin-bottom: 16px;
+      font-size: 12px; color: var(--mid); line-height: 1.6; text-align: justify;
+      animation: fadeUp 0.5s 0.12s ease both;
     }
-    .status-card.ok    { background: var(--ok-bg);   border-color: rgba(45,122,79,0.2); }
-    .status-card.warn  { background: var(--warn-bg);  border-color: rgba(176,120,0,0.2); }
-    .status-card.alert { background: var(--alert-bg); border-color: rgba(184,32,32,0.25); }
 
-    .status-icon { font-size: 28px; flex-shrink: 0; }
-    .status-text { flex: 1; }
-    .status-title {
-      font-size: 13px; font-weight: 600;
-      color: var(--deep); margin-bottom: 2px;
-    }
-    .status-desc { font-size: 12px; color: var(--mid); line-height: 1.5; }
-
-    /* ── HISTORY ── */
     .history-card {
       background: var(--warm-white);
       border-radius: 20px;
@@ -315,7 +336,7 @@
     .history-table td:not(:first-child) { text-align: right; }
     .history-table td:first-child { color: var(--deep); font-weight: 500; }
     .history-row-new td { animation: fadeUp 0.3s ease; }
-    .dur-pill {
+    .dur-pill, .interval-pill {
       display: inline-block;
       background: var(--plum-light);
       color: var(--plum);
@@ -323,55 +344,12 @@
       padding: 2px 8px;
       font-size: 12px; font-weight: 600;
     }
-    .interval-pill {
-      display: inline-block;
-      border-radius: 8px;
-      padding: 2px 8px;
-      font-size: 12px; font-weight: 600;
-    }
-    .interval-ok    { background: var(--ok-bg);   color: var(--ok); }
-    .interval-warn  { background: var(--warn-bg);  color: var(--warn); }
-    .interval-alert { background: var(--alert-bg); color: var(--alert); }
 
     .no-history {
       text-align: center; font-size: 13px;
       color: var(--soft); padding: 12px 0;
     }
 
-    /* ── CONTEXT NOTE (expandible) ── */
-    .context-note {
-      background: var(--cream);
-      border-radius: 16px;
-      border: 1px solid rgba(196,168,152,0.3);
-      padding: 18px 20px;
-      margin-bottom: 16px;
-      animation: fadeUp 0.5s 0.18s ease both;
-    }
-    .expand-toggle {
-      width: 100%; background: none; border: none; padding: 0;
-      display: flex; align-items: center; justify-content: space-between;
-      cursor: pointer; -webkit-tap-highlight-color: transparent;
-    }
-    .expand-label {
-      font-size: 13px; font-weight: 600; color: var(--deep);
-      transition: color 0.2s; text-align: left;
-    }
-    .expand-toggle:hover .expand-label { color: var(--plum); }
-    .expand-chevron {
-      width: 18px; height: 18px; color: var(--soft);
-      transition: transform 0.25s; flex-shrink: 0;
-    }
-    .expand-body { max-height: 0; overflow: hidden; transition: max-height 0.35s ease; }
-    .expand-body.open { max-height: 600px; }
-    .expand-content { padding-top: 12px; }
-    .expand-content p {
-      font-size: 13px; color: var(--mid); line-height: 1.65;
-      margin-bottom: 8px; text-align: justify;
-    }
-    .expand-content p:last-child { margin-bottom: 0; }
-    .expand-content strong { color: var(--deep); }
-
-    /* ── INFO SECTIONS ── */
     .info-section {
       background: var(--warm-white);
       border-radius: 20px;
@@ -397,6 +375,16 @@
       text-align: justify;
     }
     .info-section p:last-child { margin-bottom: 0; }
+    .info-section ul { margin: 0 0 10px 18px; }
+    .info-section li { font-size: 13px; color: var(--mid); line-height: 1.7; text-align: justify; }
+    .tag-nooficial {
+      display: inline-block; font-size: 10px; font-weight: 600;
+      letter-spacing: 0.06em; text-transform: uppercase;
+      color: var(--plum); background: var(--plum-light);
+      border-radius: 8px; padding: 2px 8px; margin-bottom: 8px;
+    }
+    .faq-item { margin-bottom: 14px; }
+    .faq-item h3 { margin-top: 0; }
 
     @media (min-width: 640px) {
       .info-grid {
@@ -408,25 +396,12 @@
       .info-section-wide { grid-column: 1 / -1; }
     }
 
-    /* ── TIPS LIST ── */
-    .tips-list { list-style: none; margin-top: 8px; }
-    .tips-list li {
-      display: flex; gap: 10px; align-items: flex-start;
-      font-size: 13px; color: var(--mid); line-height: 1.6;
-      padding: 6px 0;
-      border-bottom: 1px solid rgba(196,168,152,0.12);
-      text-align: justify;
-    }
-    .tips-list li:last-child { border-bottom: none; }
-    .tips-list li span:first-child { flex-shrink: 0; font-size: 16px; }
-
-    /* ── FUENTES ── */
     .fuentes-card {
       background: var(--cream);
       border-radius: 16px;
       border: 1px solid rgba(196,168,152,0.3);
       padding: 18px 20px;
-      margin-bottom: 16px;
+      margin: 16px 0;
       animation: fadeUp 0.5s 0.22s ease both;
     }
     .fuentes-card h3 {
@@ -434,15 +409,11 @@
       letter-spacing: 0.08em; text-transform: uppercase;
       color: var(--soft); margin-bottom: 12px;
     }
-    .fuentes-list { list-style: none; display: flex; flex-direction: column; gap: 6px; }
-    .fuentes-list li { font-size: 12px; color: var(--mid); }
-    .fuentes-list a {
-      color: var(--plum); text-decoration: none;
-      transition: color 0.2s;
-    }
+    .fuentes-list { list-style: none; display: flex; flex-direction: column; gap: 8px; }
+    .fuentes-list li { font-size: 12px; color: var(--mid); line-height: 1.55; }
+    .fuentes-list a { color: var(--plum); text-decoration: none; transition: color 0.2s; }
     .fuentes-list a:hover { color: var(--plum-dark); text-decoration: underline; }
 
-    /* ── DISCLAIMER ── */
     .disclaimer {
       font-size: 11px; color: var(--soft);
       line-height: 1.6; text-align: center; padding: 0 8px;
@@ -471,16 +442,25 @@
     <header>
       <div class="badge">🏥 Parto · Contracciones</div>
       <h1>Cronometra tus <em>contracciones</em></h1>
-      <p class="subtitle">Pulsa al inicio y al fin de cada contracción. Te diremos cuándo ir al hospital.</p>
+      <p class="subtitle">Pulsa al inicio y al fin de cada contracción para ver su duración y el intervalo entre ellas. Cuándo ir al hospital lo decide tu matrona: aquí tienes qué dicen las fuentes oficiales.</p>
     </header>
 
-    <!-- Desktop layout wrapper -->
+    <section class="alert-card" aria-labelledby="alert-title">
+      <h2 id="alert-title">Cuándo acudir al hospital, según la Junta de Andalucía</h2>
+      <ul class="alert-list">
+        <li>Cuando se produzca la <strong>rotura de la bolsa de aguas</strong>: conviene examinar el color del líquido y fijarse en la hora.</li>
+        <li>Con <strong>pérdidas de sangre</strong> parecidas o superiores a las de una menstruación, con o sin contracciones.</li>
+        <li>Cuando <strong>no se produzcan movimientos del bebé</strong>. En caso de duda, la Junta propone contarlos durante las dos horas siguientes a las comidas y consultar con profesionales si son menos de 10.</li>
+        <li>Con <strong>fiebre</strong> de 38 °C o más o con un <strong>dolor de cabeza muy intenso</strong>.</li>
+        <li>Con <strong>contracciones cada 5 minutos durante 1 o 2 horas</strong> si es tu primer parto, o <strong>cada 10 minutos durante 1 o 2 horas</strong> si no lo es.</li>
+      </ul>
+      <p class="alert-note">Es una fuente de una sola comunidad autónoma. La guía del Ministerio de Sanidad dice que el momento de ir al hospital depende de tus partos previos y de la distancia a la maternidad: habla con tu matrona y sigue su indicación. Ante cualquier duda, llama a tu hospital o a tu matrona.</p>
+    </section>
+
     <div class="desktop-grid">
 
-      <!-- Columna izquierda: botón + stats + estado -->
       <div class="desktop-col-left">
 
-        <!-- Main button -->
         <div class="main-btn-wrap">
           <button class="main-btn" id="mainBtn" onclick="toggleContraction()" aria-label="Iniciar o finalizar contracción">
             <span class="btn-icon">🌊</span>
@@ -490,7 +470,6 @@
           </button>
         </div>
 
-        <!-- Stats -->
         <div class="stats-row">
           <div class="stat-card">
             <span class="stat-value" id="statCount">—</span>
@@ -506,39 +485,12 @@
           </div>
         </div>
 
-        <!-- Status -->
-        <div class="status-card" id="statusCard">
-          <span class="status-icon" id="statusIcon">⏳</span>
-          <div class="status-text">
-            <div class="status-title" id="statusTitle">Esperando datos</div>
-            <div class="status-desc" id="statusDesc">Registra al menos 3 contracciones para analizar el patrón.</div>
-          </div>
-        </div>
+        <p class="hint-card">Este contador solo muestra tus datos: no decide cuándo ir al hospital. Compáralos con la lista de arriba y enséñaselos a tu matrona. El intervalo se mide desde el inicio de una contracción hasta el inicio de la siguiente.</p>
 
-        <!-- Regla 5-1-1 expandible -->
-        <div class="context-note">
-          <button class="expand-toggle" onclick="toggleExpand(this)" aria-expanded="false" aria-label="Ver explicación de la regla 5-1-1">
-            <span class="expand-label">💡 Regla 5-1-1: ¿cuándo ir al hospital?</span>
-            <svg class="expand-chevron" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M4 6l4 4 4-4"/>
-            </svg>
-          </button>
-          <div class="expand-body">
-            <div class="expand-content">
-              <p><strong>Regla 5-1-1 (primigestas):</strong> Contracciones cada <strong>5 minutos</strong>, de <strong>1 minuto</strong> de duración, durante <strong>1 hora</strong>. Es el momento de ir al hospital.</p>
-              <p><strong>Regla 4-1-1 o antes (multíparas):</strong> Si ya has dado a luz antes, el parto suele ser más rápido. Algunos obstetras recomiendan ir con contracciones cada 4 minutos.</p>
-              <p><strong>Ve al hospital de inmediato si:</strong> rompes aguas, sangras, el bebé se mueve menos de lo habitual, o tienes dolor intenso continuo sin pausa.</p>
-              <p><strong>Contracciones de Braxton Hicks</strong> (falsas): son irregulares, no aumentan en intensidad y suelen desaparecer al caminar o cambiar de posición. Las de parto real son regulares, aumentan y no cesan.</p>
-            </div>
-          </div>
-        </div>
+      </div>
 
-      </div><!-- /col-left -->
-
-      <!-- Columna derecha: historial -->
       <div class="desktop-col-right">
 
-        <!-- History -->
         <div class="history-card">
           <div class="section-label">
             Registro
@@ -560,83 +512,96 @@
           </div>
         </div>
 
-      </div><!-- /col-right -->
+      </div>
 
-    </div><!-- /desktop-grid -->
+    </div>
 
-
-    <!-- ── SECCIONES INFORMATIVAS ── -->
     <div class="info-grid">
 
+      <div class="info-section info-section-wide">
+        <h2>Cuándo ir al hospital: <em>qué dicen las fuentes</em></h2>
+        <h3>Ministerio de Sanidad</h3>
+        <p>La guía del Ministerio de Sanidad para mujeres embarazadas explica que el parto empieza con contracciones que se vuelven progresivamente más frecuentes e intensas, rítmicas y dolorosas. En un determinado momento será conveniente acudir al hospital. El momento adecuado depende de los partos previos y de la distancia a la maternidad, y la guía recomienda hablar con la matrona en las últimas semanas del embarazo sobre cómo identificarlo en cada caso.</p>
+        <p>La guía añade que ingresar en la maternidad durante la fase latente puede ser perjudicial y aconseja regresar al domicilio hasta que el parto esté claramente instaurado, siguiendo las recomendaciones de confort acordadas con la matrona. Al llegar al hospital, la matrona hace una exploración para saber si el parto ha comenzado y en qué fase está.</p>
+        <h3>Junta de Andalucía</h3>
+        <p>El Documento de Salud de la Embarazada de la Consejería de Salud y Familias de la Junta de Andalucía da pautas concretas, que son las de la lista de arriba. Es una fuente autonómica: sirve como referencia, pero cada comunidad y cada hospital pueden marcar otra pauta. Por eso el contador no te dice «ve» o «espera»: calcula tus datos y tú los comentas con tu matrona.</p>
+      </div>
+
       <div class="info-section">
-        <h2>¿Qué son las <em>contracciones de parto</em>?</h2>
-        <p>Las contracciones de parto son el resultado de la musculatura uterina contrayéndose de forma rítmica y coordinada para dilatar el cuello del útero y empujar al bebé hacia el canal del parto. A diferencia de las contracciones de Braxton Hicks, que aparecen desde el segundo trimestre de forma irregular e indolora, las contracciones de parto real siguen un patrón progresivo: cada vez son más frecuentes, más largas y más intensas.</p>
-        <p>Al inicio del parto activo, las contracciones pueden durar entre 30 y 45 segundos y espaciarse cada 10 a 20 minutos. A medida que avanza el trabajo de parto, la frecuencia aumenta hasta llegar a cada 2 o 3 minutos, con una duración de entre 60 y 90 segundos. Este ritmo es precisamente lo que la herramienta analiza para orientarte.</p>
+        <h2>Las fases de la <em>dilatación</em></h2>
+        <p>Según la guía del Ministerio de Sanidad, el parto normal es el que empieza de forma espontánea entre las semanas 37 y 42 de embarazo. La primera etapa es la dilatación, que tiene dos fases. En la fase latente el cuello del útero se dilata hasta unos 4 centímetros. A partir de ahí, y hasta los 10 centímetros, empieza la fase activa.</p>
+        <p>La guía indica que la fase activa suele durar alrededor de 8 horas en mujeres que van a tener su primer bebé, siendo infrecuente que se alargue más de 18 horas. En mujeres que ya han tenido algún parto, la duración esperada es de aproximadamente 5 horas, aunque en algunas ocasiones puede prolongarse más de 12 horas.</p>
+        <p>La segunda etapa va desde la dilatación completa hasta el nacimiento. En la tercera, la placenta sale normalmente en el transcurso de 30 minutos tras el nacimiento cuando el alumbramiento es dirigido, y puede tardar hasta 60 minutos si es espontáneo.</p>
       </div>
 
       <div class="info-section">
         <h2>Cómo <em>usar</em> este contador</h2>
-        <p>El contador funciona con dos toques: uno al empezar la contracción y otro cuando termina. La herramienta mide automáticamente la duración de cada una y calcula el intervalo desde el inicio de la anterior hasta el inicio de la siguiente, que es la medida estándar usada en obstetricia.</p>
-        <p>Con al menos tres contracciones registradas, el contador identifica si tu patrón cumple la regla 5-1-1 y te indica si debes quedarte en casa, prepararte para salir o ir al hospital de inmediato. Los datos se guardan en tu dispositivo, así que puedes cerrar el navegador y volver a retomarlo si es necesario.</p>
-        <h3>Consejo práctico</h3>
-        <p>Empieza a registrar cuando las contracciones sean regulares y notes que van aumentando. No es necesario cronometrar desde el primer tirón: espera a que tengan cierto patrón para que los datos sean más fiables.</p>
+        <p>El contador funciona con dos toques: uno al empezar la contracción y otro cuando termina. Calcula la duración de cada una y el intervalo desde el inicio de la anterior hasta el inicio de la siguiente. Ese modo de medir el intervalo es un criterio de babyFAQ: los documentos oficiales no lo detallan, así que pregunta a tu matrona cómo prefiere que se lo cuentes.</p>
+        <p>El registro se guarda en tu dispositivo, con un máximo de 20 contracciones, y puedes cerrar el navegador y retomarlo. Puedes borrarlo con el botón «Borrar todo». Los datos no salen de tu móvil.</p>
+        <p>Si tu matrona te ha dado otra indicación sobre cuándo avisar o acudir, esa es la que vale.</p>
+      </div>
+
+      <div class="info-section">
+        <h2>¿Sirve para <em>todos los casos</em>?</h2>
+        <p>La guía del Ministerio de Sanidad describe el parto normal y no cubre algunas situaciones. Entre ellas están los embarazos de gemelos, los partos que empiezan antes de la semana 37, los bebés que no han crecido adecuadamente y los embarazos con problemas de salud de la madre, como tensión arterial alta o diabetes.</p>
+        <p>Si te encuentras en alguno de estos casos, o te han programado una cesárea o una inducción, tu equipo te dará su propia pauta sobre cuándo acudir al hospital.</p>
+      </div>
+
+      <div class="info-section">
+        <h2>Contracciones <em>irregulares</em> y de Braxton Hicks</h2>
+        <span class="tag-nooficial">Orientación de babyFAQ, sin respaldo oficial</span>
+        <p>Durante el embarazo, algunas mujeres notan contracciones irregulares que a menudo se llaman de Braxton Hicks. Ninguno de los dos documentos de esta página explica cómo distinguirlas de las del parto, así que el contador no intenta clasificarlas.</p>
+        <p>Lo que sí dice la guía del Ministerio es que las contracciones del parto se vuelven progresivamente más frecuentes e intensas, rítmicas y dolorosas. Si no sabes si estás de parto, llama a tu hospital o a tu matrona.</p>
       </div>
 
       <div class="info-section info-section-wide">
-        <h2>Señales de alarma: <em>cuándo ir al hospital sin esperar</em></h2>
-        <p>Independientemente de lo que marque el contador, hay situaciones en las que debes acudir al hospital de forma inmediata. No esperes a cumplir la regla 5-1-1 si experimentas alguna de estas señales:</p>
-        <ul class="tips-list">
-          <li><span>🔴</span><span><strong>Rotura de aguas:</strong> ya sea un chorro abundante o una pérdida de líquido continua. El tiempo desde la rotura hasta el parto debe ser controlado por un profesional.</span></li>
-          <li><span>🔴</span><span><strong>Sangrado vaginal activo:</strong> un sangrado distinto al tapón mucoso (que puede ser rosado o con algo de sangre). El sangrado abundante o brillante requiere atención urgente.</span></li>
-          <li><span>🔴</span><span><strong>Disminución de los movimientos fetales:</strong> si notas que el bebé se mueve menos de lo habitual, acude a que te hagan un registro cardiotocográfico.</span></li>
-          <li><span>🔴</span><span><strong>Dolor continuo sin pausa:</strong> si entre contracción y contracción no hay alivio, puede indicar un desprendimiento de placenta u otra complicación.</span></li>
-          <li><span>🔴</span><span><strong>Fiebre, visión borrosa o dolor de cabeza intenso:</strong> pueden ser signos de preeclampsia u otras complicaciones que requieren evaluación inmediata.</span></li>
-          <li><span>🟡</span><span><strong>Dudas o inquietud:</strong> si algo no te parece bien, llama siempre a tu matrona o al hospital. Nunca es una molestia; para eso están.</span></li>
-        </ul>
+        <h2>Preguntas frecuentes sobre las <em>contracciones</em></h2>
+
+        <div class="faq-item">
+          <h3>¿Cada cuánto tienen que ser las contracciones para ir al hospital?</h3>
+          <p>La guía del Ministerio de Sanidad no da una cifra: dice que el momento adecuado depende de los partos previos y de la distancia a la maternidad, y recomienda hablarlo con tu matrona en las últimas semanas del embarazo. La Junta de Andalucía indica acudir con contracciones cada 5 minutos durante 1 o 2 horas si es tu primer parto, y cada 10 minutos durante 1 o 2 horas si no lo es. Otras comunidades y hospitales pueden dar pautas distintas: pregunta a tu matrona cuál es la tuya.</p>
+        </div>
+
+        <div class="faq-item">
+          <h3>¿Qué es la regla 5-1-1 de las contracciones?</h3>
+          <p>Es una regla popular que habla de contracciones cada 5 minutos, de 1 minuto de duración, durante 1 hora. Ninguno de los dos documentos oficiales que usa esta página la recoge, así que el contador no la aplica ni te dice si debes ir al hospital: te muestra tus datos para que los comentes con tu matrona.</p>
+        </div>
+
+        <div class="faq-item">
+          <h3>¿Cuánto puede durar la fase activa del parto?</h3>
+          <p>Según la guía del Ministerio de Sanidad, la fase activa de la primera etapa va de los 4 a los 10 centímetros de dilatación. En mujeres que van a tener su primer bebé suele ser de alrededor de 8 horas, siendo infrecuente que se alargue más de 18 horas. En mujeres que ya han tenido algún parto, la duración esperada es de aproximadamente 5 horas, aunque en algunas ocasiones puede prolongarse más de 12 horas.</p>
+        </div>
+
+        <div class="faq-item">
+          <h3>¿Cuándo debo ir al hospital aunque las contracciones no sigan ese ritmo?</h3>
+          <p>Según la Junta de Andalucía, también debes acudir al hospital cuando se produzca la rotura de la bolsa de aguas (conviene fijarse en el color del líquido y en la hora), cuando tengas pérdidas de sangre parecidas o superiores a las de una menstruación, con fiebre de 38 °C o más y con un dolor de cabeza muy intenso. Cuando no se noten movimientos del bebé también figura en su lista; en caso de duda, propone contarlos durante las dos horas siguientes a las comidas y consultar con profesionales si son menos de 10.</p>
+        </div>
       </div>
 
-      <div class="info-section">
-        <h2>Fases del <em>trabajo de parto</em></h2>
-        <p>El parto se divide en tres etapas principales. La primera es el período de dilatación, que a su vez tiene una fase latente (dilatación lenta, hasta 6 cm) y una fase activa (dilatación rápida, de 6 a 10 cm). Durante la fase latente las contracciones son irregulares y más suaves; en la fase activa se vuelven muy regulares e intensas.</p>
-        <p>La segunda etapa es el expulsivo, en la que el cuello ya está completamente dilatado y se producen los pujos para que el bebé salga. La tercera etapa es el alumbramiento, en la que se expulsa la placenta, generalmente en los 30 minutos posteriores al parto.</p>
-        <p>Este contador está pensado principalmente para la primera etapa: ayudarte a identificar cuándo pasar de la fase latente a la activa y cuándo dirigirte al centro hospitalario.</p>
-      </div>
+    </div>
 
-      <div class="info-section">
-        <h2>Braxton Hicks vs. <em>contracciones reales</em></h2>
-        <p>Las contracciones de Braxton Hicks son una especie de ensayo del útero que puede comenzar ya en el segundo trimestre. Son tensiones que duran entre 30 y 60 segundos, no siguen un patrón regular y generalmente no duelen, aunque sí pueden resultar molestas.</p>
-        <p>Para distinguirlas de las contracciones reales puedes fijarte en varios indicadores: las de Braxton Hicks tienden a desaparecer si caminas, te duchas con agua caliente o cambias de postura. Las de parto real no ceden, se intensifican progresivamente y van acompañadas de presión pélvica creciente. El contador puede ayudarte a observar si el patrón es constante o errático.</p>
-      </div>
-
-    </div><!-- /info-grid -->
-
-
-    <!-- Fuentes consultadas -->
     <div class="fuentes-card">
       <h3>📚 Fuentes consultadas</h3>
       <ul class="fuentes-list">
-        <li>📖 <a href="https://www.who.int/es" target="_blank" rel="noopener">Organización Mundial de la Salud (OMS)</a> — Guías de atención al parto normal</li>
-        <li>📖 <a href="https://www.sego.es" target="_blank" rel="noopener">Sociedad Española de Ginecología y Obstetricia (SEGO)</a> — Protocolo de parto normal</li>
-        <li>📖 <a href="https://www.mscbs.gob.es" target="_blank" rel="noopener">Ministerio de Sanidad de España (SNS)</a> — Estrategia de atención al parto normal en el SNS</li>
-        <li>📖 <a href="https://www.acog.org" target="_blank" rel="noopener">American College of Obstetricians and Gynecologists (ACOG)</a> — Labor and delivery guidelines</li>
+        <li>📖 <a href="https://www.sanidad.gob.es/organizacion/sns/planCalidadSNS/pdf/equidad/guiaPracParMujer.pdf" target="_blank" rel="noopener">Ministerio de Sanidad, «Atención al Parto Normal. Guía dirigida a mujeres embarazadas, a futuros padres, así como a sus acompañantes y familiares»</a> (edición de 2010; puede haber una versión posterior): fases del parto, duraciones y recomendación de hablar con la matrona.</li>
+        <li>📖 <a href="https://www.juntadeandalucia.es/export/drupaljda/PDF_Cartilla_embarazada_2020.pdf" target="_blank" rel="noopener">Junta de Andalucía, Consejería de Salud y Familias, «Documento de Salud de la Embarazada» (8.ª edición, 2020)</a>: lista «Cuándo debes acudir al hospital». Fuente de una sola comunidad autónoma, no estatal.</li>
       </ul>
     </div>
 
     <p class="disclaimer">
-      Esta herramienta es únicamente orientativa. La regla 5-1-1 es una guía general; sigue siempre las indicaciones de tu matrona o ginecólogo. Ante cualquier duda, llama directamente al hospital. babyFAQ no proporciona consejo médico.
+      Última revisión: 13 de diciembre de 2026<br>
+      Información orientativa basada en las dos fuentes citadas. Esta herramienta no sustituye la valoración de tu matrona, tu obstetra ni tu hospital, y cada hospital puede dar otras pautas. Ante cualquier duda sobre si estás de parto, llama a tu hospital o a tu matrona.
     </p>
 
-  </div><!-- /container -->
+  </div>
 
   <script>
-    // ── STATE ───────────────────────────────────────────────
     const STORAGE_KEY = 'babyfaq_contracciones_v1';
     let isContracting = false;
     let contractionStart = null;
     let liveTimer = null;
     let contractions = []; // { start, end, duration, interval }
 
-    // ── DOM ─────────────────────────────────────────────────
     const mainBtn    = document.getElementById('mainBtn');
     const btnLabel   = document.getElementById('btnLabel');
     const btnSub     = document.getElementById('btnSub');
@@ -644,18 +609,15 @@
     const statCount  = document.getElementById('statCount');
     const statAvgDur = document.getElementById('statAvgDur');
     const statAvgInt = document.getElementById('statAvgInt');
-    const statusCard = document.getElementById('statusCard');
-    const statusIcon = document.getElementById('statusIcon');
-    const statusTitle= document.getElementById('statusTitle');
-    const statusDesc = document.getElementById('statusDesc');
     const noHistory  = document.getElementById('noHistory');
     const histTable  = document.getElementById('historyTable');
     const histBody   = document.getElementById('historyBody');
 
-    // ── LOAD FROM STORAGE ───────────────────────────────────
     function load() {
-      try { contractions = JSON.parse(localStorage.getItem(STORAGE_KEY)) || []; }
-      catch { contractions = []; }
+      try {
+        const v = JSON.parse(localStorage.getItem(STORAGE_KEY));
+        contractions = Array.isArray(v) ? v : [];
+      } catch { contractions = []; }
       renderAll();
     }
 
@@ -663,10 +625,8 @@
       try { localStorage.setItem(STORAGE_KEY, JSON.stringify(contractions)); } catch {}
     }
 
-    // ── TOGGLE CONTRACTION ──────────────────────────────────
     function toggleContraction() {
       if (!isContracting) {
-        // START
         isContracting = true;
         contractionStart = Date.now();
         mainBtn.classList.add('active-contraction');
@@ -679,7 +639,6 @@
         }, 500);
 
       } else {
-        // END
         isContracting = false;
         clearInterval(liveTimer);
         liveTimer = null;
@@ -705,7 +664,6 @@
       }
     }
 
-    // ── FORMAT ──────────────────────────────────────────────
     function fmt(sec) {
       const m = Math.floor(sec / 60);
       const s = (sec % 60).toString().padStart(2, '0');
@@ -718,10 +676,8 @@
       return m > 0 ? `${m}m ${s}s` : `${s}s`;
     }
 
-    // ── RENDER ──────────────────────────────────────────────
     function renderAll() {
       renderStats();
-      renderStatus();
       renderTable();
     }
 
@@ -745,49 +701,6 @@
       }
     }
 
-    function renderStatus() {
-      const n = contractions.length;
-      statusCard.className = 'status-card';
-
-      if (n < 3) {
-        statusIcon.textContent  = '⏳';
-        statusTitle.textContent = 'Esperando datos';
-        statusDesc.textContent  = `Registra al menos 3 contracciones para analizar el patrón. Llevas ${n}.`;
-        return;
-      }
-
-      const recent = contractions.slice(-3);
-      const avgDur = Math.round(recent.reduce((a, c) => a + c.duration, 0) / recent.length);
-      const recWithInt = recent.filter(c => c.interval !== null);
-      const avgInt = recWithInt.length > 0
-        ? Math.round(recWithInt.reduce((a, c) => a + c.interval, 0) / recWithInt.length)
-        : null;
-
-      const avgIntMin = avgInt ? avgInt / 60 : null;
-      const avgDurMin = avgDur / 60;
-
-      if (avgIntMin !== null && avgIntMin <= 5.5 && avgDurMin >= 0.85) {
-        statusCard.classList.add('alert');
-        statusIcon.textContent  = '🚨';
-        statusTitle.textContent = '¡Ve al hospital ahora!';
-        statusDesc.textContent  = `Contracciones cada ~${fmtMin(avgInt)}, duración ~${fmtMin(avgDur)}. Cumples la regla 5-1-1. Llama a tu matrona y ve al hospital.`;
-      } else if (avgIntMin !== null && avgIntMin <= 8 && avgDurMin >= 0.6) {
-        statusCard.classList.add('warn');
-        statusIcon.textContent  = '⚠️';
-        statusTitle.textContent = 'Patrón avanzando — prepárate';
-        statusDesc.textContent  = `Contracciones cada ~${fmtMin(avgInt)}, duración ~${fmtMin(avgDur)}. Avisa a tu acompañante y ten la bolsa lista.`;
-      } else if (avgDurMin >= 0.4) {
-        statusCard.classList.add('ok');
-        statusIcon.textContent  = '✅';
-        statusTitle.textContent = 'Patrón regular — continúa en casa';
-        statusDesc.textContent  = `Contracciones cada ~${avgIntMin !== null ? fmtMin(avgInt) : '—'}, duración ~${fmtMin(avgDur)}. Sigue registrando y descansa entre contracciones.`;
-      } else {
-        statusIcon.textContent  = '🔍';
-        statusTitle.textContent = 'Contracciones cortas — puede ser Braxton Hicks';
-        statusDesc.textContent  = `Duración media ~${fmtMin(avgDur)}. Las contracciones de parto real suelen durar más de 45 segundos.`;
-      }
-    }
-
     function renderTable() {
       if (contractions.length === 0) {
         noHistory.style.display = 'block';
@@ -803,14 +716,6 @@
         const num = contractions.length - i;
         const time = new Date(c.start).toLocaleTimeString('es-ES', { hour: '2-digit', minute: '2-digit', second: '2-digit' });
         const intSec = c.interval;
-        const intMin = intSec ? intSec / 60 : null;
-
-        let intClass = '';
-        if (intMin !== null) {
-          if (intMin <= 5.5) intClass = 'interval-alert';
-          else if (intMin <= 8) intClass = 'interval-warn';
-          else intClass = 'interval-ok';
-        }
 
         const tr = document.createElement('tr');
         if (i === 0) tr.classList.add('history-row-new');
@@ -818,13 +723,12 @@
           <td>${num}</td>
           <td>${time}</td>
           <td><span class="dur-pill">${fmtMin(c.duration)}</span></td>
-          <td>${intSec ? `<span class="interval-pill ${intClass}">${fmtMin(intSec)}</span>` : '<span style="color:var(--soft)">—</span>'}</td>
+          <td>${intSec ? `<span class="interval-pill">${fmtMin(intSec)}</span>` : '<span style="color:var(--soft)">—</span>'}</td>
         `;
         histBody.appendChild(tr);
       });
     }
 
-    // ── CLEAR ───────────────────────────────────────────────
     function clearAll() {
       if (isContracting) {
         clearInterval(liveTimer);
@@ -839,16 +743,6 @@
       renderAll();
     }
 
-    // ── EXPAND ──────────────────────────────────────────────
-    function toggleExpand(btn) {
-      const body = btn.nextElementSibling;
-      const chevron = btn.querySelector('.expand-chevron');
-      const isOpen = body.classList.toggle('open');
-      chevron.style.transform = isOpen ? 'rotate(-180deg)' : '';
-      btn.setAttribute('aria-expanded', isOpen);
-    }
-
-    // ── INIT ────────────────────────────────────────────────
     load();
   </script>
 </body>
