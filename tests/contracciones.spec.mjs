@@ -63,7 +63,9 @@ test('lista de la Junta de Andalucía atribuida y aviso de fuente autonómica', 
   const body = (await page.locator('body').innerText()).replace(/\s+/g, ' ');
   for (const s of ['Junta de Andalucía', 'rotura de la bolsa de aguas', 'pérdidas de sangre', 'cada 5 minutos durante 1 o 2 horas',
     'cada 10 minutos durante 1 o 2 horas', 'una sola comunidad autónoma', 'dolor de cabeza muy intenso',
-    'no decide cuándo ir al hospital', 'Orientación de babyFAQ, sin respaldo oficial']) expect(body, s).toContain(s);
+    'no decide cuándo ir al hospital']) expect(body, s).toContain(s);
+  // El rótulo se muestra en mayúsculas por CSS y innerText devuelve el texto ya transformado.
+  expect(body).toMatch(/Orientación de babyFAQ, sin respaldo oficial/i);
 });
 
 test('página: fuentes enlazadas una vez, revisión, FAQ idéntica al JSON-LD y textos retirados', async ({ page }) => {
