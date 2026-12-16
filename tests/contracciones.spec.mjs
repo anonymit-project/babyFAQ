@@ -2,7 +2,7 @@ import { test, expect } from '@playwright/test';
 import { pathToFileURL } from 'node:url';
 import path from 'node:path';
 
-const URL_PAGE = pathToFileURL(path.resolve('contracciones.html')).href;
+const URL_PAGE = pathToFileURL(path.resolve('_site/contracciones.html')).href;
 const MSAN = 'https://www.sanidad.gob.es/organizacion/sns/planCalidadSNS/pdf/equidad/guiaPracParMujer.pdf';
 const JUNTA = 'https://www.juntadeandalucia.es/export/drupaljda/PDF_Cartilla_embarazada_2020.pdf';
 
