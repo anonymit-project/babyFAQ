@@ -1,0 +1,28 @@
+{
+  "sustituciones": [
+    ["Volver al inicio", "← Volver al inicio"]
+  ],
+  "cssPropsAdmitidas": {
+    "body": ["background"],
+    ".subtitle": ["font-weight"],
+    ".disclaimer": ["margin-top"]
+  },
+  "cssSelectoresAdmitidos": ["*", ".noise", ".blob"],
+  "textosObligatorios": [
+    "Última revisión:",
+    "Fuentes consultadas",
+    "Preguntas frecuentes sobre las contracciones",
+    "no sustituye"
+  ],
+  "retirados": [
+    "preeclampsia", "desprendimiento", "visión borrosa", "60 y 90 segundos", "30 y 45 segundos",
+    "ACOG", "SEGO", "Ve al hospital ahora", "Patrón regular", "Patrón avanzando", "Esperando datos", "continúa en casa"
+  ],
+  "portadas": [],
+  "enlacesObligatorios": [
+    "https://www.sanidad.gob.es/organizacion/sns/planCalidadSNS/pdf/equidad/guiaPracParMujer.pdf",
+    "https://www.juntadeandalucia.es/export/drupaljda/PDF_Cartilla_embarazada_2020.pdf"
+  ],
+  "metaSoloEnGenerado": [],
+  "cssExacto": false
+}
