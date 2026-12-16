@@ -1,0 +1,672 @@
+{% extends "layouts/herramienta.njk" %}
+
+{% block jsonld %}{% raw %}
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Contador de contracciones del parto",
+  "description": "Cronometra la duración y el intervalo de tus contracciones y consulta qué dicen fuentes oficiales sobre cuándo acudir al hospital.",
+  "url": "https://babyfaq.es/contracciones.html",
+  "applicationCategory": "HealthApplication",
+  "operatingSystem": "Web",
+  "inLanguage": "es",
+  "isPartOf": { "@type": "WebSite", "url": "https://babyfaq.es" },
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "EUR" },
+  "publisher": { "@type": "Organization", "name": "babyFAQ", "url": "https://babyfaq.es" }
+}
+</script>
+{% endraw %}{% endblock %}
+
+{% block css %}{% raw %}
+    :root {
+      --cream: #fdf6ee;
+      --warm-white: #fffcf8;
+      --blush: #f2c4b0;
+      --terracota: #c97a5e;
+      --deep: #3d2b1f;
+      --mid: #7a5c4e;
+      --soft: #c4a898;
+      --plum: #7c4d9e;
+      --plum-light: #f0eaf8;
+      --plum-dark: #5c3478;
+      --alert-bg: #fdecea; --alert: #b82020;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background-color: var(--cream);
+      color: var(--deep);
+      font-family: 'DM Sans', sans-serif;
+      min-height: 100vh;
+      position: relative;
+      overflow-x: hidden;
+    }
+
+    body::before {
+      content: '';
+      position: fixed; inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
+      opacity: 0.025; pointer-events: none; z-index: 0;
+    }
+
+    .blob-1, .blob-2 {
+      position: fixed; border-radius: 50%;
+      filter: blur(80px); pointer-events: none; z-index: 0;
+    }
+    .blob-1 { width: 340px; height: 340px; background: #e8d8f8; top: -80px; right: -80px; opacity: 0.45; }
+    .blob-2 { width: 260px; height: 260px; background: var(--blush); bottom: 60px; left: -60px; opacity: 0.28; }
+
+    @media (min-width: 640px) {
+      .blob-1 { width: 420px; height: 420px; top: -100px; right: -60px; opacity: 0.35; }
+      .blob-2 { width: 320px; height: 320px; bottom: 120px; left: -80px; opacity: 0.22; }
+    }
+
+    .container {
+      max-width: 440px;
+      margin: 0 auto;
+      padding: 40px 20px 64px;
+      position: relative; z-index: 1;
+    }
+
+    @media (min-width: 640px) {
+      .container { max-width: 860px; padding: 48px 40px 80px; }
+    }
+
+    .back-link {
+      display: inline-flex; align-items: center; gap: 6px;
+      font-size: 13px; color: var(--soft); text-decoration: none;
+      margin-bottom: 28px; transition: color 0.2s;
+    }
+    .back-link:hover { color: var(--terracota); }
+    .back-link svg { width: 14px; height: 14px; }
+
+    header { text-align: center; margin-bottom: 28px; animation: fadeUp 0.5s ease both; }
+
+    .badge {
+      display: inline-block; font-size: 11px; font-weight: 500;
+      letter-spacing: 0.1em; text-transform: uppercase;
+      color: var(--plum); background: var(--plum-light);
+      border: 1px solid rgba(124, 77, 158, 0.2);
+      border-radius: 20px; padding: 4px 12px; margin-bottom: 16px;
+    }
+
+    h1 {
+      font-family: 'Fraunces', serif; font-weight: 300;
+      font-size: 28px; line-height: 1.2; color: var(--deep); margin-bottom: 12px;
+    }
+    @media (min-width: 480px) { h1 { font-size: 34px; } }
+    @media (min-width: 640px) { h1 { font-size: 38px; } }
+    h1 em { font-style: italic; color: var(--plum); }
+
+    .subtitle {
+      font-size: 13px; color: var(--mid);
+      max-width: 340px; margin: 0 auto; line-height: 1.6;
+      text-align: justify;
+    }
+    @media (min-width: 480px) { .subtitle { font-size: 14px; } }
+    @media (min-width: 640px) { .subtitle { max-width: 560px; } }
+
+    /* ── ALERT CARD ── */
+    .alert-card {
+      background: var(--alert-bg);
+      border: 1px solid rgba(184, 32, 32, 0.25);
+      border-radius: 20px;
+      padding: 20px 20px 16px;
+      margin-bottom: 20px;
+      animation: fadeUp 0.5s 0.05s ease both;
+    }
+    .alert-card h2 {
+      font-family: 'Fraunces', serif; font-weight: 400;
+      font-size: 17px; color: var(--deep); margin-bottom: 10px; line-height: 1.3;
+    }
+    .alert-list { list-style: none; display: flex; flex-direction: column; gap: 8px; margin-bottom: 12px; }
+    .alert-list li {
+      font-size: 13px; color: var(--deep); line-height: 1.55;
+      padding-left: 16px; position: relative; text-align: justify;
+    }
+    .alert-list li::before { content: '•'; position: absolute; left: 2px; color: var(--alert); font-weight: 700; }
+    .alert-note { font-size: 12px; color: var(--mid); line-height: 1.6; text-align: justify; }
+
+    @media (min-width: 640px) {
+      .desktop-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 24px;
+        align-items: start;
+      }
+      .desktop-col-left, .desktop-col-right { display: flex; flex-direction: column; gap: 16px; }
+    }
+
+    .main-btn-wrap {
+      text-align: center;
+      margin-bottom: 20px;
+      animation: fadeUp 0.5s 0.08s ease both;
+    }
+
+    .main-btn {
+      width: 200px; height: 200px;
+      border-radius: 50%;
+      border: 3px solid rgba(124, 77, 158, 0.25);
+      background: var(--plum-light);
+      cursor: pointer;
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      position: relative;
+      transition: transform 0.15s, background 0.2s, border-color 0.2s, box-shadow 0.2s;
+      -webkit-tap-highlight-color: transparent;
+      touch-action: manipulation;
+      box-shadow: 0 4px 24px rgba(124, 77, 158, 0.12);
+    }
+
+    .main-btn:hover { background: rgba(169, 124, 199, 0.2); }
+    .main-btn:active { transform: scale(0.95); }
+
+    .main-btn.active-contraction {
+      background: var(--plum);
+      border-color: var(--plum-dark);
+      box-shadow: 0 0 0 0 rgba(124, 77, 158, 0.4);
+      animation: pulse-ring 1.8s ease infinite;
+    }
+    .main-btn.active-contraction .btn-icon { display: none; }
+    .main-btn.active-contraction .btn-label { color: white; }
+    .main-btn.active-contraction .btn-sub { color: rgba(255,255,255,0.75); }
+
+    @keyframes pulse-ring {
+      0%   { box-shadow: 0 0 0 0 rgba(124, 77, 158, 0.4); }
+      70%  { box-shadow: 0 0 0 22px rgba(124, 77, 158, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(124, 77, 158, 0); }
+    }
+
+    .btn-icon { font-size: 44px; line-height: 1; }
+    .btn-label {
+      font-family: 'DM Sans', sans-serif;
+      font-size: 15px; font-weight: 600;
+      color: var(--plum); letter-spacing: 0.01em;
+    }
+    .btn-sub { font-size: 11px; color: var(--soft); }
+
+    .btn-live-timer {
+      font-family: 'Fraunces', serif;
+      font-weight: 300;
+      font-size: 32px;
+      color: white;
+      display: none;
+      line-height: 1;
+    }
+    .main-btn.active-contraction .btn-live-timer { display: block; }
+
+    .stats-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 16px;
+      animation: fadeUp 0.5s 0.1s ease both;
+    }
+    .stat-card {
+      background: var(--warm-white);
+      border-radius: 16px;
+      box-shadow: 0 2px 12px rgba(61,43,31,0.06);
+      border: 1px solid rgba(196,168,152,0.2);
+      padding: 14px 10px;
+      text-align: center;
+    }
+    .stat-value {
+      font-family: 'Fraunces', serif;
+      font-weight: 300;
+      font-size: 22px;
+      color: var(--plum);
+      display: block;
+      line-height: 1.1;
+    }
+    .stat-label {
+      font-size: 9px;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--soft);
+      display: block;
+      margin-top: 3px;
+    }
+
+    .hint-card {
+      background: var(--warm-white);
+      border-radius: 16px;
+      border: 1px solid rgba(196,168,152,0.25);
+      box-shadow: 0 2px 12px rgba(61,43,31,0.06);
+      padding: 14px 16px;
+      margin-bottom: 16px;
+      font-size: 12px; color: var(--mid); line-height: 1.6; text-align: justify;
+      animation: fadeUp 0.5s 0.12s ease both;
+    }
+
+    .history-card {
+      background: var(--warm-white);
+      border-radius: 20px;
+      box-shadow: 0 2px 16px rgba(61,43,31,0.07);
+      border: 1px solid rgba(196,168,152,0.25);
+      padding: 20px 20px 16px;
+      margin-bottom: 16px;
+      animation: fadeUp 0.5s 0.14s ease both;
+    }
+    .section-label {
+      font-size: 11px; font-weight: 500;
+      letter-spacing: 0.1em; text-transform: uppercase;
+      color: var(--soft); margin-bottom: 14px;
+      display: flex; justify-content: space-between; align-items: center;
+    }
+    .clear-btn {
+      font-size: 11px; color: var(--soft);
+      background: none; border: none; cursor: pointer;
+      padding: 0; font-family: 'DM Sans', sans-serif;
+      transition: color 0.2s;
+    }
+    .clear-btn:hover { color: var(--alert); }
+
+    .history-table { width: 100%; border-collapse: collapse; }
+    .history-table th {
+      font-size: 10px; font-weight: 500;
+      letter-spacing: 0.06em; text-transform: uppercase;
+      color: var(--soft); text-align: left;
+      padding-bottom: 8px;
+    }
+    .history-table th:not(:first-child) { text-align: right; }
+    .history-table td {
+      padding: 8px 0;
+      border-top: 1px solid rgba(196,168,152,0.15);
+      font-size: 13px; color: var(--mid);
+      vertical-align: middle;
+    }
+    .history-table td:not(:first-child) { text-align: right; }
+    .history-table td:first-child { color: var(--deep); font-weight: 500; }
+    .history-row-new td { animation: fadeUp 0.3s ease; }
+    .dur-pill, .interval-pill {
+      display: inline-block;
+      background: var(--plum-light);
+      color: var(--plum);
+      border-radius: 8px;
+      padding: 2px 8px;
+      font-size: 12px; font-weight: 600;
+    }
+
+    .no-history {
+      text-align: center; font-size: 13px;
+      color: var(--soft); padding: 12px 0;
+    }
+
+    .info-section {
+      background: var(--warm-white);
+      border-radius: 20px;
+      box-shadow: 0 2px 16px rgba(61,43,31,0.07);
+      border: 1px solid rgba(196,168,152,0.25);
+      padding: 24px;
+      margin-bottom: 16px;
+      animation: fadeUp 0.5s 0.2s ease both;
+    }
+    .info-section h2 {
+      font-family: 'Fraunces', serif; font-weight: 400;
+      font-size: 18px; color: var(--deep);
+      margin-bottom: 12px; line-height: 1.3;
+    }
+    .info-section h2 em { font-style: italic; color: var(--plum); }
+    .info-section h3 {
+      font-size: 13px; font-weight: 600;
+      color: var(--deep); margin: 14px 0 6px;
+    }
+    .info-section p {
+      font-size: 13px; color: var(--mid);
+      line-height: 1.7; margin-bottom: 10px;
+      text-align: justify;
+    }
+    .info-section p:last-child { margin-bottom: 0; }
+    .info-section ul { margin: 0 0 10px 18px; }
+    .info-section li { font-size: 13px; color: var(--mid); line-height: 1.7; text-align: justify; }
+    .tag-nooficial {
+      display: inline-block; font-size: 10px; font-weight: 600;
+      letter-spacing: 0.06em; text-transform: uppercase;
+      color: var(--plum); background: var(--plum-light);
+      border-radius: 8px; padding: 2px 8px; margin-bottom: 8px;
+    }
+    .faq-item { margin-bottom: 14px; }
+    .faq-item h3 { margin-top: 0; }
+
+    @media (min-width: 640px) {
+      .info-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 16px;
+      }
+      .info-grid .info-section { margin-bottom: 0; }
+      .info-section-wide { grid-column: 1 / -1; }
+    }
+
+    .fuentes-card {
+      background: var(--cream);
+      border-radius: 16px;
+      border: 1px solid rgba(196,168,152,0.3);
+      padding: 18px 20px;
+      margin: 16px 0;
+      animation: fadeUp 0.5s 0.22s ease both;
+    }
+    .fuentes-card h3 {
+      font-size: 12px; font-weight: 600;
+      letter-spacing: 0.08em; text-transform: uppercase;
+      color: var(--soft); margin-bottom: 12px;
+    }
+    .fuentes-list { list-style: none; display: flex; flex-direction: column; gap: 8px; }
+    .fuentes-list li { font-size: 12px; color: var(--mid); line-height: 1.55; }
+    .fuentes-list a { color: var(--plum); text-decoration: none; transition: color 0.2s; }
+    .fuentes-list a:hover { color: var(--plum-dark); text-decoration: underline; }
+
+    .disclaimer {
+      font-size: 11px; color: var(--soft);
+      line-height: 1.6; text-align: center; padding: 0 8px;
+      animation: fadeUp 0.5s 0.24s ease both;
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(8px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+{% endraw %}{% endblock %}
+
+{% block contenido %}
+    <header>
+      <div class="badge">🏥 Parto · Contracciones</div>
+      <h1>Cronometra tus <em>contracciones</em></h1>
+      <p class="subtitle">Pulsa al inicio y al fin de cada contracción para ver su duración y el intervalo entre ellas. Cuándo ir al hospital lo decide tu matrona: aquí tienes qué dicen las fuentes oficiales.</p>
+    </header>
+
+    <div class="desktop-grid">
+
+      <div class="desktop-col-left">
+
+        <div class="main-btn-wrap">
+          <button class="main-btn" id="mainBtn" onclick="toggleContraction()" aria-label="Iniciar o finalizar contracción">
+            <span class="btn-icon">🌊</span>
+            <span class="btn-live-timer" id="liveDur">0:00</span>
+            <span class="btn-label" id="btnLabel">Empieza aquí</span>
+            <span class="btn-sub" id="btnSub">Toca al inicio de cada contracción</span>
+          </button>
+        </div>
+
+        <div class="stats-row">
+          <div class="stat-card">
+            <span class="stat-value" id="statCount">—</span>
+            <span class="stat-label">Contracciones</span>
+          </div>
+          <div class="stat-card">
+            <span class="stat-value" id="statAvgDur">—</span>
+            <span class="stat-label">Duración media</span>
+          </div>
+          <div class="stat-card">
+            <span class="stat-value" id="statAvgInt">—</span>
+            <span class="stat-label">Intervalo medio</span>
+          </div>
+        </div>
+
+        <p class="hint-card">Este contador solo muestra tus datos: no decide cuándo ir al hospital. Compáralos con la lista de más abajo y enséñaselos a tu matrona. El intervalo se mide desde el inicio de una contracción hasta el inicio de la siguiente.</p>
+
+      </div>
+
+      <div class="desktop-col-right">
+
+        <div class="history-card">
+          <div class="section-label">
+            Registro
+            <button class="clear-btn" onclick="clearAll()" aria-label="Borrar todo el registro de contracciones">Borrar todo</button>
+          </div>
+          <div id="historyWrap">
+            <p class="no-history" id="noHistory">Aún no hay contracciones registradas.</p>
+            <table class="history-table" id="historyTable" style="display:none" aria-label="Historial de contracciones">
+              <thead>
+                <tr>
+                  <th scope="col">#</th>
+                  <th scope="col">Hora</th>
+                  <th scope="col">Duración</th>
+                  <th scope="col">Intervalo</th>
+                </tr>
+              </thead>
+              <tbody id="historyBody"></tbody>
+            </table>
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+
+    <section class="alert-card" aria-labelledby="alert-title">
+      <h2 id="alert-title">Cuándo acudir al hospital, según la Junta de Andalucía</h2>
+      <ul class="alert-list">
+        <li>Cuando se produzca la <strong>rotura de la bolsa de aguas</strong>: conviene examinar el color del líquido y fijarse en la hora.</li>
+        <li>Con <strong>pérdidas de sangre</strong> parecidas o superiores a las de una menstruación, con o sin contracciones.</li>
+        <li>Cuando <strong>no se produzcan movimientos del bebé</strong>. En caso de duda, la Junta propone contarlos durante las dos horas siguientes a las comidas y consultar con profesionales si son menos de 10.</li>
+        <li>Con <strong>fiebre</strong> de 38 °C o más o con un <strong>dolor de cabeza muy intenso</strong>.</li>
+        <li>Con <strong>contracciones cada 5 minutos durante 1 o 2 horas</strong> si es tu primer parto, o <strong>cada 10 minutos durante 1 o 2 horas</strong> si no lo es.</li>
+      </ul>
+      <p class="alert-note">Es una fuente de una sola comunidad autónoma. La guía del Ministerio de Sanidad dice que el momento de ir al hospital depende de tus partos previos y de la distancia a la maternidad: habla con tu matrona y sigue su indicación. Ante cualquier duda, llama a tu hospital o a tu matrona.</p>
+    </section>
+
+    <div class="info-grid">
+
+      <div class="info-section info-section-wide">
+        <h2>Cuándo ir al hospital: <em>qué dicen las fuentes</em></h2>
+        <h3>Ministerio de Sanidad</h3>
+        <p>La guía del Ministerio de Sanidad para mujeres embarazadas explica que el parto empieza con contracciones que se vuelven progresivamente más frecuentes e intensas, rítmicas y dolorosas. En un determinado momento será conveniente acudir al hospital. El momento adecuado depende de los partos previos y de la distancia a la maternidad, y la guía recomienda hablar con la matrona en las últimas semanas del embarazo sobre cómo identificarlo en cada caso.</p>
+        <p>La guía añade que ingresar en la maternidad durante la fase latente puede ser perjudicial y aconseja regresar al domicilio hasta que el parto esté claramente instaurado, siguiendo las recomendaciones de confort acordadas con la matrona. Al llegar al hospital, la matrona hace una exploración para saber si el parto ha comenzado y en qué fase está.</p>
+        <h3>Junta de Andalucía</h3>
+        <p>El Documento de Salud de la Embarazada de la Consejería de Salud y Familias de la Junta de Andalucía da pautas concretas, que son las de la lista de arriba. Es una fuente autonómica: sirve como referencia, pero cada comunidad y cada hospital pueden marcar otra pauta. Por eso el contador no te dice «ve» o «espera»: calcula tus datos y tú los comentas con tu matrona.</p>
+      </div>
+
+      <div class="info-section">
+        <h2>Las fases de la <em>dilatación</em></h2>
+        <p>Según la guía del Ministerio de Sanidad, el parto normal es el que empieza de forma espontánea entre las semanas 37 y 42 de embarazo. La primera etapa es la dilatación, que tiene dos fases. En la fase latente el cuello del útero se dilata hasta unos 4 centímetros. A partir de ahí, y hasta los 10 centímetros, empieza la fase activa.</p>
+        <p>La guía indica que la fase activa suele durar alrededor de 8 horas en mujeres que van a tener su primer bebé, siendo infrecuente que se alargue más de 18 horas. En mujeres que ya han tenido algún parto, la duración esperada es de aproximadamente 5 horas, aunque en algunas ocasiones puede prolongarse más de 12 horas.</p>
+        <p>La segunda etapa va desde la dilatación completa hasta el nacimiento. En la tercera, la placenta sale normalmente en el transcurso de 30 minutos tras el nacimiento cuando el alumbramiento es dirigido, y puede tardar hasta 60 minutos si es espontáneo.</p>
+      </div>
+
+      <div class="info-section">
+        <h2>Cómo <em>usar</em> este contador</h2>
+        <p>El contador funciona con dos toques: uno al empezar la contracción y otro cuando termina. Calcula la duración de cada una y el intervalo desde el inicio de la anterior hasta el inicio de la siguiente. Ese modo de medir el intervalo es un criterio de babyFAQ: los documentos oficiales no lo detallan, así que pregunta a tu matrona cómo prefiere que se lo cuentes.</p>
+        <p>El registro se guarda en tu dispositivo, con un máximo de 20 contracciones, y puedes cerrar el navegador y retomarlo. Puedes borrarlo con el botón «Borrar todo». Los datos no salen de tu móvil.</p>
+        <p>Si tu matrona te ha dado otra indicación sobre cuándo avisar o acudir, esa es la que vale.</p>
+      </div>
+
+      <div class="info-section">
+        <h2>¿Sirve para <em>todos los casos</em>?</h2>
+        <p>La guía del Ministerio de Sanidad describe el parto normal y no cubre algunas situaciones. Entre ellas están los embarazos de gemelos, los partos que empiezan antes de la semana 37, los bebés que no han crecido adecuadamente y los embarazos con problemas de salud de la madre, como tensión arterial alta o diabetes.</p>
+        <p>Si te encuentras en alguno de estos casos, o te han programado una cesárea o una inducción, tu equipo te dará su propia pauta sobre cuándo acudir al hospital.</p>
+      </div>
+
+      <div class="info-section">
+        <h2>Contracciones <em>irregulares</em> y de Braxton Hicks</h2>
+        <span class="tag-nooficial">Orientación de babyFAQ, sin respaldo oficial</span>
+        <p>Durante el embarazo, algunas mujeres notan contracciones irregulares que a menudo se llaman de Braxton Hicks. Ninguno de los dos documentos de esta página explica cómo distinguirlas de las del parto, así que el contador no intenta clasificarlas.</p>
+        <p>Lo que sí dice la guía del Ministerio es que las contracciones del parto se vuelven progresivamente más frecuentes e intensas, rítmicas y dolorosas. Si no sabes si estás de parto, llama a tu hospital o a tu matrona.</p>
+      </div>
+
+      <div class="info-section info-section-wide">
+        <h2>Preguntas frecuentes sobre las <em>contracciones</em></h2>
+{% for item in faq %}
+        <div class="faq-item">
+          <h3>{{ item.q }}</h3>
+          <p>{{ item.a | safe }}</p>
+        </div>
+{% endfor %}
+      </div>
+
+    </div>
+
+    <div class="fuentes-card">
+      <h3>📚 Fuentes consultadas</h3>
+      <ul class="fuentes-list">
+        <li>📖 <a href="https://www.sanidad.gob.es/organizacion/sns/planCalidadSNS/pdf/equidad/guiaPracParMujer.pdf" target="_blank" rel="noopener">Ministerio de Sanidad, «Atención al Parto Normal. Guía dirigida a mujeres embarazadas, a futuros padres, así como a sus acompañantes y familiares»</a> (edición de 2010; puede haber una versión posterior): fases del parto, duraciones y recomendación de hablar con la matrona.</li>
+        <li>📖 <a href="https://www.juntadeandalucia.es/export/drupaljda/PDF_Cartilla_embarazada_2020.pdf" target="_blank" rel="noopener">Junta de Andalucía, Consejería de Salud y Familias, «Documento de Salud de la Embarazada» (8.ª edición, 2020)</a>: lista «Cuándo debes acudir al hospital». Fuente de una sola comunidad autónoma, no estatal.</li>
+      </ul>
+    </div>
+
+    <p class="disclaimer">
+      Última revisión: {{ ultimaRevision | fechaLarga }}<br>
+      Información orientativa basada en las dos fuentes citadas. Esta herramienta no sustituye la valoración de tu matrona, tu obstetra ni tu hospital, y cada hospital puede dar otras pautas. Ante cualquier duda sobre si estás de parto, llama a tu hospital o a tu matrona.
+    </p>
+{% endblock %}
+
+{% block script %}{% raw %}
+  <script>
+    const STORAGE_KEY = 'babyfaq_contracciones_v1';
+    let isContracting = false;
+    let contractionStart = null;
+    let liveTimer = null;
+    let contractions = []; // { start, end, duration, interval }
+
+    const mainBtn    = document.getElementById('mainBtn');
+    const btnLabel   = document.getElementById('btnLabel');
+    const btnSub     = document.getElementById('btnSub');
+    const liveDur    = document.getElementById('liveDur');
+    const statCount  = document.getElementById('statCount');
+    const statAvgDur = document.getElementById('statAvgDur');
+    const statAvgInt = document.getElementById('statAvgInt');
+    const noHistory  = document.getElementById('noHistory');
+    const histTable  = document.getElementById('historyTable');
+    const histBody   = document.getElementById('historyBody');
+
+    function load() {
+      try {
+        const v = JSON.parse(localStorage.getItem(STORAGE_KEY));
+        contractions = Array.isArray(v) ? v : [];
+      } catch { contractions = []; }
+      renderAll();
+    }
+
+    function save() {
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(contractions)); } catch {}
+    }
+
+    function toggleContraction() {
+      if (!isContracting) {
+        isContracting = true;
+        contractionStart = Date.now();
+        mainBtn.classList.add('active-contraction');
+        btnLabel.textContent = 'Terminó';
+        btnSub.textContent = 'Toca cuando acabe la contracción';
+
+        liveTimer = setInterval(() => {
+          const s = Math.floor((Date.now() - contractionStart) / 1000);
+          liveDur.textContent = fmt(s);
+        }, 500);
+
+      } else {
+        isContracting = false;
+        clearInterval(liveTimer);
+        liveTimer = null;
+
+        const end = Date.now();
+        const duration = Math.round((end - contractionStart) / 1000);
+
+        let interval = null;
+        if (contractions.length > 0) {
+          interval = Math.round((contractionStart - contractions[contractions.length - 1].start) / 1000);
+        }
+
+        contractions.push({ start: contractionStart, end, duration, interval });
+        if (contractions.length > 20) contractions.shift();
+        save();
+
+        mainBtn.classList.remove('active-contraction');
+        btnLabel.textContent = 'Siguiente';
+        btnSub.textContent = 'Toca al inicio de la próxima';
+        liveDur.textContent = '0:00';
+
+        renderAll();
+      }
+    }
+
+    function fmt(sec) {
+      const m = Math.floor(sec / 60);
+      const s = (sec % 60).toString().padStart(2, '0');
+      return m > 0 ? `${m}:${s}` : `0:${s}`;
+    }
+    function fmtMin(sec) {
+      if (!sec) return '—';
+      const m = Math.floor(sec / 60);
+      const s = sec % 60;
+      return m > 0 ? `${m}m ${s}s` : `${s}s`;
+    }
+
+    function renderAll() {
+      renderStats();
+      renderTable();
+    }
+
+    function renderStats() {
+      const n = contractions.length;
+      statCount.textContent = n > 0 ? n : '—';
+
+      if (n > 0) {
+        const avgDur = Math.round(contractions.reduce((a, c) => a + c.duration, 0) / n);
+        statAvgDur.textContent = fmtMin(avgDur);
+      } else {
+        statAvgDur.textContent = '—';
+      }
+
+      const withInt = contractions.filter(c => c.interval !== null);
+      if (withInt.length > 0) {
+        const avgInt = Math.round(withInt.reduce((a, c) => a + c.interval, 0) / withInt.length);
+        statAvgInt.textContent = fmtMin(avgInt);
+      } else {
+        statAvgInt.textContent = '—';
+      }
+    }
+
+    function renderTable() {
+      if (contractions.length === 0) {
+        noHistory.style.display = 'block';
+        histTable.style.display = 'none';
+        return;
+      }
+      noHistory.style.display = 'none';
+      histTable.style.display = 'table';
+
+      histBody.innerHTML = '';
+      const rev = [...contractions].reverse();
+      rev.forEach((c, i) => {
+        const num = contractions.length - i;
+        const time = new Date(c.start).toLocaleTimeString('es-ES', { hour: '2-digit', minute: '2-digit', second: '2-digit' });
+        const intSec = c.interval;
+
+        const tr = document.createElement('tr');
+        if (i === 0) tr.classList.add('history-row-new');
+        tr.innerHTML = `
+          <td>${num}</td>
+          <td>${time}</td>
+          <td><span class="dur-pill">${fmtMin(c.duration)}</span></td>
+          <td>${intSec ? `<span class="interval-pill">${fmtMin(intSec)}</span>` : '<span style="color:var(--soft)">—</span>'}</td>
+        `;
+        histBody.appendChild(tr);
+      });
+    }
+
+    function clearAll() {
+      if (isContracting) {
+        clearInterval(liveTimer);
+        isContracting = false;
+        mainBtn.classList.remove('active-contraction');
+        btnLabel.textContent = 'Empieza aquí';
+        btnSub.textContent = 'Toca al inicio de cada contracción';
+        liveDur.textContent = '0:00';
+      }
+      contractions = [];
+      save();
+      renderAll();
+    }
+
+    load();
+  </script>
+{% endraw %}{% endblock %}
