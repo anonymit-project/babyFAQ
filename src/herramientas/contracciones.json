@@ -1,0 +1,26 @@
+{
+  "permalink": "/contracciones.html",
+  "title": "Contador de contracciones del parto · babyFAQ",
+  "description": "Cronometra la duración y el intervalo de tus contracciones con un toque y mira cuándo acudir al hospital según fuentes oficiales. Gratis y desde el móvil.",
+  "ogDescription": "Mide la duración y el intervalo de tus contracciones y consulta qué dicen el Ministerio de Sanidad y la Junta de Andalucía sobre cuándo ir al hospital.",
+  "fontsHref": "https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;1,9..144,300&family=DM+Sans:wght@400;500;600&display=swap",
+  "ultimaRevision": "2026-12-13",
+  "faq": [
+    {
+      "q": "¿Cada cuánto tienen que ser las contracciones para ir al hospital?",
+      "a": "La guía del Ministerio de Sanidad no da una cifra: dice que el momento adecuado depende de los partos previos y de la distancia a la maternidad, y recomienda hablarlo con tu matrona en las últimas semanas del embarazo. La Junta de Andalucía indica acudir con contracciones cada 5 minutos durante 1 o 2 horas si es tu primer parto, y cada 10 minutos durante 1 o 2 horas si no lo es. Otras comunidades y hospitales pueden dar pautas distintas: pregunta a tu matrona cuál es la tuya."
+    },
+    {
+      "q": "¿Qué es la regla 5-1-1 de las contracciones?",
+      "a": "Es una regla popular que habla de contracciones cada 5 minutos, de 1 minuto de duración, durante 1 hora. Ninguno de los dos documentos oficiales que usa esta página la recoge, así que el contador no la aplica ni te dice si debes ir al hospital: te muestra tus datos para que los comentes con tu matrona."
+    },
+    {
+      "q": "¿Cuánto puede durar la fase activa del parto?",
+      "a": "Según la guía del Ministerio de Sanidad, la fase activa de la primera etapa va de los 4 a los 10 centímetros de dilatación. En mujeres que van a tener su primer bebé suele ser de alrededor de 8 horas, siendo infrecuente que se alargue más de 18 horas. En mujeres que ya han tenido algún parto, la duración esperada es de aproximadamente 5 horas, aunque en algunas ocasiones puede prolongarse más de 12 horas."
+    },
+    {
+      "q": "¿Cuándo debo ir al hospital aunque las contracciones no sigan ese ritmo?",
+      "a": "Según la Junta de Andalucía, también debes acudir al hospital cuando se produzca la rotura de la bolsa de aguas (conviene fijarse en el color del líquido y en la hora), cuando tengas pérdidas de sangre parecidas o superiores a las de una menstruación, con fiebre de 38 °C o más y con un dolor de cabeza muy intenso. Cuando no se noten movimientos del bebé también figura en su lista; en caso de duda, propone contarlos durante las dos horas siguientes a las comidas y consultar con profesionales si son menos de 10."
+    }
+  ]
+}
