@@ -9,7 +9,7 @@ Meta de calculadora-lactancia reescrita 2026-11-10 (sin “con total seguridad�
 - **Fase 2 — Texto en la página de inicio:** 300–400 palabras con keywords naturales por categoría, sin cambiar la estructura visual.
 - **Fase 3 — Interlinking sistemático:** usar `relacionadas` de `data/inventario.json`; bloque "Herramientas relacionadas" consistente en las 41.
 - **Fase 4 — Autoridad externa (backlinks):** ahora es la palanca más importante. Foros y comunidades (ForoCoches familia, BabyCenter España, grupos de maternidad, Reddit r/padres), directorios de recursos para familias, bloggers medianos, medios pequeños con secciones de recursos.
-- **Fase 5 — Nuevas herramientas (gaps):** `crisis-lactancia`, `alimentacion-embarazo`, `costras-cabeza`, `reflujo-bebe`, `hitos-habla`, `papillas-bebe`. Las de salud entran con Nivel y fuentes desde el primer día.
+- **Fase 5 — Nuevas herramientas (gaps):** crisis-lactancia, alimentacion-embarazo, costras-cabeza, reflujo-bebe, hitos-habla, papillas-bebe, ruido-blanco (guía sin cifras, fuente AAP; D50c). Las de salud entran con Nivel y fuentes desde el primer día.
 - **Fase 6 — Monetización:** aplazada; ver `07-monetizacion.md`.
 
 ## Visibilidad en asistentes de IA
