@@ -512,7 +512,7 @@
       "slug": "ruido-bebe",
       "archivo": "ruido-bebe.html",
       "url": "https://babyfaq.es/ruido-bebe.html",
-      "titulo": "Ruido blanco seguro",
+      "titulo": "Sonidos del bebé",
       "categoria": "Sueño",
       "nivel_riesgo": 1,
       "prioridad_seo": "P3",
@@ -523,12 +523,13 @@
         "periodo": "2026-08-06 a 2026-11-03"
       },
       "organismos_candidatos": [
-        "AAP",
-        "OMS (ruido)",
-        "AEP"
+        "AEP",
+        "SEUP",
+        "AAP"
       ],
       "fuentes": [],
       "estado_verificacion": "pendiente",
+      "notas_verificacion": "2026-12-23 (D50b): la página trata de sonidos y respiración del bebé (14 tarjetas: respiración, digestivo, sueño y general), no de ruido blanco; el título «Ruido blanco seguro» y la OMS (ruido) del inventario eran un error. Ficha urgente entregada: aviso de fiebre en menores de 3 meses (AEP «Lactante febril», como en `fiebre`) y fiebre en menores de 3 meses y vómitos verdes (biliosos) pasan de ámbar a un bloque rojo «Urgente si…», con la redacción de `cuando-urgencias`. Sin auditar: pausas respiratorias de 10 y 20 s, frecuencias respiratorias, estridor, apnea, cifras de regurgitación y disquecia, «normal» aplicado al bebé (título y h1 incluidos), 4 portadas como fuentes, sin FAQ ni «Última revisión». Estado «pendiente». La herramienta de ruido blanco es otra (`ruido-blanco`, D50c).",
       "ultima_revision": null,
       "relacionadas": [
         "sueno-bebe",
