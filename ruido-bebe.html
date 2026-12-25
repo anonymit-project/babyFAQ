@@ -269,6 +269,14 @@
     </div>
   </div>
 
+  <!-- Alerta fiebre en menores de 3 meses -->
+  <div class="alert-card">
+    <div class="alert-title">🌡️ Fiebre en menores de 3 meses</div>
+    <div class="alert-items">
+      <div class="alert-item">Si tu bebé tiene 3 meses o menos y 38 °C o más, ve a urgencias. Más detalle en <a href="/fiebre.html" style="color:inherit;text-decoration:underline">¿Es fiebre?</a> (protocolo «Lactante febril» de la AEP).</div>
+    </div>
+  </div>  
+  
   <!-- Buscador + filtros -->
   <div class="search-wrap">
     <span class="search-icon">🔍</span>
@@ -377,7 +385,8 @@ const SOUNDS = [
     tip: '<strong>Los lavados nasales con suero fisiológico</strong> en cada fosa nasal ayudan mucho. Hazlos antes de las tomas para que el bebé pueda mamar o biberonear sin dificultad.',
     verdicts: [
       { type: 'normal', label: '✅ Normal si…', items: ['La congestión es leve y no impide comer ni dormir.', 'No hay fiebre ni secreción amarilla o verde abundante.', 'El bebé sigue comiendo con normalidad.'] },
-      { type: 'watch', label: '⏰ Consulta al pediatra si…', items: ['La congestión impide que el bebé mame o tome el biberón.', 'Aparece fiebre (≥ 38°C en menores de 3 meses: urgente).', 'Las secreciones son muy espesas, amarillas o verdes con fiebre.'] },
+      { type: 'watch', label: '⏰ Consulta al pediatra si…', items: ['La congestión impide que el bebé mame o tome el biberón.', 'Las secreciones son muy espesas, amarillas o verdes con fiebre.'] },
+      { type: 'urgent', label: '🚨 Urgente si…', items: ['Tiene 3 meses o menos y fiebre de 38 °C o más.'] },
     ],
   },
   {
@@ -423,7 +432,8 @@ const SOUNDS = [
     tip: '<strong>Para reducir los gases:</strong> eructos frecuentes durante la toma, posición semi-incorporada, asegúrate de que el agarre al pecho o la tetina del biberón sea correcto para evitar tragar aire de más.',
     verdicts: [
       { type: 'normal', label: '✅ Normal si…', items: ['El bebé tiene gases pero se calma después de expulsarlos.', 'Come y crece con normalidad.', 'El abdomen no está visiblemente distendido o muy duro.'] },
-      { type: 'watch', label: '⏰ Consulta al pediatra si…', items: ['El bebé llora inconsolablemente más de 3 horas al día por aparente dolor de gases.', 'El abdomen está visiblemente hinchado y duro.', 'Los gases van acompañados de sangre en heces o vómitos biliosos.'] },
+      { type: 'watch', label: '⏰ Consulta al pediatra si…', items: ['El bebé llora inconsolablemente más de 3 horas al día por aparente dolor de gases.', 'El abdomen está visiblemente hinchado y duro.', 'Los gases van acompañados de sangre en heces.'] },
+      { type: 'urgent', label: '🚨 Urgente si…', items: ['Vómitos de color verde (biliosos), progresivos, abundantes y frecuentes.'] },
     ],
   },
   {
@@ -434,7 +444,8 @@ const SOUNDS = [
     tip: '<strong>La posición ayuda:</strong> mantén al bebé incorporado 20–30 minutos después de cada toma. El reflujo fisiológico mejora mucho cuando el bebé empieza a tomar sólidos y a estar más tiempo sentado (6 meses).',
     verdicts: [
       { type: 'normal', label: '✅ Normal si…', items: ['El bebé regurgita pero come bien y gana peso (el "bebé feliz que vomita").', 'La regurgitación es pequeña y sin esfuerzo.', 'No hay señales de dolor intenso asociado.'] },
-      { type: 'watch', label: '⏰ Consulta al pediatra si…', items: ['El bebé llora mucho antes, durante o después de las tomas de forma sistemática.', 'No gana peso correctamente.', 'Regurgita con mucha fuerza o en gran cantidad en cada toma.', 'La regurgitación tiene color verde o sangre.'] },
+      { type: 'watch', label: '⏰ Consulta al pediatra si…', items: ['El bebé llora mucho antes, durante o después de las tomas de forma sistemática.', 'No gana peso correctamente.', 'Regurgita con mucha fuerza o en gran cantidad en cada toma.', 'La regurgitación tiene sangre.'] },
+      { type: 'urgent', label: '🚨 Urgente si…', items: ['Vómitos de color verde (biliosos), progresivos, abundantes y frecuentes.'] },
     ],
   },
 
