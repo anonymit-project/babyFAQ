@@ -528,20 +528,202 @@
         "AAP"
       ],
       "fuentes": [
-        { "fuente_organismo": "AEP (capítulo «Primeros auxilios»)", "fuente_url": "https://static.aeped.es/capitulo_5_0_b962064ae5.pdf", "fecha_consulta": "2026-11-16", "cita_literal_breve": "Si respira con dificultad, su piel presenta un color anormal" },
-        { "fuente_organismo": "SEUP (Protocolos, 4.ª ed., 2024, «Triángulo de evaluación pediátrica. ABCDE», tabla 3)", "fuente_url": "https://seup.org/wp-content/uploads/2024/04/2_Estabilizacion_4ed.pdf", "fecha_consulta": "2026-12-27", "cita_literal_breve": "Recién nacido-3 meses 30-60" },
-        { "fuente_organismo": "SEUP (Protocolos, 4.ª ed., 2024, «Triángulo de evaluación pediátrica. ABCDE», tabla 3)", "fuente_url": "https://seup.org/wp-content/uploads/2024/04/2_Estabilizacion_4ed.pdf", "fecha_consulta": "2026-12-27", "cita_literal_breve": "3 meses-2 años 24-40" },
-        { "fuente_organismo": "SEUP (Protocolos, 4.ª ed., 2024, «Triángulo de evaluación pediátrica. ABCDE», p. 2)", "fuente_url": "https://seup.org/wp-content/uploads/2024/04/2_Estabilizacion_4ed.pdf", "fecha_consulta": "2026-12-27", "cita_literal_breve": "Gruñido, ronquido, estridor, disfonía: obstrucción vía aérea alta." },
-        { "fuente_organismo": "AEP («Libro blanco de la muerte súbita infantil», capítulo de apnea neonatal, p. 96)", "fuente_url": "https://static.aeped.es/libro_blanco_muerte_subita_3ed_1382444701_7d7e1948cc.pdf", "fecha_consulta": "2026-12-27", "cita_literal_breve": "pausas del flujo respiratorio durante unos segundos sin que se considere patológico" },
-        { "fuente_organismo": "AEP («Libro blanco de la muerte súbita infantil», capítulo de apnea neonatal, p. 95)", "fuente_url": "https://static.aeped.es/libro_blanco_muerte_subita_3ed_1382444701_7d7e1948cc.pdf", "fecha_consulta": "2026-12-27", "cita_literal_breve": "episodio de ausencia de flujo respiratorio de duración superior a 20 segundos" },
-        { "fuente_organismo": "AEP (protocolo «Diagnóstico y tratamiento de la laringitis en Urgencias», 2020)", "fuente_url": "https://static.aeped.es/06_laringitis_83b51cb8d9.pdf", "fecha_consulta": "2026-12-27", "cita_literal_breve": "No estridor en reposo." },
-        { "fuente_organismo": "AEP (protocolo «Manejo de la bronquiolitis aguda en la UCIP», 2021)", "fuente_url": "https://static.aeped.es/21_bronquiolitis_ucip_f17182eb30.pdf", "fecha_consulta": "2026-11-16", "cita_literal_breve": "Dificultad para la alimentación (ingesta aproximada <50% de lo habitual)." },
-        { "fuente_organismo": "AEP (protocolo «Lactante febril», 2020)", "fuente_url": "https://static.aeped.es/11_lactante_febril_4b1d3aeef7.pdf", "fecha_consulta": "2026-11-15", "cita_literal_breve": "en general, temperatura ≥38 °C, siendo el registro rectal el más adecuado" },
-        { "fuente_organismo": "AEP (En Familia, «Catarro o resfriado», revisado el 29-5-2023)", "fuente_url": "https://www.aeped.es/enfamilia/salud-en-familia/catarro-resfriado", "fecha_consulta": "2026-12-27", "cita_literal_breve": "especialmente antes de las tomas y de acostarlos" }
+        {
+          "fuente_organismo": "AEP (capítulo «Primeros auxilios»)",
+          "fuente_url": "https://static.aeped.es/capitulo_5_0_b962064ae5.pdf",
+          "fecha_consulta": "2026-11-16",
+          "cita_literal_breve": "Si respira con dificultad, su piel presenta un color anormal"
+        },
+        {
+          "fuente_organismo": "SEUP (Protocolos, 4.ª ed., 2024, «Triángulo de evaluación pediátrica. ABCDE», tabla 3)",
+          "fuente_url": "https://seup.org/wp-content/uploads/2024/04/2_Estabilizacion_4ed.pdf",
+          "fecha_consulta": "2026-12-27",
+          "cita_literal_breve": "Recién nacido-3 meses 30-60"
+        },
+        {
+          "fuente_organismo": "SEUP (Protocolos, 4.ª ed., 2024, «Triángulo de evaluación pediátrica. ABCDE», tabla 3)",
+          "fuente_url": "https://seup.org/wp-content/uploads/2024/04/2_Estabilizacion_4ed.pdf",
+          "fecha_consulta": "2026-12-27",
+          "cita_literal_breve": "3 meses-2 años 24-40"
+        },
+        {
+          "fuente_organismo": "SEUP (Protocolos, 4.ª ed., 2024, «Triángulo de evaluación pediátrica. ABCDE», p. 2)",
+          "fuente_url": "https://seup.org/wp-content/uploads/2024/04/2_Estabilizacion_4ed.pdf",
+          "fecha_consulta": "2026-12-27",
+          "cita_literal_breve": "Gruñido, ronquido, estridor, disfonía: obstrucción vía aérea alta."
+        },
+        {
+          "fuente_organismo": "AEP («Libro blanco de la muerte súbita infantil», capítulo de apnea neonatal, p. 96)",
+          "fuente_url": "https://static.aeped.es/libro_blanco_muerte_subita_3ed_1382444701_7d7e1948cc.pdf",
+          "fecha_consulta": "2026-12-27",
+          "cita_literal_breve": "pausas del flujo respiratorio durante unos segundos sin que se considere patológico"
+        },
+        {
+          "fuente_organismo": "AEP («Libro blanco de la muerte súbita infantil», capítulo de apnea neonatal, p. 95)",
+          "fuente_url": "https://static.aeped.es/libro_blanco_muerte_subita_3ed_1382444701_7d7e1948cc.pdf",
+          "fecha_consulta": "2026-12-27",
+          "cita_literal_breve": "episodio de ausencia de flujo respiratorio de duración superior a 20 segundos"
+        },
+        {
+          "fuente_organismo": "AEP (protocolo «Diagnóstico y tratamiento de la laringitis en Urgencias», 2020)",
+          "fuente_url": "https://static.aeped.es/06_laringitis_83b51cb8d9.pdf",
+          "fecha_consulta": "2026-12-27",
+          "cita_literal_breve": "No estridor en reposo."
+        },
+        {
+          "fuente_organismo": "AEP (protocolo «Manejo de la bronquiolitis aguda en la UCIP», 2021)",
+          "fuente_url": "https://static.aeped.es/21_bronquiolitis_ucip_f17182eb30.pdf",
+          "fecha_consulta": "2026-11-16",
+          "cita_literal_breve": "Dificultad para la alimentación (ingesta aproximada <50% de lo habitual)."
+        },
+        {
+          "fuente_organismo": "AEP (protocolo «Lactante febril», 2020)",
+          "fuente_url": "https://static.aeped.es/11_lactante_febril_4b1d3aeef7.pdf",
+          "fecha_consulta": "2026-11-15",
+          "cita_literal_breve": "en general, temperatura ≥38 °C, siendo el registro rectal el más adecuado"
+        },
+        {
+          "fuente_organismo": "AEP (En Familia, «Catarro o resfriado», revisado el 29-5-2023)",
+          "fuente_url": "https://www.aeped.es/enfamilia/salud-en-familia/catarro-resfriado",
+          "fecha_consulta": "2026-12-27",
+          "cita_literal_breve": "especialmente antes de las tomas y de acostarlos"
+        },
+        {
+          "fuente_organismo": "AEP (protocolo «Trastornos funcionales gastrointestinales en el niño menor de cuatro años», 2023, p. 79)",
+          "fuente_url": "https://static.aeped.es/07_trast_func_n_menor_9bc0857937.pdf",
+          "fecha_consulta": "2026-12-27",
+          "cita_literal_breve": "Aproximadamente el 50% de los menores de tres meses regurgita al menos una vez"
+        },
+        {
+          "fuente_organismo": "AEP (protocolo «Trastornos funcionales gastrointestinales en el niño menor de cuatro años», 2023, p. 79)",
+          "fuente_url": "https://static.aeped.es/07_trast_func_n_menor_9bc0857937.pdf",
+          "fecha_consulta": "2026-12-27",
+          "cita_literal_breve": "con un pico de regurgitaciones a los 4-5 meses de vida"
+        },
+        {
+          "fuente_organismo": "AEP (protocolo «Trastornos funcionales gastrointestinales en el niño menor de cuatro años», 2023, p. 84)",
+          "fuente_url": "https://static.aeped.es/07_trast_func_n_menor_9bc0857937.pdf",
+          "fecha_consulta": "2026-12-27",
+          "cita_literal_breve": "maniobras facilitadoras de la deposición o los tratamientos laxantes no están indicados"
+        },
+        {
+          "fuente_organismo": "AEP (protocolo «Reflujo gastroesofágico y esofagitis en niños», p. 16)",
+          "fuente_url": "https://static.aeped.es/02_reflujo_ge_3edcdebbeb.pdf",
+          "fecha_consulta": "2026-12-27",
+          "cita_literal_breve": "tiende a resolverse espontáneamente a los 12-24 meses"
+        },
+        {
+          "fuente_organismo": "AEP (protocolo «Reflujo gastroesofágico y esofagitis en niños», p. 21)",
+          "fuente_url": "https://static.aeped.es/02_reflujo_ge_3edcdebbeb.pdf",
+          "fecha_consulta": "2026-12-27",
+          "cita_literal_breve": "En lactantes, se desaconseja recurrir a medidas posturales"
+        },
+        {
+          "fuente_organismo": "AEP (protocolo «Reflujo gastroesofágico y esofagitis en niños», p. 17, tabla 1)",
+          "fuente_url": "https://static.aeped.es/02_reflujo_ge_3edcdebbeb.pdf",
+          "fecha_consulta": "2026-12-27",
+          "cita_literal_breve": "Comienzo de las regurgitaciones/vómitos a partir de los seis meses de edad"
+        },
+        {
+          "fuente_organismo": "AEP (En Familia, «Reflujo gastroesofágico en los bebés»)",
+          "fuente_url": "https://www.aeped.es/enfamilia/salud-en-familia/reflujo-gastroesofagico-en-bebes",
+          "fecha_consulta": "2026-12-27",
+          "cita_literal_breve": "si tiene vómitos con esfuerzo, son de color verdoso o llevan sangre"
+        },
+        {
+          "fuente_organismo": "AEP (protocolo sobre estreñimiento, p. 226)",
+          "fuente_url": "https://static.aeped.es/18_estrenimiento_35b09f1475.pdf",
+          "fecha_consulta": "2026-12-27",
+          "cita_literal_breve": "lactantes sanos menores de nueve meses"
+        },
+        {
+          "fuente_organismo": "AEP (protocolo sobre estreñimiento, p. 226)",
+          "fuente_url": "https://static.aeped.es/18_estrenimiento_35b09f1475.pdf",
+          "fecha_consulta": "2026-12-27",
+          "cita_literal_breve": "durante 10-20 minutos, varias veces al día"
+        },
+        {
+          "fuente_organismo": "AEP (protocolo sobre estreñimiento, p. 225)",
+          "fuente_url": "https://static.aeped.es/18_estrenimiento_35b09f1475.pdf",
+          "fecha_consulta": "2026-12-27",
+          "cita_literal_breve": "deposiciones incluso cada 3-5 días, pero de consistencia blanda"
+        },
+        {
+          "fuente_organismo": "AEP (protocolo sobre estreñimiento, p. 228, tabla 3)",
+          "fuente_url": "https://static.aeped.es/18_estrenimiento_35b09f1475.pdf",
+          "fecha_consulta": "2026-12-27",
+          "cita_literal_breve": "Distensión abdominal persistente"
+        },
+        {
+          "fuente_organismo": "AEP (protocolo sobre el síndrome de apneas-hipopneas durante el sueño, p. 240)",
+          "fuente_url": "https://static.aeped.es/15_sindrome_apneas_hipopneas_0_3c5fcfd7c3.pdf",
+          "fecha_consulta": "2026-12-27",
+          "cita_literal_breve": "habitual cuando está presente más de 3-4 noches a la semana"
+        },
+        {
+          "fuente_organismo": "AEP (protocolo sobre el síndrome de apneas-hipopneas durante el sueño, p. 248)",
+          "fuente_url": "https://static.aeped.es/15_sindrome_apneas_hipopneas_0_3c5fcfd7c3.pdf",
+          "fecha_consulta": "2026-12-27",
+          "cita_literal_breve": "La hipertrofia adenoamigdalar es la causa fundamental del SAHS"
+        },
+        {
+          "fuente_organismo": "AEP (protocolo «Trastornos de sueño en niños», 2022, p. 93)",
+          "fuente_url": "https://static.aeped.es/10_8d0b6d13d0.pdf",
+          "fecha_consulta": "2026-12-27",
+          "cita_literal_breve": "movimientos faciales: sonrisas, muecas"
+        },
+        {
+          "fuente_organismo": "AEP (Comité de Lactancia Materna, «Llanto. Cólico del lactante»)",
+          "fuente_url": "https://lactanciamaterna.aeped.es/contenido-app/llanto-colico-del-lactante/",
+          "fecha_consulta": "2026-12-27",
+          "cita_literal_breve": "No se debe sacudir al bebé, ya que empeora la situación"
+        },
+        {
+          "fuente_organismo": "AAP (HealthyChildren, «Reflejos y comportamiento del recién nacido»; fuente estadounidense)",
+          "fuente_url": "https://www.healthychildren.org/Spanish/tips-tools/symptom-checker/Paginas/symptomviewer.aspx?symptom=Reflejos+y+comportamiento+del+reci%C3%A9n+nacido",
+          "fecha_consulta": "2026-12-27",
+          "cita_literal_breve": "El estornudo ayuda a despejar la nariz."
+        },
+        {
+          "fuente_organismo": "AAP (HealthyChildren, «Reflejos y comportamiento del recién nacido»; fuente estadounidense)",
+          "fuente_url": "https://www.healthychildren.org/Spanish/tips-tools/symptom-checker/Paginas/symptomviewer.aspx?symptom=Reflejos+y+comportamiento+del+reci%C3%A9n+nacido",
+          "fecha_consulta": "2026-12-27",
+          "cita_literal_breve": "es normal que los bebés emitan gemidos, gruñidos y otros ruidos extraños"
+        },
+        {
+          "fuente_organismo": "AAP (HealthyChildren, «Reflejos y comportamiento del recién nacido»; fuente estadounidense)",
+          "fuente_url": "https://www.healthychildren.org/Spanish/tips-tools/symptom-checker/Paginas/symptomviewer.aspx?symptom=Reflejos+y+comportamiento+del+reci%C3%A9n+nacido",
+          "fecha_consulta": "2026-12-27",
+          "cita_literal_breve": "La respiración se detuvo durante más de 10 segundos y ahora es normal"
+        },
+        {
+          "fuente_organismo": "AAP (HealthyChildren, «Llanto de niños menores de 3 meses de edad»; fuente estadounidense)",
+          "fuente_url": "https://www.healthychildren.org/Spanish/tips-tools/symptom-checker/Paginas/symptomviewer.aspx?symptom=Llanto+de+Ni%C3%B1os+Menores+de+3+Meses+de+Edad",
+          "fecha_consulta": "2026-12-27",
+          "cita_literal_breve": "un total de 1 a 2 horas al día"
+        },
+        {
+          "fuente_organismo": "AAP (HealthyChildren, «Llanto de niños menores de 3 meses de edad»; fuente estadounidense)",
+          "fuente_url": "https://www.healthychildren.org/Spanish/tips-tools/symptom-checker/Paginas/symptomviewer.aspx?symptom=Llanto+de+Ni%C3%B1os+Menores+de+3+Meses+de+Edad",
+          "fecha_consulta": "2026-12-27",
+          "cita_literal_breve": "Cuando esto ocurre más de 3 horas al día, se llama cólico."
+        },
+        {
+          "fuente_organismo": "AAP (HealthyChildren, «Por qué escupen o regurgitan los bebés», actualizada el 23-11-2022; fuente estadounidense)",
+          "fuente_url": "https://www.healthychildren.org/Spanish/ages-stages/baby/feeding-nutrition/Paginas/why-babies-spit-up.aspx",
+          "fecha_consulta": "2026-12-27",
+          "cita_literal_breve": "asegúrese de hacer eructar al bebé durante las tomas y después de estas"
+        },
+        {
+          "fuente_organismo": "AEPap («Problemas en la lactancia», congreso 2020; no está en la lista de 05: uso secundario, excepción 2026-12-27)",
+          "fuente_url": "https://www.aepap.org/sites/default/files/documento/archivos-adjuntos/congreso2020/451-462_problemas_en_la_lactancia.pdf",
+          "fecha_consulta": "2026-12-27",
+          "cita_literal_breve": "Se oyen ruidos de chupeteo o chasquidos"
+        }
       ],
-      "estado_verificacion": "pendiente",
-      "notas_verificacion": "2026-12-23 (D50b): la página trata de sonidos y respiración del bebé (14 tarjetas: respiración, digestivo, sueño y general), no de ruido blanco; el título «Ruido blanco seguro» y la OMS (ruido) del inventario eran un error. Ficha urgente entregada: aviso de fiebre en menores de 3 meses (AEP «Lactante febril», como en `fiebre`) y fiebre en menores de 3 meses y vómitos verdes (biliosos) pasan de ámbar a un bloque rojo «Urgente si…», con la redacción de `cuando-urgencias`. 2026-12-27 (D52a–D52f): auditadas las 4 fichas de respiración, el aviso del 112 y la sección «Cómo evaluar la respiración». 10 citas: Claude ha leído extractos de los documentos, no los PDF página a página; comprobación manual pendiente (ESTADO, bloque 2). Criterios de babyFAQ rotulados en pantalla: urgente si supera el rango de la SEUP y urgente si la pausa pasa de 10 s. Sin auditar: fichas de digestivo (cifras de regurgitación y disquecia), sueño y general, textos generales, «normal» en título, h1 y subtítulo; sin FAQ ni «Última revisión» (la página lo avisa junto a las fuentes). Estado «pendiente» hasta la segunda parte. La herramienta de ruido blanco es otra (`ruido-blanco`, D50c).",
-      "ultima_revision": null,
+      "estado_verificacion": "verificado",
+      "notas_verificacion": "2026-12-23 (D50b): la página trata de sonidos y respiración del bebé (14 tarjetas: respiración, digestivo, sueño y general), no de ruido blanco; el título «Ruido blanco seguro» y la OMS (ruido) del inventario eran un error. Ficha urgente entregada: aviso de fiebre en menores de 3 meses (AEP «Lactante febril», como en `fiebre`) y fiebre en menores de 3 meses y vómitos verdes (biliosos) pasan de ámbar a un bloque rojo «Urgente si…», con la redacción de `cuando-urgencias`. 2026-12-27 (D52a–D52f): auditadas las 4 fichas de respiración, el aviso del 112 y la sección «Cómo evaluar la respiración». 10 citas: Claude ha leído extractos de los documentos, no los PDF página a página; comprobación manual pendiente (ESTADO, bloque 2). Criterios de babyFAQ rotulados en pantalla: urgente si supera el rango de la SEUP (la pausa de más de 10 s pasa a citar a la AAP, D54g). 2026-12-27, segunda parte (D54a–D54g): auditadas las 10 fichas de digestivo, sueño y general y los textos generales; añadidos FAQ y «Última revisión». 22 citas más (32 en total), leídas en extractos; comprobación manual pendiente (ESTADO, bloque 2). La página de En Familia sobre el reflujo rechaza a Claude (403): solo se ha leído el extracto del buscador. Criterios de babyFAQ rotulados en pantalla: consultar tras más de 5 días sin caca y si ronca sin estar resfriado. Decisiones confirmadas por el autor; falta su revisión en el móvil. La herramienta de ruido blanco es otra (`ruido-blanco`, D50c).",
+      "ultima_revision": "2026-12-27",
       "relacionadas": [
         "sueno-bebe",
         "hora-acostarse",
