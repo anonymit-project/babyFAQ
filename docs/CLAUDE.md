@@ -8,17 +8,18 @@ Ubicación en el repo: `docs/CLAUDE.md` y `docs/ESTADO.md` (el resto de rutas so
 2. Una tarea (o herramienta) a la vez. Al terminar, proponer la siguiente.
 3. Ningún dato de salud sin fuente oficial. Leer `docs/05-politica-medica.md` antes de tocar herramientas de Nivel 1 o 2.
 4. No cambiar URLs `.html` ni canonicals. No sobrescribir `sw.js`, `manifest.json`, `robots.txt`, `sitemap.xml` sin revisarlos.
-5. Cambios quirúrgicos en "fichas de cambio" (formato en la sección "Formato de entrega de cambios"): fichero, acción, texto a localizar, texto a pegar y cómo comprobarlo.
+5. Cambios quirúrgicos: solo lo que pide la tarea. Claude edita los ficheros en una rama y abre un pull request (propuesta de cambios que el autor acepta con un botón); nunca escribe directamente en `main` ni fusiona. Las fichas para copiar y pegar son solo el plan B (ver "Formato de entrega de cambios").
 6. Coste cero primero: scripts y validadores antes que agentes con API de pago.
 7. Afiliados nunca dentro de los resultados de una herramienta de salud.
 8. Sin nombre ni datos personales del autor en ficheros del repo (es público).
-9. Nunca asumir el contenido de un fichero que no esté adjunto: pedirlo.
+9. Nunca asumir el contenido de un fichero: abrirlo en el repo. Al autor solo se le pide lo que no está ahí (p. ej. los CSV de visitas).
 10. Despliegue: solo se publica lo que lista `.github/workflows/pages.yml`. Si una herramienta nueva necesita un fichero que no sea `.html` (CSS, JS, imágenes), añadirlo allí.
 
 ## Qué es cada fichero y cuándo se usa
 | Fichero | Para qué sirve | Cuándo |
 |---|---|---|
 | `docs/CLAUDE.md` | Esta guía: reglas y mapa de ficheros | Siempre |
+| `CLAUDE.md` (raíz) | Una línea que carga esta guía sola en Claude Code. No escribir reglas ahí | No se edita |
 | `docs/ESTADO.md` | "Dónde estamos": métricas reales, qué está hecho, siguiente paso | Siempre |
 | `docs/01-proyecto.md` | Qué es la web, stack, categorías | Contexto general, herramientas nuevas |
 | `docs/02-estandares-herramienta.md` | Checklist que debe cumplir toda herramienta (diseño, SEO, contenido, interactividad, técnico) | Crear, optimizar o revisar una herramienta |
@@ -35,22 +36,24 @@ Ubicación en el repo: `docs/CLAUDE.md` y `docs/ESTADO.md` (el resto de rutas so
 | `eleventy.config.cjs`, `src/` | Capa de build: layout común (`src/_includes/layouts/herramienta.njk`) y, por herramienta migrada, una plantilla `.njk` + un `.json` de datos | Migrar o editar una herramienta ya migrada |
 | `scripts/compare-equivalence.mjs`, `scripts/equivalencia/`, `legacy/` | Compara el HTML original (guardado en `legacy/`) con el generado: `node scripts/compare-equivalence.mjs <slug>`, con las desviaciones declaradas en `scripts/equivalencia/<slug>.json` | Al migrar una herramienta |
 
-## Qué adjuntar según la tarea (además de lo que ya está en el conocimiento del proyecto)
-| Tarea | Documentos clave | Adjuntar |
+## Qué abrir según la tarea (Claude lo lee del repo; el autor no adjunta nada salvo lo marcado)
+| Tarea | Documentos clave | Abrir |
 |---|---|---|
-| Optimizar SEO de una herramienta | 02, 06 (+05 si es Nivel 1/2) | `<head>` + últimas 50 líneas de su HTML |
-| Auditar fiabilidad de datos (Nivel 1/2) | 05, 02 | HTML completo + enlace o PDF de la fuente oficial |
+| Optimizar SEO de una herramienta | 02, 06 (+05 si es Nivel 1/2) | HTML de la herramienta |
+| Auditar fiabilidad de datos (Nivel 1/2) | 05, 02 | HTML completo + fuente oficial, que busca Claude (si no se puede abrir, la adjunta el autor) |
 | Corregir un fallo o mejorar usabilidad (p. ej. kg ↔ lb) | 02 | HTML completo de la herramienta |
 | Crear herramienta nueva | 01, 02, 03, 05, 06 | Una herramienta de referencia (p. ej. `src/herramientas/juguetes-edad.njk` y su `.json`) |
 | Migrar a Eleventy | 08, 09, 02 | HTML de la herramienta a migrar, `scripts/compare-equivalence.mjs` y, como referencia, la `.njk` y el `.json` de una ya migrada (p. ej. `src/herramientas/checker-productos.*` y `scripts/equivalencia/checker-productos.json`) |
 | Interlinking o priorizar | 06 | `data/inventario.json` |
-| Informe de visitas | ESTADO | CSV nuevos de Search Console y GA4 |
+| Informe de visitas | ESTADO | **Adjunta el autor:** CSV nuevos de Search Console y GA4 |
 | Backlinks y promoción | 06 (Fase 4) | — |
 | Monetización | 07 | — |
 | Buscar fuentes oficiales | 04, 05 | `data/inventario.json` (solo las herramientas de la tarea) |
 
 ## Formato de entrega de cambios
-Cada cambio se entrega como una ficha. Ejemplo:
+**Lo normal: un pull request por tarea.** Rama nueva desde `main`, compilar con Eleventy, pasar validadores, comparaciones y tests, y abrir el pull request con: qué cambia, qué comprobar en el móvil y resultado de los tests. El autor lo fusiona.
+
+**Plan B, solo si Claude no puede subir cambios al repo (se avisa al principio del chat): fichas.** Ejemplo:
 
 ```
 FICHA 1 · docs/ESTADO.md
@@ -61,19 +64,20 @@ FICHA 1 · docs/ESTADO.md
 ```
 
 Acciones posibles: SUSTITUIR LÍNEA, SUSTITUIR BLOQUE, INSERTAR DESPUÉS DE, INSERTAR ANTES DE, BORRAR, AÑADIR AL FINAL.
-- El texto a localizar se copia literal del fichero y debe aparecer una sola vez. Si no, se pide el fichero.
+- El texto a localizar se copia literal del fichero y debe aparecer una sola vez. Si no, se amplía el texto hasta que sea único.
 - Una ficha = una acción. Si el cambio afecta a más de la mitad del fichero, se entrega entero y se avisa.
 - JSON: objeto completo, atención a las comas, validar antes del commit.
 - Si el texto a localizar no aparece en tu fichero: no improvises, envía esa parte y se rehace la ficha.
 
 ## Protocolo de sesión (un chat por tarea)
-- **Inicio:** leer ESTADO, resumir en 3 líneas dónde estamos y, antes de proponer nada, **preguntar con botones las decisiones y aprobaciones pendientes del autor** (la más importante primero; ver «Pendientes del autor» en `ESTADO.md`). Después proponer la tarea siguiente y listar los ficheros que hay que adjuntar. Si el chat se abre con un prompt de relevo, usarlo como punto de partida y no volver a explicar el contexto.
-- **Cierre:** entregar `ESTADO.md` actualizado y, si hubo decisiones, la línea para `09-decisiones.md`; recordar el commit y explicar en una frase sencilla cualquier paso de GitHub que se mencione (PR, merge, CI). Antes del prompt de relevo, **preguntar con botones las decisiones del autor que se puedan responder ya**. Terminar con el bloque «Prompt para el siguiente chat», que **abre con «DECISIONES PENDIENTES DEL AUTOR (preguntar primero con botones)»** y sigue con tarea, contexto mínimo, ficheros a adjuntar, restricciones y modelo y esfuerzo recomendados. Cada tarea se hace en su propio chat.
+- **Inicio:** leer ESTADO, resumir en 3 líneas dónde estamos y, antes de proponer nada, **preguntar con botones las decisiones y aprobaciones pendientes del autor** (la más importante primero; ver «Pendientes del autor» en `ESTADO.md`). Después proponer la tarea siguiente. Si el chat se abre con un prompt de relevo, usarlo como punto de partida y no volver a explicar el contexto.
+- **Cierre:** incluir en el mismo pull request `ESTADO.md` actualizado y, si hubo decisiones, la línea de `09-decisiones.md`; dar el enlace al pull request y explicar en una frase sencilla cualquier paso de GitHub que se mencione (PR, merge, CI). Antes del prompt de relevo, **preguntar con botones las decisiones del autor que se puedan responder ya**. Terminar con el bloque «Prompt para el siguiente chat», que **abre con «DECISIONES PENDIENTES DEL AUTOR (preguntar primero con botones)»** y sigue con tarea, contexto que no esté en el repo, restricciones y modelo y esfuerzo recomendados. Cada tarea se hace en su propio chat.
 - **Decisiones:** cada decisión del autor se plantea como una pregunta con 2–3 opciones, la recomendada marcada y sus pros y contras; el autor responde y se avanza. El autor solo lee lo que se le pregunta por pantalla (botones) o lo que abre el prompt de relevo: ninguna decisión ni aprobación puede quedar solo en un fichero o en el texto de una ficha. La línea de `09-decisiones.md` recoge la opción elegida.
-- **Ficheros al día:** el conocimiento del proyecto puede ir por detrás de GitHub. Si el fichero sincronizado no incluye lo último de `ESTADO.md` o `09`, Claude lo dice y pide el fichero actual antes de escribir fichas.
-- **Repaso de documentación (D21c):** al cerrar cada lote de la ronda de aprobación, y un repaso completo al mes (si `ESTADO` indica que han pasado más de 30 días desde el último, proponerlo al abrir el chat). Busca decisiones pendientes del autor, frases obsoletas (cifras, fechas o estados que ya no cuadran), duplicados y contradicciones entre `ESTADO`, `09`, `05`, el inventario y las páginas, y entrega las correcciones como fichas. La fecha del último repaso completo se anota en `ESTADO`.
+- **Ficheros al día:** manda `main` en GitHub. El conocimiento del proyecto puede ir por detrás: clonar el repo al empezar y no usar la copia sincronizada. Si hay un pull request sin fusionar que toque los mismos ficheros, avisar antes de empezar.
+- **Dónde se trabaja (D51a):** en un chat del proyecto babyFAQ de Claude, uno por tarea. Claude Code (claude.ai/code) es la alternativa para tareas solo de código; no carga las instrucciones ni la memoria del proyecto, solo esta guía.
+- **Repaso de documentación (D21c):** al cerrar cada lote de la ronda de aprobación, y un repaso completo al mes (si `ESTADO` indica que han pasado más de 30 días desde el último, proponerlo al abrir el chat). Busca decisiones pendientes del autor, frases obsoletas (cifras, fechas o estados que ya no cuadran), duplicados y contradicciones entre `ESTADO`, `09`, `05`, el inventario y las páginas, y entrega las correcciones en un pull request. La fecha del último repaso completo se anota en `ESTADO`.
 - PROTOCOLO DE ACTUALIZACIÓN (al cerrar cada tarea, sin que te lo pida)
-Revisa esta tabla y entrega solo lo que cambie, indicando la ruta del fichero:
+Revisa esta tabla y actualiza en el mismo pull request solo lo que cambie:
 
 | Qué ha pasado | Qué actualizar |
 |---|---|
@@ -86,6 +90,6 @@ Revisa esta tabla y entrega solo lo que cambie, indicando la ruta del fichero:
 | Cambian las reglas de salud | `docs/05-politica-medica.md` y una línea en `docs/09-decisiones.md` |
 
 Reglas:
-- Del inventario devuelve solo el objeto JSON de la herramienta afectada, no el fichero entero.
+- Del inventario se edita solo el objeto JSON de la herramienta afectada.
 - Antes de crear un fichero nuevo, comprueba que no existe uno con ese propósito; si procede, propón nombre y número, y entrega también la fila nueva para la tabla de `docs/CLAUDE.md`.
-- Termina con la lista de ficheros que el autor debe subir con commit.
+- Termina con el enlace al pull request.
