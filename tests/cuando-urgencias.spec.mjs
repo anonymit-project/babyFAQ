@@ -187,8 +187,8 @@ test('reacción alérgica: criterios de anafilaxia, adrenalina sin retraso y obs
 
 
 
-const AEP_OTITIS = 'https://www.aeped.es/sites/default/files/documentos/6_otitis.pdf';
-const AEP_SINUSITIS = 'https://www.aeped.es/sites/default/files/documentos/5_sinusitis.pdf';
+const AEP_OTITIS = 'https://static.aeped.es/6_otitis_b893c53b12.pdf';
+const AEP_SINUSITIS = 'https://static.aeped.es/5_sinusitis_8fc49e4057.pdf';
 
 test('problemas en los ojos: químico, celulitis orbitaria y párpado hinchado según la AEP y la SEUP; sin textos retirados ni verde', async ({ page }) => {
   await open(page);
