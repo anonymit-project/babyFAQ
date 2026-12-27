@@ -26,12 +26,48 @@ async function get(url) {
   }
 }
 
+// PDF: no se lee la cita, pero sí se comprueba que el fichero existe y no lleva a otro documento.
+// El nombre se compara sin el código que la AEP añade al final (5_sinusitis_8fc49e4057.pdf = 5_sinusitis.pdf).
+const nombrePdf = u => decodeURIComponent(new URL(u).pathname.split('/').pop()).toLowerCase().replace(/\.pdf$/, '').replace(/_[0-9a-f]{10}$/, '');
+const pdfs = new Map(); // cada PDF se abre una sola vez aunque tenga varias citas
+
+async function checkPdf(url) {
+  for (let i = 0; i < 3; i++) {
+    try {
+      const r = await fetch(url, { headers: { 'User-Agent': 'Mozilla/5.0 (compatible; babyFAQ-validator)' }, signal: AbortSignal.timeout(20000) });
+      const tipo = r.headers.get('content-type') || '';
+      await r.body?.cancel();
+      if (r.status === 404 || r.status === 410) return { roto: `el PDF ya no existe (HTTP ${r.status})` };
+      if (r.ok) {
+        if (r.redirected && nombrePdf(r.url) !== nombrePdf(url)) return { roto: `el enlace lleva a otro documento (${r.url})` };
+        if (/text\/html/i.test(tipo)) return { roto: 'el enlace abre una página web, no un PDF' };
+        return { ok: r.redirected ? `el PDF abre, pero se ha movido a ${r.url}` : 'el PDF abre' };
+      }
+      if (i === 2) return { error: `HTTP ${r.status}` };
+    } catch (e) { if (i === 2) return { error: e.message }; }
+    await new Promise(r => setTimeout(r, 2000));
+  }
+}
+
 for (const slug of slugs) {
   const tool = inventario.herramientas.find(h => h.slug === slug);
   if (!tool) { console.error(`✗ ${slug}: no está en el inventario`); errors++; continue; }
   console.log(`\n${slug}`);
   for (const f of tool.fuentes || []) {
     if (/\.pdf(?:$|[?#])/i.test(f.fuente_url)) {
+      if (!pdfs.has(f.fuente_url)) {
+        const pdf = await checkPdf(f.fuente_url);
+        pdfs.set(f.fuente_url, pdf);
+        if (pdf.roto) {
+          errors++;
+          console.error(`  ✗ ${pdf.roto}: ${f.fuente_url}`);
+          if (gh) console.log(`::error::Enlace roto, ${pdf.roto}: ${f.fuente_url}`);
+        } else if (pdf.error) {
+          warnings++;
+          console.warn(`  ! no se pudo abrir el PDF (${pdf.error}): ${f.fuente_url}`);
+          if (gh) console.log(`::warning::PDF sin comprobar (${pdf.error}): ${f.fuente_url}`);
+        } else console.log(`  ✓ ${pdf.ok}: ${f.fuente_url}`);
+      }
       warnings++;
       console.warn(`  ! PDF: cita sin comprobar automáticamente, verificación manual (${f.fuente_organismo}): ${f.fuente_url}`);
       if (gh) console.log(`::warning::Fuente en PDF, verificar la cita a mano: ${f.fuente_url}`);
@@ -52,5 +88,7 @@ for (const slug of slugs) {
     }
   }
 }
+const cuenta = k => [...pdfs.values()].filter(p => p[k]).length;
+console.log(`\nPDF distintos: ${cuenta('ok')} abren, ${cuenta('roto')} rotos, ${cuenta('error')} sin poder comprobar.`);
 console.log(`\n${errors} error(es), ${warnings} aviso(s) (un aviso = fuente sin poder comprobar, no es error de datos).`);
 process.exit(errors ? 1 : 0);
