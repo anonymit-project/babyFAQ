@@ -109,12 +109,14 @@ test('ingesta de tóxicos: Toxicología, síntomas y no provocar el vómito seg�
 
 const AEP_DESHIDRATACION = 'https://static.aeped.es/17_deshidratacion_1a2da41a4c.pdf';
 const AEP_ABDOMEN = 'https://static.aeped.es/16_abdomen_agudo_52075d0563.pdf';
+const AEP_REFLUJO = 'https://static.aeped.es/02_reflujo_ge_3edcdebbeb.pdf';
 
 test('vómitos: bilis, shock y signos de alarma de deshidratación, 5 ml cada 2–5 min y lactancia según la AEP; sin cifras retiradas', async ({ page }) => {
   await open(page);
   expect(await page.locator(`a[href="${AEP_DESHIDRATACION}"]`).count()).toBe(1);
+  expect(await page.locator(`a[href="${AEP_REFLUJO}"]`).count()).toBe(1);
   const t = await ficha(page, 'vómitos');
-  for (const s of ['Vómitos biliosos (de color verde), progresivos, abundantes y frecuentes', 'patología orgánica importante', 'piel pálida o moteada',
+  for (const s of ['Vómito de color verde (bilis), aunque no sea abundante ni frecuente', 'entre los signos de alarma', 'criterio prudente de babyFAQ', 'patología orgánica importante', 'piel pálida o moteada',
     'El shock descompensado es una urgencia vital', 'ausencia de lágrimas', 'fontanela hundida en los lactantes', 'pérdida de turgencia de la piel',
     'Vómitos persistentes tras un golpe en la cabeza', 'vómitos incoercibles', 'contraindicación relativa', 'no da cifras de número de vómitos',
     'deshidratación leve no detectable clínicamente', '5 ml de solución de rehidratación oral cada 2–5 minutos', 'no debe interrumpirse',
@@ -142,7 +144,7 @@ test('dolor abdominal: abdomen agudo, apendicitis, invaginación y traumatismo s
   expect(await page.locator(`a[href="${AEP_ABDOMEN}"]`).count()).toBe(1);
   const t = await ficha(page, 'dolor abdominal');
   for (const s of ['48–72 horas', 'abdomen agudo', 'más de 6 horas', 'localizado y fijo', 'causa quirúrgica', 'toser, saltar', 'menores de 5 años',
-    'mermelada de grosella', '15–20 %', 'letargia, hipotonía', 'muy sugestivos de lesión intraabdominal', 'vómitos biliosos',
+    'mermelada de grosella', '15–20 %', 'letargia, hipotonía', 'muy sugestivos de lesión intraabdominal', 'vómitos biliosos (verdes), aunque no sean abundantes ni frecuentes',
     'obstrucción y la invaginación intestinal', 'no da criterios para manejar el dolor abdominal en casa']) expect(t, s).toContain(s);
   expect(t).not.toMatch(/1–2 horas|muy duro|30–60|encoge|horas fijas|recurrente|Gases con/);
   expect(await niv(page, 'red')).toBe(1);
@@ -280,6 +282,6 @@ test('convulsión febril: pasos y criterios de llamada de la AAP, atipicidad de 
   expect(await niv(page, 'amber')).toBe(1);
   expect(await niv(page, 'green')).toBe(0);
   const body = (await page.locator('body').innerText()).replace(/\s+/g, ' ');
-  expect(body).toContain('Última revisión: 18 de noviembre de 2026');
+  expect(body).toContain('Última revisión: 27 de diciembre de 2026');
   expect(body).toContain('una guía de la AAP (Estados Unidos)');
 });

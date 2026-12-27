@@ -17,7 +17,7 @@ Reglas de redacción para cualquier texto visible de una herramienta. Complement
 
 ## Frases y palabras prohibidas (línea roja de 05; el validador las busca)
 - "es seguro", "no pasa nada", "no hace falta ir al médico", "no es necesario ir al médico".
-- Añadimos como regla de estilo, revisable en auditoría: "con total seguridad", "sin riesgo", "garantizado", "normal/anormal" aplicado al bebé.
+- Añadimos como regla de estilo, revisable en auditoría: "con total seguridad", "sin riesgo", "garantizado", "normal/anormal" aplicado al bebé (excepción: el título de `ruido-bebe`, D54d).
 - Alternativas válidas: "según la AAP, X es lo habitual", "suele bastar con…", "consulta a tu pediatra si…".
 - Nunca diagnosticar: no "tu bebé tiene…", sí "esto puede ser compatible con… consulta".
 
@@ -40,6 +40,6 @@ Debe contener la expresión "no sustituye" (la busca el validador). Modelo:
 ## Afiliados
 Solo en herramientas de Nivel 3 y fuera del bloque de resultados; nunca en Nivel 1–2 (el validador lo bloquea). Ver `07-monetizacion.md`.
 
-## Pendiente de decidir
-- Decimales: los textos usan coma, pero los selectores muestran punto (`12.0`, `4.0`). No se cambia sin decisión; afecta a tests.
-- `text-align: justify` en párrafos: se mantiene por ahora; revisar legibilidad en móvil.
+## Decidido, pendiente de aplicar
+- Decimales: coma también en los selectores (hoy muestran punto: `12.0`, `4.0`). Tarea propia, porque afecta a varias herramientas y a sus tests (D55i).
+- `text-align: justify` en párrafos: se mantiene.
