@@ -6,7 +6,7 @@ El sitio es anónimo y sin revisor médico: la fiabilidad se garantiza **por pro
 ## Principios
 
 1. **Ningún dato de salud sin fuente oficial.** Cada cifra, umbral, dosis o plazo debe poder rastrearse a un documento de un organismo oficial (AEP, Ministerio de Sanidad, AEMPS, OMS, AAP, SEGO, ESPGHAN, AESAN…).
-2. **Los datos viven en `data/*.json`, separados del código y del texto.** Cada registro lleva `fuente_url`, `fuente_organismo`, `fecha_consulta` y `cita_literal_breve` (máx. 15 palabras, solo para verificación interna).
+2. **Cada fuente se registra en `data/inventario.json`, en la ficha de su herramienta.** Cada registro lleva `fuente_url`, `fuente_organismo`, `fecha_consulta` y `cita_literal_breve` (máx. 15 palabras, solo para verificación interna).
 3. **El agente no interpreta ni "mejora" la guía oficial.** Si la fuente no dice algo, la herramienta no lo dice.
 4. **Ante duda o contradicción entre fuentes, se muestra el rango más conservador y se enlaza a ambas.** Nunca se elige la más cómoda.
 5. **Nunca diagnosticar.** Las herramientas orientan; no sustituyen al pediatra. Toda página de salud mantiene el disclaimer al pie.
@@ -16,7 +16,7 @@ El sitio es anónimo y sin revisor médico: la fiabilidad se garantiza **por pro
 
 | Nivel | Qué es | Quién aprueba el PR | Requisitos |
 |---|---|---|---|
-| **1** | Un error podría dañar (dosis, fiebre, urgencias, primeros auxilios, alcohol y lactancia, alimentos y sólidos, tomas de leche, contracciones, ruido, temperatura/sueño seguro, silla de coche) | Siempre el autor, nunca auto-merge | Tabla "dato actual / dato en la fuente / enlace"; tests funcionales con valores esperados; monitor de cambios en fuentes activo |
+| **1** | Un error podría dañar (dosis, fiebre, urgencias, primeros auxilios, alcohol y lactancia, alimentos y sólidos, tomas de leche, contracciones, ruido, temperatura/sueño seguro, silla de coche) | Siempre el autor, nunca auto-merge | Tabla "dato actual / dato en la fuente / enlace"; tests funcionales con valores esperados; monitor de cambios en fuentes (sin implantar, ver `08`; mientras tanto, `validate:sources`) |
 | **2** | Cálculo o guía contra tablas oficiales (percentiles, vacunas, edad corregida, fecha de parto, hitos…) | El autor, revisión rápida de la tabla comparativa | Fuente por dato; tests de cálculo |
 | **3** | No médicas (tallas, bolsa del hospital, juguetes, porteo, checker) | Auto-merge posible cuando pasen todos los validadores | Validadores SEO y funcionales en verde |
 
@@ -52,3 +52,5 @@ La revisión del Nivel 1 y 2 es **administrativa**: abrir el enlace de la fuente
 2. `primeros-auxilios`, `dosis-fiebre`, `fiebre`, `cuando-urgencias`.
 3. `temperatura-habitacion` (recibe tráfico desde asistentes de IA y es de sueño seguro).
 4. Resto de Nivel 1, luego Nivel 2.
+
+Estado (2026-12-27): puntos 1–3 hechos; del resto de Nivel 1 solo falta `silla-coche`. De Nivel 2, solo está auditada `percentil`.
