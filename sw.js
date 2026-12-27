@@ -1,12 +1,17 @@
 // babyFAQ Service Worker
-// Cache-first con actualización en background
+// Con internet: siempre la versión nueva. Sin conexión, o si la red
+// tarda más de 5 segundos: la copia guardada (D55f, D56b)
 
-const CACHE_NAME = 'babyfaq-v2';
+const CACHE_NAME = 'babyfaq-v3';
+const NETWORK_TIMEOUT_MS = 5000;
 
 // Páginas y assets a precachear en la instalación
 const PRECACHE_URLS = [
   '/',
   '/index.html',
+  '/primeros-auxilios.html',
+  '/cuando-urgencias.html',
+  '/fiebre.html',
   '/dosis-fiebre.html',
   '/tomas-leche.html',
   '/alimentos-edad.html',
@@ -25,7 +30,10 @@ const PRECACHE_URLS = [
 self.addEventListener('install', event => {
   event.waitUntil(
     caches.open(CACHE_NAME)
-      .then(cache => cache.addAll(PRECACHE_URLS))
+      .then(cache => cache.addAll(
+        // 'reload': no reutilizar copias antiguas de la caché del navegador
+        PRECACHE_URLS.map(url => new Request(url, { cache: 'reload' }))
+      ))
       .then(() => self.skipWaiting())
   );
 });
@@ -45,7 +53,7 @@ self.addEventListener('activate', event => {
   );
 });
 
-// ── Fetch: cache-first, fallback a red, luego index offline ───────
+// ── Fetch: red primero; sin conexión, copia guardada o index ──────
 self.addEventListener('fetch', event => {
   // Solo GET
   if (event.request.method !== 'GET') return;
@@ -63,32 +71,55 @@ self.addEventListener('fetch', event => {
   // Solo interceptar mismo origen + fuentes Google
   if (!isSameOrigin && !isGoogleFont) return;
 
-  event.respondWith(
-    caches.open(CACHE_NAME).then(cache =>
-      cache.match(event.request).then(cachedResponse => {
-        // Revalidar en background (stale-while-revalidate)
-        const fetchPromise = fetch(event.request)
-          .then(networkResponse => {
-            if (networkResponse && networkResponse.status === 200) {
-              cache.put(event.request, networkResponse.clone());
-            }
-            return networkResponse;
-          })
-          .catch(() => null);
-
-        // Devolver cache inmediatamente si existe
-        if (cachedResponse) return cachedResponse;
-
-        // Si no hay cache, esperar a red
-        return fetchPromise.then(networkResponse => {
-          if (networkResponse) return networkResponse;
-          // Fallback offline: devolver index para páginas HTML
-          if (event.request.headers.get('accept')?.includes('text/html')) {
-            return cache.match('/index.html');
-          }
-          return new Response('', { status: 408, statusText: 'Sin conexión' });
-        });
-      })
-    )
-  );
+  event.respondWith(isSameOrigin ? networkFirst(event) : cacheFirst(event));
 });
+
+// Páginas y ficheros de babyfaq.es: la copia guardada solo se usa si la red falla o tarda
+async function networkFirst(event) {
+  const { request } = event;
+  // 'no-cache': preguntar siempre al servidor si hay una versión nueva
+  const fromNetwork = fetch(request, { cache: 'no-cache' })
+    .then(response => {
+      if (response.status === 200) {
+        const copy = response.clone();
+        event.waitUntil(caches.open(CACHE_NAME).then(cache => cache.put(request, copy)));
+      }
+      return response;
+    })
+    .catch(() => null);
+  // Aunque se muestre la copia, la versión nueva se guarda cuando llegue
+  event.waitUntil(fromNetwork);
+
+  const timeout = new Promise(resolve => setTimeout(resolve, NETWORK_TIMEOUT_MS, null));
+  const response = await Promise.race([fromNetwork, timeout]);
+  if (response) return response;
+
+  const cache = await caches.open(CACHE_NAME);
+  const cached = await cache.match(request);
+  if (cached) return cached;
+
+  // Sin copia guardada: seguir esperando a la red
+  const late = await fromNetwork;
+  if (late) return late;
+  // Fallback offline: devolver index para páginas HTML
+  if (request.headers.get('accept')?.includes('text/html')) {
+    const index = await cache.match('/index.html');
+    if (index) return index;
+  }
+  return new Response('', { status: 408, statusText: 'Sin conexión' });
+}
+
+// Fuentes de Google: copia guardada al momento y actualización en background
+async function cacheFirst(event) {
+  const { request } = event;
+  const cache = await caches.open(CACHE_NAME);
+  const cached = await cache.match(request);
+  const fromNetwork = fetch(request)
+    .then(response => {
+      if (response.status === 200) cache.put(request, response.clone());
+      return response;
+    })
+    .catch(() => null);
+  if (cached) return cached;
+  return (await fromNetwork) || new Response('', { status: 408, statusText: 'Sin conexión' });
+}
