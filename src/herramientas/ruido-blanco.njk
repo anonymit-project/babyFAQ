@@ -1,0 +1,195 @@
+{% extends "layouts/herramienta.njk" %}
+
+{% block jsonld %}{% raw %}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Ruido blanco para bebés: repaso en 3 preguntas",
+  "description": "Repaso interactivo de cómo usar el ruido blanco con un bebé: lugar, volumen y tiempo, según las pautas de la AAP.",
+  "url": "https://babyfaq.es/ruido-blanco.html",
+  "applicationCategory": "HealthApplication",
+  "inLanguage": "es",
+  "publisher": {
+    "@type": "Organization",
+    "name": "babyFAQ"
+  }
+}
+</script>
+{% endraw %}{% endblock %}
+
+{% block css %}{% raw %}
+  .pregunta { border: 0; margin-bottom: 22px; min-width: 0; }
+  .pregunta:last-of-type { margin-bottom: 0; }
+  .pregunta legend { font-family: 'Fraunces', serif; font-size: 17px; color: var(--deep); margin-bottom: 10px; line-height: 1.3; }
+  .opciones { display: flex; flex-direction: column; gap: 8px; }
+  .opcion { width: 100%; min-height: 46px; text-align: left; font-family: inherit; font-size: 14px; line-height: 1.4; color: var(--deep); background: var(--cream); border: 1.5px solid rgba(196,168,152,0.4); border-radius: 14px; padding: 11px 14px; cursor: pointer; touch-action: manipulation; transition: background 0.15s, border-color 0.15s; }
+  .opcion:focus-visible, .reiniciar:focus-visible { outline: 2px solid var(--terracota); outline-offset: 2px; }
+  .opcion[aria-pressed="true"] { background: #ddeaf5; border-color: #4a7aaa; font-weight: 500; }
+
+  .res-titulo { font-family: 'Fraunces', serif; font-weight: 400; font-size: 20px; line-height: 1.3; color: var(--deep); margin-bottom: 8px; }
+  .res-texto { font-size: 14px; line-height: 1.6; color: var(--mid); }
+  .res-lista { list-style: none; margin-top: 14px; display: flex; flex-direction: column; gap: 10px; }
+  .res-item { border-radius: 14px; padding: 13px 14px; font-size: 14px; line-height: 1.6; color: var(--deep); }
+  .res-item strong { display: block; font-weight: 500; margin-bottom: 2px; }
+  .res-item.ajustar { background: #fdf3e0; border: 1px solid #ecd3a0; }
+  .res-item.coincide { background: var(--sage-bg); border: 1px solid #b2d9be; }
+  .reiniciar { margin-top: 16px; min-height: 44px; font-family: inherit; font-size: 13px; color: var(--mid); background: none; border: 0; text-decoration: underline; cursor: pointer; }
+  .seo-section a { color: var(--terracota); }
+
+  @media (min-width: 640px) {
+    .page-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; align-items: start; }
+    .page-grid .resultado { position: sticky; top: 28px; }
+  }
+{% endraw %}{% endblock %}
+
+{% block contenido %}
+  <header>
+    <span class="badge">Sueño</span>
+    <h1>Ruido blanco para bebés: <em>cómo usarlo</em></h1>
+    <p class="subtitle">Responde 3 preguntas y mira qué puedes ajustar. Seguimos las pautas de la Academia Americana de Pediatría (AAP), una fuente estadounidense, no normativa española.</p>
+  </header>
+
+  <div class="page-grid">
+    <div class="card" id="preguntas"></div>
+
+    <div class="card resultado" id="resultado" aria-live="polite">
+      <div class="section-label">Tu repaso</div>
+      <h2 class="res-titulo" id="res-titulo"></h2>
+      <p class="res-texto" id="res-texto"></p>
+      <ul class="res-lista" id="res-lista"></ul>
+      <button type="button" class="reiniciar" id="reiniciar" aria-label="Borrar las respuestas y empezar de nuevo" hidden>Empezar de nuevo</button>
+    </div>
+  </div>
+
+  <div class="seo-section">
+    <h2>¿Qué es el ruido blanco y para qué se usa?</h2>
+    <p>Es un sonido continuo y uniforme, parecido al de una radio sin sintonizar. Los aparatos para bebés lo hacen sonar en el lugar donde duerme, para calmarlo y tapar otros ruidos de la casa.</p>
+    <p>Según la AAP, varios estudios ven posibles beneficios, como dormirse con más facilidad y llorar menos. Es una ayuda opcional, no algo que tu bebé necesite para dormir.</p>
+
+    <h2>¿Por qué importan el sitio, el volumen y el tiempo?</h2>
+    <p>La AAP cita un estudio en el que algunos de estos aparatos llegaban a sonar demasiado fuerte. Por eso, si usas uno, aconseja tres cosas: <strong>ponerlo lo más lejos posible del bebé, con el volumen lo más bajo posible y durante un tiempo limitado</strong>.</p>
+    <p>Las tres van juntas. Para el oído cuenta cuánto suena y también durante cuánto tiempo: si aumenta una cosa, la otra debería bajar. La pérdida de audición causada por el ruido suele ser irreversible, y un bebé pequeño no puede alejarse del sonido ni bajarlo. Depende de ti.</p>
+    <p>La AAP también pide que las autoridades de Estados Unidos fijen límites de volumen para estos aparatos. Que uno se venda para bebés no te dice, por sí solo, a qué volumen ponerlo.</p>
+
+    <h2>Ideas para usarlo en casa</h2>
+    <p>Estas ideas prácticas son de babyFAQ, para aplicar las pautas de la AAP:</p>
+    <p><strong>Empieza por el mínimo.</strong> Enciéndelo en el punto más bajo y súbelo solo si no se oye nada.</p>
+    <p><strong>Escúchalo desde la cuna.</strong> Acerca tu oído a donde tu bebé apoya la cabeza. La AAP da una pista general: si un sitio suena demasiado fuerte para un adulto, probablemente también lo sea para un niño.</p>
+    <p><strong>Decide cuándo se apaga.</strong> Pon el temporizador o apágalo cuando se haya dormido.</p>
+    <p><strong>Avisa a quien lo cuide.</strong> Abuelos, canguros o escuela infantil: cuéntales dónde va el aparato y a qué volumen lo pones.</p>
+
+    <h2>¿Cuándo consultar con el pediatra?</h2>
+    <p>Si te preocupa cómo oye tu bebé, o crees que su lenguaje va con retraso, coméntalo con tu pediatra. La AAP considera que la preocupación de los padres ya es motivo para valorarlo.</p>
+    <p>Si llora mucho y nada lo calma, el ruido blanco no es la respuesta a todo: mira <a href="/llanto-bebe.html">¿Por qué llora?</a>. Y si lo que te inquieta son los ruidos que hace él al respirar o al dormir, tienes la guía de <a href="/ruido-bebe.html">ruidos del bebé</a>.</p>
+  </div>
+
+  <div class="seo-section">
+    <h2>Preguntas frecuentes sobre el ruido blanco</h2>
+{% for item in faq %}
+    <div class="faq-item">
+      <h3>{{ item.q }}</h3>
+      <p>{{ item.a | safe }}</p>
+    </div>
+{% endfor %}
+    <p>Para el resto del descanso, consulta <a href="/sueno-bebe.html">Sueño por meses</a> y <a href="/temperatura-habitacion.html">Temperatura de la habitación</a>.</p>
+  </div>
+
+  <div class="sources">
+    <h2 class="sources-title">Fuentes consultadas</h2>
+    <ul>
+      <li><a href="https://publications.aap.org/pediatrics/article/152/5/e2023063752/194468/Preventing-Excessive-Noise-Exposure-in-Infants" target="_blank" rel="noopener">AAP, política «Preventing Excessive Noise Exposure in Infants, Children, and Adolescents» (Pediatrics, 2023)</a>, en inglés; fuente estadounidense.</li>
+      <li><a href="https://www.aap.org/en/patient-care/environmental-health/promoting-healthy-environments-for-children/noise/" target="_blank" rel="noopener">AAP, ficha «Noise Exposure» (actualizada el 11 de enero de 2024)</a>, en inglés; fuente estadounidense.</li>
+    </ul>
+  </div>
+
+  <p class="disclaimer">
+    Última revisión: {{ ultimaRevision | fechaLarga }}<br>
+    Información orientativa basada en documentos de la AAP. No sustituye la valoración de un profesional sanitario. Cada bebé es diferente: consulta siempre con tu pediatra.
+  </p>
+{% endblock %}
+
+{% block script %}{% raw %}
+<script>
+// Cada opción: ok = coincide con la pauta de la AAP; si no, el texto dice qué ajustar.
+const PREGUNTAS = [
+  {
+    id: 'lugar', tema: 'Lugar', q: '¿Dónde está el aparato?',
+    opciones: [
+      { t: 'Dentro de la cuna o pegado a ella', ok: false, r: 'Sácalo de la cuna y aléjalo. La AAP aconseja ponerlo lo más lejos posible del bebé.' },
+      { t: 'Cerca, pero podría estar más lejos', ok: false, r: 'Llévalo al punto más alejado de la cuna que permita la habitación. La AAP aconseja ponerlo lo más lejos posible del bebé.' },
+      { t: 'Lo más lejos posible de la cuna', ok: true, r: 'Es lo que aconseja la AAP: lo más lejos posible del bebé.' },
+    ],
+  },
+  {
+    id: 'volumen', tema: 'Volumen', q: '¿A qué volumen lo pones?',
+    opciones: [
+      { t: 'Alto, para tapar otros ruidos', ok: false, r: 'Bájalo. La AAP aconseja el volumen más bajo posible, aunque así se cuele algún ruido de la casa.' },
+      { t: 'Intermedio, o no lo sé', ok: false, r: 'Prueba a bajarlo hasta el mínimo que se oiga. La AAP aconseja el volumen más bajo posible.' },
+      { t: 'Lo más bajo posible', ok: true, r: 'Es lo que aconseja la AAP: el volumen más bajo posible.' },
+    ],
+  },
+  {
+    id: 'tiempo', tema: 'Tiempo', q: '¿Cuánto tiempo suena?',
+    opciones: [
+      { t: 'Toda la siesta o toda la noche', ok: false, r: 'Acórtalo con un temporizador o apágalo cuando se duerma. La AAP aconseja limitar el tiempo de uso: cuanto más dura el sonido, más bajo debería ser.' },
+      { t: 'Depende, no lo controlo', ok: false, r: 'Decide de antemano cuándo se apaga, con un temporizador si lo tiene. La AAP aconseja limitar el tiempo de uso.' },
+      { t: 'Un rato, y luego se apaga', ok: true, r: 'Va en la línea de la AAP, que aconseja limitar el tiempo de uso. No fija cuántos minutos.' },
+    ],
+  },
+];
+
+const respuestas = {};
+const $ = id => document.getElementById(id);
+
+$('preguntas').innerHTML = PREGUNTAS.map((p, n) => `
+  <fieldset class="pregunta">
+    <legend>${n + 1}. ${p.q}</legend>
+    <div class="opciones">
+      ${p.opciones.map((o, i) => `<button type="button" class="opcion" data-p="${p.id}" data-i="${i}" aria-pressed="false" aria-label="${p.tema}: ${o.t}">${o.t}</button>`).join('')}
+    </div>
+  </fieldset>`).join('');
+
+function render() {
+  document.querySelectorAll('.opcion').forEach(b =>
+    b.setAttribute('aria-pressed', String(respuestas[b.dataset.p] === +b.dataset.i)));
+
+  const hechas = PREGUNTAS.filter(p => p.id in respuestas).map(p => ({ tema: p.tema, ...p.opciones[respuestas[p.id]] }));
+  const faltan = PREGUNTAS.length - hechas.length;
+  const ajustes = hechas.filter(h => !h.ok);
+
+  let titulo, texto;
+  if (!hechas.length) {
+    titulo = 'Empieza por la primera pregunta';
+    texto = 'Aquí verás qué dice la AAP de cada respuesta y qué puedes cambiar.';
+  } else if (faltan) {
+    titulo = faltan === 1 ? 'Te falta 1 pregunta' : `Te faltan ${faltan} preguntas`;
+    texto = 'Esto es lo que dice la AAP de lo que has respondido hasta ahora.';
+  } else if (ajustes.length) {
+    titulo = ajustes.length === 1 ? 'Puedes ajustar 1 cosa' : `Puedes ajustar ${ajustes.length} cosas`;
+    texto = 'Empieza por lo que te resulte más fácil. Las tres pautas funcionan juntas.';
+  } else {
+    titulo = 'Tus respuestas coinciden con las 3 pautas de la AAP';
+    texto = 'La AAP no da un volumen exacto, así que este repaso no mide tu aparato. Vuelve a mirarlo si cambias de aparato o de habitación.';
+  }
+  $('res-titulo').textContent = titulo;
+  $('res-texto').textContent = texto;
+  $('res-lista').innerHTML = [...ajustes, ...hechas.filter(h => h.ok)]
+    .map(h => `<li class="res-item ${h.ok ? 'coincide' : 'ajustar'}"><strong>${h.tema}: ${h.ok ? 'coincide con la AAP' : 'para ajustar'}</strong>${h.r}</li>`).join('');
+  $('reiniciar').hidden = !hechas.length;
+}
+
+$('preguntas').addEventListener('click', e => {
+  const b = e.target.closest('.opcion');
+  if (!b) return;
+  respuestas[b.dataset.p] = +b.dataset.i;
+  render();
+});
+$('reiniciar').addEventListener('click', () => {
+  Object.keys(respuestas).forEach(k => delete respuestas[k]);
+  render();
+  document.querySelector('.opcion').focus();
+});
+render();
+</script>
+{% endraw %}{% endblock %}

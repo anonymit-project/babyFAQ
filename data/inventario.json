@@ -472,6 +472,7 @@
       ],
       "fuentes": [],
       "estado_verificacion": "pendiente",
+      "notas_verificacion": "2026-12-28 (D57b): solo se han corregido las frases sobre ruido blanco para que coincidan con la AAP (ver `ruido-blanco`). El resto sigue sin auditar.",
       "ultima_revision": null,
       "relacionadas": [
         "sueno-bebe",
@@ -728,6 +729,95 @@
         "sueno-bebe",
         "hora-acostarse",
         "llanto-bebe"
+      ],
+      "afiliados_prioridad": false
+    },
+    {
+      "slug": "ruido-blanco",
+      "archivo": "ruido-blanco.html",
+      "url": "https://babyfaq.es/ruido-blanco.html",
+      "titulo": "Ruido blanco: cómo usarlo",
+      "categoria": "Sueño",
+      "nivel_riesgo": 1,
+      "prioridad_seo": "P3",
+      "metricas_90d_google_organico": {
+        "clics": 0,
+        "impresiones": 0,
+        "posicion_media": null,
+        "periodo": "sin datos (creada el 2026-12-28)"
+      },
+      "organismos_candidatos": [
+        "AAP"
+      ],
+      "fuentes": [
+        {
+          "fuente_organismo": "AAP (política «Preventing Excessive Noise Exposure in Infants, Children, and Adolescents», Pediatrics, 2023; fuente estadounidense)",
+          "fuente_url": "https://publications.aap.org/pediatrics/article/152/5/e2023063752/194468/Preventing-Excessive-Noise-Exposure-in-Infants",
+          "fecha_consulta": "2026-12-28",
+          "cita_literal_breve": "it may be safer to locate them as far away as possible from the infant"
+        },
+        {
+          "fuente_organismo": "AAP (política «Preventing Excessive Noise Exposure in Infants, Children, and Adolescents», Pediatrics, 2023; fuente estadounidense)",
+          "fuente_url": "https://publications.aap.org/pediatrics/article/152/5/e2023063752/194468/Preventing-Excessive-Noise-Exposure-in-Infants",
+          "fecha_consulta": "2026-12-28",
+          "cita_literal_breve": "set the volume as low as possible, and limit duration of use"
+        },
+        {
+          "fuente_organismo": "AAP (política «Preventing Excessive Noise Exposure in Infants, Children, and Adolescents», Pediatrics, 2023; fuente estadounidense)",
+          "fuente_url": "https://publications.aap.org/pediatrics/article/152/5/e2023063752/194468/Preventing-Excessive-Noise-Exposure-in-Infants",
+          "fecha_consulta": "2026-12-28",
+          "cita_literal_breve": "Several studies show potential benefits in ease in falling asleep, decreasing crying"
+        },
+        {
+          "fuente_organismo": "AAP (política «Preventing Excessive Noise Exposure in Infants, Children, and Adolescents», Pediatrics, 2023; fuente estadounidense)",
+          "fuente_url": "https://publications.aap.org/pediatrics/article/152/5/e2023063752/194468/Preventing-Excessive-Noise-Exposure-in-Infants",
+          "fecha_consulta": "2026-12-28",
+          "cita_literal_breve": "Sensorineural hearing loss is usually irreversible"
+        },
+        {
+          "fuente_organismo": "AAP (política «Preventing Excessive Noise Exposure in Infants, Children, and Adolescents», Pediatrics, 2023; fuente estadounidense)",
+          "fuente_url": "https://publications.aap.org/pediatrics/article/152/5/e2023063752/194468/Preventing-Excessive-Noise-Exposure-in-Infants",
+          "fecha_consulta": "2026-12-28",
+          "cita_literal_breve": "should set standards for the volume of toys and sleep machines"
+        },
+        {
+          "fuente_organismo": "AAP (ficha «Noise Exposure», actualizada el 11/01/2024; fuente estadounidense)",
+          "fuente_url": "https://www.aap.org/en/patient-care/environmental-health/promoting-healthy-environments-for-children/noise/",
+          "fecha_consulta": "2026-12-28",
+          "cita_literal_breve": "locate them as far away as possible from the infant"
+        },
+        {
+          "fuente_organismo": "AAP (ficha «Noise Exposure», actualizada el 11/01/2024; fuente estadounidense)",
+          "fuente_url": "https://www.aap.org/en/patient-care/environmental-health/promoting-healthy-environments-for-children/noise/",
+          "fecha_consulta": "2026-12-28",
+          "cita_literal_breve": "Noise risk is based on both the level and the duration of noise"
+        },
+        {
+          "fuente_organismo": "AAP (ficha «Noise Exposure», actualizada el 11/01/2024; fuente estadounidense)",
+          "fuente_url": "https://www.aap.org/en/patient-care/environmental-health/promoting-healthy-environments-for-children/noise/",
+          "fecha_consulta": "2026-12-28",
+          "cita_literal_breve": "Infants and young children must rely on adults to remove them from noisy situations"
+        },
+        {
+          "fuente_organismo": "AAP (ficha «Noise Exposure», actualizada el 11/01/2024; fuente estadounidense)",
+          "fuente_url": "https://www.aap.org/en/patient-care/environmental-health/promoting-healthy-environments-for-children/noise/",
+          "fecha_consulta": "2026-12-28",
+          "cita_literal_breve": "too loud for an adult, it probably is too loud for a child"
+        },
+        {
+          "fuente_organismo": "AAP (ficha «Noise Exposure», actualizada el 11/01/2024; fuente estadounidense)",
+          "fuente_url": "https://www.aap.org/en/patient-care/environmental-health/promoting-healthy-environments-for-children/noise/",
+          "fecha_consulta": "2026-12-28",
+          "cita_literal_breve": "language delay indicates a need for further evaluation"
+        }
+      ],
+      "estado_verificacion": "verificado",
+      "notas_verificacion": "Creada el 2026-12-28 (D50c, D57a–D57d). Repaso de 3 preguntas (lugar, volumen y tiempo) que dice qué ajustar según la AAP y nunca que el uso sea seguro. Las dos fuentes, leídas completas por Claude en el navegador el 2026-12-28 (HTML, 10 citas). Sin cifras: la política menciona decibelios y horas de un estudio de aparatos y de la norma laboral de adultos, que no son un límite para bebés, y no da distancia. Rotulado como criterio de babyFAQ: aplicar las pautas a apps y altavoces, y las ideas de «Ideas para usarlo en casa». publications.aap.org suele bloquear a los validadores (aviso, no error).",
+      "ultima_revision": "2026-12-28",
+      "relacionadas": [
+        "sueno-bebe",
+        "llanto-bebe",
+        "temperatura-habitacion"
       ],
       "afiliados_prioridad": false
     },
@@ -1077,6 +1167,7 @@
       ],
       "fuentes": [],
       "estado_verificacion": "pendiente",
+      "notas_verificacion": "2026-12-28 (D57b): solo se han corregido las frases sobre ruido blanco para que coincidan con la AAP (ver `ruido-blanco`). El resto sigue sin auditar.",
       "ultima_revision": null,
       "relacionadas": [
         "colicos-bebe",
@@ -1105,6 +1196,7 @@
       ],
       "fuentes": [],
       "estado_verificacion": "pendiente",
+      "notas_verificacion": "2026-12-28 (D57b): solo se han corregido las frases sobre ruido blanco para que coincidan con la AAP (ver `ruido-blanco`). El resto sigue sin auditar.",
       "ultima_revision": null,
       "relacionadas": [
         "llanto-bebe",
