@@ -21,7 +21,7 @@ Sin URLs: las URLs solo entran en el registro cuando están verificadas.
 | Primeros auxilios y urgencias | AEP, SEUP, ERC/CERCP |
 | Silla de coche | DGT, reglamento ECE R129 |
 
-Requieren decisión del autor antes de usarse (no están en la lista de `05`): IOM/NAM (`peso-embarazo`) y e-lactancia.org (`calculadora-lactancia`). Hasta decidir, no se usan como base de un dato.
+Requiere decisión del autor antes de usarse (no está en la lista de `05`): e-lactancia.org (`calculadora-lactancia`). Hasta decidir, no se usa como base de un dato. El IOM/NAM se admite solo en `peso-embarazo` (D65a).
 
 ## Fuentes de fuera de España
 La AAP es estadounidense. Si es la única fuente con cifras, se acepta (precedente: `tomas-leche`), pero la página debe decirlo ("una fuente estadounidense, no normativa española"). Si hay contradicción con una fuente española, se muestra el rango más conservador y se enlazan ambas (principio 4 de `05`).
@@ -100,6 +100,10 @@ La AAP es estadounidense. Si es la única fuente con cifras, se acepta (preceden
 | AEPap (PrevInfad) | «¿Sirven realmente las revisiones de salud infantil?», Anales de Pediatría, 2026 (excepción en `05`) | https://www.analesdepediatria.org/es-sirven-realmente-revisiones-salud-infantil-articulo-S1695403326000858 | 2026-12-28 (leído a través de un resumen con citas; comprobación manual pendiente) | incluye 10 revisiones entre los 0 y los 14 años | revisiones-pediatra |
 | Ministerio de Sanidad | Cribado neonatal, prueba del talón (información general y enfermedades incluidas) | https://www.sanidad.gob.es/areas/promocionPrevencion/cribado/cribadoNeonatal/enfermedadesEndocrinoMetabolicas/infoGeneral.htm | 2026-12-28 | Se realiza entre las 24 y 72 horas de vida. | revisiones-pediatra |
 | AAP (EE. UU.) | Trauma craneal por maltrato (HealthyChildren) | https://www.healthychildren.org/Spanish/safety-prevention/at-home/Paginas/Abusive-Head-Trauma-Shaken-Baby-Syndrome.aspx | 2026-12-28 (leída a través de un resumen) | nunca es seguro sacudir, arrojar, golpear, azotar o tironear a un niño | revisiones-pediatra |
+| SEGO | Control prenatal del embarazo normal (guía de asistencia práctica, 2018; PDF) | https://sego.es/documentos/progresos/v61-2018/n5/GAP_Control%20prenatal%20del%20embarazo%20normal_6105.pdf | 2026-12-28 (leída a través de resúmenes con citas; comprobación manual pendiente) | entre 11,5 y 16 kg de peso. | peso-embarazo |
+| IOM / National Academies (EE. UU.; excepción en `05`) | Weight Gain During Pregnancy: Reexamining the Guidelines, 2009 (resumen y capítulo 7) | https://www.nationalacademies.org/read/12584/chapter/2 | 2026-12-28 (leído a través de resúmenes con citas; tablas S-1 y 7-3 por comprobar a mano) | weight gain in the first trimester | peso-embarazo |
+| Ministerio de Sanidad | Guía de práctica clínica de atención en el embarazo y puerperio, versión resumida, 2014 (PDF) | https://www.sanidad.gob.es/organizacion/sns/planCalidadSNS/pdf/GPC_de_embarazo_y_puerperio.pdf | 2026-12-28 (PDF original leído por Claude en extractos) | No se recomienda una pérdida de peso durante el embarazo. | peso-embarazo |
+| MedlinePlus (EE. UU.; excepción en `05`) | Preeclampsia (revisión del 29-5-2026) | https://medlineplus.gov/spanish/ency/article/000898.htm | 2026-12-28 (leída a través de un resumen) | Hinchazón de manos y cara | peso-embarazo |
 
 ## Candidatas pendientes de verificar
 Enlaces que ya aparecen en páginas pero NO están verificados ni en el inventario. No cuentan como respaldo.

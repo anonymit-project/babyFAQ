@@ -4,10 +4,11 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Calculadora de peso en el embarazo · babyFAQ</title>
-  <meta name="description" content="Calcula cuánto peso debes ganar en el embarazo según tu IMC previo. Ganancia recomendada semana a semana basada en las guías del IOM y la SEGO.">
+  <meta name="description" content="Calcula cuántos kilos se recomienda ganar en el embarazo según tu IMC previo y tu semana, con los rangos de la SEGO y del IOM. Consulta tu caso ahora.">
   <meta property="og:title" content="Calculadora de peso en el embarazo · babyFAQ">
-  <meta property="og:description" content="Calcula cuánto peso debes ganar en el embarazo según tu IMC previo. Ganancia recomendada semana a semana basada en las guías del IOM y la SEGO.">
+  <meta property="og:description" content="Calcula cuántos kilos se recomienda ganar en el embarazo según tu IMC previo y tu semana, con los rangos de la SEGO y del IOM. Consulta tu caso ahora.">
   <meta property="og:type" content="website">
+  <meta property="og:url" content="https://babyfaq.es/peso-embarazo.html">
   <meta name="theme-color" content="#fdf6ee">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="canonical" href="https://babyfaq.es/peso-embarazo.html">
@@ -29,7 +30,7 @@
     "@context": "https://schema.org",
     "@type": "WebApplication",
     "name": "Calculadora de peso en el embarazo",
-    "description": "Calcula cuánto peso debes ganar en el embarazo semana a semana según tu IMC previo al embarazo. Basado en las guías del Institute of Medicine (IOM).",
+    "description": "Calcula cuántos kilos se recomienda ganar en el embarazo según el IMC previo, con los rangos de la SEGO y del Institute of Medicine (IOM, EE. UU.).",
     "url": "https://babyfaq.es/peso-embarazo.html",
     "applicationCategory": "HealthApplication",
     "operatingSystem": "Web",
@@ -37,6 +38,47 @@
     "isPartOf": { "@type": "WebSite", "url": "https://babyfaq.es" },
     "publisher": { "@type": "Organization", "name": "babyFAQ", "url": "https://babyfaq.es" },
     "offers": { "@type": "Offer", "price": "0", "priceCurrency": "EUR" }
+  }
+  </script>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "¿Cuántos kilos se recomienda ganar en el embarazo?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Depende de tu IMC antes del embarazo. Con un IMC de 18,5 a 24,9, la SEGO y el IOM recomiendan entre 11,5 y 16 kg en total. Con menos de 18,5, el IOM recomienda entre 12,5 y 18 kg; de 25 a 29,9, entre 7 y 11,5 kg; y con 30 o más, entre 5 y 9 kg."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "¿Cuánto se gana en el primer trimestre?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Poco: los cálculos del IOM parten de una ganancia de 0,5 a 2 kg en todo el primer trimestre. Si pierdes peso o los vómitos no te dejan comer, consúltalo con tu matrona o tu médico."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "¿Puedo adelgazar durante el embarazo si tengo sobrepeso?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "La guía del Ministerio de Sanidad no recomienda perder peso durante el embarazo. Con sobrepeso u obesidad, el rango recomendado es menor, pero sigue siendo de ganancia. Habla con tu matrona o tu médico antes de cambiar tu dieta."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "¿Y si espero gemelos?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "La calculadora no sirve para embarazos múltiples. La SEGO da otros rangos: de 16,8 a 24,5 kg con un IMC de 18,5 a 24,9; de 14,1 a 22,7 kg con sobrepeso; y de 11 a 19,1 kg con obesidad."
+        }
+      }
+    ]
   }
   </script>
 
@@ -310,12 +352,6 @@
       height: 8px; background: rgba(42,125,140,0.1);
       border-radius: 10px; position: relative; overflow: visible;
     }
-    .progress-range {
-      position: absolute; top: 0; height: 100%;
-      background: rgba(42,125,140,0.15);
-      border-radius: 10px;
-      transition: left 0.5s, width 0.5s;
-    }
     .progress-fill {
       position: absolute; top: 0; left: 0; height: 100%;
       background: linear-gradient(90deg, var(--teal-mid), var(--teal));
@@ -333,7 +369,7 @@
 
     /* Trimester pills */
     .trimester-grid {
-      display: grid; grid-template-columns: 1fr 1fr 1fr;
+      display: grid; grid-template-columns: 1fr 1fr;
       gap: 8px;
     }
     .t-item {
@@ -370,7 +406,7 @@
       transition: transform 0.25s; flex-shrink: 0;
     }
     .expand-body { max-height: 0; overflow: hidden; transition: max-height 0.35s ease; }
-    .expand-body.open { max-height: 600px; }
+    .expand-body.open { max-height: 1100px; }
     .expand-content { padding-top: 12px; }
     .expand-content p { font-size: 13px; color: var(--mid); line-height: 1.65; margin-bottom: 8px; text-align: justify; }
     .expand-content p:last-child { margin-bottom: 0; }
@@ -391,6 +427,9 @@
     }
     .iom-table td:last-child { text-align: right; color: var(--teal); font-weight: 600; }
     .iom-table tr:last-child td { border-bottom: none; }
+    .iom-table :is(th, td):not(:last-child) { padding-right: 8px; }
+    .iom-table th:last-child { text-align: right; }
+    .iom-table td:first-child, .iom-table td:last-child { white-space: nowrap; }
 
     /* ── INFO SECTIONS ── */
     .info-sections {
@@ -488,7 +527,7 @@
     <header>
       <div class="badge">⚖️ Embarazo · Salud materna</div>
       <h1>¿Cuánto <em>peso</em> debo ganar?</h1>
-      <p class="subtitle">Calcula tu ganancia de peso ideal semana a semana según tu IMC antes del embarazo.</p>
+      <p class="subtitle">Consulta la ganancia de peso recomendada según tu IMC antes del embarazo y la semana en la que estás. Para embarazos de un solo bebé.</p>
     </header>
 
     <!-- Main grid: input + result side by side on desktop -->
@@ -540,8 +579,8 @@
 
         <!-- IOM table expand -->
         <div class="context-note" style="margin-top: 16px; padding: 14px 16px;">
-          <button class="expand-toggle" onclick="toggleExpand(this)" aria-expanded="false" aria-controls="iomTableBody">
-            <span class="expand-label">📋 Tabla completa recomendaciones IOM</span>
+          <button class="expand-toggle" onclick="toggleExpand(this)" aria-expanded="false" aria-controls="iomTableBody" aria-label="Ver la tabla completa de recomendaciones">
+            <span class="expand-label">📋 Tabla completa de recomendaciones</span>
             <svg class="expand-chevron" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
               <path d="M4 6l4 4 4-4"/>
             </svg>
@@ -551,21 +590,22 @@
               <table class="iom-table">
                 <thead>
                   <tr>
-                    <th>IMC previo</th>
-                    <th>Categoría</th>
-                    <th>Ganancia total</th>
+                    <th>IMC</th>
+                    <th>Tramo</th>
+                    <th>Total, kg</th>
+                    <th>Kg/sem.*</th>
                   </tr>
                 </thead>
                 <tbody>
-                  <tr><td>&lt; 18,5</td><td>Bajo peso</td><td>12,5–18 kg</td></tr>
-                  <tr><td>18,5–24,9</td><td>Peso normal</td><td>11,5–16 kg</td></tr>
-                  <tr><td>25–29,9</td><td>Sobrepeso</td><td>7–11,5 kg</td></tr>
-                  <tr><td>≥ 30</td><td>Obesidad</td><td>5–9 kg</td></tr>
+                  <tr><td>&lt; 18,5</td><td>Bajo peso</td><td>12,5–18</td><td>0,44–0,58</td></tr>
+                  <tr><td>18,5–24,9</td><td>Peso normal</td><td>11,5–16</td><td>0,35–0,50</td></tr>
+                  <tr><td>25–29,9</td><td>Sobrepeso</td><td>7–11,5</td><td>0,23–0,33</td></tr>
+                  <tr><td>≥ 30</td><td>Obesidad</td><td>5–9</td><td>0,17–0,27</td></tr>
                 </tbody>
               </table>
-              <p style="margin-top:12px"><strong>Primer trimestre:</strong> Lo normal es ganar poco (0,5–2 kg en total). Las náuseas pueden incluso provocar una ligera bajada sin que sea preocupante.</p>
-              <p><strong>Segundo y tercer trimestre:</strong> La ganancia se acelera: aproximadamente 0,35–0,5 kg por semana en peso normal. El bebé, la placenta, el líquido amniótico y las reservas maternas explican este aumento.</p>
-              <p><strong>Gemelos:</strong> Las recomendaciones son distintas (16–24 kg para peso normal). Consulta a tu ginecólogo para un seguimiento personalizado.</p>
+              <p style="margin-top:12px">* En el segundo y el tercer trimestre. Fuente: <strong>IOM</strong> (Institute of Medicine, 2009), un organismo médico de Estados Unidos, no normativa española. Sus cálculos parten de una ganancia de <strong>0,5 a 2 kg en todo el primer trimestre</strong>.</p>
+              <p><strong>Qué dicen las fuentes españolas:</strong> la SEGO (2018) da los mismos totales para peso normal y obesidad; con sobrepeso llega a 12,5 kg, y aquí mostramos el tope más bajo, 11,5 kg. No da cifra para bajo peso ni por semana.</p>
+              <p>La guía del Ministerio de Sanidad (2014) recoge otros tramos de IMC: menos de 19,8, de 19,8 a 26, de 26 a 29 y más de 29 (en este último, «al menos 6 kg»). Por eso tu matrona puede darte una cifra algo distinta: sigue la suya.</p>
             </div>
           </div>
         </div>
@@ -577,7 +617,7 @@
         <!-- Total recommended range -->
         <div class="total-range">
           <div class="total-label">Ganancia total recomendada</div>
-          <div class="total-value" id="totalRange">11–16 kg</div>
+          <div class="total-value" id="totalRange">11,5–16 kg</div>
           <div class="total-sub" id="totalSub">Para tu IMC durante todo el embarazo</div>
         </div>
 
@@ -598,32 +638,27 @@
             <span>Sem. 40</span>
           </div>
           <div class="progress-track">
-            <div class="progress-range" id="progRange"></div>
             <div class="progress-fill" id="progFill"></div>
             <div class="progress-dot"  id="progDot"></div>
           </div>
         </div>
 
         <!-- Trimester breakdown -->
-        <div class="section-label" style="margin-bottom:10px">Ganancia por trimestre</div>
+        <div class="section-label" style="margin-bottom:10px">Ritmo según el IOM</div>
         <div class="trimester-grid">
           <div class="t-item">
-            <div class="t-item-label">1.er trim.</div>
-            <div class="t-item-value" id="t1gain">—</div>
+            <div class="t-item-label">1.er trimestre, en total</div>
+            <div class="t-item-value" id="t1gain">0,5–2 kg</div>
           </div>
           <div class="t-item">
-            <div class="t-item-label">2.º trim.</div>
-            <div class="t-item-value" id="t2gain">—</div>
-          </div>
-          <div class="t-item">
-            <div class="t-item-label">3.er trim.</div>
-            <div class="t-item-value" id="t3gain">—</div>
+            <div class="t-item-label">Después, por semana</div>
+            <div class="t-item-value" id="weekRate">—</div>
           </div>
         </div>
 
         <!-- Why it matters expand -->
         <div class="context-note" style="background: var(--teal-pale); border-color: rgba(42,125,140,0.15); padding: 14px 16px;">
-          <button class="expand-toggle" onclick="toggleExpand(this)" aria-expanded="false" aria-controls="whyBody">
+          <button class="expand-toggle" onclick="toggleExpand(this)" aria-expanded="false" aria-controls="whyBody" aria-label="Ver por qué importa el peso">
             <span class="expand-label">💡 ¿Por qué importa el peso?</span>
             <svg class="expand-chevron" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
               <path d="M4 6l4 4 4-4"/>
@@ -631,9 +666,9 @@
           </button>
           <div class="expand-body" id="whyBody">
             <div class="expand-content">
-              <p>Una ganancia adecuada reduce el riesgo de <strong>diabetes gestacional, hipertensión, parto prematuro y cesárea</strong>, y facilita la recuperación posparto.</p>
-              <p>Ganar menos de lo recomendado puede limitar el crecimiento del bebé. Ganar demasiado eleva el riesgo de macrosomía (bebé grande) y complicaciones en el parto.</p>
-              <p>El peso fluctúa día a día por retención de líquidos, digestión y ropa. <strong>Pésate siempre a la misma hora</strong> (por la mañana en ayunas) para hacer comparaciones fiables.</p>
+              <p>Según la revisión del IOM, ganar <strong>menos</strong> de lo recomendado se asocia a que el bebé nazca pequeño para su edad gestacional, sobre todo si partías de un peso bajo o normal.</p>
+              <p>Ganar <strong>más</strong> se asocia a cesárea, a un bebé grande para su edad gestacional y a conservar más peso después del parto.</p>
+              <p>Son asociaciones, no predicciones: el propio IOM señala que hay buenos resultados con ganancias distintas y pide usar los rangos junto con el criterio del profesional que te atiende.</p>
             </div>
           </div>
         </div>
@@ -645,35 +680,38 @@
     <div class="info-sections">
 
       <div class="info-section" style="animation-delay: 0.1s;">
-        <h2>¿Qué significa ganar el peso adecuado?</h2>
-        <p>Durante el embarazo, el aumento de peso no viene solo de la grasa corporal. La mayor parte corresponde al bebé, la placenta, el líquido amniótico, el útero en crecimiento, el mayor volumen de sangre y los líquidos adicionales que el cuerpo retiene de forma natural.</p>
-        <p>Por eso, la ganancia de peso recomendada varía según el IMC previo al embarazo: las mujeres con bajo peso necesitan ganar más para cubrir las reservas que el bebé necesitará; las que parten de un IMC más elevado tienen ya parte de esas reservas y necesitan ganar menos.</p>
+        <h2>¿Cómo se calcula la ganancia recomendada?</h2>
+        <p>Se parte de tu <strong>IMC antes del embarazo</strong>: tu peso en kilos dividido entre tu altura en metros al cuadrado. Según la SEGO, la ganancia tiende a ser menor cuanto mayor es el IMC previo, y por eso cada tramo tiene su propio rango.</p>
+        <p>El total, los kilos del primer trimestre y el ritmo por semana son cifras publicadas. En cambio, el dato de «tu semana» es una <strong>estimación de babyFAQ</strong>: une en línea recta los 0,5–2 kg del primer trimestre (hasta la semana 13) con el total recomendado en la semana 40.</p>
         <div class="info-tip">
           <span class="info-tip-icon">📏</span>
-          <span class="info-tip-text">El IMC previo al embarazo, no el actual, es la referencia correcta para calcular tu ganancia ideal. Usa tu peso de antes de quedarte embarazada.</span>
+          <span class="info-tip-text">Usa tu peso de antes de quedarte embarazada, no el actual. Si no lo recuerdas, pregunta a tu matrona qué peso figura en tu historia.</span>
         </div>
       </div>
 
       <div class="info-section" style="animation-delay: 0.15s;">
-        <h2>¿Cuándo debo preocuparme por mi peso?</h2>
-        <p>Una ganancia muy por debajo de lo recomendado puede indicar que el bebé no está recibiendo suficientes nutrientes, lo que puede afectar a su crecimiento. Tu matrona o ginecólogo lo valorará en cada revisión con la medición de la altura uterina y las ecografías.</p>
-        <p>Ganar peso muy por encima del rango también tiene consecuencias: mayor riesgo de hipertensión gestacional, diabetes, parto instrumentado y dificultad para recuperar el peso tras el parto. En ambos casos, lo importante es la tendencia a lo largo del tiempo, no el peso puntual de un día.</p>
-        <div class="info-tip">
+        <h2>¿Cuándo debo consultar?</h2>
+        <p>Coméntalo en tu próxima revisión si tu peso se aleja del rango. Una cifra suelta no dice cómo está tu bebé: quien lleva tu embarazo la valora junto con el resto de las pruebas.</p>
+        <div class="info-tip" id="avisoPreeclampsia" style="background:#fdecea;">
           <span class="info-tip-icon">⚠️</span>
-          <span class="info-tip-text">Si en pocas semanas ganas más de 2 kg de forma repentina, puede ser señal de retención de líquidos o preeclampsia. Consulta a tu médico.</span>
+          <span class="info-tip-text" style="color:#7a1a1a;"><strong>Contacta de inmediato con tu médico o acude a urgencias</strong> si ganas peso de golpe (en 1 o 2 días, o más de 0,9 kg en una semana), se te hinchan las manos, la cara o la zona de los ojos, tienes un dolor de cabeza que no se va o empeora, o notas cambios en la visión. Pueden ser síntomas de preeclampsia, según MedlinePlus (Biblioteca Nacional de Medicina de EE. UU.).</span>
         </div>
       </div>
 
       <div class="info-section full-width" style="animation-delay: 0.2s;">
-        <h2>Consejos para una ganancia saludable</h2>
-        <p>Mantener una ganancia de peso en el rango recomendado no requiere dietas restrictivas durante el embarazo, sino hábitos sencillos y sostenidos. El objetivo no es comer por dos, sino comer bien por dos.</p>
-        <p><strong>Distribuye bien las calorías extra.</strong> En el primer trimestre apenas se necesitan calorías adicionales. Es en el segundo y tercer trimestre cuando el organismo demanda entre 300 y 500 kcal más al día, preferiblemente de alimentos nutritivos como legumbres, frutos secos, proteínas magras, frutas y verduras.</p>
-        <p><strong>Mantente activa de forma segura.</strong> El ejercicio moderado durante el embarazo, como caminar, nadar o yoga prenatal, ayuda a regular la ganancia de peso, mejora el estado de ánimo y puede facilitar el parto. Siempre con el visto bueno de tu ginecólogo.</p>
-        <p><strong>Pésate con regularidad, no con obsesión.</strong> Una vez a la semana en las mismas condiciones (misma hora, misma ropa o sin ropa) es suficiente para seguir la tendencia sin generar ansiedad innecesaria.</p>
-        <div class="info-tip">
-          <span class="info-tip-icon">🥗</span>
-          <span class="info-tip-text">Los antojos son normales, pero intenta que los alimentos ultraprocesados no sean la base de tu dieta. Prioriza nutrientes: calcio, hierro, ácido fólico y ácidos grasos omega-3.</span>
-        </div>
+        <h2>Consejos sobre alimentación y ejercicio</h2>
+        <p><strong>No hace falta comer el doble.</strong> La SEGO indica añadir entre 340 y 450 kcal al día en el segundo y el tercer trimestre. También dice que la embarazada sana no debe restringir la energía para acumular menos grasa.</p>
+        <p><strong>Come variado.</strong> La guía del Ministerio de Sanidad destaca el calcio, el ácido fólico y el hierro como nutrientes esenciales en esta etapa. Pregunta en tu consulta qué suplementos necesitas y en qué dosis.</p>
+        <p><strong>Muévete.</strong> La SEGO recomienda actividad aeróbica de 3 a 5 veces por semana y anima a todas las embarazadas a caminar. Desaconseja los deportes de contacto. Pide consejo para tu caso antes de empezar una actividad nueva.</p>
+        <p><strong>Pesarse, sin agobios.</strong> Las guías no coinciden: la SEGO incluye el peso en los controles de cada trimestre y la del Ministerio sugiere valorarlo de forma individual, sin pesar por rutina en todas las visitas. Pregunta a tu matrona cada cuánto te conviene.</p>
+      </div>
+
+      <div class="info-section full-width" style="animation-delay: 0.25s;">
+        <h2>Preguntas frecuentes</h2>
+        <p><strong>¿Cuántos kilos se recomienda ganar en el embarazo?</strong><br>Depende de tu IMC antes del embarazo. Con un IMC de 18,5 a 24,9, la SEGO y el IOM recomiendan entre 11,5 y 16 kg en total. Con menos de 18,5, el IOM recomienda entre 12,5 y 18 kg; de 25 a 29,9, entre 7 y 11,5 kg; y con 30 o más, entre 5 y 9 kg.</p>
+        <p><strong>¿Cuánto se gana en el primer trimestre?</strong><br>Poco: los cálculos del IOM parten de una ganancia de 0,5 a 2 kg en todo el primer trimestre. Si pierdes peso o los vómitos no te dejan comer, consúltalo con tu matrona o tu médico.</p>
+        <p><strong>¿Puedo adelgazar durante el embarazo si tengo sobrepeso?</strong><br>La guía del Ministerio de Sanidad no recomienda perder peso durante el embarazo. Con sobrepeso u obesidad, el rango recomendado es menor, pero sigue siendo de ganancia. Habla con tu matrona o tu médico antes de cambiar tu dieta.</p>
+        <p><strong>¿Y si espero gemelos?</strong><br>La calculadora no sirve para embarazos múltiples. La SEGO da otros rangos: de 16,8 a 24,5 kg con un IMC de 18,5 a 24,9; de 14,1 a 22,7 kg con sobrepeso; y de 11 a 19,1 kg con obesidad.</p>
       </div>
 
     </div><!-- end info-sections -->
@@ -683,34 +721,42 @@
       <h2>📚 Fuentes consultadas</h2>
       <div class="fuentes-list">
         <div class="fuentes-item">
-          📄 <a href="https://www.who.int/es" target="_blank" rel="noopener">Organización Mundial de la Salud (OMS)</a> — Nutrición durante el embarazo
+          📄 <a href="https://sego.es/documentos/progresos/v61-2018/n5/GAP_Control%20prenatal%20del%20embarazo%20normal_6105.pdf" target="_blank" rel="noopener">SEGO — Control prenatal del embarazo normal (2018, PDF)</a>: ganancia total, gemelos, energía y ejercicio
         </div>
         <div class="fuentes-item">
-          📄 <a href="https://www.aeped.es" target="_blank" rel="noopener">Asociación Española de Pediatría (AEP)</a> — Alimentación y salud materna
+          📄 <a href="https://www.nationalacademies.org/read/12584/chapter/2" target="_blank" rel="noopener">IOM / National Academies — Weight Gain During Pregnancy (2009), resumen</a>: ganancia total y primer trimestre. Es una fuente estadounidense, no normativa española
         </div>
         <div class="fuentes-item">
-          📄 <a href="https://www.sego.es" target="_blank" rel="noopener">Sociedad Española de Ginecología y Obstetricia (SEGO)</a> — Control del peso en el embarazo
+          📄 <a href="https://www.nationalacademies.org/read/12584/chapter/9" target="_blank" rel="noopener">IOM / National Academies — Weight Gain During Pregnancy (2009), capítulo 7</a>: ritmo por semana y riesgos. Es una fuente estadounidense, no normativa española
         </div>
         <div class="fuentes-item">
-          📄 <a href="https://www.nationalacademies.org" target="_blank" rel="noopener">Institute of Medicine (IOM / National Academies, 2009)</a> — Weight Gain During Pregnancy: Reexamining the Guidelines
+          📄 <a href="https://www.sanidad.gob.es/organizacion/sns/planCalidadSNS/pdf/GPC_de_embarazo_y_puerperio.pdf" target="_blank" rel="noopener">Ministerio de Sanidad — Guía de práctica clínica de atención en el embarazo y puerperio (2014, PDF)</a>: otros tramos de IMC, no adelgazar, nutrientes y control del peso
+        </div>
+        <div class="fuentes-item">
+          📄 <a href="https://medlineplus.gov/spanish/ency/article/000898.htm" target="_blank" rel="noopener">MedlinePlus — Preeclampsia</a>: síntomas. Es una fuente estadounidense, no normativa española
         </div>
       </div>
     </div>
 
     <p class="disclaimer">
-      Basado en las guías del <em>Institute of Medicine</em> (IOM, 2009), adoptadas por la SEGO y la AEP. Los valores son orientativos. Consulta siempre con tu matrona o ginecólogo el seguimiento de tu peso durante el embarazo.
+      Última revisión: 28 de diciembre de 2026<br><a href="/como-verificamos.html" style="color:var(--mid)">Cómo verificamos la información</a><br>
+      Información orientativa basada en las recomendaciones de la SEGO y del IOM (Estados Unidos). No sustituye la valoración de un profesional sanitario. Cada embarazo es diferente: consulta siempre con tu matrona o tu médico.
     </p>
 
   </div><!-- end container -->
 
   <script>
-    // ── IOM GUIDELINES ─────────────────────────────────────
+    // ── RANGOS OFICIALES ───────────────────────────────────
+    // IOM 2009: total (tabla S-1) y ritmo semanal del 2.º y 3.er trimestre (tabla 7-3), en kg.
+    // Sobrepeso: la SEGO da 7–12,5 kg; se usa el tope más bajo (05, principio 4).
     const IOM = {
-      bajo:   { label: 'Bajo peso',   cat: 'imc-bajo',   min: 12.5, max: 18,   t1: 1.5,  wkRate: [0.44, 0.44] },
-      normal: { label: 'Peso normal', cat: 'imc-normal', min: 11.5, max: 16,   t1: 1.0,  wkRate: [0.35, 0.50] },
-      sobre:  { label: 'Sobrepeso',   cat: 'imc-sobre',  min: 7,    max: 11.5, t1: 0.75, wkRate: [0.23, 0.33] },
-      obeso:  { label: 'Obesidad',    cat: 'imc-obeso',  min: 5,    max: 9,    t1: 0.5,  wkRate: [0.17, 0.27] },
+      bajo:   { label: 'Bajo peso',   cat: 'imc-bajo',   min: 12.5, max: 18,   wkRate: ['0,44', '0,58'] },
+      normal: { label: 'Peso normal', cat: 'imc-normal', min: 11.5, max: 16,   wkRate: ['0,35', '0,50'] },
+      sobre:  { label: 'Sobrepeso',   cat: 'imc-sobre',  min: 7,    max: 11.5, wkRate: ['0,23', '0,33'] },
+      obeso:  { label: 'Obesidad',    cat: 'imc-obeso',  min: 5,    max: 9,    wkRate: ['0,17', '0,27'] },
     };
+    const T1 = [0.5, 2];      // IOM: ganancia en todo el primer trimestre
+    const T1_END = 13, TERM = 40;
 
     function getCategory(bmi) {
       if (bmi < 18.5) return 'bajo';
@@ -719,14 +765,10 @@
       return 'obeso';
     }
 
+    // Estimación de babyFAQ (excepción en 05): línea recta entre dos datos del IOM, sin salir de ellos (semanas 13–40).
     function expectedRange(week, iom) {
-      if (week <= 0)  return [0, 0];
-      if (week <= 13) return [(week / 13) * (iom.t1 * 0.6), (week / 13) * (iom.t1 * 1.2)];
-      const extraWeeks = week - 13;
-      return [
-        iom.t1 * 0.7 + extraWeeks * iom.wkRate[0],
-        iom.t1 * 1.2 + extraWeeks * iom.wkRate[1],
-      ];
+      const f = (week - T1_END) / (TERM - T1_END);
+      return [T1[0] + (iom.min - T1[0]) * f, T1[1] + (iom.max - T1[1]) * f];
     }
 
     // ── DOM ─────────────────────────────────────────────────
@@ -743,19 +785,29 @@
     const wsDesc    = document.getElementById('wsDesc');
     const progFill  = document.getElementById('progFill');
     const progDot   = document.getElementById('progDot');
-    const progRange = document.getElementById('progRange');
     const progWkLbl = document.getElementById('progWeekLabel');
-    const t1gain    = document.getElementById('t1gain');
-    const t2gain    = document.getElementById('t2gain');
-    const t3gain    = document.getElementById('t3gain');
+    const weekRate  = document.getElementById('weekRate');
 
     // ── CALCULATE ───────────────────────────────────────────
     function calculate() {
-      const peso   = parseFloat(valPeso.value)   || 65;
-      const altura = parseFloat(valAltura.value) || 165;
-      const semana = parseInt(valSemana.value)   || 20;
+      const peso   = parseFloat(valPeso.value);
+      const altura = parseFloat(valAltura.value);
+      const semana = parseInt(valSemana.value, 10);
+      if (!(peso >= 35 && peso <= 180 && altura >= 140 && altura <= 200 && semana >= 4 && semana <= 40)) {
+        imcVal.textContent = '—';
+        imcCat.className = 'imc-category';
+        imcCat.textContent = '';
+        totalRange.textContent = '—';
+        totalSub.textContent = 'Revisa tus datos';
+        weekRate.textContent = '—';
+        weekStatus.className = 'week-status early';
+        wsTitle.textContent = 'Faltan datos';
+        wsIcon.textContent = '✏️';
+        wsDesc.textContent = 'Escribe un peso de 35 a 180 kg, una altura de 140 a 200 cm y una semana de la 4 a la 40.';
+        return;
+      }
       const h = altura / 100;
-      const bmi = peso / (h * h);
+      const bmi = Math.round(peso / (h * h) * 10) / 10; // el tramo se decide con el mismo IMC que se muestra
 
       const cat = getCategory(bmi);
       const iom = IOM[cat];
@@ -769,16 +821,8 @@
       totalRange.textContent = `${String(iom.min).replace('.', ',')}–${String(iom.max).replace('.', ',')} kg`;
       totalSub.textContent = `Para ${iom.label.toLowerCase()} durante todo el embarazo`;
 
-      // Trimester breakdown
-      const t2weeks = 14, t3weeks = 13;
-      const t2lo = (iom.wkRate[0] * t2weeks).toFixed(1).replace('.', ',');
-      const t2hi = (iom.wkRate[1] * t2weeks).toFixed(1).replace('.', ',');
-      const t3lo = (iom.wkRate[0] * t3weeks).toFixed(1).replace('.', ',');
-      const t3hi = (iom.wkRate[1] * t3weeks).toFixed(1).replace('.', ',');
-
-      t1gain.textContent = `~${iom.t1.toFixed(1).replace('.', ',')} kg`;
-      t2gain.textContent = `${t2lo}–${t2hi} kg`;
-      t3gain.textContent = `${t3lo}–${t3hi} kg`;
+      // Ritmo semanal
+      weekRate.textContent = `${iom.wkRate[0]}–${iom.wkRate[1]} kg`;
 
       // Progress bar
       const pct = ((semana - 1) / 39) * 100;
@@ -786,26 +830,18 @@
       progDot.style.left   = Math.min(pct, 100) + '%';
       progWkLbl.textContent = `Sem. ${semana}`;
 
-      // Range band on progress bar
-      const [rMin, rMax] = expectedRange(semana, iom);
-      const maxGain = iom.max;
-      const rMinPct = Math.max(0, (rMin / maxGain) * 100);
-      const rWidthPct = Math.min(((rMax - rMin) / maxGain) * 100, 100 - rMinPct);
-      progRange.style.left  = rMinPct + '%';
-      progRange.style.width = rWidthPct + '%';
-
       // Week status
-      const [lo, hi] = expectedRange(semana, iom);
-      wsTitle.textContent = `Semana ${semana} — objetivo`;
+      wsTitle.textContent = `Semana ${semana}`;
 
-      if (semana <= 4) {
+      if (semana <= T1_END) {
         weekStatus.className = 'week-status early';
         wsIcon.textContent = '🌱';
-        wsDesc.textContent = `En las primeras semanas la ganancia es mínima. Lo normal en el primer trimestre es ganar solo ~${iom.t1.toFixed(1).replace('.', ',')} kg en total.`;
+        wsDesc.textContent = 'Estás en el primer trimestre. El IOM cuenta con una ganancia de 0,5 a 2 kg en todo el trimestre y no da una cifra para cada semana.';
       } else {
+        const [lo, hi] = expectedRange(semana, iom);
         weekStatus.className = 'week-status on-track';
         wsIcon.textContent = '📊';
-        wsDesc.textContent = `En la semana ${semana} deberías haber ganado entre ${lo.toFixed(1).replace('.', ',')} y ${hi.toFixed(1).replace('.', ',')} kg respecto a tu peso previo al embarazo.`;
+        wsDesc.textContent = `Entre ${lo.toFixed(1).replace('.', ',')} y ${hi.toFixed(1).replace('.', ',')} kg más que antes del embarazo. Es una estimación de babyFAQ a partir de las cifras del IOM, no un objetivo que debas cumplir cada semana.`;
       }
     }
 
