@@ -90,6 +90,12 @@ const reglas = c => [...c.matchAll(/([^{}]+)\{([^{}]*)\}/g)]
   .map(m => `${norm(m[1]).replace(/\s*,\s*/g, ',')}{${norm(m[2]).replace(/\s*([:;,])\s*/g, '$1').replace(/;$/, '')}}`).sort();
 const medias = c => [...new Set([...c.matchAll(/@media[^{]*/g)].map(m => norm(m[0])))].sort();
 const rA = reglas(css(A)), rB = reglas(css(B));
+// Reglas CSS del original cambiadas a propósito: [regla original, regla nueva o "" si se retira] (D60a).
+for (const [de, a] of cfg.cssSustituciones || []) {
+  const i = rA.indexOf(reglas(de)[0]);
+  if (i < 0) fail(`el CSS del original ya no contiene la regla sustituida: "${de.slice(0, 60)}…"`);
+  else rA.splice(i, 1, ...reglas(a));
+}
 
 if (cfg.cssExacto) {
   cmpList(rA, rB, 'reglas CSS');

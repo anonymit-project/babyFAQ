@@ -44,6 +44,7 @@ jobs:
           test -f _site/solidos-agua.html
           test -f _site/contracciones.html
           test -f _site/ruido-blanco.html
+          test -f _site/como-verificamos.html
           test -f _site/percentil.html          
           for f in *.html; do
             [ -e "_site/$f" ] || cp "$f" _site/

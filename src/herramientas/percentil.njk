@@ -67,26 +67,17 @@
   @keyframes fadeUp { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
 
   .results-row { display: flex; gap: 10px; margin-bottom: 16px; }
-  .result-block { flex: 1; background: var(--cream); border-radius: 14px; padding: 14px 10px; text-align: center; border: 1.5px solid transparent; }
+  .result-block { flex: 1; background: var(--cream); border-radius: 14px; padding: 14px 10px; text-align: center; border: 1.5px solid rgba(138,176,144,0.35); }
 
   .r-label { font-size: 9px; font-weight: 500; letter-spacing: 0.09em; text-transform: uppercase; color: var(--soft); display: block; margin-bottom: 6px; }
   .r-pct { font-family: 'Fraunces', serif; font-size: 36px; font-weight: 400; color: var(--deep); display: block; line-height: 1; }
   .r-pct-unit { font-size: 12px; color: var(--soft); }
   .r-z { font-size: 11px; color: var(--soft); display: block; margin-top: 4px; }
-  .r-band { font-size: 11px; font-weight: 500; display: block; margin-top: 4px; }
-
-  .band-low    { color: var(--red);   } .band-low-n  { color: var(--amber); }
-  .band-normal { color: var(--green); } .band-high-n { color: var(--amber); }
-  .band-high   { color: var(--red);   }
-  .block-low    { background: var(--red-bg);   border-color: #e8b4b4 !important; }
-  .block-low-n  { background: var(--amber-bg); border-color: #f0cc8a !important; }
-  .block-normal { background: var(--green-bg); border-color: var(--green-border) !important; }
-  .block-high-n { background: var(--amber-bg); border-color: #f0cc8a !important; }
-  .block-high   { background: var(--red-bg);   border-color: #e8b4b4 !important; }
+  .r-band { font-size: 11px; font-weight: 500; color: var(--mid); display: block; margin-top: 4px; }
 
   .gauge-wrap { margin-bottom: 14px; }
   .gauge-label { font-size: 9px; font-weight: 500; letter-spacing: 0.09em; text-transform: uppercase; color: var(--soft); display: block; margin-bottom: 8px; }
-  .gauge-track { position: relative; height: 12px; border-radius: 6px; overflow: visible; background: linear-gradient(to right, #e88080 0%, #f0c070 10%, #7acc8a 25%, #7acc8a 75%, #f0c070 90%, #e88080 100%); margin-bottom: 18px; }
+  .gauge-track { position: relative; height: 12px; border-radius: 6px; overflow: visible; background: #d5dcd7; margin-bottom: 18px; }
   .gauge-marker { position: absolute; top: 50%; transform: translate(-50%, -50%); width: 20px; height: 20px; background: white; border: 2.5px solid var(--deep); border-radius: 50%; box-shadow: 0 2px 6px rgba(0,0,0,0.2); transition: left 0.4s cubic-bezier(0.34,1.56,0.64,1); z-index: 2; }
   .gauge-ticks { display: flex; justify-content: space-between; margin-top: 4px; }
   .gauge-tick { font-size: 9px; color: var(--soft); }
@@ -288,7 +279,7 @@
       <p class="disclaimer" style="margin-top:12px;">Tablas de un organismo internacional, publicadas en inglés; no son normativa española.</p>
     </div>
 
-    <p class="disclaimer" style="margin-top:20px;">Última revisión: {{ ultimaRevision | fechaLarga }}</p>
+    <p class="disclaimer" style="margin-top:20px;">Última revisión: {{ ultimaRevision | fechaLarga }}<br><a href="/como-verificamos.html" style="color:var(--mid)">Cómo verificamos la información</a></p>
 
     <p class="disclaimer" style="margin-top:20px;">
       Esta herramienta es orientativa y no sustituye la valoración de un profesional sanitario. Ante cualquier duda sobre el crecimiento de tu bebé, consulta con su pediatra.

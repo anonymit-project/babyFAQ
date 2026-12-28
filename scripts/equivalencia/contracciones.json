@@ -1,6 +1,7 @@
 {
   "sustituciones": [
-    ["Volver al inicio", "← Volver al inicio"]
+    ["Volver al inicio", "← Volver al inicio"],
+    ["Información orientativa basada en las dos fuentes citadas.", "Cómo verificamos la información Información orientativa basada en las dos fuentes citadas."]
   ],
   "cssPropsAdmitidas": {
     "body": ["background"],

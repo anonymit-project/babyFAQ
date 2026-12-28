@@ -75,6 +75,21 @@ test('tramos: solo rangos numéricos, sin Bajo/Normal/Alto', async ({ page }) =>
   expect(await txt(page, '#band-wt')).toBe('Entre P15 y P85');
 });
 
+test('un solo color neutro: el aspecto no cambia con el percentil (D55h)', async ({ page }) => {
+  await open(page);
+  const aspecto = i => page.evaluate(n => {
+    sex = 'M'; ageIdx = 24; wtIdx = n; render();
+    const c = (s, p) => getComputedStyle(document.querySelector(s))[p];
+    return [document.getElementById('band-wt').textContent, [c('#block-wt', 'backgroundColor'), c('#block-wt', 'borderColor'), c('#band-wt', 'color'), c('.gauge-track', 'backgroundImage')].join('|')];
+  }, i);
+  const n = await page.evaluate(() => WT_VALUES.length);
+  const vistos = new Map();
+  for (let i = 0; i < n; i++) { const [tramo, color] = await aspecto(i); vistos.set(tramo, color); }
+  expect(vistos.size).toBe(5);
+  expect(new Set(vistos.values()).size).toBe(1);
+  expect([...vistos.values()][0]).toContain('none');
+});
+
 test('P0 y P100 se muestran como <P1 y >P99', async ({ page }) => {
   await open(page);
   await page.evaluate(() => { sex = 'M'; ageIdx = 60; wtIdx = 0; render(); });
