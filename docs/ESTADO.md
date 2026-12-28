@@ -94,10 +94,11 @@ Actualizar al terminar cada sesión. Última actualización: 2026-12-28.
 - Herramienta nueva `ruido-blanco` (2026-12-28, D57a–D57d): repaso de 3 preguntas sin cifras, con 2 documentos de la AAP leídos completos y 10 citas en el inventario; test nuevo `tests/ruido-blanco.spec.mjs`; alta en portada, `sitemap.xml`, `pages.yml`, `validate.yml` y `validate:sources`. Corregidas las frases sobre ruido blanco de `llanto-bebe`, `colicos-bebe` y `regresiones-sueno` (D57b). El autor confirmó el mismo día que la ficha «Vómitos» de `cuando-urgencias` se ve bien y que la prueba del modo avión funciona.
 - Quién publica (2026-12-28, D57e): Claude fusiona con los checks en verde; en salud (Nivel 1 y 2), solo tras el «Publicar» del autor en el chat. Detalle en `docs/CLAUDE.md`.
 - Auditoría de `silla-coche` (2026-12-28, D58a–D58d), la última de Nivel 1: corregidos «135 cm o 12 años» (la norma solo mira la talla), el capazo «en contramarcha» (va atravesado), «Isofix obligatorio», la venta de sillas R44 (prohibida desde septiembre de 2024) y la falta de aviso de ir detrás. Busca por talla, peso o edad (estimación con las tablas de la OMS de `percentil`). 6 fuentes más las 4 tablas de la OMS; test nuevo `tests/silla-coche.spec.mjs`; alta en `DEFAULT_FILES` y `validate:sources`.
+- Página «Cómo verificamos la información» (2026-12-28, D59a–D59d): `como-verificamos.html`, generada desde `src/paginas/`. Dice que no hay revisor médico, qué hace la IA, qué falta por comprobar y qué herramientas están revisadas. Las listas y cifras salen solas del inventario (`src/_data/revision.cjs`). Enlazada desde la portada y el pie de las 15 revisadas; test nuevo `tests/como-verificamos.spec.mjs`. El autor confirmó el mismo día que `silla-coche` se ve bien en el móvil.
 
 ## Siguiente
-1. Crear la página «Cómo verificamos la información» (D55c).
-2. Retoques de página en un solo chat: `porteo` sin «seguro» en el h1 (D55g) y `percentil` con un solo color neutro (D55h). Después, en otro chat, coma decimal en todos los selectores (D55i).
+1. Retoques de página en un solo chat: `porteo` sin «seguro» en el h1 (D55g), `percentil` con un solo color neutro (D55h) y `bolsa-hospital` con la silla de coche obligatoria según el BOE (D59d).
+2. En otro chat, coma decimal en todos los selectores (D55i).
 3. Nivel 2 con tráfico, empezando por `vacunas`. Al auditar `edad-corregida` y `sueno-bebe`, comprobar sus PDF de la AEP con dirección antigua (`prematuros.pdf` y `guia_trastornos_sueno.pdf`).
 4. Migrar a Eleventy las 9 de Nivel 1 ya auditadas (las de `DEFAULT_FILES`), una por chat.
 5. Fase 4 (backlinks) en paralelo.
@@ -107,7 +108,7 @@ Actualizar al terminar cada sesión. Última actualización: 2026-12-28.
 Reestructurada el 2026-11-19 (D18b) en 4 bloques.
 
 ### 0. Pendientes del autor (se preguntan con botones al abrir cada chat; la más importante primero)
-1. Mirar en el móvil `silla-coche` (D58a) cuando esté publicada.
+1. Mirar en el móvil la página nueva `como-verificamos.html` y su enlace en el pie de una herramienta.
 2. Exportar los CSV de Search Console y GA4 a partir del 31 de diciembre (acordado el 2026-12-27; la última ventana de diciembre acaba el 28). En chat propio.
 3. Comprobar a mano las citas en PDF (bloque 2). Primero las de más riesgo: `dosis-fiebre`, `cuando-urgencias` y `primeros-auxilios`.
 4. Opcional: buscar «agua» en el PDF de la AEP y, si da pauta, reincorporarla a `solidos-agua` con cita literal (D45b).

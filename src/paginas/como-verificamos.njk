@@ -1,0 +1,112 @@
+{% extends "layouts/herramienta.njk" %}
+
+{% block jsonld %}{% raw %}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "AboutPage",
+  "name": "Cómo verificamos la información",
+  "description": "De dónde salen los datos de babyFAQ, cómo se comprueban y qué límites tienen.",
+  "url": "https://babyfaq.es/como-verificamos.html",
+  "inLanguage": "es",
+  "publisher": {
+    "@type": "Organization",
+    "name": "babyFAQ"
+  }
+}
+</script>
+{% endraw %}{% endblock %}
+
+{% block css %}{% raw %}
+  .subtitle { text-align: center; }
+  .seo-section h2:not(:first-child) { margin-top: 32px; }
+  .resumen, .pasos { padding-left: 20px; font-size: 14px; color: var(--mid); line-height: 1.6; }
+  .resumen li, .pasos li { margin-bottom: 10px; }
+  .resumen li:last-child { margin-bottom: 0; }
+  .pasos { margin-bottom: 14px; font-weight: 300; }
+  .resumen strong, .pasos strong { color: var(--deep); font-weight: 500; }
+  .seo-section a { color: var(--terracota); }
+  .lista { list-style: none; margin-bottom: 14px; }
+  .lista li { border-bottom: 1px solid rgba(196,168,152,0.25); }
+  .lista a { display: block; padding: 11px 0; font-size: 14px; line-height: 1.4; color: var(--deep); text-decoration: none; }
+  .lista a:hover { color: var(--terracota); }
+  .lista span { display: block; font-size: 12px; color: var(--mid); }
+
+  @media (min-width: 640px) {
+    .lista { display: grid; grid-template-columns: 1fr 1fr; column-gap: 32px; }
+  }
+{% endraw %}{% endblock %}
+
+{% macro lista(herramientas, id) %}
+    <ul class="lista" id="{{ id }}">
+{% for h in herramientas %}
+      <li><a href="/{{ h.archivo }}">{{ h.titulo }}{% if id == 'revisadas' %}<span>Última revisión: {{ h.ultima_revision | fechaLarga }}</span>{% endif %}</a></li>
+{% endfor %}
+    </ul>
+{% endmacro %}
+
+{% block contenido %}
+  <header>
+    <span class="badge">Sobre babyFAQ</span>
+    <h1>Cómo verificamos <em>la información</em></h1>
+    <p class="subtitle">De dónde salen los datos, cómo los comprobamos y hasta dónde llegamos.</p>
+  </header>
+
+  <div class="card">
+    <div class="section-label">En resumen</div>
+    <ul class="resumen">
+      <li>babyFAQ <strong>no tiene revisor médico</strong>. Detrás hay un padre que no es sanitario y que prefiere ser anónimo.</li>
+      <li>Usamos <strong>inteligencia artificial</strong> para buscar fuentes, compararlas y escribir.</li>
+      <li>De las {{ revision.revisadas.length + revision.sinRevisar.length }} herramientas de salud y seguridad, <strong>{{ revision.revisadas.length }} están revisadas</strong> con sus fuentes y {{ revision.sinRevisar.length }} todavía no.</li>
+      <li>Puede haber errores. Ante cualquier duda, manda lo que te diga tu pediatra o tu matrona.</li>
+    </ul>
+  </div>
+
+  <div class="seo-section">
+    <h2>¿Quién está detrás de babyFAQ?</h2>
+    <p>Un padre primerizo que empezó a hacer herramientas para resolver sus propias dudas. No es médico, enfermero ni farmacéutico, y ningún profesional sanitario revisa la web.</p>
+    <p>Como no podemos pedirte que confíes en un nombre o en un título, intentamos que puedas comprobar las cosas por ti mismo: en cada herramienta revisada tienes los enlaces a los documentos y la fecha de la última revisión.</p>
+
+    <h2>¿De dónde salen los datos?</h2>
+    <p>Buscamos primero documentos de organismos oficiales y sociedades científicas: la Asociación Española de Pediatría (AEP), el Ministerio de Sanidad, la Agencia Española de Medicamentos (AEMPS), la Organización Mundial de la Salud (OMS) o la Academia Americana de Pediatría (AAP), entre otros.</p>
+    <p>A veces la mejor fuente que encontramos es de otro país, o no es un organismo oficial: un artículo científico, por ejemplo, o una organización benéfica. En las fuentes de cada herramienta puedes ver de quién es cada documento.</p>
+    <p>También hay cálculos y consejos prácticos que son nuestros. Intentamos marcarlos en la propia página como estimación u orientación de babyFAQ.</p>
+
+    <h2>¿Cómo revisamos una herramienta?</h2>
+    <ol class="pasos">
+      <li><strong>Buscamos el documento</strong> que respalda cada cifra, edad o señal de alarma.</li>
+      <li><strong>Comparamos</strong> lo que dice la página con lo que dice el documento, y corregimos o quitamos lo que no encaja.</li>
+      <li><strong>Si dos fuentes no coinciden</strong>, por norma mostramos la opción más prudente. Hay una excepción: en reanimación y atragantamiento seguimos la guía europea de 2025 (ERC), más reciente que la española, y lo indicamos en la página.</li>
+      <li><strong>Apuntamos la fuente</strong>, con una cita breve y la fecha en que la consultamos.</li>
+      <li><strong>Hacemos pruebas automáticas</strong> para que la herramienta dé los resultados esperados. Se repiten cada vez que cambiamos algo en la web.</li>
+      <li><strong>El autor da el visto bueno</strong> antes de publicar un cambio en un dato de salud. Mira que el dato coincida con la fuente; no es una revisión médica.</li>
+    </ol>
+
+    <h2>¿Qué papel tiene la inteligencia artificial?</h2>
+    <p>Grande. Una IA busca y lee los documentos, prepara la comparación, redacta buena parte de los textos y programa las herramientas. El autor decide qué se hace y aprueba los cambios en datos de salud. Los demás cambios puede publicarlos la propia IA si pasan las pruebas automáticas.</p>
+    <p>Una IA puede leer mal una tabla o entender mal una frase. Por eso guardamos la cita y el enlace de las fuentes, y cada vez que publicamos un cambio, un programa comprueba que los enlaces de las herramientas de más riesgo siguen abriendo. En las páginas web también busca la cita dentro del texto, si la web lo permite. En los PDF no puede hacerlo.</p>
+
+    <h2>¿Qué no podemos garantizar?</h2>
+    <p><strong>Que no haya errores.</strong> Revisar una herramienta reduce los fallos, pero no los elimina.</p>
+    <p><strong>Que todas las citas estén comprobadas por una persona.</strong> De las {{ revision.citas }} citas apuntadas en las herramientas revisadas, {{ revision.citasPdf }} están en documentos PDF. Las ha recogido la IA y el autor aún no las ha repasado a mano. En algunas herramientas revisadas quedan, además, frases sueltas por confirmar en su fuente.</p>
+    <p><strong>Que todo esté al día.</strong> Las guías cambian y no tenemos un aviso automático cuando sale una versión nueva. Mira siempre la fecha de la última revisión.</p>
+    <p><strong>Que sirva para tu caso.</strong> Son orientaciones generales. No conocemos a tu bebé, ni su historial, ni el tuyo.</p>
+
+    <h2>Herramientas de salud y seguridad revisadas ({{ revision.revisadas.length }})</h2>
+    <p>Hemos comparado sus datos con las fuentes que enlazan, con los límites que acabas de leer.</p>
+{{ lista(revision.revisadas, 'revisadas') }}
+    <h2>Herramientas de salud y seguridad sin revisar ({{ revision.sinRevisar.length }})</h2>
+    <p>Son anteriores a este método. Pueden tener datos sin fuente, desfasados o equivocados: tómalas como una primera idea y contrástalas con tu pediatra o tu matrona. Las iremos revisando una a una.</p>
+{{ lista(revision.sinRevisar, 'sin-revisar') }}
+    <h2>Herramientas prácticas ({{ revision.practicas.length }})</h2>
+    <p>Tallas, compras y listas. No las tratamos como herramientas de salud: son orientaciones de babyFAQ, casi siempre sin una fuente oficial detrás.</p>
+{{ lista(revision.practicas, 'practicas') }}
+    <h2>¿Has visto un error?</h2>
+    <p>Cuéntanoslo en el <a href="/sugerir.html">formulario de sugerencias</a>: dinos en qué página está y, si puedes, pega el enlace al documento que lo corrige. Lo comprobaremos con la fuente. No uses el formulario para consultas médicas ni para nada urgente.</p>
+  </div>
+
+  <p class="disclaimer">
+    Página actualizada el {{ actualizada | fechaLarga }}<br>
+    La información de babyFAQ es orientativa y no sustituye la valoración de un profesional sanitario. En una emergencia, llama al 112.
+  </p>
+{% endblock %}

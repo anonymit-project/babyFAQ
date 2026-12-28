@@ -1,5 +1,7 @@
 {
-  "sustituciones": [],
+  "sustituciones": [
+    ["Información orientativa basada en la AEP y la AESAN.", "Cómo verificamos la información Información orientativa basada en la AEP y la AESAN."]
+  ],
   "cssPropsAdmitidas": { ".subtitle": ["text-align"] },
   "textosObligatorios": [
     "Última revisión:",
