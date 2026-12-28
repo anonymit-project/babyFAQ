@@ -8,7 +8,7 @@ Ubicación en el repo: `docs/CLAUDE.md` y `docs/ESTADO.md` (el resto de rutas so
 2. Una tarea (o herramienta) a la vez. Al terminar, proponer la siguiente.
 3. Ningún dato de salud sin fuente oficial. Leer `docs/05-politica-medica.md` antes de tocar herramientas de Nivel 1 o 2.
 4. No cambiar URLs `.html` ni canonicals. No sobrescribir `sw.js`, `manifest.json`, `robots.txt`, `sitemap.xml` sin revisarlos.
-5. Cambios quirúrgicos: solo lo que pide la tarea. Claude edita los ficheros en una rama y abre un pull request (propuesta de cambios que el autor acepta con un botón); nunca escribe directamente en `main` ni fusiona. Las fichas para copiar y pegar son solo el plan B (ver "Formato de entrega de cambios").
+5. Cambios quirúrgicos: solo lo que pide la tarea. Claude edita los ficheros en una rama y abre un pull request (propuesta de cambios); nunca escribe directamente en `main`. Lo fusiona según «Quién publica». Las fichas para copiar y pegar son solo el plan B (ver "Formato de entrega de cambios").
 6. Coste cero primero: scripts y validadores antes que agentes con API de pago.
 7. Afiliados nunca dentro de los resultados de una herramienta de salud.
 8. Sin nombre ni datos personales del autor en ficheros del repo (es público).
@@ -51,7 +51,12 @@ Ubicación en el repo: `docs/CLAUDE.md` y `docs/ESTADO.md` (el resto de rutas so
 | Buscar fuentes oficiales | 04, 05 | `data/inventario.json` (solo las herramientas de la tarea) |
 
 ## Formato de entrega de cambios
-**Lo normal: un pull request por tarea.** Rama nueva desde `main`, compilar con Eleventy, pasar validadores, comparaciones y tests, y abrir el pull request con: qué cambia, qué comprobar en el móvil y resultado de los tests. El autor lo fusiona.
+**Lo normal: un pull request por tarea.** Rama nueva desde `main`, compilar con Eleventy, pasar validadores, comparaciones y tests, y abrir el pull request con: qué cambia, qué comprobar en el móvil y resultado de los tests.
+
+**Quién publica (D57e).** Claude fusiona el pull request, solo si los dos checks de GitHub (`estatico` y `fuentes-y-tests`) están en verde en el último commit; con uno en rojo o sin terminar, no se fusiona.
+- **Cambia un dato o un texto de salud (Nivel 1 o 2):** antes, enseñar en el chat la tabla «dato actual / dato en la fuente / enlace» y preguntar con botones «Publicar / Esperar». Sin un «Publicar» del autor en ese chat, no se fusiona. Si después cambia algún dato, se vuelve a preguntar.
+- **Lo demás (Nivel 3, documentación, tests, scripts, diseño):** se publica sin preguntar. En caso de duda, se trata como salud.
+- Después de fusionar, comprobar que «Publicar en GitHub Pages» termina bien y decir al autor qué se ha publicado y qué mirar en el móvil.
 
 **Plan B, solo si Claude no puede subir cambios al repo (se avisa al principio del chat): fichas.** Ejemplo:
 
