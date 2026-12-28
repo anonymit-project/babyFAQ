@@ -93,21 +93,21 @@ Actualizar al terminar cada sesión. Última actualización: 2026-12-28.
 - `sw.js` carga siempre la versión nueva (2026-12-27, D55f, D56a–D56b): red primero y copia guardada solo sin conexión o si la red tarda más de 5 segundos. Caché `babyfaq-v3` (borra las copias anteriores) y tres páginas más disponibles sin conexión: `primeros-auxilios`, `cuando-urgencias` y `fiebre`. Test nuevo `tests/sw.spec.mjs`. Quien ya tenga la copia antigua puede verla una última vez. Si se cambia la lista de páginas de `sw.js`, subir también el número de la caché (y el del test).
 - Herramienta nueva `ruido-blanco` (2026-12-28, D57a–D57d): repaso de 3 preguntas sin cifras, con 2 documentos de la AAP leídos completos y 10 citas en el inventario; test nuevo `tests/ruido-blanco.spec.mjs`; alta en portada, `sitemap.xml`, `pages.yml`, `validate.yml` y `validate:sources`. Corregidas las frases sobre ruido blanco de `llanto-bebe`, `colicos-bebe` y `regresiones-sueno` (D57b). El autor confirmó el mismo día que la ficha «Vómitos» de `cuando-urgencias` se ve bien y que la prueba del modo avión funciona.
 - Quién publica (2026-12-28, D57e): Claude fusiona con los checks en verde; en salud (Nivel 1 y 2), solo tras el «Publicar» del autor en el chat. Detalle en `docs/CLAUDE.md`.
+- Auditoría de `silla-coche` (2026-12-28, D58a–D58d), la última de Nivel 1: corregidos «135 cm o 12 años» (la norma solo mira la talla), el capazo «en contramarcha» (va atravesado), «Isofix obligatorio», la venta de sillas R44 (prohibida desde septiembre de 2024) y la falta de aviso de ir detrás. Busca por talla, peso o edad (estimación con las tablas de la OMS de `percentil`). 6 fuentes más las 4 tablas de la OMS; test nuevo `tests/silla-coche.spec.mjs`; alta en `DEFAULT_FILES` y `validate:sources`.
 
 ## Siguiente
-1. Auditar `silla-coche`, la última de Nivel 1 sin auditar.
-2. Crear la página «Cómo verificamos la información» (D55c).
-3. Retoques de página en un solo chat: `porteo` sin «seguro» en el h1 (D55g) y `percentil` con un solo color neutro (D55h). Después, en otro chat, coma decimal en todos los selectores (D55i).
-4. Nivel 2 con tráfico, empezando por `vacunas`. Al auditar `edad-corregida` y `sueno-bebe`, comprobar sus PDF de la AEP con dirección antigua (`prematuros.pdf` y `guia_trastornos_sueno.pdf`).
-5. Migrar a Eleventy las 8 de Nivel 1 ya auditadas (las de `DEFAULT_FILES`), una por chat.
-6. Fase 4 (backlinks) en paralelo.
-7. Repaso de documentación (D21c): último completo el 2026-12-27; el siguiente, antes del 2027-01-27. Al cerrar cada tarea, repaso corto de lo tocado.
+1. Crear la página «Cómo verificamos la información» (D55c).
+2. Retoques de página en un solo chat: `porteo` sin «seguro» en el h1 (D55g) y `percentil` con un solo color neutro (D55h). Después, en otro chat, coma decimal en todos los selectores (D55i).
+3. Nivel 2 con tráfico, empezando por `vacunas`. Al auditar `edad-corregida` y `sueno-bebe`, comprobar sus PDF de la AEP con dirección antigua (`prematuros.pdf` y `guia_trastornos_sueno.pdf`).
+4. Migrar a Eleventy las 9 de Nivel 1 ya auditadas (las de `DEFAULT_FILES`), una por chat.
+5. Fase 4 (backlinks) en paralelo.
+6. Repaso de documentación (D21c): último completo el 2026-12-27; el siguiente, antes del 2027-01-27. Al cerrar cada tarea, repaso corto de lo tocado.
 
 ## Por confirmar
 Reestructurada el 2026-11-19 (D18b) en 4 bloques.
 
 ### 0. Pendientes del autor (se preguntan con botones al abrir cada chat; la más importante primero)
-1. Mirar en el móvil `ruido-blanco` (D57a) cuando esté publicada.
+1. Mirar en el móvil `silla-coche` (D58a) cuando esté publicada.
 2. Exportar los CSV de Search Console y GA4 a partir del 31 de diciembre (acordado el 2026-12-27; la última ventana de diciembre acaba el 28). En chat propio.
 3. Comprobar a mano las citas en PDF (bloque 2). Primero las de más riesgo: `dosis-fiebre`, `cuando-urgencias` y `primeros-auxilios`.
 4. Opcional: buscar «agua» en el PDF de la AEP y, si da pauta, reincorporarla a `solidos-agua` con cita literal (D45b).
@@ -150,6 +150,7 @@ Tras cada lote se actualizan `09` (quitar «pendiente de confirmación») y las 
 - **percentil (6 avisos, uno por PDF de la OMS):** abre cada PDF (enlaces en `04`) y comprueba con Ctrl+F las filas de los meses 0, 12, 24, 36 y 60: L, M y S frente a las 4 tablas `LMS` de `percentil.html` y a las filas ancla de `tests/percentil.spec.mjs`. Comprueba además que el PDF de longitud llega hasta el mes 24 y el de altura empieza en el mes 24 (D36e).
 - **contracciones (12 avisos: 6 del Ministerio y 6 de la Junta de Andalucía, todos PDF):** abre los dos PDF (enlaces en `04`) y busca con Ctrl+F cada cita del inventario. Comprueba además, sin cita individual: que la guía del Ministerio hable de contracciones «progresivamente más frecuentes e intensas, rítmicas y dolorosas», de la exploración al llegar al hospital y de que ingresar en fase latente puede ser perjudicial; el alcance (gemelos, antes de la semana 37, bebés que no han crecido adecuadamente, problemas de salud de la madre); y «30 minutos» y «60 minutos» del alumbramiento. En la Junta (p. 9 del PDF): «examinarse el color del líquido y fijarse en la hora», «con o sin contracciones» y «dolor de cabeza muy intenso». Comprueba también si hay una versión posterior de la guía del Ministerio (edición de 2010). Lo que no figure se retira o se rotula como ajuste de babyFAQ (ficha aparte, Nivel 1, con test).
 - **ruido-bebe (23 citas en PDF; las 2 de En Familia, la de Lactancia Materna y las 6 de la AAP son HTML):** busca con Ctrl+F cada cita del inventario. Comprueba además: en la SEUP (tabla 3, p. 4), a qué edades corresponde cada rango, y en la p. 2 tiraje, aleteo, quejido y cabeceo; en el Libro blanco (pp. 95–96), la apnea más corta con bradicardia o hipoxemia; en laringitis, que la Tabla 2 incluya laringomalacia y cuerpo extraño; en «Catarro o resfriado», «más de 10 días», «más de 3 días» y el color del moco. Segunda parte: en reflujo (p. 21), que las medidas posturales aumenten el riesgo de muerte súbita; en estreñimiento (p. 228), sangre en heces y vómitos biliosos; en la AAP (llanto), «más de 2 horas» y «más de 8 horas»; en la AAP (regurgitación), llamar de inmediato por sangre o por vómito con fuerza. Lo que no figure se retira o se rotula como ajuste de babyFAQ.
+- **silla-coche (2 citas en PDF del Gobierno Vasco; las 4 tablas de la OMS se comprueban con `percentil`):** busca «respaldo al menos hasta los 135 cm» y «Desde el año 2006» (¿habla de modelos nuevos?). Las citas de BOE, DGT, R129 y AEPap son HTML. El R129 se enlaza en el BOE porque EUR-Lex devuelve una página vacía al validador (control antirrobots).
 
 ### 3. Calendario SEO (medir en Search Console)
 | Fechas | Herramienta | Base (2026-08-06 a 2026-11-03) |
@@ -167,6 +168,7 @@ Tras cada lote se actualizan `09` (quitar «pendiente de confirmación») y las 
 - **Último CI de `main` en verde** (`estatico`, `fuentes-y-tests` con `test:e2e`). En el log de `validate:sources` deben salir ✓ en las citas HTML (2 de la AAP en tomas-leche, CIMA en dosis-fiebre y fiebre, AAP convulsiones, AAP Safe Sleep y Lullaby Trust). Un «!» por bloqueo o red no es error de dato; un ✗ sí: avisar cuál.
 - **Una sola pasada a ojo en móvil y escritorio:** dosis-fiebre (caja OMS y botón, selectores apilados, «+» de edad, rango del ibuprofeno a 30 kg y 20 mg/mL: 10.0–15.0, sin desbordar); fiebre (sin selector de método, mensaje de menores de 3 meses); cuando-urgencias (banner del 112, fichas con muchas líneas rojas: reacción alérgica, convulsión, vómitos, tóxicos, ojos y oídos, golpes sin bloque ámbar o verde); temperatura-habitacion (selector, tarjetas, etiqueta «no oficial»); primeros-auxilios (protocolo «Quemadura» con 5 pasos).
 - **Hosting:** `babyfaq.es/docs/CLAUDE.md` y `babyfaq.es/data/inventario.json` deben dar 404.
+- **Página de la DGT alterada (2026-12-28):** `dgt.es/comunicacion/noticias/20260810-sillitas-suspenso-en-prevencion/` mostraba una web de apuestas en tailandés. No se usa ni se enlaza. Las dos páginas de la DGT que cita `silla-coche` se leían bien ese día; si `validate:sources` da ✗ en ellas, abrirlas antes de tocar nada.
 - **Caducidades y versiones:** política AAP 2022 (5 años); guía Lullaby Trust (próxima revisión 2028); versión posterior en aeped.es/protocolos de «Lactante febril» (2020; base de `fiebre`, `dosis-fiebre` y `cuando-urgencias`), intoxicaciones, deshidratación, abdomen agudo, sepsis, anafilaxia y picaduras (2020), bronquiolitis UCIP (2021), otitis y sinusitis (2022–2023) y convulsiones febriles (2022); si el capítulo de primeros auxilios de la AEP tiene sección de convulsiones, tendría prioridad sobre la AAP.
 - **Reincorporaciones condicionadas a una fuente:** «prueba del vaso» (D12a, antes un documento oficial que la describa); pila de botón (D10b, antes una cita literal del capítulo 26 de la SEUP); valoración médica tras desobstruir a un niño (D9c, cita literal del ERC 2025); AAP «al menos 2 horas» (calculadora, texto completo); frase «recomendable no beber» con cita del Ministerio de Sanidad.
 - **Sin decidir (de `04`):** IOM/NAM para `peso-embarazo` y e-lactancia.org para `calculadora-lactancia`.
