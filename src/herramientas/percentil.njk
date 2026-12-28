@@ -150,7 +150,7 @@
         <span class="hold-sel-title">Peso</span>
         <div class="hold-sel">
           <button class="hold-btn" id="wt-m" data-dir="-1" aria-label="Reducir peso">−</button>
-          <div class="hold-center"><span class="hold-val" id="wt-v">7.9</span><span class="hold-unit">kg</span></div>
+          <div class="hold-center"><span class="hold-val" id="wt-v">7,9</span><span class="hold-unit">kg</span></div>
           <button class="hold-btn" id="wt-p" data-dir="1" aria-label="Aumentar peso">+</button>
         </div>
       </div>
@@ -158,7 +158,7 @@
         <span class="hold-sel-title">Altura / longitud</span>
         <div class="hold-sel">
           <button class="hold-btn" id="ht-m" data-dir="-1" aria-label="Reducir altura">−</button>
-          <div class="hold-center"><span class="hold-val" id="ht-v">67.0</span><span class="hold-unit">cm</span></div>
+          <div class="hold-center"><span class="hold-val" id="ht-v">67,0</span><span class="hold-unit">cm</span></div>
           <button class="hold-btn" id="ht-p" data-dir="1" aria-label="Aumentar altura">+</button>
         </div>
       </div>
@@ -307,7 +307,7 @@ let htIdx=HT_VALUES.indexOf(67.0);
 function getLMS(table,m){const rows=LMS[table];const exact=rows.find(r=>r[0]===m);if(exact)return{L:exact[1],M:exact[2],S:exact[3]};let lo=rows[0],hi=rows[rows.length-1];for(let i=0;i<rows.length-1;i++){if(rows[i][0]<=m&&rows[i+1][0]>=m){lo=rows[i];hi=rows[i+1];break;}}const t=(m-lo[0])/(hi[0]-lo[0]);return{L:lo[1]+t*(hi[1]-lo[1]),M:lo[2]+t*(hi[2]-lo[2]),S:lo[3]+t*(hi[3]-lo[3])};}
 function zScore(X,L,M,S){if(Math.abs(L)<1e-6)return Math.log(X/M)/S;return(Math.pow(X/M,L)-1)/(L*S);}
 function normCDF(z){const t=1/(1+0.2316419*Math.abs(z));const poly=t*(0.319381530+t*(-0.356563782+t*(1.781477937+t*(-1.821255978+t*1.330274429))));const p=1-(1/Math.sqrt(2*Math.PI))*Math.exp(-0.5*z*z)*poly;return z>=0?p:1-p;}
-function calcPercentile(X,table,month){const{L,M,S}=getLMS(table,month);const z=zScore(X,L,M,S);const p=normCDF(z);return{pct:Math.round(p*100),z:z.toFixed(2)};}
+function calcPercentile(X,table,month){const{L,M,S}=getLMS(table,month);const z=zScore(X,L,M,S);const p=normCDF(z);return{pct:Math.round(p*100),z:z.toFixed(2).replace('.',',')};}
 function getBand(pct){if(pct<3)return{cls:'low',label:'Por debajo de P3'};if(pct<15)return{cls:'low-n',label:'Entre P3 y P15'};if(pct<=85)return{cls:'normal',label:'Entre P15 y P85'};if(pct<=97)return{cls:'high-n',label:'Entre P85 y P97'};return{cls:'high',label:'Por encima de P97'};}function pctTxt(p){return p<1?'&lt;P1':p>99?'&gt;P99':'P'+p;}
 
 function makeHoldBtn(el,onStep){let h=null,r=null,s=0;function fire(){onStep(parseInt(el.dataset.dir));}function start(){fire();s=1;h=setTimeout(()=>{r=setInterval(()=>{fire();s++;if(s===10){clearInterval(r);r=setInterval(fire,60);}},150);},350);}function stop(){clearTimeout(h);clearInterval(r);h=r=null;s=0;el.classList.remove('pressing');}el.addEventListener('touchstart',e=>{e.preventDefault();el.classList.add('pressing');start();},{passive:false});el.addEventListener('touchend',stop,{passive:true});el.addEventListener('touchcancel',stop,{passive:true});el.addEventListener('mousedown',()=>{el.classList.add('pressing');start();});el.addEventListener('mouseup',stop);el.addEventListener('mouseleave',stop);}
@@ -324,7 +324,7 @@ function syncDefaults(){const wt=sex==='M'?'WAB':'WAG';const ht=sex==='M'?'HAB':
 function pctToGaugeLeft(pct){const clamp=Math.max(0.5,Math.min(99.5,pct));return(clamp/100*80+10)+'%';}
 function getNote(pW,pH){if(pW<3||pH<3)return'<strong>Nota:</strong> Uno de los valores está por debajo del percentil 3. Comenta este resultado con tu pediatra.';if(pW>97||pH>97)return'<strong>Nota:</strong> Uno de los valores está por encima del percentil 97. Comenta este resultado con tu pediatra.';return'<strong>Recuerda:</strong> Un percentil aislado dice poco por sí solo. Comenta con tu pediatra la evolución de las medidas entre revisiones.';}
 
-function render(){const month=ageIdx;const wt=WT_VALUES[wtIdx];const ht=HT_VALUES[htIdx];document.getElementById('age-v').textContent=month;document.getElementById('age-u').textContent=month===1?'mes':month<24?'meses':month===24?'meses (2 años)':`meses (${Math.floor(month/12)}a ${month%12}m)`;document.getElementById('wt-v').textContent=wt.toFixed(1);document.getElementById('ht-v').textContent=ht.toFixed(1);const wtTable=sex==='M'?'WAB':'WAG';const htTable=sex==='M'?'HAB':'HAG';const{pct:pctW,z:zW}=calcPercentile(wt,wtTable,month);const{pct:pctH,z:zH}=calcPercentile(ht,htTable,month);const bandW=getBand(pctW);const bandH=getBand(pctH);document.getElementById('block-wt').className=`result-block block-${bandW.cls}`;document.getElementById('pct-wt').innerHTML=pctTxt(pctW);document.getElementById('z-wt').textContent=`Z = ${zW}`;document.getElementById('band-wt').className=`r-band band-${bandW.cls}`;document.getElementById('band-wt').textContent=bandW.label;document.getElementById('block-ht').className=`result-block block-${bandH.cls}`;document.getElementById('pct-ht').innerHTML=pctTxt(pctH);document.getElementById('z-ht').textContent=`Z = ${zH}`;document.getElementById('band-ht').className=`r-band band-${bandH.cls}`;document.getElementById('band-ht').textContent=bandH.label;document.getElementById('gauge-wt-marker').style.left=pctToGaugeLeft(pctW);document.getElementById('gauge-ht-marker').style.left=pctToGaugeLeft(pctH);document.getElementById('context-note').innerHTML=getNote(pctW,pctH);}
+function render(){const month=ageIdx;const wt=WT_VALUES[wtIdx];const ht=HT_VALUES[htIdx];document.getElementById('age-v').textContent=month;document.getElementById('age-u').textContent=month===1?'mes':month<24?'meses':month===24?'meses (2 años)':`meses (${Math.floor(month/12)}a ${month%12}m)`;document.getElementById('wt-v').textContent=wt.toFixed(1).replace('.',',');document.getElementById('ht-v').textContent=ht.toFixed(1).replace('.',',');const wtTable=sex==='M'?'WAB':'WAG';const htTable=sex==='M'?'HAB':'HAG';const{pct:pctW,z:zW}=calcPercentile(wt,wtTable,month);const{pct:pctH,z:zH}=calcPercentile(ht,htTable,month);const bandW=getBand(pctW);const bandH=getBand(pctH);document.getElementById('block-wt').className=`result-block block-${bandW.cls}`;document.getElementById('pct-wt').innerHTML=pctTxt(pctW);document.getElementById('z-wt').textContent=`Z = ${zW}`;document.getElementById('band-wt').className=`r-band band-${bandW.cls}`;document.getElementById('band-wt').textContent=bandW.label;document.getElementById('block-ht').className=`result-block block-${bandH.cls}`;document.getElementById('pct-ht').innerHTML=pctTxt(pctH);document.getElementById('z-ht').textContent=`Z = ${zH}`;document.getElementById('band-ht').className=`r-band band-${bandH.cls}`;document.getElementById('band-ht').textContent=bandH.label;document.getElementById('gauge-wt-marker').style.left=pctToGaugeLeft(pctW);document.getElementById('gauge-ht-marker').style.left=pctToGaugeLeft(pctH);document.getElementById('context-note').innerHTML=getNote(pctW,pctH);}
 
 syncDefaults();render();
 </script>

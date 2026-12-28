@@ -41,5 +41,4 @@ Debe contener la expresión "no sustituye" (la busca el validador). Modelo:
 Solo en herramientas de Nivel 3 y fuera del bloque de resultados; nunca en Nivel 1–2 (el validador lo bloquea). Ver `07-monetizacion.md`.
 
 ## Decidido, pendiente de aplicar
-- Decimales: coma también en los selectores (hoy muestran punto: `12.0`, `4.0`). Tarea propia, porque afecta a varias herramientas y a sus tests (D55i).
 - `text-align: justify` en párrafos: se mantiene.

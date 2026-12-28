@@ -450,7 +450,7 @@
             <div class="hold-sel">
               <button class="hold-btn" id="kg-m" data-dir="-1" aria-label="Reducir peso">−</button>
               <div class="hold-center" aria-live="polite">
-                <span class="hold-val" id="kg-v">8.0</span>
+                <span class="hold-val" id="kg-v">8,0</span>
                 <span class="hold-unit">kg</span>
               </div>
               <button class="hold-btn" id="kg-p" data-dir="1" aria-label="Aumentar peso">+</button>
@@ -502,7 +502,7 @@
         <div id="para-content">
           <div class="dose-display">
             <div class="dose-ml-row">
-              <span class="dose-ml" id="para-ml">1.2</span>
+              <span class="dose-ml" id="para-ml">1,2</span>
               <span class="dose-unit">mL</span>
             </div>
             <div class="dose-mg" id="para-mg">= 120 mg</div>
@@ -519,7 +519,7 @@
             </div>
             <div class="info-block">
               <span class="info-lbl">Total / día</span>
-              <span class="info-val" id="para-daily">4.8 mL</span>
+              <span class="info-val" id="para-daily">4,8 mL</span>
             </div>
           </div>
           <p class="dose-note">Ficha técnica de Apiretal (AEMPS): 15 mg/kg cada 6 horas, unos 60 mg/kg al día. Calculado como 0,15 mL por kg y redondeado a la baja a 0,1 mL.</p>
@@ -560,7 +560,7 @@
         <div id="ibu-content">
           <div class="dose-display">
             <div class="dose-ml-row">
-              <span class="dose-ml dose-range"><span id="ibu-lo">2.8</span>–<span id="ibu-hi">4.0</span></span>
+              <span class="dose-ml dose-range"><span id="ibu-lo">2,8</span>–<span id="ibu-hi">4,0</span></span>
               <span class="dose-unit">mL</span>
             </div>
             <div class="dose-mg" id="ibu-mg">= 56–80 mg</div>
@@ -572,7 +572,7 @@
             </div>
             <div class="info-block">
               <span class="info-lbl">Máx. al día</span>
-              <span class="info-val" id="ibu-max-ml">12.0 mL</span>
+              <span class="info-val" id="ibu-max-ml">12,0 mL</span>
             </div>
             <div class="info-block">
               <span class="info-lbl">Máx. al día</span>
@@ -776,7 +776,7 @@ function usarPesoMedio() {
   render();
 }
 
-const fmtKg = x => x.toFixed(1).replace('.', ',');
+const fmt1 = x => x.toFixed(1).replace('.', ',');
 const edadTexto = m => m === 0 ? 'recién nacido' : m === 1 ? '1 mes' : `${m} meses`;
 
 function renderOms(kg, av) {
@@ -789,11 +789,11 @@ function renderOms(kg, av) {
     rango.textContent = 'Las tablas de la OMS (2006) llegan hasta los 5 años (60 meses). A partir de ahí no mostramos rango: usa el peso real del niño.';
     btn.classList.add('hidden');
   } else {
-    rango.innerHTML = `Edad indicada: <strong>${edadTexto(av)}</strong>. Rango de la OMS para esta edad: <strong>${fmtKg(o.lo)}–${fmtKg(o.hi)} kg</strong> (percentiles 3 a 97, niñas y niños).`;
+    rango.innerHTML = `Edad indicada: <strong>${edadTexto(av)}</strong>. Rango de la OMS para esta edad: <strong>${fmt1(o.lo)}–${fmt1(o.hi)} kg</strong> (percentiles 3 a 97, niñas y niños).`;
     btn.classList.remove('hidden');
     const cola = ' La dosis se calcula con el peso que indicas, no con la edad. Si el peso es correcto, consúltalo con tu pediatra o farmacéutico.';
-    if (kg < o.lo - EPS)      aviso = `El peso indicado (${fmtKg(kg)} kg) queda por debajo del rango de la OMS para esta edad. Comprueba que lo has puesto bien.${cola}`;
-    else if (kg > o.hi + EPS) aviso = `El peso indicado (${fmtKg(kg)} kg) queda por encima del rango de la OMS para esta edad. Comprueba que lo has puesto bien.${cola}`;
+    if (kg < o.lo - EPS)      aviso = `El peso indicado (${fmt1(kg)} kg) queda por debajo del rango de la OMS para esta edad. Comprueba que lo has puesto bien.${cola}`;
+    else if (kg > o.hi + EPS) aviso = `El peso indicado (${fmt1(kg)} kg) queda por encima del rango de la OMS para esta edad. Comprueba que lo has puesto bien.${cola}`;
   }
   warn.textContent = aviso;
   warn.classList.toggle('show', aviso !== '');
@@ -883,9 +883,9 @@ function renderParacetamol(kg, av) {
   if (r.estado === 'ok') {
     content.classList.remove('hidden');
     blocked.classList.add('hidden');
-    document.getElementById('para-ml').textContent    = r.ml.toFixed(1);
+    document.getElementById('para-ml').textContent    = fmt1(r.ml);
     document.getElementById('para-mg').textContent    = `= ${r.mg} mg`;
-    document.getElementById('para-daily').textContent = `${r.diaMl.toFixed(1)} mL`;
+    document.getElementById('para-daily').textContent = `${fmt1(r.diaMl)} mL`;
   } else {
     content.classList.add('hidden');
     blocked.classList.remove('hidden');
@@ -909,10 +909,10 @@ function renderIbuprofeno(kg, av) {
     content.classList.remove('hidden');
     blocked.classList.add('hidden');
     concRow.classList.remove('dimmed');
-    document.getElementById('ibu-lo').textContent     = r.lo.toFixed(1);
-    document.getElementById('ibu-hi').textContent     = r.hi.toFixed(1);
+    document.getElementById('ibu-lo').textContent     = fmt1(r.lo);
+    document.getElementById('ibu-hi').textContent     = fmt1(r.hi);
     document.getElementById('ibu-mg').textContent     = `= ${r.loMg}–${r.hiMg} mg`;
-    document.getElementById('ibu-max-ml').textContent = `${r.maxMl.toFixed(1)} mL`;
+    document.getElementById('ibu-max-ml').textContent = `${fmt1(r.maxMl)} mL`;
     document.getElementById('ibu-max-mg').textContent = `${r.maxMg} mg`;
     document.getElementById('ibu-est').classList.toggle('show', r.estimacion);
   } else {
@@ -934,7 +934,7 @@ function render() {
   const kg = KG_VALUES[kgIdx];
 
   // Weight display
-  document.getElementById('kg-v').textContent = kg.toFixed(1);
+  document.getElementById('kg-v').textContent = fmt1(kg);
 
   // Age display
   const av = ageVal;

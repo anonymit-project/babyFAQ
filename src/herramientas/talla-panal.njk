@@ -179,7 +179,7 @@
         <div class="weight-selector">
           <button class="hold-btn" id="kg-minus" data-dir="-1" aria-label="Reducir peso 100 gramos">−</button>
           <div class="weight-display">
-            <span class="weight-value" id="kg-val">7.0</span>
+            <span class="weight-value" id="kg-val">7,0</span>
             <span class="weight-unit">kg</span>
           </div>
           <button class="hold-btn" id="kg-plus" data-dir="1" aria-label="Aumentar peso 100 gramos">+</button>
@@ -413,6 +413,7 @@ const BRANDS = [
 ];
 
 // ── State ─────────────────────────────────────────────────────────
+const num = x => String(x).replace('.', ',');
 const KG_VALUES = [];
 for (let v = 1.0; v <= 25.0 + 1e-9; v = Math.round((v + 0.1) * 10) / 10)
   KG_VALUES.push(parseFloat(v.toFixed(1)));
@@ -446,12 +447,12 @@ function nearUpperBoundary(generic, kg) {
 // ── Render ────────────────────────────────────────────────────────
 function render() {
   const kg = KG_VALUES[kgIdx];
-  document.getElementById('kg-val').textContent = kg.toFixed(1);
+  document.getElementById('kg-val').textContent = num(kg.toFixed(1));
 
   const gen = findGeneric(kg);
 
   document.getElementById('main-size').textContent  = gen.size;
-  document.getElementById('main-range').textContent = `${gen.kgMin}–${gen.kgMax} kg`;
+  document.getElementById('main-range').textContent = `${num(gen.kgMin)}–${num(gen.kgMax)} kg`;
   document.getElementById('main-age').textContent   = gen.age;
   document.getElementById('main-tip').textContent   = gen.tip;
 
@@ -460,7 +461,7 @@ function render() {
   if (nearUpperBoundary(gen, kg)) {
     const nextGen = GENERIC[GENERIC.indexOf(gen) + 1];
     document.getElementById('signal-upper-text').textContent =
-      nextGen ? `Estás muy cerca del límite superior. Considera pasar a la talla ${nextGen.size} (${nextGen.kgMin}–${nextGen.kgMax} kg).` : '';
+      nextGen ? `Estás muy cerca del límite superior. Considera pasar a la talla ${nextGen.size} (${num(nextGen.kgMin)}–${num(nextGen.kgMax)} kg).` : '';
     sigUp.className = 'change-signal up';
   } else {
     sigUp.className = 'change-signal';
@@ -471,7 +472,7 @@ function render() {
   const nextGen = GENERIC[GENERIC.indexOf(gen) + 1];
   if (nextGen) {
     document.getElementById('signal-next-text').textContent =
-      `Próxima talla: ${nextGen.size} · a partir de ${nextGen.kgMin} kg`;
+      `Próxima talla: ${nextGen.size} · a partir de ${num(nextGen.kgMin)} kg`;
     sigNext.className = 'change-signal next';
   } else {
     sigNext.className = 'change-signal';
@@ -490,7 +491,7 @@ function render() {
           <span class="brand-sub">${brand.sub}</span>
         </td>
         <td><span class="size-chip highlight">${bs.size}</span></td>
-        <td><span class="size-range-chip">${bs.kgMin}–${bs.kgMax} kg</span></td>`;
+        <td><span class="size-range-chip">${num(bs.kgMin)}–${num(bs.kgMax)} kg</span></td>`;
     } else {
       tr.innerHTML = `
         <td>
@@ -522,10 +523,10 @@ function buildRefTable() {
     tr.dataset.size = g.size;
     tr.innerHTML = `
       <td>${g.label}</td>
-      <td>${g.kgMin}–${g.kgMax} kg</td>
+      <td>${num(g.kgMin)}–${num(g.kgMax)} kg</td>
       <td>${g.age}</td>
-      <td>${dodot   && dodot.size   ? dodot.size   + ' (' + dodot.kgMin   + '–' + dodot.kgMax   + ')' : '—'}</td>
-      <td>${pampers && pampers.size ? pampers.size + ' (' + pampers.kgMin + '–' + pampers.kgMax + ')' : '—'}</td>`;
+      <td>${dodot   && dodot.size   ? dodot.size   + ' (' + num(dodot.kgMin)   + '–' + num(dodot.kgMax)   + ')' : '—'}</td>
+      <td>${pampers && pampers.size ? pampers.size + ' (' + num(pampers.kgMin) + '–' + num(pampers.kgMax) + ')' : '—'}</td>`;
     tbody.appendChild(tr);
   });
 }

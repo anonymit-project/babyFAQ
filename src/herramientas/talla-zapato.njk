@@ -99,7 +99,7 @@
     <div class="cm-selector">
       <button class="hold-btn" id="btn-minus" data-dir="-1" aria-label="Reducir longitud del pie">−</button>
       <div class="cm-display">
-        <span class="cm-value" id="cm-value">12.0</span>
+        <span class="cm-value" id="cm-value">12,0</span>
         <span class="cm-unit">cm</span>
       </div>
       <button class="hold-btn" id="btn-plus" data-dir="1" aria-label="Aumentar longitud del pie">+</button>
@@ -260,7 +260,7 @@ function updateCm(dir){
 
 function render(){
   const row=SIZE_TABLE[currentIdx];
-  document.getElementById('cm-value').textContent=row.cm.toFixed(1);
+  document.getElementById('cm-value').textContent=row.cm.toFixed(1).replace('.',',');
   document.getElementById('sz-eu').textContent=row.eu;
   document.getElementById('sz-us').textContent=row.us;
   document.getElementById('sz-uk').textContent=row.uk;
@@ -283,7 +283,7 @@ function buildTable(){
   SIZE_TABLE.forEach((row,i)=>{
     const tr=document.createElement('tr');
     if(i===currentIdx)tr.classList.add('highlight');
-    tr.innerHTML=`<td>${row.cm.toFixed(1)} cm</td><td>${row.eu}</td><td>${row.us}</td><td>${row.uk}</td><td>${row.age}</td>`;
+    tr.innerHTML=`<td>${row.cm.toFixed(1).replace('.',',')} cm</td><td>${row.eu}</td><td>${row.us}</td><td>${row.uk}</td><td>${row.age}</td>`;
     tr.addEventListener('click',()=>{currentIdx=i;render();});
     tbody.appendChild(tr);
   });

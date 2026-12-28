@@ -418,7 +418,7 @@ function buildRows(){
           <button class="hold-btn" id="gm-${d.id}" data-dir="-1" aria-label="Reducir graduación de ${d.name}">−</button>
           <div class="hold-center">
             <span class="hold-sublabel">Graduación</span>
-            <span class="hold-val" id="gv-${d.id}">${d.defaultGrad.toFixed(1)}<span class="hold-unit">%</span></span>
+            <span class="hold-val" id="gv-${d.id}">${d.defaultGrad.toFixed(1).replace('.', ',')}<span class="hold-unit">%</span></span>
           </div>
           <button class="hold-btn" id="gp-${d.id}" data-dir="1" aria-label="Aumentar graduación de ${d.name}">+</button>
         </div>
@@ -446,7 +446,7 @@ function stepGrad(d,dir){
   st[d.id].gradIdx=Math.max(0,Math.min(d.gradValues.length-1,st[d.id].gradIdx+dir));
   const v=d.gradValues[st[d.id].gradIdx];
   const dec=(d.gradValues[1]-d.gradValues[0])<1?1:0;
-  document.getElementById('gv-'+d.id).innerHTML=`${v.toFixed(dec)}<span class="hold-unit">%</span>`;
+  document.getElementById('gv-'+d.id).innerHTML=`${v.toFixed(dec).replace('.', ',')}<span class="hold-unit">%</span>`;
 }
 function alcoholGrams(d){
   const s=st[d.id];

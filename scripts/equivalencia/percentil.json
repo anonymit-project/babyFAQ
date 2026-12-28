@@ -1,6 +1,7 @@
 {
   "zonaHasta": "¿Qué es el percentil y cómo se interpreta?",
   "sustituciones": [
+    ["Peso − 7.9 kg + Altura / longitud − 67.0 cm", "Peso − 7,9 kg + Altura / longitud − 67,0 cm"],
     [
       "Esta herramienta es orientativa. Tu pediatra valora la tendencia a lo largo del tiempo, no un valor aislado.",
       "Esta herramienta es orientativa y no sustituye la valoración de un profesional sanitario. Ante cualquier duda, consulta con tu pediatra."
@@ -50,7 +51,10 @@
     [
       "return'<strong>Recuerda:</strong> Lo más importante no es el percentil de hoy, sino que la curva de crecimiento sea <em>consistente</em> a lo largo del tiempo. Un percentil 15 que se mantiene estable es más positivo que un percentil 50 que baja bruscamente.';",
       "return'<strong>Recuerda:</strong> Un percentil aislado dice poco por sí solo. Comenta con tu pediatra la evolución de las medidas entre revisiones.';"
-    ]
+    ],
+    ["z:z.toFixed(2)}", "z:z.toFixed(2).replace('.',',')}"],
+    ["getElementById('wt-v').textContent=wt.toFixed(1)", "getElementById('wt-v').textContent=wt.toFixed(1).replace('.',',')"],
+    ["getElementById('ht-v').textContent=ht.toFixed(1)", "getElementById('ht-v').textContent=ht.toFixed(1).replace('.',',')"]
   ],
   "cssSustituciones": [
     [".band-low { color: var(--red); }", ""],

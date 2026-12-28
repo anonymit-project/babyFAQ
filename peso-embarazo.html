@@ -766,7 +766,7 @@
       imcCat.textContent = iom.label;
 
       // Total range
-      totalRange.textContent = `${iom.min}–${iom.max} kg`;
+      totalRange.textContent = `${String(iom.min).replace('.', ',')}–${String(iom.max).replace('.', ',')} kg`;
       totalSub.textContent = `Para ${iom.label.toLowerCase()} durante todo el embarazo`;
 
       // Trimester breakdown

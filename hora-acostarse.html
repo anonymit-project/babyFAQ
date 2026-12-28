@@ -620,6 +620,7 @@ function subHours(h, m, hoursToSub) {
   if (totalMin < 0) totalMin += 24 * 60;
   return { h: Math.floor(totalMin / 60) % 24, m: totalMin % 60 };
 }
+const num = x => String(x).replace('.', ',');
 function fmt(h, m) { return `${h}:${m.toString().padStart(2,'0')}`; }
 
 // ── Build age pills ───────────────────────────────────────────────
@@ -668,13 +669,13 @@ function render() {
   // Stats
   document.getElementById('stat-night').textContent  = `${ag.nightH}h`;
   document.getElementById('stat-naps').textContent   = ag.naps === 0 ? 'Sin siesta' : ag.naps;
-  document.getElementById('stat-window').textContent = ag.windowH ? `${ag.windowH}h` : '—';
+  document.getElementById('stat-window').textContent = ag.windowH ? `${num(ag.windowH)}h` : '—';
 
   // Window alert
   const alertEl = document.getElementById('window-alert');
   if (bt.h >= 21 && ag.windowH) {
     document.getElementById('window-alert-text').textContent =
-      `La hora de acostarse cae tarde. Con una ventana de sueño de ${ag.windowH}h, asegúrate de que la última siesta no acabe muy tarde — calcula ${ag.windowH}h antes de las ${fmt(bt.h, bt.m)}.`;
+      `La hora de acostarse cae tarde. Con una ventana de sueño de ${num(ag.windowH)}h, asegúrate de que la última siesta no acabe muy tarde — calcula ${num(ag.windowH)}h antes de las ${fmt(bt.h, bt.m)}.`;
     alertEl.className = 'window-alert late';
     alertEl.style.display = 'flex';
   } else if (bt.h < 19) {
@@ -723,7 +724,7 @@ function render() {
         <span class="nap-num">${napNames[i]}</span>
         <div class="nap-info">
           <span class="nap-time">${fmt(nap.start.h, nap.start.m)}</span>
-          <span class="nap-detail">hasta ~${fmt(nap.end.h, nap.end.m)} · ${ag.napDur >= 1 ? ag.napDur + 'h' : ag.napDur * 60 + 'min'} aprox.</span>
+          <span class="nap-detail">hasta ~${fmt(nap.end.h, nap.end.m)} · ${ag.napDur >= 1 ? num(ag.napDur) + 'h' : ag.napDur * 60 + 'min'} aprox.</span>
         </div>`;
       napGrid.appendChild(div);
     });

@@ -1,6 +1,7 @@
 {
   "zonaHasta": "Guía de tallas de ropa de bebé por países",
   "sustituciones": [
+    ["− 7.5 kg +", "− 7,5 kg +"],
     [
       "Edad Altura Peso 🇪🇸 ES 🇬🇧 UK 🇺🇸 US 🇫🇷 FR",
       "Edad Altura Peso 🇪🇸 ES 🇬🇧 UK 🇺🇸 US 🇫🇷 FR Tabla orientativa elaborada por babyFAQ a partir de equivalencias habituales entre sistemas de tallas, sin respaldo de ningún organismo. La altura y el peso de cada fila son referencias aproximadas y cada fabricante tiene su propio patrón: consulta la guía de tallas de la marca y usa las medidas reales de tu bebé."
@@ -13,7 +14,12 @@
     ["Para pijamas, ten en cuenta los pies: algunos modelos con pie incorporado se quedan cortos antes de la talla.", "Cada fabricante usa su propio patrón: la talla de la etiqueta puede no coincidir con la de esta tabla. Consulta su guía de tallas con la altura y el peso reales."],
     ["A partir de los 12 meses la talla UK coincide más con la edad que con las medidas — usa siempre cm de referencia.", "En el sistema francés la talla se expresa en cm de altura; en las otras columnas de esta tabla se usan meses o años."],
     ["A partir de los 2 años la talla FR equivale a la altura en cm. Es el sistema más intuitivo para comparar marcas.", "La talla de esta tabla es solo una referencia: comprueba la altura y el peso reales de tu bebé con la guía de tallas de la marca."],
-    ["<strong>Consejo:</strong> ${note}", "<strong>Consejo de babyFAQ:</strong> ${note}"]
+    ["<strong>Consejo:</strong> ${note}", "<strong>Consejo de babyFAQ:</strong> ${note}"],
+    ["const WT_VALUES=[];", "const num = x => String(x).replace('.', ','); const WT_VALUES=[];"],
+    ["textContent=WT_VALUES[wtIdx].toFixed(1);", "textContent=num(WT_VALUES[wtIdx].toFixed(1));"],
+    ["textContent=`${row.weightMin}–${row.weightMax}`;", "textContent=`${num(row.weightMin)}–${num(row.weightMax)}`;"],
+    ["· ${row.weightMin}–${row.weightMax} kg`;", "· ${num(row.weightMin)}–${num(row.weightMax)} kg`;"],
+    ["<td>${row.weightMin}–${row.weightMax}</td>", "<td>${num(row.weightMin)}–${num(row.weightMax)}</td>"]
   ],
   "textosObligatorios": [
     "Última revisión:",
