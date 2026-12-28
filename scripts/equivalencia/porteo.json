@@ -5,6 +5,7 @@
     "Porteo del bebé · Tipos de portabebés y posición en M · babyFAQ"
   ],
   "sustituciones": [
+    ["Guía de porteo seguro", "Guía de porteo"],
     [
       "Tipos de portabebés, reglas de seguridad TICKS, posición correcta y desde cuándo puedes empezar a portear a tu bebé.",
       "Tipos de portabebés, reglas TICKS, posición en M y orientaciones sobre cuándo empezar a portear a tu bebé."
@@ -44,6 +45,7 @@
     "no sustituye"
   ],
   "retirados": [
+    "porteo seguro",
     "43%", "43 %", "asfixiarse", "reinhalar", "en minutos", "IHDI",
     "International Hip Dysplasia", "avala", "90–110", "única posición segura",
     "más dañino", "UCIN", "canguro", "displasia", "evidencia", "sobreestimula",

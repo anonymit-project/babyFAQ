@@ -52,6 +52,30 @@
       "return'<strong>Recuerda:</strong> Un percentil aislado dice poco por sí solo. Comenta con tu pediatra la evolución de las medidas entre revisiones.';"
     ]
   ],
+  "cssSustituciones": [
+    [".band-low { color: var(--red); }", ""],
+    [".band-low-n { color: var(--amber); }", ""],
+    [".band-normal { color: var(--green); }", ""],
+    [".band-high-n { color: var(--amber); }", ""],
+    [".band-high { color: var(--red); }", ""],
+    [".block-low { background: var(--red-bg); border-color: #e8b4b4 !important; }", ""],
+    [".block-low-n { background: var(--amber-bg); border-color: #f0cc8a !important; }", ""],
+    [".block-normal { background: var(--green-bg); border-color: var(--green-border) !important; }", ""],
+    [".block-high-n { background: var(--amber-bg); border-color: #f0cc8a !important; }", ""],
+    [".block-high { background: var(--red-bg); border-color: #e8b4b4 !important; }", ""],
+    [
+      ".result-block { flex: 1; background: var(--cream); border-radius: 14px; padding: 14px 10px; text-align: center; border: 1.5px solid transparent; }",
+      ".result-block { flex: 1; background: var(--cream); border-radius: 14px; padding: 14px 10px; text-align: center; border: 1.5px solid rgba(138,176,144,0.35); }"
+    ],
+    [
+      ".r-band { font-size: 11px; font-weight: 500; display: block; margin-top: 4px; }",
+      ".r-band { font-size: 11px; font-weight: 500; color: var(--mid); display: block; margin-top: 4px; }"
+    ],
+    [
+      ".gauge-track { position: relative; height: 12px; border-radius: 6px; overflow: visible; background: linear-gradient(to right, #e88080 0%, #f0c070 10%, #7acc8a 25%, #7acc8a 75%, #f0c070 90%, #e88080 100%); margin-bottom: 18px; }",
+      ".gauge-track { position: relative; height: 12px; border-radius: 6px; overflow: visible; background: #d5dcd7; margin-bottom: 18px; }"
+    ]
+  ],
   "cssPropsAdmitidas": { ".subtitle": ["text-align"] },
   "cssSelectoresAdmitidos": [".sources", ".sources-title", ".sources ul", ".sources li", ".sources a", ".sources a:hover"],
   "textosObligatorios": [
