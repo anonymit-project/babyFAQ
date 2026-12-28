@@ -15,11 +15,18 @@ const norm = s => s
 const gh = process.env.GITHUB_ACTIONS;
 let errors = 0, warnings = 0;
 
+// Caída de la web de la DGT (D60b): responde «200 OK» con el título «Página sin servicio», así que la cita no puede aparecer.
+// Se trata como web sin servicio (aviso). Cualquier otro contenido sin la cita sigue siendo un error.
+const sinServicio = (url, html) => new URL(url).hostname === 'www.dgt.es' && /<title>\s*P(?:á|&aacute;|&#225;|&#xe1;)gina sin servicio/i.test(html);
+
 async function get(url) {
   for (let i = 0; i < 3; i++) {
     try {
       const r = await fetch(url, { headers: { 'User-Agent': 'Mozilla/5.0 (compatible; babyFAQ-validator)' }, signal: AbortSignal.timeout(20000) });
-      if (r.ok) return { html: await r.text() };
+      if (r.ok) {
+        const html = await r.text();
+        return sinServicio(url, html) ? { error: 'web sin servicio' } : { html };
+      }
       if (i === 2) return { error: `HTTP ${r.status}` };
     } catch (e) { if (i === 2) return { error: e.message }; }
     await new Promise(r => setTimeout(r, 2000));
