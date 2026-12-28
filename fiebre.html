@@ -286,7 +286,7 @@
     <div class="hold-sel">
       <button class="hold-btn" id="temp-m" data-dir="-1" aria-label="Bajar temperatura 0,1 grados">−</button>
       <div class="hold-center">
-        <span class="hold-val" id="temp-v">38.0</span>
+        <span class="hold-val" id="temp-v">38,0</span>
         <span class="hold-unit">°C</span>
       </div>
       <button class="hold-btn" id="temp-p" data-dir="1" aria-label="Subir temperatura 0,1 grados">+</button>
@@ -534,9 +534,9 @@ function render() {
   document.getElementById('age-sub').textContent = ageSub;
 
   // Temperatura
-  document.getElementById('temp-v').textContent = temp.toFixed(1);
-  document.getElementById('disp-c').textContent = temp.toFixed(1);
-  document.getElementById('disp-f').textContent = (temp * 9 / 5 + 32).toFixed(1);
+  document.getElementById('temp-v').textContent = temp.toFixed(1).replace('.', ',');
+  document.getElementById('disp-c').textContent = temp.toFixed(1).replace('.', ',');
+  document.getElementById('disp-f').textContent = (temp * 9 / 5 + 32).toFixed(1).replace('.', ',');
 
   // Veredicto
   let v;

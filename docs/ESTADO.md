@@ -97,13 +97,13 @@ Actualizar al terminar cada sesión. Última actualización: 2026-12-28.
 - Página «Cómo verificamos la información» (2026-12-28, D59a–D59d): `como-verificamos.html`, generada desde `src/paginas/`. Dice que no hay revisor médico, qué hace la IA, qué falta por comprobar y qué herramientas están revisadas. Las listas y cifras salen solas del inventario (`src/_data/revision.cjs`). Enlazada desde la portada y el pie de las 15 revisadas; test nuevo `tests/como-verificamos.spec.mjs`. El autor confirmó el mismo día que `silla-coche` se ve bien en el móvil.
 - Retoques de `porteo` (h1 «Guía de porteo», D55g), `percentil` (un solo color neutro, D55h) y `bolsa-hospital` (silla de coche obligatoria según el BOE, artículo 117, D59d) (2026-12-28). `compare-equivalence.mjs` admite `cssSustituciones` (D60a) y `bolsa-hospital` entra en `validate:sources`.
 - Forma de trabajo (2026-12-28, D61a–D61b): un hilo por tarea, sin prompts de relevo; guía nueva «Entorno de trabajo» en `docs/CLAUDE.md`. La tarjeta de `porteo` en la portada pasa a «Portabebés y posiciones». El autor confirmó que `como-verificamos`, `percentil` y `bolsa-hospital` se ven bien en el móvil.
+- Coma decimal (2026-12-28, D62a–D62b): selectores, resultados, tablas y textos muestran coma (`7,9 kg`, `38,0 °C`) en las 12 herramientas que enseñaban punto. Cálculos y cifras sin cambios; test nuevo `tests/coma-decimal.spec.mjs`.
 
 ## Siguiente
-1. Coma decimal en todos los selectores (D55i).
-2. Nivel 2 con tráfico, empezando por `vacunas`. Al auditar `edad-corregida` y `sueno-bebe`, comprobar sus PDF de la AEP con dirección antigua (`prematuros.pdf` y `guia_trastornos_sueno.pdf`).
-3. Migrar a Eleventy las 9 de Nivel 1 ya auditadas (las de `DEFAULT_FILES`), una por hilo.
-4. Fase 4 (backlinks) en paralelo.
-5. Repaso de documentación (D21c): último completo el 2026-12-27; el siguiente, antes del 2027-01-27. Al cerrar cada tarea, repaso corto de lo tocado.
+1. Nivel 2 con tráfico, empezando por `vacunas`. Al auditar `edad-corregida` y `sueno-bebe`, comprobar sus PDF de la AEP con dirección antigua (`prematuros.pdf` y `guia_trastornos_sueno.pdf`).
+2. Migrar a Eleventy las 9 de Nivel 1 ya auditadas (las de `DEFAULT_FILES`), una por hilo.
+3. Fase 4 (backlinks) en paralelo.
+4. Repaso de documentación (D21c): último completo el 2026-12-27; el siguiente, antes del 2027-01-27. Al cerrar cada tarea, repaso corto de lo tocado.
 
 ## Por confirmar
 Reestructurada el 2026-11-19 (D18b) en 4 bloques.

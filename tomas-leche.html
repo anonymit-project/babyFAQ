@@ -293,7 +293,7 @@
             <div class="hold-sel">
               <button class="hold-btn" id="kg-minus" data-dir="-1" aria-label="Reducir peso">−</button>
               <div class="hold-center">
-                <span class="hold-val" id="kg-val">4.0</span>
+                <span class="hold-val" id="kg-val">4,0</span>
                 <span class="hold-unit">kg</span>
               </div>
               <button class="hold-btn" id="kg-plus" data-dir="1" aria-label="Aumentar peso">+</button>
@@ -524,7 +524,7 @@ function render() {
 
   set('age-val', age);
   set('age-sub', age === 0 ? 'recién nacido' : row.display);
-  set('kg-val', kg.toFixed(1));
+  set('kg-val', kg.toFixed(1).replace('.', ','));
 
   let mlMain, mlRange, feeds, feedsSub, interval, extra = '', capped = false;
 

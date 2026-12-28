@@ -601,7 +601,7 @@ function renderRegDetail(regId) {
         <div class="reg-stats">
           <span class="reg-stat">⏱ ${reg.duration}</span>
           <span class="reg-stat">⚡ ${reg.intensity}</span>
-          <span class="reg-stat">📅 ${reg.range[0]}–${reg.range[1]} meses</span>
+          <span class="reg-stat">📅 ${String(reg.range[0]).replace('.', ',')}–${reg.range[1]} meses</span>
         </div>
       </div>
     </div>
@@ -666,7 +666,7 @@ function buildTimeline() {
     div.innerHTML = `
       <div class="rtl-dot ${state}">${past ? '✓' : r.icon}</div>
       <div class="rtl-body">
-        <span class="rtl-age">${r.range[0]}–${r.range[1]} meses</span>
+        <span class="rtl-age">${String(r.range[0]).replace('.', ',')}–${r.range[1]} meses</span>
         <div class="rtl-title">${r.name}</div>
         <div class="rtl-dur">${r.duration} · ${r.intensity}</div>
       </div>`;

@@ -72,13 +72,13 @@ test('paracetamol: nunca más que los tramos de la ficha de Apiretal (como mucho
 test('interfaz: 8,4 kg y 8 meses', async ({ page }) => {
   await open(page);
   await fijar(page, 8.4, 8);
-  expect(await txt(page, '#para-ml')).toBe('1.2');
+  expect(await txt(page, '#para-ml')).toBe('1,2');
   expect(await txt(page, '#para-mg')).toBe('= 120 mg');
-  expect(await txt(page, '#ibu-lo')).toBe('2.8');
-  expect(await txt(page, '#ibu-hi')).toBe('4.2');
+  expect(await txt(page, '#ibu-lo')).toBe('2,8');
+  expect(await txt(page, '#ibu-hi')).toBe('4,2');
   await fijar(page, 8.4, 8, 'B');
-  expect(await txt(page, '#ibu-lo')).toBe('1.4');
-  expect(await txt(page, '#ibu-hi')).toBe('2.0');
+  expect(await txt(page, '#ibu-lo')).toBe('1,4');
+  expect(await txt(page, '#ibu-hi')).toBe('2,0');
 });
 
 test('límites del ibuprofeno: menos de 3 meses, menos de 5 kg y más de 30 kg', async ({ page }) => {
@@ -150,7 +150,7 @@ test('mantener pulsado el selector de peso lo acelera', async ({ page }) => {
   // Paso de 0,1 kg: a ritmo constante (150 ms) serían ~20 pasos = 10,0 kg; con aceleración (60 ms desde el paso 10), ~31 = 11,1 kg.
   await page.waitForTimeout(3000);
   await page.mouse.up();
-  expect(parseFloat(await page.locator('#kg-v').innerText())).toBeGreaterThan(10.5);
+  expect(parseFloat((await page.locator('#kg-v').innerText()).replace(',', '.'))).toBeGreaterThan(10.5);
 });
 
 
@@ -228,14 +228,14 @@ test('OMS: la página enseña el rango y avisa si los kg quedan fuera (12 meses:
   await fijar(page, 11.9, 12);
   expect(await txt(page, '#oms-warn')).toContain('por encima');
   // El aviso no bloquea la dosis: sigue yendo por peso (11,9 kg × 0,15 mL, a la baja)
-  expect(await txt(page, '#para-ml')).toBe('1.7');
+  expect(await txt(page, '#para-ml')).toBe('1,7');
 });
 
 test('OMS: el botón fija el peso medio y las dos tarjetas avisan de que no es el peso real', async ({ page }) => {
   await open(page);
   await fijar(page, 20, 12);
   await page.click('#oms-btn');
-  expect(await txt(page, '#kg-v')).toBe('8.9');
+  expect(await txt(page, '#kg-v')).toBe('8,9');
   await expect(page.locator('#oms-warn')).not.toHaveClass(/show/);
   expect(await txt(page, '#para-warn')).toContain('peso medio de la OMS');
   expect(await txt(page, '#ibu-warn')).toContain('peso medio de la OMS');
@@ -255,7 +255,7 @@ test('OMS: a partir de 61 meses no hay rango ni botón y la dosis sigue yendo po
   await expect(page.locator('#oms-btn')).toHaveClass(/hidden/);
   expect(await txt(page, '#oms-range')).toContain('hasta los 5 años');
   await expect(page.locator('#oms-warn')).not.toHaveClass(/show/);
-  expect(await txt(page, '#para-ml')).toBe('3.0');
+  expect(await txt(page, '#para-ml')).toBe('3,0');
   await fijar(page, 20, 60);
   await expect(page.locator('#oms-btn')).not.toHaveClass(/hidden/);
 });

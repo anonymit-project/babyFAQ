@@ -1,6 +1,7 @@
 {
   "zonaHasta": "Por qué el peso es la guía principal",
   "sustituciones": [
+    ["Peso del bebé − 7.0 kg +", "Peso del bebé − 7,0 kg +"],
     ["Señales de que la talla se queda pequeña", "Señales de que la talla se queda pequeña (consejos prácticos de babyFAQ)"]
   ],
   "jsSustituciones": [
@@ -13,7 +14,16 @@
     ["Con la talla 5 muchos bebés hacen el control de esfínteres. Los pañales-braguita facilitan la transición porque se suben y bajan solos.", "La talla 5 empieza en 11 kg en todas las marcas de la tabla y acaba en 23 o 25 kg, según la marca."],
     ["La talla 6 suele usarse mientras dura el pañal. Algunas marcas tienen talla 7 para niños más grandes que aún los necesitan.", "El máximo de la talla 6 va de 25 kg (Pampers) a 35 kg (Dodot) en la tabla. Comprueba el rango de tu marca."],
     ["Disponible en pocas marcas. Si tu bebé pesa más de 17 kg y sigue con pañal, busca pañales talla 6 XL o talla 7.", "En la tabla, solo Lidl (Lupilu) tiene talla 7. Si tu bebé supera el rango de tu marca, consulta sus tallas mayores."],
-    ["<strong>Consejo:</strong> Si tu bebé está entre dos tallas, elige <strong>la más grande</strong>. Un pañal muy justo fuga más y puede dejar marcas. El peso es la guía principal, pero también importa la forma del bebé — algunos tienen las piernas más gruesas aunque pesen poco.", "<strong>Consejo de babyFAQ:</strong> si tu bebé está entre dos tallas, mira el rango de peso de tu marca y comprueba que el pañal ajusta bien en cintura y piernas. El peso es la guía principal, pero cada bebé es diferente."]
+    ["<strong>Consejo:</strong> Si tu bebé está entre dos tallas, elige <strong>la más grande</strong>. Un pañal muy justo fuga más y puede dejar marcas. El peso es la guía principal, pero también importa la forma del bebé — algunos tienen las piernas más gruesas aunque pesen poco.", "<strong>Consejo de babyFAQ:</strong> si tu bebé está entre dos tallas, mira el rango de peso de tu marca y comprueba que el pañal ajusta bien en cintura y piernas. El peso es la guía principal, pero cada bebé es diferente."],
+    ["const KG_VALUES", "const num = x => String(x).replace('.', ','); const KG_VALUES"],
+    ["document.getElementById('kg-val').textContent = kg.toFixed(1);", "document.getElementById('kg-val').textContent = num(kg.toFixed(1));"],
+    ["`${gen.kgMin}–${gen.kgMax} kg`;", "`${num(gen.kgMin)}–${num(gen.kgMax)} kg`;"],
+    ["${nextGen.size} (${nextGen.kgMin}–${nextGen.kgMax} kg).", "${nextGen.size} (${num(nextGen.kgMin)}–${num(nextGen.kgMax)} kg)."],
+    ["a partir de ${nextGen.kgMin} kg`", "a partir de ${num(nextGen.kgMin)} kg`"],
+    ["${bs.kgMin}–${bs.kgMax} kg</span>", "${num(bs.kgMin)}–${num(bs.kgMax)} kg</span>"],
+    ["<td>${g.kgMin}–${g.kgMax} kg</td>", "<td>${num(g.kgMin)}–${num(g.kgMax)} kg</td>"],
+    ["' (' + dodot.kgMin   + '–' + dodot.kgMax   + ')'", "' (' + num(dodot.kgMin)   + '–' + num(dodot.kgMax)   + ')'"],
+    ["' (' + pampers.kgMin + '–' + pampers.kgMax + ')'", "' (' + num(pampers.kgMin) + '–' + num(pampers.kgMax) + ')'"]
   ],
   "textosObligatorios": [
     "Última revisión:",

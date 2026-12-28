@@ -1,6 +1,11 @@
 {
+  "jsSustituciones": [
+    ["textContent=row.cm.toFixed(1);", "textContent=row.cm.toFixed(1).replace('.',',');"],
+    ["<td>${row.cm.toFixed(1)} cm</td>", "<td>${row.cm.toFixed(1).replace('.',',')} cm</td>"]
+  ],
   "zonaHasta": "Cómo elegir el zapato correcto para tu bebé",
   "sustituciones": [
+    ["− 12.0 cm +", "− 12,0 cm +"],
     ["Añade 5 mm para holgura.", "Introduce esa medida tal cual, sin añadir holgura."],
     [
       "Las tallas varían según fabricante. Úsalas como referencia y comprueba siempre antes de comprar. Los rangos de edad son orientativos — cada bebé crece a su ritmo.",

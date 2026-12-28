@@ -12,7 +12,7 @@ async function open(page) {
 
 async function goTo(page, prefix, target) {
   for (let i = 0; i < 200; i++) {
-    const cur = parseFloat(await page.locator(`#${prefix}-val`).innerText());
+    const cur = parseFloat((await page.locator(`#${prefix}-val`).innerText()).replace(',', '.'));
     if (Math.abs(cur - target) < 0.001) return;
     await page.click(`#${prefix}-${cur < target ? 'plus' : 'minus'}`);
   }
@@ -85,7 +85,7 @@ test('mantener pulsado el selector de peso lo acelera', async ({ page }) => {
   await page.mouse.down();
   await page.waitForTimeout(1500);
   await page.mouse.up();
-  expect(parseFloat(await page.locator('#kg-val').innerText())).toBeGreaterThan(4.5);
+  expect(parseFloat((await page.locator('#kg-val').innerText()).replace(',', '.'))).toBeGreaterThan(4.5);
 });
 
 test('mes 1 de fórmula: «6–8 tomas» se rotula como estimación de babyFAQ y la etiqueta no sale en otras edades', async ({ page }) => {

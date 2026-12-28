@@ -198,7 +198,7 @@
       <div class="hold-sel">
         <button class="hold-btn" id="wt-m" data-dir="-1" aria-label="Reducir peso">−</button>
         <div class="hold-center">
-          <span class="hold-val" id="wt-v">7.5</span>
+          <span class="hold-val" id="wt-v">7,5</span>
           <span class="hold-unit">kg</span>
         </div>
         <button class="hold-btn" id="wt-p" data-dir="1" aria-label="Aumentar peso">+</button>
@@ -313,6 +313,7 @@ const SIZES=[
 ];
 const AGE_VALUES=Array.from({length:73},(_,i)=>i);
 const HT_VALUES=Array.from({length:73},(_,i)=>44+i);
+const num = x => String(x).replace('.', ',');
 const WT_VALUES=[];for(let v=2.5;v<=22.0+1e-9;v=Math.round((v+0.5)*10)/10)WT_VALUES.push(parseFloat(v.toFixed(1)));
 let mode='age',ageIdx=AGE_VALUES.indexOf(6),htIdx=HT_VALUES.indexOf(67),wtIdx=WT_VALUES.indexOf(7.5);
 
@@ -357,7 +358,7 @@ function render(){
   document.getElementById('age-v').textContent=months;
   document.getElementById('age-sub').textContent=months===1?'mes':months<24?'':months===24?'2 años':`${Math.floor(months/12)}a ${months%12}m`;
   document.getElementById('ht-v').textContent=HT_VALUES[htIdx];
-  document.getElementById('wt-v').textContent=WT_VALUES[wtIdx].toFixed(1);
+  document.getElementById('wt-v').textContent=num(WT_VALUES[wtIdx].toFixed(1));
   const row=findRow();
   const idx=findRowIdx(row);
   document.getElementById('sz-es').textContent=row.es;
@@ -367,9 +368,9 @@ function render(){
   document.getElementById('sz-es-sub').textContent=row.age;
   document.getElementById('sz-fr-sub').textContent=`${row.heightMin}–${row.heightMax} cm`;
   document.getElementById('m-height').textContent=`${row.heightMin}–${row.heightMax}`;
-  document.getElementById('m-weight').textContent=`${row.weightMin}–${row.weightMax}`;
+  document.getElementById('m-weight').textContent=`${num(row.weightMin)}–${num(row.weightMax)}`;
   document.getElementById('m-age').textContent=row.age;
-  document.getElementById('age-ref').innerHTML=`<strong>Referencia:</strong> ${row.age} · ${row.heightMin}–${row.heightMax} cm · ${row.weightMin}–${row.weightMax} kg`;
+  document.getElementById('age-ref').innerHTML=`<strong>Referencia:</strong> ${row.age} · ${row.heightMin}–${row.heightMax} cm · ${num(row.weightMin)}–${num(row.weightMax)} kg`;
   const notes=[
     'Esta fila de la tabla va de 44 a 50 cm y de 2,5 a 3,5 kg, y es una referencia orientativa de babyFAQ: comprueba siempre la guía de tallas de la marca.',
     'En esta fila la talla FR es 60: al expresarse en cm, puedes compararla con la altura actual de tu bebé.',
@@ -391,7 +392,7 @@ function buildTable(){
   const tbody=document.getElementById('table-body');
   SIZES.forEach((row,i)=>{
     const tr=document.createElement('tr');
-    tr.innerHTML=`<td>${row.age}</td><td>${row.heightMin}–${row.heightMax}</td><td>${row.weightMin}–${row.weightMax}</td><td>${row.es}</td><td>${row.uk}</td><td>${row.us}</td><td>${row.fr}</td>`;
+    tr.innerHTML=`<td>${row.age}</td><td>${row.heightMin}–${row.heightMax}</td><td>${num(row.weightMin)}–${num(row.weightMax)}</td><td>${row.es}</td><td>${row.uk}</td><td>${row.us}</td><td>${row.fr}</td>`;
     tr.addEventListener('click',()=>{ageIdx=AGE_VALUES.indexOf(row.ageMonths);if(ageIdx<0)ageIdx=0;setMode('age');render();});
     tbody.appendChild(tr);
   });

@@ -77,7 +77,7 @@ test('más de 24 meses: la guía no da pautas y no se inventan umbrales', async 
 
 test('conversor °C/°F', async ({ page }) => {
   await open(page);
-  for (const [c, f] of [[37.0, '98.6'], [38.0, '100.4'], [39.0, '102.2'], [40.0, '104.0']]) {
+  for (const [c, f] of [[37.0, '98,6'], [38.0, '100,4'], [39.0, '102,2'], [40.0, '104,0']]) {
     await fijar(page, 6, c);
     expect(await txt(page, '#disp-f'), `${c} °C`).toBe(f);
   }
@@ -125,5 +125,5 @@ test('mantener pulsado el selector de temperatura lo acelera', async ({ page }) 
   // Paso de 0,1 °C: a ritmo constante (150 ms) serían ~18 pasos = 39,8 °C; con aceleración (60 ms desde el paso 10), ~31 = 41,1 °C.
   await page.waitForTimeout(3000);
   await page.mouse.up();
-  expect(parseFloat(await page.locator('#temp-v').innerText())).toBeGreaterThan(40.5);
+  expect(parseFloat((await page.locator('#temp-v').innerText()).replace(',', '.'))).toBeGreaterThan(40.5);
 });
