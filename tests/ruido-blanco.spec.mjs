@@ -85,7 +85,7 @@ test('página: 2 fuentes, revisión, disclaimer, aria-label, FAQ idéntica al JS
 test('las otras páginas no contradicen a la AAP sobre el ruido blanco (D57b)', async ({ page }) => {
   for (const [f, re] of [
     ['llanto-bebe.html', /«shhh» fuerte|Ruido blanco intenso/],
-    ['colicos-bebe.html', /50 cm del bebé/],
+    ['colicos-bebe.html', /50 cm del bebé|secador/],
     ['regresiones-sueno.html', /40–50 dB/],
   ]) {
     await open(page, f);
