@@ -1,6 +1,6 @@
 # Estado actual — babyFAQ
 
-Actualizar al terminar cada sesión. Última actualización: 2026-12-27.
+Actualizar al terminar cada sesión. Última actualización: 2026-12-28.
 
 ## Línea base real (periodo 2026-08-06 a 2026-11-03, GA4 + Search Console)
 
@@ -91,22 +91,22 @@ Actualizar al terminar cada sesión. Última actualización: 2026-12-27.
 - Auditoría de `ruido-bebe`, segunda parte (2026-12-27, D54a–D54g): 10 fichas de digestivo, sueño y general y textos generales, con 11 documentos más de la AEP, la AAP y la AEPap (excepción en `05`). Retirado el aviso de «falta por revisar»; añadidos FAQ de 5 preguntas con FAQPage, `og:url` y «Última revisión: 27 de diciembre de 2026»; alta en `DEFAULT_FILES` de `validate-static.mjs`; 32 citas en el inventario; estado «verificado». Aprobada por el autor y revisada en el móvil el mismo día (D55d).
 - Segundo repaso completo de documentación (2026-12-27, D55a–D55i): marcas «pendiente» de `09` cerradas, «Siguiente» y pendientes reescritos, y `01`, `02`, `03`, `04`, `05`, `06`, `08` e inventario al día. Único cambio de página: en `cuando-urgencias`, el vómito verde es rojo siempre (D55a), con fuente, test y fecha de revisión nuevos.
 - `sw.js` carga siempre la versión nueva (2026-12-27, D55f, D56a–D56b): red primero y copia guardada solo sin conexión o si la red tarda más de 5 segundos. Caché `babyfaq-v3` (borra las copias anteriores) y tres páginas más disponibles sin conexión: `primeros-auxilios`, `cuando-urgencias` y `fiebre`. Test nuevo `tests/sw.spec.mjs`. Quien ya tenga la copia antigua puede verla una última vez. Si se cambia la lista de páginas de `sw.js`, subir también el número de la caché (y el del test).
+- Herramienta nueva `ruido-blanco` (2026-12-28, D57a–D57d): repaso de 3 preguntas sin cifras, con 2 documentos de la AAP leídos completos y 10 citas en el inventario; test nuevo `tests/ruido-blanco.spec.mjs`; alta en portada, `sitemap.xml`, `pages.yml`, `validate.yml` y `validate:sources`. Corregidas las frases sobre ruido blanco de `llanto-bebe`, `colicos-bebe` y `regresiones-sueno` (D57b). El autor confirmó el mismo día que la ficha «Vómitos» de `cuando-urgencias` se ve bien y que la prueba del modo avión funciona.
 
 ## Siguiente
-1. Crear `ruido-blanco` (D50c, Nivel 1, sin cifras, fuente AAP). Falta leer la política de la AAP de 2023 sobre ruido.
-2. Auditar `silla-coche`, la última de Nivel 1 sin auditar.
-3. Crear la página «Cómo verificamos la información» (D55c).
-4. Retoques de página en un solo chat: `porteo` sin «seguro» en el h1 (D55g) y `percentil` con un solo color neutro (D55h). Después, en otro chat, coma decimal en todos los selectores (D55i).
-5. Nivel 2 con tráfico, empezando por `vacunas`. Al auditar `edad-corregida` y `sueno-bebe`, comprobar sus PDF de la AEP con dirección antigua (`prematuros.pdf` y `guia_trastornos_sueno.pdf`).
-6. Migrar a Eleventy las 8 de Nivel 1 ya auditadas (las de `DEFAULT_FILES`), una por chat.
-7. Fase 4 (backlinks) en paralelo.
-8. Repaso de documentación (D21c): último completo el 2026-12-27; el siguiente, antes del 2027-01-27. Al cerrar cada tarea, repaso corto de lo tocado.
+1. Auditar `silla-coche`, la última de Nivel 1 sin auditar.
+2. Crear la página «Cómo verificamos la información» (D55c).
+3. Retoques de página en un solo chat: `porteo` sin «seguro» en el h1 (D55g) y `percentil` con un solo color neutro (D55h). Después, en otro chat, coma decimal en todos los selectores (D55i).
+4. Nivel 2 con tráfico, empezando por `vacunas`. Al auditar `edad-corregida` y `sueno-bebe`, comprobar sus PDF de la AEP con dirección antigua (`prematuros.pdf` y `guia_trastornos_sueno.pdf`).
+5. Migrar a Eleventy las 8 de Nivel 1 ya auditadas (las de `DEFAULT_FILES`), una por chat.
+6. Fase 4 (backlinks) en paralelo.
+7. Repaso de documentación (D21c): último completo el 2026-12-27; el siguiente, antes del 2027-01-27. Al cerrar cada tarea, repaso corto de lo tocado.
 
 ## Por confirmar
 Reestructurada el 2026-11-19 (D18b) en 4 bloques.
 
 ### 0. Pendientes del autor (se preguntan con botones al abrir cada chat; la más importante primero)
-1. Mirar en el móvil la ficha «Vómitos» de `cuando-urgencias` (D55a, ya publicada).
+1. Mirar en el móvil `ruido-blanco` (D57a) cuando esté publicada.
 2. Exportar los CSV de Search Console y GA4 a partir del 31 de diciembre (acordado el 2026-12-27; la última ventana de diciembre acaba el 28). En chat propio.
 3. Comprobar a mano las citas en PDF (bloque 2). Primero las de más riesgo: `dosis-fiebre`, `cuando-urgencias` y `primeros-auxilios`.
 4. Opcional: buscar «agua» en el PDF de la AEP y, si da pauta, reincorporarla a `solidos-agua` con cita literal (D45b).
