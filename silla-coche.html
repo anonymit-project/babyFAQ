@@ -2,10 +2,11 @@
 <html lang="es">
 <head>
 <title>Silla de coche para bebé · Guía de grupos i-Size y cuándo cambiar · babyFAQ</title>
-<meta name="description" content="¿Qué silla de coche necesita tu bebé? Busca por edad o peso y obtén el grupo correcto, si va en contramarcha y los errores más peligrosos a evitar.">
+<meta name="description" content="¿Qué silla de coche necesita tu bebé? Busca por talla, peso o edad y mira qué silla le corresponde, cuándo va mirando hacia atrás y qué errores evitar.">
 <meta property="og:title" content="Silla de coche para bebé · Guía de grupos i-Size · babyFAQ">
 <meta property="og:description" content="Guía completa de sillas de coche para bebés. Normativa i-Size, grupos, cuándo cambiar y los errores más peligrosos. Todo lo que necesitas saber antes de comprar.">
 <meta property="og:type" content="website">
+<meta property="og:url" content="https://babyfaq.es/silla-coche.html">
 <meta name="theme-color" content="#fdf6ee">
 <link rel="canonical" href="https://babyfaq.es/silla-coche.html">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
@@ -16,8 +17,8 @@
 {
   "@context": "https://schema.org",
   "@type": "WebApplication",
-  "name": "Guía de silla de coche para bebé por edad y peso",
-  "description": "Herramienta interactiva para saber qué silla de coche necesita tu bebé según su edad o peso. Incluye normativa i-Size, contramarcha, instalación Isofix y errores frecuentes.",
+  "name": "Guía de silla de coche para bebé por talla, peso y edad",
+  "description": "Herramienta interactiva para saber qué silla de coche necesita tu bebé según su talla, su peso o una estimación por edad. Incluye normativa i-Size, contramarcha, instalación Isofix y errores frecuentes.",
   "url": "https://babyfaq.es/silla-coche.html",
   "applicationCategory": "HealthApplication",
   "inLanguage": "es",
@@ -146,6 +147,13 @@
   .context-note { background: var(--cream); border-radius: 12px; padding: 12px 14px; font-size: 12px; color: var(--mid); line-height: 1.65; border: 1px solid rgba(138,154,196,0.2); text-align: justify; }
   .context-note strong { color: var(--deep); font-weight: 500; }
 
+  /* ── Opciones del resultado ── */
+  .opcion { background: var(--cream); border: 1px solid rgba(138,154,196,0.25); border-radius: 13px; padding: 11px 13px; margin-bottom: 8px; }
+  .opcion-n { font-size: 13px; font-weight: 500; color: var(--deep); display: block; margin-bottom: 2px; }
+  .opcion-t { font-size: 12px; color: var(--mid); line-height: 1.55; }
+  .estimacion { background: var(--amber-bg); border: 1px solid var(--amber-border); border-radius: 13px; padding: 12px 14px; margin-bottom: 12px; font-size: 12px; color: var(--mid); line-height: 1.6; }
+  .info-card a, .error-desc a { color: var(--blue); }
+
   /* ── Timeline ── */
   .timeline-list { display: flex; flex-direction: column; gap: 0; }
   .tl-item { display: flex; gap: 14px; position: relative; }
@@ -224,13 +232,25 @@
     <div>
       <!-- Selector -->
       <div class="card">
-        <div class="section-label">Busca por edad o por peso</div>
+        <div class="section-label">Busca por talla, peso o edad</div>
         <div class="toggle-row">
-          <button class="toggle-btn active" id="btn-edad" onclick="setMode('edad')" aria-label="Buscar por edad">🗓️ Por edad</button>
-          <button class="toggle-btn" id="btn-peso" onclick="setMode('peso')" aria-label="Buscar por peso">⚖️ Por peso</button>
+          <button class="toggle-btn active" id="btn-talla" onclick="setMode('talla')" aria-label="Buscar por talla" aria-pressed="true">📏 Talla</button>
+          <button class="toggle-btn" id="btn-peso" onclick="setMode('peso')" aria-label="Buscar por peso" aria-pressed="false">⚖️ Peso</button>
+          <button class="toggle-btn" id="btn-edad" onclick="setMode('edad')" aria-label="Estimar por edad" aria-pressed="false">🗓️ Edad</button>
         </div>
 
-        <div id="sel-edad">
+        <div id="sel-talla">
+          <div class="hold-sel">
+            <button class="hold-btn" id="talla-m" data-dir="-1" aria-label="Reducir talla un centímetro">−</button>
+            <div class="hold-center">
+              <span class="hold-val" id="talla-v">68</span>
+              <span class="hold-unit">cm</span>
+            </div>
+            <button class="hold-btn" id="talla-p" data-dir="1" aria-label="Aumentar talla un centímetro">+</button>
+          </div>
+        </div>
+
+        <div id="sel-edad" style="display:none">
           <div class="hold-sel">
             <button class="hold-btn" id="edad-m" data-dir="-1" aria-label="Reducir edad un mes">−</button>
             <div class="hold-center">
@@ -267,46 +287,46 @@
           <div class="tl-item">
             <div class="tl-dot-wrap"><div class="tl-dot g0">🐣</div></div>
             <div class="tl-body">
-              <div class="tl-group">Grupo 0 / i-Size R129 · 40–75 cm</div>
-              <div class="tl-name">Capazo o maxi-cosi</div>
-              <div class="tl-range">Nacimiento → ~6 meses · hasta ~13 kg</div>
-              <div class="tl-note">Siempre en contramarcha. El capazo es horizontal — ideal para viajes largos con recién nacido.</div>
+              <div class="tl-group">Grupo 0 · 0–10 kg</div>
+              <div class="tl-name">Capazo homologado para coche</div>
+              <div class="tl-range">Recién nacidos</div>
+              <div class="tl-note">Va atravesado en los asientos traseros. La AEPap no lo aconseja salvo que el bebé tenga que viajar tumbado por razones médicas y lo indique su pediatra.</div>
             </div>
           </div>
           <div class="tl-item">
             <div class="tl-dot-wrap"><div class="tl-dot g0">🌱</div></div>
             <div class="tl-body">
-              <div class="tl-group">Grupo 0+ / i-Size · hasta 87 cm</div>
-              <div class="tl-name">Silla de bebé (bucket seat)</div>
-              <div class="tl-range">Nacimiento → ~15 meses · hasta ~13 kg</div>
-              <div class="tl-note">Siempre en contramarcha. Puede trasladarse del coche al carrito con adaptador.</div>
+              <div class="tl-group">i-Size hasta 87 cm · Grupo 0+ (0–13 kg)</div>
+              <div class="tl-name">Portabebés</div>
+              <div class="tl-range">Desde el nacimiento</div>
+              <div class="tl-note">Siempre mirando hacia atrás. Toca cambiar cuando la cabeza sobresale del respaldo o se supera el límite de la etiqueta.</div>
             </div>
           </div>
           <div class="tl-item">
             <div class="tl-dot-wrap"><div class="tl-dot g1">🧒</div></div>
             <div class="tl-body">
-              <div class="tl-group">Grupo 1 / i-Size · 76–105 cm</div>
-              <div class="tl-name">Silla convertible</div>
-              <div class="tl-range">~9 meses → ~4 años · 9–18 kg</div>
-              <div class="tl-note">En contramarcha hasta los 15 meses obligatorio (R129), recomendado hasta los 4 años o el límite de altura.</div>
+              <div class="tl-group">i-Size según etiqueta · Grupo I (9–18 kg)</div>
+              <div class="tl-name">Silla con arnés</div>
+              <div class="tl-range">El rango de talla lo marca cada modelo</div>
+              <div class="tl-note">Mejor mirando hacia atrás. Hacia delante, nunca con menos de 76 cm ni antes de pasar los 15 meses.</div>
             </div>
           </div>
           <div class="tl-item">
             <div class="tl-dot-wrap"><div class="tl-dot g2">🎒</div></div>
             <div class="tl-body">
-              <div class="tl-group">Grupo 2–3 / i-Size · 100–150 cm</div>
-              <div class="tl-name">Silla con respaldo + arnés o cinturón</div>
-              <div class="tl-range">~4 años → ~10–12 años · 15–36 kg</div>
-              <div class="tl-note">Marcha adelante. Mantén el respaldo el máximo tiempo posible — los alzadores sin respaldo son menos seguros.</div>
+              <div class="tl-group">i-Size desde 100 cm · Grupos II y III (15–36 kg)</div>
+              <div class="tl-name">Elevador con respaldo</div>
+              <div class="tl-range">Lo sujeta el cinturón del coche</div>
+              <div class="tl-note">La DGT aconseja usarlo siempre con respaldo, aunque el modelo permita quitarlo.</div>
             </div>
           </div>
           <div class="tl-item">
             <div class="tl-dot-wrap"><div class="tl-dot g3">🚗</div></div>
             <div class="tl-body">
-              <div class="tl-group">Sin silla especial</div>
+              <div class="tl-group">Más de 135 cm</div>
               <div class="tl-name">Cinturón del coche</div>
-              <div class="tl-range">A partir de 135–150 cm de altura</div>
-              <div class="tl-note">La ley española exige silla hasta 135 cm o 12 años. El cinturón debe cruzar el pecho, no el cuello.</div>
+              <div class="tl-range">Silla recomendable hasta los 150 cm</div>
+              <div class="tl-note">La silla es obligatoria para los menores de edad que miden 135 cm o menos, tengan la edad que tengan.</div>
             </div>
           </div>
         </div>
@@ -314,48 +334,48 @@
 
       <!-- Errores frecuentes -->
       <div class="card">
-        <div class="section-label">Errores que pueden costar la vida</div>
+        <div class="section-label">Errores frecuentes</div>
         <div class="errors-list errors-grid">
           <div class="error-row">
             <span class="error-icon">🔄</span>
             <div class="error-body">
-              <div class="error-title">Pasar a marcha adelante demasiado pronto</div>
-              <div class="error-desc">La normativa R129 exige contramarcha hasta los 15 meses. Lo recomendado es mantenerla hasta los 3–4 años o el límite de la silla. En contramarcha, la energía de un impacto frontal se distribuye por toda la espalda.</div>
+              <div class="error-title">Ponerlo hacia delante demasiado pronto</div>
+              <div class="error-desc">El reglamento R129 no permite sillas hacia delante para menores de 15 meses ni por debajo de 76 cm. Según la DGT, la mayoría de expertos aconseja ir hacia atrás hasta los 2 años, y otros, hasta los 4. La AEPap lo recomienda hasta los 4.</div>
             </div>
           </div>
           <div class="error-row">
             <span class="error-icon">🔓</span>
             <div class="error-body">
-              <div class="error-title">Arnés demasiado flojo o mal colocado</div>
-              <div class="error-desc">El arnés debe ir justo: no deberías poder pasar más de dos dedos entre el arnés y el pecho del niño. Las hebillas nunca deben quedar sobre el abdomen, sino sobre el esternón.</div>
+              <div class="error-title">Llevar el arnés flojo</div>
+              <div class="error-desc">La AEPap da una comprobación sencilla: si puedes pellizcar la cinta, está floja. Las cintas deben salir a la altura del hombro o justo por debajo, sin retorcerse.</div>
             </div>
           </div>
           <div class="error-row">
             <span class="error-icon">🧥</span>
             <div class="error-body">
-              <div class="error-title">Poner al niño con abrigo grueso</div>
-              <div class="error-desc">El relleno del abrigo comprime en un impacto, dejando al niño con mucho espacio libre dentro del arnés. Quita el abrigo en el coche y usa una manta por encima del arnés ya abrochado.</div>
+              <div class="error-title">Abrocharlo con el abrigo puesto</div>
+              <div class="error-desc">La DGT pide que no lleve ropa de abrigo que impida ajustar bien el cinturón o el arnés al cuerpo. Quítasela antes de abrochar.</div>
             </div>
           </div>
           <div class="error-row">
             <span class="error-icon">📦</span>
             <div class="error-body">
-              <div class="error-title">Comprar una silla de segunda mano sin historial</div>
-              <div class="error-desc">Una silla que ha sufrido un accidente, aunque sea leve, puede tener microfracturas invisibles que la inutilizan. Nunca compres una silla sin saber su historial completo.</div>
+              <div class="error-title">Usar una silla de segunda mano</div>
+              <div class="error-desc">La DGT la desaconseja por completo: las sillas caducan (el plazo está en su manual) y puede que no conozcas su historia. Después de un accidente, hay que cambiarla.</div>
             </div>
           </div>
           <div class="error-row">
             <span class="error-icon">🪑</span>
             <div class="error-body">
-              <div class="error-title">Usar alzador sin respaldo antes de los 6 años</div>
-              <div class="error-desc">Los alzadores sin respaldo ofrecen mucha menos protección lateral en impactos. Mantén el respaldo el máximo tiempo posible — al menos hasta los 6 años o mientras la silla lo permita.</div>
+              <div class="error-title">Quitar el respaldo al elevador</div>
+              <div class="error-desc">La DGT aconseja usarlo siempre con respaldo. Tráfico del País Vasco recomienda mantenerlo al menos hasta los 135 cm.</div>
             </div>
           </div>
           <div class="error-row">
             <span class="error-icon">🚗</span>
             <div class="error-body">
-              <div class="error-title">No usar Isofix cuando está disponible</div>
-              <div class="error-desc">La instalación con Isofix es hasta un 70 % más segura que con el cinturón solo, porque elimina el margen de error humano. Si tu coche tiene Isofix, úsalo siempre.</div>
+              <div class="error-title">Sentarlo delante</div>
+              <div class="error-desc">Con 135 cm o menos, la norma es ir detrás. Solo puede ir delante si no hay asientos traseros, si ya los ocupan otros menores que también deben llevar silla o si no caben todas las sillas. Si va mirando hacia atrás, el airbag frontal tiene que estar desactivado.</div>
             </div>
           </div>
         </div>
@@ -369,26 +389,26 @@
 
     <div class="info-card">
       <h2>R44 vs <em>i-Size (R129)</em>: cuál es cuál</h2>
-      <p>Hasta hace unos años, todas las sillas se clasificaban por la normativa <strong>ECE R44</strong>, que organiza las sillas en grupos según el peso del niño (0, 0+, 1, 2, 3). Esta normativa sigue siendo legal en Europa, pero está siendo progresivamente reemplazada por la normativa <strong>R129, conocida como i-Size</strong>.</p>
-      <p>Las diferencias clave son tres. La i-Size clasifica las sillas <strong>por altura en lugar de por peso</strong>, lo que es más preciso. Exige <strong>contramarcha hasta los 15 meses</strong> de forma obligatoria. Y requiere pruebas de impacto lateral más exigentes. Si tienes que elegir entre una silla R44 y una i-Size equivalente, la i-Size es la opción más moderna y segura.</p>
+      <p>Hay dos normas en uso. La antigua, <strong>R44</strong>, ordena las sillas en grupos según el <strong>peso</strong> del niño (0, 0+, I, II y III). La actual, <strong>R129</strong>, la de las sillas i-Size, usa la <strong>talla</strong>. Mira la etiqueta de homologación de tu silla para saber cuál es la tuya.</p>
+      <p>Según la DGT, si ya tienes una silla R44 puedes seguir usándola, pero <strong>desde septiembre de 2024 solo se pueden vender sillas R129</strong>. Si vas a comprar una, busca «R129» en la etiqueta y comprueba que la talla de tu hijo entra en su rango.</p>
     </div>
 
     <div class="info-card">
-      <h2>Por qué la <em>contramarcha</em> es tan importante</h2>
-      <p>En un accidente frontal —el más frecuente y el más grave— la energía del impacto se transmite con enorme violencia hacia delante. Si el niño va en marcha adelante, toda esa energía se concentra en el punto donde el arnés cruza el pecho y el cuello, las zonas más vulnerables.</p>
-      <p>En contramarcha, la espalda del niño está apoyada contra la silla y el impacto se distribuye por <strong>toda la superficie de la espalda, la nuca y la cabeza</strong>. La normativa R129 exige contramarcha hasta los 15 meses, pero los organismos de seguridad europeos recomiendan <strong>mantenerla hasta los 3–4 años</strong>.</p>
+      <h2>Por qué ir <em>mirando hacia atrás</em></h2>
+      <p>La DGT explica que, en sentido contrario a la marcha, la fuerza del golpe se reparte mejor por todo el cuerpo. En un choque frontal, el más común y el más grave, <strong>el cuello queda más protegido</strong>.</p>
+      <p>La DGT cita un manual de la Organización Mundial de la Salud (OMS): hasta los 4 años, una silla hacia atrás reduce un 80 % el riesgo de lesiones, y una hacia delante, un 50 %. El mínimo del reglamento R129 son los 15 meses, y permite ir hacia atrás a cualquier edad si la silla lo admite.</p>
     </div>
 
     <div class="info-card">
       <h2>Isofix: <em>qué es y cuándo usarlo</em></h2>
-      <p>Isofix es un sistema de anclaje rígido que conecta la silla directamente a la estructura del coche mediante dos barras de acero que encajan en unas guías situadas entre el asiento y el respaldo. La mayoría de coches fabricados desde 2003 tienen Isofix, aunque no siempre es visible a primera vista.</p>
-      <p>La ventaja principal es que <strong>elimina casi por completo el margen de error humano</strong>: con el cinturón, una silla mal instalada puede parecer correcta pero fallar en el impacto. Con Isofix, cuando hace «clic», sabes que está bien puesta. Algunas sillas combinan Isofix con una <strong>pata de apoyo</strong> o un <strong>top tether</strong> —ambas opciones añaden estabilidad adicional.</p>
+      <p>Es un sistema que engancha la silla a dos anclajes metálicos de la estructura del coche. Se completa con un tercer punto: una correa superior (<strong>top tether</strong>) o una <strong>pata de apoyo</strong>. Según la DGT, reduce la posibilidad de colocar mal la silla.</p>
+      <p>No es obligatorio: también hay sillas homologadas que se sujetan con el cinturón. Tráfico del País Vasco indica que los nuevos modelos de coche lo llevan desde 2006; mira el manual del tuyo. Con Isofix, <strong>el niño y la silla juntos no pueden pasar de 33 kg</strong>. Sea cual sea el sistema, sigue las instrucciones del fabricante: en España es obligatorio.</p>
     </div>
 
     <div class="info-card">
       <h2>Cuándo <em>cambiar</em> de silla</h2>
-      <p>La señal para cambiar de silla no es la edad —es la talla. <strong>Hay que cambiar cuando la cabeza del niño supera el borde superior del respaldo</strong>, o cuando sus hombros quedan por encima de las ranuras más altas del arnés. Seguir usando una silla que se ha quedado pequeña es tan peligroso como no usar ninguna.</p>
-      <p>Un error común es cambiar antes de tiempo pensando que el niño «ya es mayor para la silla pequeña». Mientras el niño cabe y está dentro de los límites de peso y altura del fabricante, esa es la silla más segura para él. La prisa por cambiar puede reducir la protección real.</p>
+      <p>Manda la talla y el peso, no la edad. Toca cambiar cuando tu hijo supera el límite de la etiqueta. En los portabebés, también <strong>cuando la cabeza sobresale del respaldo</strong>.</p>
+      <p>La DGT pide no pasar a una silla más grande antes de tiempo. Para dejar el elevador, fíjate en el cinturón: la banda de arriba debe pasar por la clavícula, y la de abajo, por la cadera. Si roza el cuello, todavía necesita el elevador.</p>
     </div>
 
   </div><!-- /info-two-col -->
@@ -397,88 +417,55 @@
   <div class="fuentes-card">
     <div class="fuentes-title">📚 Fuentes consultadas</div>
     <div class="fuentes-list">
-      <div class="fuente-item">📌 <a href="https://www.dgt.es" target="_blank" rel="noopener">Dirección General de Tráfico (DGT)</a> — Legislación española sobre uso obligatorio de sistemas de retención infantil y normativa i-Size.</div>
-      <div class="fuente-item">📌 <a href="https://www.race.es" target="_blank" rel="noopener">RACE</a> — Guías de seguridad vial infantil, comparativas de sillas y recomendaciones de instalación.</div>
-      <div class="fuente-item">📌 <a href="https://www.adac.de" target="_blank" rel="noopener">ADAC (Alemania)</a> — Referencia europea en pruebas independientes de sillas de coche y seguridad infantil.</div>
-      <div class="fuente-item">📌 Reglamento ECE R129 (i-Size) y ECE R44 — Normativa técnica europea de homologación de sistemas de retención infantil.</div>
+      <div class="fuente-item"><span>📌 <a href="https://www.boe.es/buscar/act.php?id=BOE-A-2003-23514#a117" target="_blank" rel="noopener">BOE · Reglamento General de Circulación, artículo 117</a> — Quién debe usar silla, en qué asiento y cuándo se desactiva el airbag.</span></div>
+      <div class="fuente-item"><span>📌 <a href="https://www.dgt.es/muevete-con-seguridad/viaja-seguro/con-ninos/index.html" target="_blank" rel="noopener">DGT · Con niños</a> — Tipos de silla por peso, orientación, colocación y cuándo cambiar.</span></div>
+      <div class="fuente-item"><span>📌 <a href="https://www.dgt.es/comunicacion/noticias/20260224-sillitas-a-z/index.html" target="_blank" rel="noopener">DGT · Sillitas de la A a la Z</a> — Normas R44 y R129, Isofix, segunda mano y respaldo.</span></div>
+      <div class="fuente-item"><span>📌 <a href="https://eur-lex.europa.eu/legal-content/ES/TXT/?uri=CELEX:42026X1534" target="_blank" rel="noopener">Reglamento n.º 129 de las Naciones Unidas (edición de 2026)</a> — Límites de talla y edad para homologar las sillas.</span></div>
+      <div class="fuente-item"><span>📌 <a href="https://www.familiaysalud.es/podemos-prevenir/prevencion-de-accidentes/prevencion-y-seguridad-vial/sistemas-de-retencion-infantil" target="_blank" rel="noopener">AEPap · Sistemas de retención infantil</a> — Ajuste del arnés, capazo y sentido contrario a la marcha (actualizado en 2020).</span></div>
+      <div class="fuente-item"><span>📌 <a href="https://www.euskadi.eus/contenidos/documentacion/trafikoa_docu_familia/es_def/adjuntos/SRI_2026_V11.pdf" target="_blank" rel="noopener">Tráfico del País Vasco · Seguridad desde el comienzo (PDF, 2026)</a> — Respaldo e Isofix.</span></div>
+      <div class="fuente-item"><span>📌 OMS · Tablas de talla para la edad (PDF): <a href="https://cdn.who.int/media/docs/default-source/child-growth/child-growth-standards/indicators/length-height-for-age/lfa_girls_0_2_zscores.pdf?sfvrsn=af7d2671_11" target="_blank" rel="noopener">tabla 1</a>, <a href="https://cdn.who.int/media/docs/default-source/child-growth/child-growth-standards/indicators/length-height-for-age/hfa_girls_2_5_zscores.pdf?sfvrsn=9d3a6c08_9" target="_blank" rel="noopener">tabla 2</a>, <a href="https://cdn.who.int/media/docs/default-source/child-growth/child-growth-standards/indicators/length-height-for-age/lfa_boys_0_2_zscores.pdf?sfvrsn=cc17e50a_14" target="_blank" rel="noopener">tabla 3</a>, <a href="https://cdn.who.int/media/docs/default-source/child-growth/child-growth-standards/indicators/length-height-for-age/hfa_boys_2_5_zscoresba2ba0820f064f4abf5915abac01e894.pdf?sfvrsn=4d77e340_9" target="_blank" rel="noopener">tabla 4</a> — Estimación por edad.</span></div>
     </div>
   </div>
 
   <p class="disclaimer">
-    Basado en la normativa ECE R129 (i-Size) y las recomendaciones de la DGT y la RACE.<br>
-    La legislación puede variar. Consulta siempre el manual de tu silla y las instrucciones de tu vehículo.
+    Información orientativa basada en la DGT, el BOE y el reglamento R129. No sustituye las instrucciones de tu silla y de tu coche ni el consejo de un profesional.<br>
+    Si tu bebé ha nacido prematuro o tiene un problema de salud, pregunta a su pediatra cómo debe viajar.<br>
+    Última revisión: 28 de diciembre de 2026
   </p>
 
 </div><!-- /container -->
 
 <script>
-// ── Silla data ─────────────────────────────────────────────────────
-const SILLAS = [
-  {
-    id: 'capazo',
-    nombre: 'Capazo o silla de bebé',
-    grupo: 'Grupo 0 / i-Size · R129',
-    rangoEdad: 'Nacimiento – ~6 meses',
-    rangoPeso: '0 – ~9 kg',
-    rangoAltura: 'Hasta 75 cm',
-    edadMin: 0, edadMax: 7,
-    pesoMin: 0, pesoMax: 10,
-    instalacion: ['Isofix obligatorio (R129)', 'Siempre sin airbag delantero'],
-    contramarcha: true,
-    contranota: 'Siempre en contramarcha. Es obligatorio y es la posición más segura para el recién nacido. Si el asiento del copiloto tiene airbag y colocas la silla ahí, el airbag DEBE estar desactivado.',
-    note: 'El capazo permite al bebé viajar en posición horizontal, ideal para viajes largos en recién nacidos. La silla tipo «bucket» es más práctica para el día a día y puede trasladarse al carrito.',
-  },
-  {
-    id: 'grupo0plus',
-    nombre: 'Silla de bebé · Bucket seat',
-    grupo: 'Grupo 0+ / i-Size · hasta 87 cm',
-    rangoEdad: 'Nacimiento – ~15–18 meses',
-    rangoPeso: '0 – 13 kg',
-    rangoAltura: 'Hasta 87 cm',
-    edadMin: 0, edadMax: 17,
-    pesoMin: 0, pesoMax: 13,
-    instalacion: ['Isofix recomendado', 'Con o sin base Isofix', 'Sin airbag si va en copiloto'],
-    contramarcha: true,
-    contranota: 'Siempre en contramarcha. La normativa R129 exige contramarcha hasta los 15 meses. Aunque el niño tenga las piernas largas o dobladas, es más seguro así.',
-    note: 'Es la silla más vendida en España. Permite trasladar al bebé dormido del coche al carrito sin despertarlo. Cuando la cabeza supere el borde de la silla, es hora de cambiar.',
-  },
-  {
-    id: 'convertible',
-    nombre: 'Silla convertible',
-    grupo: 'Grupo 1 / i-Size · 76–105 cm',
-    rangoEdad: '~9 meses – ~4 años',
-    rangoPeso: '9 – 18 kg',
-    rangoAltura: '76 – 105 cm',
-    edadMin: 9, edadMax: 52,
-    pesoMin: 9, pesoMax: 18,
-    instalacion: ['Isofix recomendado', 'Pata de apoyo o top tether', 'Cinturón del coche como alternativa'],
-    contramarcha: true,
-    contranota: 'Mantén la contramarcha el máximo tiempo posible — idealmente hasta los 3–4 años o hasta que el niño supere el límite de altura de la silla en esa posición. En España, la normativa R129 exige contramarcha hasta los 15 meses.',
-    note: 'Las sillas convertibles permiten usar contramarcha hasta los 3–4 años y luego girarla a marcha adelante. Son la opción más segura y rentable a largo plazo.',
-  },
-  {
-    id: 'grupo23',
-    nombre: 'Silla con respaldo',
-    grupo: 'Grupo 2–3 / i-Size · 100–150 cm',
-    rangoEdad: '~4 – ~12 años',
-    rangoPeso: '15 – 36 kg',
-    rangoAltura: '100 – 150 cm',
-    edadMin: 48, edadMax: 144,
-    pesoMin: 15, pesoMax: 36,
-    instalacion: ['Isofix opcional según modelo', 'Cinturón del coche', 'Algunos con top tether'],
-    contramarcha: false,
-    contranota: 'A partir de esta etapa, la silla va en marcha adelante. Mantén el respaldo el máximo tiempo posible — al menos hasta los 6 años. Los alzadores sin respaldo protegen menos en impactos laterales.',
-    note: 'Cuando el niño supere el límite de altura de esta silla (o alcance los 135–150 cm), puede usar el cinturón de seguridad del coche sin necesidad de silla. La ley española exige silla hasta 135 cm o 12 años.',
-  },
+// ── Tipos de silla ─────────────────────────────────────────────────
+// Límites de talla: Reglamento R129 (87, 76 y 100 cm; 15 meses) y artículo 117 (135 cm). 150 cm: recomendación de la DGT.
+const TIPOS = {
+  portabebes: { n: 'Portabebés', t: 'Mirando hacia atrás. Los homologados como i-Size (R129) llegan como máximo a 87 cm; mira el límite del tuyo en la etiqueta.', ok: h => h <= 87 },
+  atras:      { n: 'Silla con arnés, mirando hacia atrás', t: 'Si la talla de tu hijo entra en el rango que marca la etiqueta para esa posición.', ok: h => h <= 135 },
+  delante:    { n: 'Silla con arnés, mirando hacia delante', t: 'Solo con 76 cm o más y pasados los 15 meses. Si aún cabe mirando hacia atrás, es la posición preferente para la DGT.', ok: h => h >= 76 && h <= 135 },
+  elevador:   { n: 'Elevador con respaldo', t: 'Desde 100 cm y si la etiqueta incluye su talla. Lo sujeta el cinturón del coche: la banda de arriba, por la clavícula; la de abajo, por la cadera.', ok: h => h >= 100 && h <= 150 },
+  cinturon:   { n: 'Cinturón del coche', t: 'Permitido por encima de 135 cm. Si la banda de arriba toca el cuello, todavía necesita un elevador.', ok: h => h > 135 },
+};
+
+// Grupos de la norma antigua (R44), por peso: DGT, «Con niños»
+const GRUPOS = [
+  { n: 'Grupo 0 · 0–10 kg', min: 0, max: 10, t: 'Silla-cesta mirando hacia atrás. El capazo homologado, que va atravesado, solo si el pediatra indica que debe viajar tumbado.' },
+  { n: 'Grupo 0+ · 0–13 kg', min: 0, max: 13, t: 'Siempre mirando hacia atrás. Cámbiala si pasa de 13 kg o si la cabeza sobresale del respaldo.' },
+  { n: 'Grupo I · 9–18 kg', min: 9, max: 18, t: 'Silla con arnés. Si tu modelo lo permite, mejor mirando hacia atrás. No pases a ella antes de tiempo.' },
+  { n: 'Grupos II y III · 15–36 kg', min: 15, max: 36, t: 'Elevador, mejor con respaldo. Lo sujeta el cinturón del coche.' },
 ];
 
+// Talla mínima y máxima (cm) por mes, de 0 a 60: percentil 3 y percentil 97 de la OMS, niños y niñas juntos, redondeados hacia fuera.
+const TALLA_OMS = [[45,54],[50,59],[53,63],[55,66],[58,68],[59,70],[61,72],[62,74],[64,75],[65,77],[66,78],[68,79],[69,81],[70,82],[71,83],[72,84],[73,86],[74,87],[75,88],[76,89],[77,90],[77,91],[78,92],[79,93],[79,93],[80,94],[81,95],[81,96],[82,97],[83,98],[84,99],[84,100],[85,100],[86,101],[86,102],[87,103],[87,104],[88,104],[89,105],[89,106],[90,106],[90,107],[91,108],[91,108],[92,109],[93,110],[93,110],[94,111],[94,112],[95,112],[95,113],[96,114],[96,114],[97,115],[97,115],[98,116],[98,117],[99,117],[99,118],[100,119],[100,119]];
+
 // ── State ──────────────────────────────────────────────────────────
-let mode    = 'edad';
+let mode    = 'talla';
+let tallaVal = 68;
 let edadVal = 6;
 let pesoVal = 8;
 
-const EDAD_MIN = 0, EDAD_MAX = 144;
-const PESO_MIN = 1, PESO_MAX = 36;
+const TALLA_MIN = 45, TALLA_MAX = 160;
+const EDAD_MIN = 0, EDAD_MAX = 60;
+const PESO_MIN = 2, PESO_MAX = 36;
 
 // ── Hold-repeat ────────────────────────────────────────────────────
 function makeHoldBtn(el, onStep) {
@@ -506,6 +493,8 @@ function makeHoldBtn(el, onStep) {
   el.addEventListener('mouseleave',stopHold);
 }
 
+makeHoldBtn(document.getElementById('talla-m'), d => { tallaVal = Math.max(TALLA_MIN, Math.min(TALLA_MAX, tallaVal + d)); renderTalla(); render(); });
+makeHoldBtn(document.getElementById('talla-p'), d => { tallaVal = Math.max(TALLA_MIN, Math.min(TALLA_MAX, tallaVal + d)); renderTalla(); render(); });
 makeHoldBtn(document.getElementById('edad-m'), d => { edadVal = Math.max(EDAD_MIN, Math.min(EDAD_MAX, edadVal + d)); renderEdad(); render(); });
 makeHoldBtn(document.getElementById('edad-p'), d => { edadVal = Math.max(EDAD_MIN, Math.min(EDAD_MAX, edadVal + d)); renderEdad(); render(); });
 makeHoldBtn(document.getElementById('peso-m'), d => { pesoVal = Math.max(PESO_MIN, Math.min(PESO_MAX, pesoVal + d)); renderPeso(); render(); });
@@ -513,10 +502,12 @@ makeHoldBtn(document.getElementById('peso-p'), d => { pesoVal = Math.max(PESO_MI
 
 function setMode(m) {
   mode = m;
-  document.getElementById('btn-edad').classList.toggle('active', m === 'edad');
-  document.getElementById('btn-peso').classList.toggle('active', m === 'peso');
-  document.getElementById('sel-edad').style.display = m === 'edad' ? '' : 'none';
-  document.getElementById('sel-peso').style.display = m === 'peso' ? '' : 'none';
+  for (const k of ['talla', 'peso', 'edad']) {
+    const b = document.getElementById('btn-' + k);
+    b.classList.toggle('active', m === k);
+    b.setAttribute('aria-pressed', m === k);
+    document.getElementById('sel-' + k).style.display = m === k ? '' : 'none';
+  }
   render();
 }
 
@@ -534,62 +525,79 @@ function renderEdad() {
   document.getElementById('edad-u').textContent = u;
 }
 
+function renderTalla() {
+  document.getElementById('talla-v').textContent = tallaVal;
+}
+
 function renderPeso() {
   document.getElementById('peso-v').textContent = pesoVal;
 }
 
-// ── Find silla ─────────────────────────────────────────────────────
-function getSilla() {
-  if (mode === 'edad') {
-    return SILLAS.find(s => edadVal >= s.edadMin && edadVal <= s.edadMax)
-      || SILLAS[SILLAS.length - 1];
-  }
-  return SILLAS.find(s => pesoVal >= s.pesoMin && pesoVal <= s.pesoMax)
-    || SILLAS[SILLAS.length - 1];
+// ── Resultado ──────────────────────────────────────────────────────
+const DETRAS = 'Asientos traseros (delante, solo en 3 excepciones)';
+const AIRBAG = 'Si va delante mirando hacia atrás: airbag desactivado';
+
+// lo–hi: talla en cm (iguales si se conoce). bebe15: true si no ha pasado los 15 meses.
+function porTalla(lo, hi, bebe15) {
+  const tipos = Object.entries(TIPOS)
+    .filter(([k, x]) => { for (let h = lo; h <= hi; h++) if (x.ok(h)) return !(k === 'delante' && bebe15); return false; })
+    .map(([, x]) => x);
+  if (lo > 150) return { titulo: 'Cinturón del coche', ley: 'La silla ya no es obligatoria', atras: false, tipos,
+    pos: 'Por encima de 150 cm termina también la recomendación de la DGT de usar silla. Comprueba que el cinturón no le toque el cuello.', chips: ['Cinturón siempre abrochado'] };
+  if (lo > 135) return { titulo: 'Elevador, aún recomendable', ley: 'La silla no es obligatoria, pero sí recomendable', atras: false, tipos,
+    pos: 'Por encima de 135 cm la ley permite usar solo el cinturón. La DGT recomienda seguir con silla hasta los 150 cm.', chips: ['Mejor con respaldo'] };
+  const ley = 'Silla obligatoria: mide 135 cm o menos';
+  if (bebe15 || lo < 76) return { titulo: 'Silla mirando hacia atrás', ley, atras: true, tipos,
+    pos: !bebe15 && hi >= 76
+      ? 'Hacia delante, solo si ya mide 76 cm o más. Aun así, la DGT prefiere que siga mirando hacia atrás.'
+      : 'Hacia delante, todavía no: el reglamento R129 no lo permite para menores de 15 meses ni por debajo de 76 cm.', chips: [DETRAS, AIRBAG] };
+  if (lo < 100) return { titulo: 'Silla con arnés, mejor hacia atrás', ley, atras: true, tipos,
+    pos: 'Mantenla hacia atrás mientras quepa. Según la DGT, la mayoría de expertos lo aconseja hasta los 2 años, y otros, hasta los 4. Si no ha pasado los 15 meses, no puede ir hacia delante.', chips: [DETRAS, AIRBAG] };
+  return { titulo: 'Silla con arnés o elevador con respaldo', ley, atras: false, tipos,
+    pos: 'Si aún cabe en su silla con arnés, no hay prisa: la DGT pide no pasar a una más grande antes de tiempo. Los elevadores van siempre hacia delante.', chips: [DETRAS, 'Elevador, siempre con respaldo'] };
 }
 
-// ── Render result ──────────────────────────────────────────────────
+function porPeso(kg) {
+  const tipos = GRUPOS.filter(g => kg >= g.min && kg <= g.max);
+  const atras = kg <= 18;
+  return { titulo: kg <= 13 ? 'Silla mirando hacia atrás' : atras ? 'Silla con arnés, mejor hacia atrás' : 'Elevador con respaldo',
+    ley: 'Silla obligatoria si mide 135 cm o menos', atras, tipos,
+    pos: atras ? 'La DGT prefiere las sillas en sentido contrario a la marcha: la mayoría de expertos lo aconseja hasta los 2 años, y otros, hasta los 4.' : 'Los elevadores van hacia delante. La DGT aconseja usarlos siempre con respaldo.',
+    chips: atras ? [DETRAS, AIRBAG] : [DETRAS] };
+}
+
 function render() {
-  const s  = getSilla();
-  const el = document.getElementById('silla-result');
-
-  el.innerHTML = `
+  const [lo, hi] = TALLA_OMS[edadVal];
+  const r = mode === 'peso' ? porPeso(pesoVal) : mode === 'talla' ? porTalla(tallaVal, tallaVal, null) : porTalla(lo, hi, edadVal <= 15);
+  const edadTxt = fmtEdad(edadVal).join(' ').trim();
+  const aviso = mode === 'edad'
+    ? `<div class="estimacion" id="estimacion"><strong>Estimación de babyFAQ.</strong> ${edadVal === 0 ? 'Al nacer' : `Con ${edadTxt}`}, la mayoría mide entre ${lo} y ${hi} cm (percentiles 3 a 97 de la OMS). La DGT pide elegir por talla y peso, no por edad: mide a tu hijo antes de decidir.${edadVal === EDAD_MAX ? ' A partir de los 5 años, busca por talla.' : ''}</div>`
+    : '';
+  const nota = mode === 'peso'
+    ? 'El peso sirve para las sillas antiguas (R44). Si en la etiqueta de la tuya pone R129, busca por talla.'
+    : 'La etiqueta de la silla manda: comprueba que incluye la talla de tu hijo. Si tu silla es antigua (R44), busca por peso.';
+  document.getElementById('silla-result').innerHTML = `
     <div class="silla-header">
-      <span class="silla-group">${s.grupo}</span>
-      <span class="silla-name">${s.nombre}</span>
-      <span class="silla-range">${s.rangoEdad} · ${s.rangoPeso}</span>
+      <span class="silla-group">${mode === 'peso' ? `${pesoVal} kg` : mode === 'talla' ? `${tallaVal} cm` : edadTxt}</span>
+      <span class="silla-name">${r.titulo}</span>
+      <span class="silla-range">${r.ley}</span>
     </div>
-
-    <div class="silla-stats">
-      <div class="silla-stat">
-        <span class="ss-label">Edad ref.</span>
-        <span class="ss-value">${s.rangoEdad}</span>
-      </div>
-      <div class="silla-stat">
-        <span class="ss-label">Peso</span>
-        <span class="ss-value">${s.rangoPeso}</span>
-      </div>
-      <div class="silla-stat">
-        <span class="ss-label">Altura</span>
-        <span class="ss-value">${s.rangoAltura}</span>
-      </div>
+    ${aviso}
+    <div class="contra-block ${r.atras ? 'yes' : 'no'}">
+      <span class="contra-title">${r.atras ? '↩️ Mirando hacia atrás' : '➡️ Colocación'}</span>
+      <p class="contra-text">${r.pos}</p>
     </div>
-
     <div class="install-block">
-      <span class="install-title">💡 Instalación recomendada</span>
-      <div class="install-chips">
-        ${s.instalacion.map(i => `<span class="install-chip">${i}</span>`).join('')}
-      </div>
+      <span class="install-title">Sillas que pueden encajar</span>
+      ${r.tipos.map(x => `<div class="opcion"><span class="opcion-n">${x.n}</span><span class="opcion-t">${x.t}</span></div>`).join('')}
     </div>
-
-    <div class="contra-block ${s.contramarcha ? 'yes' : 'no'}">
-      <span class="contra-title">${s.contramarcha ? '✅ Contramarcha — obligatorio y recomendado' : '➡️ Marcha adelante'}</span>
-      <p class="contra-text">${s.contranota}</p>
+    <div class="install-block">
+      <div class="install-chips">${r.chips.map(c => `<span class="install-chip">${c}</span>`).join('')}</div>
     </div>
-
-    <div class="context-note"><strong>Ten en cuenta:</strong> ${s.note}</div>`;
+    <div class="context-note"><strong>Ten en cuenta:</strong> ${nota}</div>`;
 }
 
+renderTalla();
 renderEdad();
 renderPeso();
 render();

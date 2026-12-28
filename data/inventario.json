@@ -1547,9 +1547,148 @@
         "Reglamento ECE R129 (i-Size)",
         "RACE/OCU"
       ],
-      "fuentes": [],
-      "estado_verificacion": "pendiente",
-      "ultima_revision": null,
+      "fuentes": [
+        {
+          "fuente_organismo": "BOE",
+          "fuente_url": "https://www.boe.es/buscar/act.php?id=BOE-A-2003-23514#a117",
+          "fecha_consulta": "2026-12-28",
+          "cita_literal_breve": "los menores de edad de estatura igual o inferior a 135 centímetros deberán utilizar"
+        },
+        {
+          "fuente_organismo": "BOE",
+          "fuente_url": "https://www.boe.es/buscar/act.php?id=BOE-A-2003-23514#a117",
+          "fecha_consulta": "2026-12-28",
+          "cita_literal_breve": "Dichos ocupantes deberán situarse en los asientos traseros"
+        },
+        {
+          "fuente_organismo": "BOE",
+          "fuente_url": "https://www.boe.es/buscar/act.php?id=BOE-A-2003-23514#a117",
+          "fecha_consulta": "2026-12-28",
+          "cita_literal_breve": "únicamente podrán utilizar sistemas de retención orientados hacia atrás si el airbag ha sido desactivado"
+        },
+        {
+          "fuente_organismo": "DGT",
+          "fuente_url": "https://www.dgt.es/muevete-con-seguridad/viaja-seguro/con-ninos/index.html",
+          "fecha_consulta": "2026-12-28",
+          "cita_literal_breve": "en función de la talla y peso del niño que vaya a utilizarlos"
+        },
+        {
+          "fuente_organismo": "DGT",
+          "fuente_url": "https://www.dgt.es/muevete-con-seguridad/viaja-seguro/con-ninos/index.html",
+          "fecha_consulta": "2026-12-28",
+          "cita_literal_breve": "La mayoría de expertos aconsejan esta posición invertida hasta que el niño cumpla dos años"
+        },
+        {
+          "fuente_organismo": "DGT",
+          "fuente_url": "https://www.dgt.es/muevete-con-seguridad/viaja-seguro/con-ninos/index.html",
+          "fecha_consulta": "2026-12-28",
+          "cita_literal_breve": "No cambie un SRI por otro más grande antes de tiempo"
+        },
+        {
+          "fuente_organismo": "DGT",
+          "fuente_url": "https://www.dgt.es/muevete-con-seguridad/viaja-seguro/con-ninos/index.html",
+          "fecha_consulta": "2026-12-28",
+          "cita_literal_breve": "Después de un accidente, la sillita debe cambiarse"
+        },
+        {
+          "fuente_organismo": "DGT",
+          "fuente_url": "https://www.dgt.es/muevete-con-seguridad/viaja-seguro/con-ninos/index.html",
+          "fecha_consulta": "2026-12-28",
+          "cita_literal_breve": "hasta los 150 cm. es recomendable que los menores sigan utilizando SRI"
+        },
+        {
+          "fuente_organismo": "DGT",
+          "fuente_url": "https://www.dgt.es/comunicacion/noticias/20260224-sillitas-a-z/index.html",
+          "fecha_consulta": "2026-12-28",
+          "cita_literal_breve": "desde septiembre de 2024 sólo es legal vender"
+        },
+        {
+          "fuente_organismo": "DGT",
+          "fuente_url": "https://www.dgt.es/comunicacion/noticias/20260224-sillitas-a-z/index.html",
+          "fecha_consulta": "2026-12-28",
+          "cita_literal_breve": "comprarla de segunda mano es completamente desaconsejable"
+        },
+        {
+          "fuente_organismo": "DGT",
+          "fuente_url": "https://www.dgt.es/comunicacion/noticias/20260224-sillitas-a-z/index.html",
+          "fecha_consulta": "2026-12-28",
+          "cita_literal_breve": "no puede superar los 33 kg"
+        },
+        {
+          "fuente_organismo": "ONU (R129)",
+          "fuente_url": "https://eur-lex.europa.eu/legal-content/ES/TXT/?uri=CELEX:42026X1534",
+          "fecha_consulta": "2026-12-28",
+          "cita_literal_breve": "solo se utilizarán sistemas reforzados de retención infantil orientados hacia un lado o hacia atrás"
+        },
+        {
+          "fuente_organismo": "ONU (R129)",
+          "fuente_url": "https://eur-lex.europa.eu/legal-content/ES/TXT/?uri=CELEX:42026X1534",
+          "fecha_consulta": "2026-12-28",
+          "cita_literal_breve": "no estarán diseñados para acoger a niños de menos de 76 cm de estatura"
+        },
+        {
+          "fuente_organismo": "ONU (R129)",
+          "fuente_url": "https://eur-lex.europa.eu/legal-content/ES/TXT/?uri=CELEX:42026X1534",
+          "fecha_consulta": "2026-12-28",
+          "cita_literal_breve": "Los portabebés se diseñarán para acoger a niños de hasta 87 cm"
+        },
+        {
+          "fuente_organismo": "ONU (R129)",
+          "fuente_url": "https://eur-lex.europa.eu/legal-content/ES/TXT/?uri=CELEX:42026X1534",
+          "fecha_consulta": "2026-12-28",
+          "cita_literal_breve": "no se declararán aptos para menos de 100 cm de estatura"
+        },
+        {
+          "fuente_organismo": "AEPap",
+          "fuente_url": "https://www.familiaysalud.es/podemos-prevenir/prevencion-de-accidentes/prevencion-y-seguridad-vial/sistemas-de-retencion-infantil",
+          "fecha_consulta": "2026-12-28",
+          "cita_literal_breve": "Debe estar lo suficientemente tenso como para no poder pellizcarlo"
+        },
+        {
+          "fuente_organismo": "AEPap",
+          "fuente_url": "https://www.familiaysalud.es/podemos-prevenir/prevencion-de-accidentes/prevencion-y-seguridad-vial/sistemas-de-retencion-infantil",
+          "fecha_consulta": "2026-12-28",
+          "cita_literal_breve": "No se aconseja el uso del capazo"
+        },
+        {
+          "fuente_organismo": "Gobierno Vasco (Tráfico)",
+          "fuente_url": "https://www.euskadi.eus/contenidos/documentacion/trafikoa_docu_familia/es_def/adjuntos/SRI_2026_V11.pdf",
+          "fecha_consulta": "2026-12-28",
+          "cita_literal_breve": "es aconsejable utilizar sillas con respaldo al menos hasta los 135 cm"
+        },
+        {
+          "fuente_organismo": "Gobierno Vasco (Tráfico)",
+          "fuente_url": "https://www.euskadi.eus/contenidos/documentacion/trafikoa_docu_familia/es_def/adjuntos/SRI_2026_V11.pdf",
+          "fecha_consulta": "2026-12-28",
+          "cita_literal_breve": "Desde el año 2006 el sistema ISOFIX está obligatoriamente instalado"
+        },
+        {
+          "fuente_organismo": "OMS (patrones de crecimiento infantil 2006, longitud para la edad, niñas, 0–2 años, z-scores con L, M y S)",
+          "fuente_url": "https://cdn.who.int/media/docs/default-source/child-growth/child-growth-standards/indicators/length-height-for-age/lfa_girls_0_2_zscores.pdf?sfvrsn=af7d2671_11",
+          "fecha_consulta": "2026-11-27",
+          "cita_literal_breve": "Length-for-age GIRLS Birth to 2 years (z-scores) Z-scores (length in cm)"
+        },
+        {
+          "fuente_organismo": "OMS (patrones de crecimiento infantil 2006, altura para la edad, niñas, 2–5 años, z-scores con L, M y S)",
+          "fuente_url": "https://cdn.who.int/media/docs/default-source/child-growth/child-growth-standards/indicators/length-height-for-age/hfa_girls_2_5_zscores.pdf?sfvrsn=9d3a6c08_9",
+          "fecha_consulta": "2026-11-27",
+          "cita_literal_breve": "Height-for-age GIRLS 2 to 5 years (z-scores) Z-scores (height in cm)"
+        },
+        {
+          "fuente_organismo": "OMS (patrones de crecimiento infantil 2006, longitud para la edad, niños, 0–2 años, z-scores con L, M y S)",
+          "fuente_url": "https://cdn.who.int/media/docs/default-source/child-growth/child-growth-standards/indicators/length-height-for-age/lfa_boys_0_2_zscores.pdf?sfvrsn=cc17e50a_14",
+          "fecha_consulta": "2026-11-27",
+          "cita_literal_breve": "Length-for-age BOYS Birth to 2 years (z-scores) Z-scores (length in cm)"
+        },
+        {
+          "fuente_organismo": "OMS (patrones de crecimiento infantil 2006, altura para la edad, niños, 2–5 años, z-scores con L, M y S)",
+          "fuente_url": "https://cdn.who.int/media/docs/default-source/child-growth/child-growth-standards/indicators/length-height-for-age/hfa_boys_2_5_zscoresba2ba0820f064f4abf5915abac01e894.pdf?sfvrsn=4d77e340_9",
+          "fecha_consulta": "2026-11-27",
+          "cita_literal_breve": "Height-for-age BOYS 2 to 5 years (z-scores) Z-scores (height in cm)"
+        }
+      ],
+      "estado_verificacion": "verificado",
+      "ultima_revision": "2026-12-28",
       "relacionadas": [
         "primeros-auxilios",
         "porteo",
