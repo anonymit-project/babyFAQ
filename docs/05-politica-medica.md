@@ -46,6 +46,7 @@ La revisión del Nivel 1 y 2 es **administrativa**: abrir el enlace de la fuente
 - Excepción documentada (2026-12-13, `contracciones`): se admiten (1) la guía «Atención al Parto Normal. Guía dirigida a mujeres embarazadas…» del Ministerio de Sanidad (2010) como fuente principal y (2) el «Documento de Salud de la Embarazada» de la Consejería de Salud y Familias de la Junta de Andalucía (8.ª ed., 2020) como fuente secundaria autonómica, fuera de la lista de organismos de esta política, solo para la lista «Cuándo acudir al hospital» y la referencia de frecuencia de contracciones (cada 5 min durante 1–2 h en primer parto; cada 10 min durante 1–2 h en los demás). Se muestran como texto atribuido, con la nota de que es una fuente de una sola comunidad y de que cada hospital puede dar otra pauta. La herramienta no aplica ninguna regla ni emite veredicto de «ir o no ir». No aplica a otras herramientas sin nueva decisión.
 - Excepción documentada (2026-12-27, `ruido-bebe`): se admite el documento «Problemas en la lactancia» de la AEPap (congreso 2020) como fuente secundaria, fuera de la lista de esta política, solo para la ficha «Chasquidos al mamar» (signos de mal agarre), sin cifras y con atribución en pantalla. No aplica a otras herramientas sin nueva decisión.
 - Excepción documentada (2026-12-28, `silla-coche`): se admiten como fuentes secundarias la AEPap (Familia y Salud, 2020), solo para el ajuste del arnés, el capazo y la contramarcha hasta los 4 años, y Tráfico del Gobierno Vasco (guía de 2026), solo para el respaldo hasta 135 cm y el Isofix desde 2006. Se admite también estimar la talla por edad con los percentiles 3–97 de la OMS, rotulado como estimación y con test. No aplica a otras herramientas sin nueva decisión.
+- Excepción documentada (2026-12-28, `revisiones-pediatra`): se admiten el Programa de Salud Infantil de la AEPap (2009) y las recomendaciones de su grupo PrevInfad (Anales de Pediatría, 2026), fuera de la lista de esta política, solo para las edades de las visitas, lo que se explora y los signos de alerta del desarrollo. Donde difieren, manda PrevInfad por ser más reciente. Las vacunas salen solo del Ministerio de Sanidad. No aplica a otras herramientas sin nueva decisión.
 
 ## Orden de auditoría inicial (una herramienta a la vez)
 
@@ -54,4 +55,4 @@ La revisión del Nivel 1 y 2 es **administrativa**: abrir el enlace de la fuente
 3. `temperatura-habitacion` (recibe tráfico desde asistentes de IA y es de sueño seguro).
 4. Resto de Nivel 1, luego Nivel 2.
 
-Estado (2026-12-28): Nivel 1 completo. De Nivel 2, están auditadas `percentil` y `vacunas`.
+Estado (2026-12-28): Nivel 1 completo. De Nivel 2, están auditadas `percentil`, `vacunas` y `revisiones-pediatra`.

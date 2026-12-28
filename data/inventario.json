@@ -910,9 +910,209 @@
       "organismos_candidatos": [
         "AEP (Programa de Salud Infantil)"
       ],
-      "fuentes": [],
-      "estado_verificacion": "pendiente",
-      "ultima_revision": null,
+      "fuentes": [
+        {
+          "fuente_organismo": "Ministerio de Sanidad (Calendario común de vacunación e inmunización, recomendado 2027; aprobado el 19-11-2026, p. 1)",
+          "fuente_url": "https://www.sanidad.gob.es/areas/promocionPrevencion/vacunaciones/calendario/docs/CalendarioVacunacion_Todalavida.pdf",
+          "fecha_consulta": "2026-12-28",
+          "cita_literal_breve": "Calendario recomendado año 2027"
+        },
+        {
+          "fuente_organismo": "AEPap (Programa de Salud Infantil, 2009, organización de las visitas)",
+          "fuente_url": "https://aepap.org/wp-content/uploads/2024/02/PSI-organizacion.pdf",
+          "fecha_consulta": "2026-12-28",
+          "cita_literal_breve": "Existe consenso en agrupar las actividades de salud en relación a las inmunizaciones."
+        },
+        {
+          "fuente_organismo": "AEPap (Programa de Salud Infantil, 2009, primera semana, p. 28)",
+          "fuente_url": "https://aepap.org/wp-content/uploads/2024/02/PSI-prenatal-primer_mes.pdf",
+          "fecha_consulta": "2026-12-28",
+          "cita_literal_breve": "Profesional: Enfermería."
+        },
+        {
+          "fuente_organismo": "AEPap (Programa de Salud Infantil, 2009, primera semana, p. 29)",
+          "fuente_url": "https://aepap.org/wp-content/uploads/2024/02/PSI-prenatal-primer_mes.pdf",
+          "fecha_consulta": "2026-12-28",
+          "cita_literal_breve": "Cribado neonatal universal de hipoacusia mediante OEA"
+        },
+        {
+          "fuente_organismo": "AEPap (Programa de Salud Infantil, 2009, primera semana, p. 31)",
+          "fuente_url": "https://aepap.org/wp-content/uploads/2024/02/PSI-prenatal-primer_mes.pdf",
+          "fecha_consulta": "2026-12-28",
+          "cita_literal_breve": "Seguimiento estrecho de los lactantes con pérdida continuada de peso"
+        },
+        {
+          "fuente_organismo": "AEPap (Programa de Salud Infantil, 2009, primer mes, p. 33)",
+          "fuente_url": "https://aepap.org/wp-content/uploads/2024/02/PSI-prenatal-primer_mes.pdf",
+          "fecha_consulta": "2026-12-28",
+          "cita_literal_breve": "Maniobras de Ortolani y Barlow"
+        },
+        {
+          "fuente_organismo": "AEPap (Programa de Salud Infantil, 2009, primer mes, p. 34)",
+          "fuente_url": "https://aepap.org/wp-content/uploads/2024/02/PSI-prenatal-primer_mes.pdf",
+          "fecha_consulta": "2026-12-28",
+          "cita_literal_breve": "No fija la mirada momentáneamente"
+        },
+        {
+          "fuente_organismo": "AEPap (Programa de Salud Infantil, 2009, primer mes, p. 35)",
+          "fuente_url": "https://aepap.org/wp-content/uploads/2024/02/PSI-prenatal-primer_mes.pdf",
+          "fecha_consulta": "2026-12-28",
+          "cita_literal_breve": "Recomendar el decúbito supino para dormir y prono para jugar"
+        },
+        {
+          "fuente_organismo": "AEPap (Programa de Salud Infantil, 2009, 4 meses, p. 43)",
+          "fuente_url": "https://aepap.org/wp-content/uploads/2024/02/PSI-2_meses_a_2_anos.pdf",
+          "fecha_consulta": "2026-12-28",
+          "cita_literal_breve": "Ausencia de sostén cefálico."
+        },
+        {
+          "fuente_organismo": "AEPap (Programa de Salud Infantil, 2009, 6 meses, p. 48)",
+          "fuente_url": "https://aepap.org/wp-content/uploads/2024/02/PSI-2_meses_a_2_anos.pdf",
+          "fecha_consulta": "2026-12-28",
+          "cita_literal_breve": "Ausencia de sedestación con apoyo."
+        },
+        {
+          "fuente_organismo": "AEPap (Programa de Salud Infantil, 2009, 9-10 meses, p. 53)",
+          "fuente_url": "https://aepap.org/wp-content/uploads/2024/02/PSI-2_meses_a_2_anos.pdf",
+          "fecha_consulta": "2026-12-28",
+          "cita_literal_breve": "No coge objetos pequeños con pulgar e índice."
+        },
+        {
+          "fuente_organismo": "AEPap (Programa de Salud Infantil, 2009, 9-10 meses, p. 53)",
+          "fuente_url": "https://aepap.org/wp-content/uploads/2024/02/PSI-2_meses_a_2_anos.pdf",
+          "fecha_consulta": "2026-12-28",
+          "cita_literal_breve": "No leche de vaca antes de los 12 meses."
+        },
+        {
+          "fuente_organismo": "AEPap (Programa de Salud Infantil, 2009, 12-15 meses, p. 57)",
+          "fuente_url": "https://aepap.org/wp-content/uploads/2024/02/PSI-2_meses_a_2_anos.pdf",
+          "fecha_consulta": "2026-12-28",
+          "cita_literal_breve": "No dice ninguna palabra a los 16 meses."
+        },
+        {
+          "fuente_organismo": "AEPap (Programa de Salud Infantil, 2009, 12-15 meses, p. 58)",
+          "fuente_url": "https://aepap.org/wp-content/uploads/2024/02/PSI-2_meses_a_2_anos.pdf",
+          "fecha_consulta": "2026-12-28",
+          "cita_literal_breve": "Ausencia de bipedestación."
+        },
+        {
+          "fuente_organismo": "AEPap (Programa de Salud Infantil, 2009, 12-15 meses, p. 59)",
+          "fuente_url": "https://aepap.org/wp-content/uploads/2024/02/PSI-2_meses_a_2_anos.pdf",
+          "fecha_consulta": "2026-12-28",
+          "cita_literal_breve": "pueden tomar leche entera de vaca sin diluir"
+        },
+        {
+          "fuente_organismo": "AEPap (Programa de Salud Infantil, 2009, 18 meses, p. 62)",
+          "fuente_url": "https://aepap.org/wp-content/uploads/2024/02/PSI-2_meses_a_2_anos.pdf",
+          "fecha_consulta": "2026-12-28",
+          "cita_literal_breve": "Ausencia de marcha autónoma."
+        },
+        {
+          "fuente_organismo": "AEPap (Programa de Salud Infantil, 2009, 2 años, p. 68)",
+          "fuente_url": "https://aepap.org/wp-content/uploads/2024/02/PSI-2_meses_a_2_anos.pdf",
+          "fecha_consulta": "2026-12-28",
+          "cita_literal_breve": "No corre, no chuta una pelota, no construye torres de dos o más cubos."
+        },
+        {
+          "fuente_organismo": "AEPap (Programa de Salud Infantil, 2009, 2 años, p. 70)",
+          "fuente_url": "https://aepap.org/wp-content/uploads/2024/02/PSI-2_meses_a_2_anos.pdf",
+          "fecha_consulta": "2026-12-28",
+          "cita_literal_breve": "Si tiene un vocabulario con 10 o menos palabras"
+        },
+        {
+          "fuente_organismo": "AEPap (Programa de Salud Infantil, 2009, 3-4 años, p. 72)",
+          "fuente_url": "https://aepap.org/wp-content/uploads/2024/02/PSI-3_-_14_anos.pdf",
+          "fecha_consulta": "2026-12-28",
+          "cita_literal_breve": "Ausencia de frases sencillas de dos palabras a los 3 años"
+        },
+        {
+          "fuente_organismo": "AEPap (Programa de Salud Infantil, 2009, 3-4 años, p. 73)",
+          "fuente_url": "https://aepap.org/wp-content/uploads/2024/02/PSI-3_-_14_anos.pdf",
+          "fecha_consulta": "2026-12-28",
+          "cita_literal_breve": "el 75% del habla debe ser inteligible a los 3 años"
+        },
+        {
+          "fuente_organismo": "AEPap (Programa de Salud Infantil, 2009, 3-4 años, p. 72)",
+          "fuente_url": "https://aepap.org/wp-content/uploads/2024/02/PSI-3_-_14_anos.pdf",
+          "fecha_consulta": "2026-12-28",
+          "cita_literal_breve": "Agudeza visual de cada ojo por separado"
+        },
+        {
+          "fuente_organismo": "AEPap (Programa de Salud Infantil, 2009, 6 años, p. 77)",
+          "fuente_url": "https://aepap.org/wp-content/uploads/2024/02/PSI-3_-_14_anos.pdf",
+          "fecha_consulta": "2026-12-28",
+          "cita_literal_breve": "Cribado HTA: toma de TA (si no se hizo a los 4 años)."
+        },
+        {
+          "fuente_organismo": "PrevInfad, AEPap (Anales de Pediatría, 2026; 104: 504216)",
+          "fuente_url": "https://www.analesdepediatria.org/es-sirven-realmente-revisiones-salud-infantil-articulo-S1695403326000858",
+          "fecha_consulta": "2026-12-28",
+          "cita_literal_breve": "incluye 10 revisiones entre los 0 y los 14 años"
+        },
+        {
+          "fuente_organismo": "PrevInfad, AEPap (Anales de Pediatría, 2026; 104: 504216)",
+          "fuente_url": "https://www.analesdepediatria.org/es-sirven-realmente-revisiones-salud-infantil-articulo-S1695403326000858",
+          "fecha_consulta": "2026-12-28",
+          "cita_literal_breve": "cuando la ingesta diaria sea inferior a un litro de leche de fórmula"
+        },
+        {
+          "fuente_organismo": "PrevInfad, AEPap (Anales de Pediatría, 2026; 104: 504216)",
+          "fuente_url": "https://www.analesdepediatria.org/es-sirven-realmente-revisiones-salud-infantil-articulo-S1695403326000858",
+          "fecha_consulta": "2026-12-28",
+          "cita_literal_breve": "Entre los 16 y 30 meses puede utilizarse el M-CHAT-R/F"
+        },
+        {
+          "fuente_organismo": "PrevInfad, AEPap (Anales de Pediatría, 2026; 104: 504216)",
+          "fuente_url": "https://www.analesdepediatria.org/es-sirven-realmente-revisiones-salud-infantil-articulo-S1695403326000858",
+          "fecha_consulta": "2026-12-28",
+          "cita_literal_breve": "cribado universal de alteraciones visuales entre los 3 y 4 años"
+        },
+        {
+          "fuente_organismo": "Ministerio de Sanidad (Cribado neonatal, información general)",
+          "fuente_url": "https://www.sanidad.gob.es/areas/promocionPrevencion/cribado/cribadoNeonatal/enfermedadesEndocrinoMetabolicas/infoGeneral.htm",
+          "fecha_consulta": "2026-12-28",
+          "cita_literal_breve": "Se realiza entre las 24 y 72 horas de vida."
+        },
+        {
+          "fuente_organismo": "Ministerio de Sanidad (Cribado neonatal, enfermedades incluidas)",
+          "fuente_url": "https://www.sanidad.gob.es/areas/promocionPrevencion/cribado/cribadoNeonatal/enfermedadesEndocrinoMetabolicas/home.htm",
+          "fecha_consulta": "2026-12-28",
+          "cita_literal_breve": "Hipotiroidismo congénito"
+        },
+        {
+          "fuente_organismo": "AEP (recomendaciones sobre alimentación complementaria, 2018)",
+          "fuente_url": "https://static.aeped.es/recomendaciones_aep_sobre_alimentacio_n_complementaria_nov2018_v3_final_0d83dbbd5a.pdf",
+          "fecha_consulta": "2026-12-02",
+          "cita_literal_breve": "retrasar la introducción de alimentos potencialmente alergénicos más allá de los 6 meses"
+        },
+        {
+          "fuente_organismo": "AEP (CAV, Efectos secundarios de las inmunizaciones, julio de 2025)",
+          "fuente_url": "https://vacunasaep.org/familias/efectos-secundarios-de-las-vacunas",
+          "fecha_consulta": "2026-12-28",
+          "cita_literal_breve": "la mayoría de ellos leves y pasajeros"
+        },
+        {
+          "fuente_organismo": "AEP (CAV, Respuestas a preguntas frecuentes sobre vacunas, abril de 2026)",
+          "fuente_url": "https://vacunasaep.org/familias/preguntas-y-respuestas",
+          "fecha_consulta": "2026-12-28",
+          "cita_literal_breve": "ya lo realizan Andalucía y la Comunidad Valenciana, el resto a los 3-4 años"
+        },
+        {
+          "fuente_organismo": "AEP (protocolo «Lactante febril», 2020)",
+          "fuente_url": "https://static.aeped.es/11_lactante_febril_4b1d3aeef7.pdf",
+          "fecha_consulta": "2026-11-15",
+          "cita_literal_breve": "en general, temperatura ≥38 °C, siendo el registro rectal el más adecuado"
+        },
+        {
+          "fuente_organismo": "AAP (HealthyChildren, «Trauma craneal por maltrato»; fuente estadounidense)",
+          "fuente_url": "https://www.healthychildren.org/Spanish/safety-prevention/at-home/Paginas/Abusive-Head-Trauma-Shaken-Baby-Syndrome.aspx",
+          "fecha_consulta": "2026-12-28",
+          "cita_literal_breve": "nunca es seguro sacudir, arrojar, golpear, azotar o tironear a un niño"
+        }
+      ],
+      "estado_verificacion": "verificado",
+      "notas_verificacion": "2026-12-28 (D64a–D64d): vacunas por visita, iguales que en vacunas (calendario común 2027). Contenido de las visitas según el Programa de Salud Infantil de la AEPap (2009) y PrevInfad (2026). Los 4 PDF de la AEPap, leídos en el original y con sus 21 citas localizadas; el artículo de PrevInfad, a través de un resumen con citas. Al salir el calendario 2028, actualizar a la vez que vacunas.",
+      "ultima_revision": "2026-12-28",
       "relacionadas": [
         "vacunas",
         "percentil",
