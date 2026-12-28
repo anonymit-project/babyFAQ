@@ -938,9 +938,215 @@
         "Ministerio de Sanidad (calendario común)",
         "AEP (CAV)"
       ],
-      "fuentes": [],
-      "estado_verificacion": "pendiente",
-      "ultima_revision": null,
+      "fuentes": [
+        {
+          "fuente_organismo": "Ministerio de Sanidad (Calendario común de vacunación e inmunización, recomendado 2027; aprobado el 19-11-2026, p. 1)",
+          "fuente_url": "https://www.sanidad.gob.es/areas/promocionPrevencion/vacunaciones/calendario/docs/CalendarioVacunacion_Todalavida.pdf",
+          "fecha_consulta": "2026-12-28",
+          "cita_literal_breve": "Calendario recomendado año 2027"
+        },
+        {
+          "fuente_organismo": "Ministerio de Sanidad (Calendario común de vacunación e inmunización, recomendado 2027; aprobado el 19-11-2026, p. 2, nota 1)",
+          "fuente_url": "https://www.sanidad.gob.es/areas/promocionPrevencion/vacunaciones/calendario/docs/CalendarioVacunacion_Todalavida.pdf",
+          "fecha_consulta": "2026-12-28",
+          "cita_literal_breve": "Vacunación a los 2, 4, 11 meses (DTPa/VPI/Hib/HB)"
+        },
+        {
+          "fuente_organismo": "Ministerio de Sanidad (Calendario común de vacunación e inmunización, recomendado 2027; aprobado el 19-11-2026, p. 2, nota 1)",
+          "fuente_url": "https://www.sanidad.gob.es/areas/promocionPrevencion/vacunaciones/calendario/docs/CalendarioVacunacion_Todalavida.pdf",
+          "fecha_consulta": "2026-12-28",
+          "cita_literal_breve": "Se administrará vacuna combinada DTPa/VPI a los menores vacunados"
+        },
+        {
+          "fuente_organismo": "Ministerio de Sanidad (Calendario común de vacunación e inmunización, recomendado 2027; aprobado el 19-11-2026, p. 2, nota 4)",
+          "fuente_url": "https://www.sanidad.gob.es/areas/promocionPrevencion/vacunaciones/calendario/docs/CalendarioVacunacion_Todalavida.pdf",
+          "fecha_consulta": "2026-12-28",
+          "cita_literal_breve": "Se vacunará con pauta 0, 2, 4 y 11 meses a los hijos/as de madres"
+        },
+        {
+          "fuente_organismo": "Ministerio de Sanidad (Calendario común de vacunación e inmunización, recomendado 2027; aprobado el 19-11-2026, p. 2, nota 5)",
+          "fuente_url": "https://www.sanidad.gob.es/areas/promocionPrevencion/vacunaciones/calendario/docs/CalendarioVacunacion_Todalavida.pdf",
+          "fecha_consulta": "2026-12-28",
+          "cita_literal_breve": "Pauta 2+1 o 3+1 según la vacuna utilizada."
+        },
+        {
+          "fuente_organismo": "Ministerio de Sanidad (Calendario común de vacunación e inmunización, recomendado 2027; aprobado el 19-11-2026, p. 3, nota 6)",
+          "fuente_url": "https://www.sanidad.gob.es/areas/promocionPrevencion/vacunaciones/calendario/docs/CalendarioVacunacion_Todalavida.pdf",
+          "fecha_consulta": "2026-12-28",
+          "cita_literal_breve": "Pauta de 2 o 3 dosis según ficha técnica de la vacuna utilizada."
+        },
+        {
+          "fuente_organismo": "Ministerio de Sanidad (Calendario común de vacunación e inmunización, recomendado 2027; aprobado el 19-11-2026, p. 3, nota 7)",
+          "fuente_url": "https://www.sanidad.gob.es/areas/promocionPrevencion/vacunaciones/calendario/docs/CalendarioVacunacion_Todalavida.pdf",
+          "fecha_consulta": "2026-12-28",
+          "cita_literal_breve": "Vacunación a los 2 (MenB), 4 y 12 meses (MenB y MenC)"
+        },
+        {
+          "fuente_organismo": "Ministerio de Sanidad (Calendario común de vacunación e inmunización, recomendado 2027; aprobado el 19-11-2026, p. 3, nota 7)",
+          "fuente_url": "https://www.sanidad.gob.es/areas/promocionPrevencion/vacunaciones/calendario/docs/CalendarioVacunacion_Todalavida.pdf",
+          "fecha_consulta": "2026-12-28",
+          "cita_literal_breve": "Se administrará 1 dosis a los adolescentes de 12 años de edad"
+        },
+        {
+          "fuente_organismo": "Ministerio de Sanidad (Calendario común de vacunación e inmunización, recomendado 2027; aprobado el 19-11-2026, p. 3, nota 10)",
+          "fuente_url": "https://www.sanidad.gob.es/areas/promocionPrevencion/vacunaciones/calendario/docs/CalendarioVacunacion_Todalavida.pdf",
+          "fecha_consulta": "2026-12-28",
+          "cita_literal_breve": "Se administrará 1 dosis a niños y niñas."
+        },
+        {
+          "fuente_organismo": "Ministerio de Sanidad (Calendario común de vacunación e inmunización, recomendado 2027; aprobado el 19-11-2026, p. 4, nota 12)",
+          "fuente_url": "https://www.sanidad.gob.es/areas/promocionPrevencion/vacunaciones/calendario/docs/CalendarioVacunacion_Todalavida.pdf",
+          "fecha_consulta": "2026-12-28",
+          "cita_literal_breve": "Se recomienda la vacunación con 1 dosis en cada temporada."
+        },
+        {
+          "fuente_organismo": "Ministerio de Sanidad (Calendario común de vacunación e inmunización, recomendado 2027; aprobado el 19-11-2026, p. 4, nota 14)",
+          "fuente_url": "https://www.sanidad.gob.es/areas/promocionPrevencion/vacunaciones/calendario/docs/CalendarioVacunacion_Todalavida.pdf",
+          "fecha_consulta": "2026-12-28",
+          "cita_literal_breve": "preferiblemente en las primeras 24-48 horas tras el nacimiento"
+        },
+        {
+          "fuente_organismo": "Ministerio de Sanidad (Preguntas y respuestas sobre seguridad de las vacunas)",
+          "fuente_url": "https://www.sanidad.gob.es/areas/promocionPrevencion/vacunaciones/seguridad/mitos/docs/PREGUNTAS_SEGURIDAD_24_julio.pdf",
+          "fecha_consulta": "2026-12-28",
+          "cita_literal_breve": "son igual de efectivas cuando se administran en combinación"
+        },
+        {
+          "fuente_organismo": "AEP (CAV, Respuestas a preguntas frecuentes sobre vacunas, abril de 2026)",
+          "fuente_url": "https://vacunasaep.org/familias/preguntas-y-respuestas",
+          "fecha_consulta": "2026-12-28",
+          "cita_literal_breve": "las dosis administradas siguen contando, aunque haya pasado más tiempo del aconsejado"
+        },
+        {
+          "fuente_organismo": "AEP (CAV, Respuestas a preguntas frecuentes sobre vacunas, abril de 2026)",
+          "fuente_url": "https://vacunasaep.org/familias/preguntas-y-respuestas",
+          "fecha_consulta": "2026-12-28",
+          "cita_literal_breve": "la permanencia en el centro de vacunación durante 15 a 30 minutos"
+        },
+        {
+          "fuente_organismo": "AEP (CAV, Calendario 2026, versión para familias)",
+          "fuente_url": "https://vacunasaep.org/familias/calendario-de-vacunaciones-e-inmunizaciones-aep-2026-version-resumida-para-familias",
+          "fecha_consulta": "2026-12-28",
+          "cita_literal_breve": "inmunizando a nuestros hijos contribuimos a proteger a otros no inmunizados"
+        },
+        {
+          "fuente_organismo": "AEP (CAV, Efectos secundarios de las inmunizaciones, julio de 2025)",
+          "fuente_url": "https://vacunasaep.org/familias/efectos-secundarios-de-las-vacunas",
+          "fecha_consulta": "2026-12-28",
+          "cita_literal_breve": "en caso de que la fiebre se mantenga más de 24-48 horas"
+        },
+        {
+          "fuente_organismo": "AEP (CAV, Efectos secundarios de las inmunizaciones, julio de 2025)",
+          "fuente_url": "https://vacunasaep.org/familias/efectos-secundarios-de-las-vacunas",
+          "fecha_consulta": "2026-12-28",
+          "cita_literal_breve": "Desaparece espontáneamente al cabo de semanas o meses"
+        },
+        {
+          "fuente_organismo": "AEP (CAV, Alivio del dolor al inmunizar, julio de 2025)",
+          "fuente_url": "https://vacunasaep.org/familias/alivio-del-dolor-al-vacunar",
+          "fecha_consulta": "2026-12-28",
+          "cita_literal_breve": "el amamantamiento antes, durante y después de las inyecciones vacunales"
+        },
+        {
+          "fuente_organismo": "AEP (CAV, Manual de inmunizaciones, capítulo 5)",
+          "fuente_url": "https://vacunasaep.org/documentos/manual/cap-5",
+          "fecha_consulta": "2026-12-28",
+          "cita_literal_breve": "El paracetamol no debe recomendarse de forma rutinaria"
+        },
+        {
+          "fuente_organismo": "AEP (CAV, vacuna de la tosferina, febrero de 2025)",
+          "fuente_url": "https://vacunasaep.org/familias/vacunas-una-a-una/vacuna-tosferina",
+          "fecha_consulta": "2026-12-28",
+          "cita_literal_breve": "ligera irritabilidad o somnolencia en los días siguientes a su administración"
+        },
+        {
+          "fuente_organismo": "AEP (CAV, vacuna del tétanos, enero de 2024)",
+          "fuente_url": "https://vacunasaep.org/familias/vacunas-una-a-una/vacuna-tetanos",
+          "fecha_consulta": "2026-12-28",
+          "cita_literal_breve": "los vacunados no sirven de escudo para los no vacunados"
+        },
+        {
+          "fuente_organismo": "AEP (CAV, vacuna de la hepatitis B, abril de 2024)",
+          "fuente_url": "https://vacunasaep.org/familias/vacunas-una-a-una/vacuna-hepatitis-b",
+          "fecha_consulta": "2026-12-28",
+          "cita_literal_breve": "Los efectos adversos son poco frecuentes y leves."
+        },
+        {
+          "fuente_organismo": "AEP (CAV, vacuna del meningococo B, enero de 2026)",
+          "fuente_url": "https://vacunasaep.org/familias/vacunas-una-a-una/vacuna-meningococo-b",
+          "fecha_consulta": "2026-12-28",
+          "cita_literal_breve": "También podría administrarse paracetamol de forma profiláctica antes de la vacunación."
+        },
+        {
+          "fuente_organismo": "AEP (CAV, vacuna del meningococo C, enero de 2026)",
+          "fuente_url": "https://vacunasaep.org/familias/vacunas-una-a-una/vacuna-meningococo-c",
+          "fecha_consulta": "2026-12-28",
+          "cita_literal_breve": "enrojecimiento, hinchazón y dolor en el sitio de la inyección"
+        },
+        {
+          "fuente_organismo": "AEP (CAV, vacuna de los meningococos ACWY)",
+          "fuente_url": "https://vacunasaep.org/familias/vacunas-una-a-una/vacuna-meningococos-acwy",
+          "fecha_consulta": "2026-12-28",
+          "cita_literal_breve": "En adolescentes se inyecta una única dosis por vía intramuscular en el brazo."
+        },
+        {
+          "fuente_organismo": "AEP (CAV, vacuna del neumococo, julio de 2026)",
+          "fuente_url": "https://vacunasaep.org/familias/vacunas-una-a-una/vacuna-neumococo",
+          "fecha_consulta": "2026-12-28",
+          "cita_literal_breve": "la pauta deberá constar de 4 dosis, tres en el primer año de vida"
+        },
+        {
+          "fuente_organismo": "AEP (CAV, vacuna del rotavirus, agosto de 2025)",
+          "fuente_url": "https://vacunasaep.org/familias/vacunas-una-a-una/vacuna-rotavirus",
+          "fecha_consulta": "2026-12-28",
+          "cita_literal_breve": "dolor abdominal intenso intermitente, vómitos y heces con sangre"
+        },
+        {
+          "fuente_organismo": "AEP (CAV, vacuna del sarampión)",
+          "fuente_url": "https://vacunasaep.org/familias/vacunas-una-a-una/vacuna-sarampion",
+          "fecha_consulta": "2026-12-28",
+          "cita_literal_breve": "entre 5 y 15 días después de la vacunación"
+        },
+        {
+          "fuente_organismo": "AEP (CAV, vacuna de la varicela)",
+          "fuente_url": "https://vacunasaep.org/familias/vacunas-una-a-una/vacuna-varicela",
+          "fecha_consulta": "2026-12-28",
+          "cita_literal_breve": "fiebre escasa entre 5 y 12 días después de recibirla"
+        },
+        {
+          "fuente_organismo": "AEP (CAV, vacuna del papiloma)",
+          "fuente_url": "https://vacunasaep.org/familias/vacunas-una-a-una/vacuna-papilomavirus-humano",
+          "fecha_consulta": "2026-12-28",
+          "cita_literal_breve": "permanecer sentado o tumbado durante la administración y unos minutos después"
+        },
+        {
+          "fuente_organismo": "AEP (CAV, vacuna de la gripe, octubre de 2026)",
+          "fuente_url": "https://vacunasaep.org/familias/vacunas-una-a-una/vacuna-gripe",
+          "fecha_consulta": "2026-12-28",
+          "cita_literal_breve": "La campaña anual de vacunación contra la gripe se realiza en otoño."
+        },
+        {
+          "fuente_organismo": "AEP (CAV, anticuerpo contra el VRS, junio de 2026)",
+          "fuente_url": "https://vacunasaep.org/familias/vacunas-una-a-una/anticuerpo-virus-respiratorio-sincitial",
+          "fecha_consulta": "2026-12-28",
+          "cita_literal_breve": "Nirsevimab se administra en una única dosis mediante inyección intramuscular en el muslo."
+        },
+        {
+          "fuente_organismo": "AEP (protocolo «Lactante febril», 2020)",
+          "fuente_url": "https://static.aeped.es/11_lactante_febril_4b1d3aeef7.pdf",
+          "fecha_consulta": "2026-11-15",
+          "cita_literal_breve": "en general, temperatura ≥38 °C, siendo el registro rectal el más adecuado"
+        },
+        {
+          "fuente_organismo": "AAP (HealthyChildren, «Reacciones a las vacunas»; fuente estadounidense)",
+          "fuente_url": "https://www.healthychildren.org/Spanish/tips-tools/symptom-checker/Paginas/symptomviewer.aspx?symptom=Reacciones+a+las+vacunas",
+          "fecha_consulta": "2026-12-28",
+          "cita_literal_breve": "Llora continuamente durante más de 3 horas"
+        }
+      ],
+      "estado_verificacion": "verificado",
+      "notas_verificacion": "2026-12-28 (D63a–D63d): auditada con el calendario común 2027 del Ministerio (PDF leído completo; la tabla, vista como imagen y transcrita en el test) y 18 páginas de la AEP. La página de la AAP se leyó a través de un resumen, no en el original: su cita la comprueba validate:sources. El protocolo «Lactante febril» no menciona la fiebre posvacunal; aplicarlo es criterio de babyFAQ. Al salir el calendario 2028, actualizar VISITS, el test, el título y las fechas.",
+      "ultima_revision": "2026-12-28",
       "relacionadas": [
         "revisiones-pediatra",
         "fiebre",

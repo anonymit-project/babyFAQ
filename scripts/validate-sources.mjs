@@ -2,11 +2,12 @@
 // Comprueba que las fuentes del inventario responden y que la cita literal aparece en el texto.
 import { readFileSync } from 'node:fs';
 
-const slugs = process.argv.slice(2).length ? process.argv.slice(2) : ['tomas-leche', 'calculadora-lactancia', 'primeros-auxilios', 'dosis-fiebre', 'fiebre', 'cuando-urgencias', 'temperatura-habitacion', 'talla-zapato', 'bolsa-hospital', 'alimentos-edad', 'introduccion-solidos', 'solidos-agua', 'contracciones', 'ruido-bebe', 'ruido-blanco', 'silla-coche'];
+const slugs = process.argv.slice(2).length ? process.argv.slice(2) : ['tomas-leche', 'calculadora-lactancia', 'primeros-auxilios', 'dosis-fiebre', 'fiebre', 'cuando-urgencias', 'temperatura-habitacion', 'talla-zapato', 'bolsa-hospital', 'alimentos-edad', 'introduccion-solidos', 'solidos-agua', 'contracciones', 'ruido-bebe', 'ruido-blanco', 'silla-coche', 'vacunas'];
 const inventario = JSON.parse(readFileSync('data/inventario.json', 'utf8'));
 const norm = s => s
   .replace(/<script[\s\S]*?<\/script>/gi, ' ').replace(/<style[\s\S]*?<\/style>/gi, ' ').replace(/<[^>]+>/g, ' ')
   .replace(/&nbsp;/g, ' ').replace(/&amp;/g, '&').replace(/&frac12;/g, '½').replace(/&#189;/g, '½')
+  .replace(/&([aeiou])acute;/gi, (_, l) => `${l}\u0301`.normalize('NFC')).replace(/&ntilde;/gi, 'ñ').replace(/&uuml;/gi, 'ü') // tildes escritas como entidades (vacunasaep.org)
   .replace(/&#x([0-9a-f]+);/gi, (_, h) => String.fromCodePoint(parseInt(h, 16)))
   .replace(/&#(\d+);/g, (_, d) => String.fromCodePoint(+d))
   .replace(/[‘’]/g, "'").replace(/[“”]/g, '"').replace(/\u00a0/g, ' ')

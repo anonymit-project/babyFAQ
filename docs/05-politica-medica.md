@@ -54,4 +54,4 @@ La revisión del Nivel 1 y 2 es **administrativa**: abrir el enlace de la fuente
 3. `temperatura-habitacion` (recibe tráfico desde asistentes de IA y es de sueño seguro).
 4. Resto de Nivel 1, luego Nivel 2.
 
-Estado (2026-12-28): Nivel 1 completo. De Nivel 2, solo está auditada `percentil`.
+Estado (2026-12-28): Nivel 1 completo. De Nivel 2, están auditadas `percentil` y `vacunas`.
