@@ -948,7 +948,7 @@
           "cita_literal_breve": "Maniobras de Ortolani y Barlow"
         },
         {
-          "fuente_organismo": "AEPap (Programa de Salud Infantil, 2009, primer mes, p. 33)",
+          "fuente_organismo": "AEPap (Programa de Salud Infantil, 2009, primer mes, p. 34)",
           "fuente_url": "https://aepap.org/wp-content/uploads/2024/02/PSI-prenatal-primer_mes.pdf",
           "fecha_consulta": "2026-12-28",
           "cita_literal_breve": "No fija la mirada momentáneamente"
@@ -1002,7 +1002,7 @@
           "cita_literal_breve": "pueden tomar leche entera de vaca sin diluir"
         },
         {
-          "fuente_organismo": "AEPap (Programa de Salud Infantil, 2009, 18 meses, p. 63)",
+          "fuente_organismo": "AEPap (Programa de Salud Infantil, 2009, 18 meses, p. 62)",
           "fuente_url": "https://aepap.org/wp-content/uploads/2024/02/PSI-2_meses_a_2_anos.pdf",
           "fecha_consulta": "2026-12-28",
           "cita_literal_breve": "Ausencia de marcha autónoma."
@@ -1026,7 +1026,7 @@
           "cita_literal_breve": "Ausencia de frases sencillas de dos palabras a los 3 años"
         },
         {
-          "fuente_organismo": "AEPap (Programa de Salud Infantil, 2009, 3-4 años, p. 72)",
+          "fuente_organismo": "AEPap (Programa de Salud Infantil, 2009, 3-4 años, p. 73)",
           "fuente_url": "https://aepap.org/wp-content/uploads/2024/02/PSI-3_-_14_anos.pdf",
           "fecha_consulta": "2026-12-28",
           "cita_literal_breve": "el 75% del habla debe ser inteligible a los 3 años"
@@ -1111,7 +1111,7 @@
         }
       ],
       "estado_verificacion": "verificado",
-      "notas_verificacion": "2026-12-28 (D64a–D64d): vacunas por visita, iguales que en vacunas (calendario común 2027). Contenido de las visitas según el Programa de Salud Infantil de la AEPap (2009) y PrevInfad (2026), leídos a través de resúmenes con citas, no en el original: comprobar a mano las citas de los PDF. Al salir el calendario 2028, actualizar a la vez que vacunas.",
+      "notas_verificacion": "2026-12-28 (D64a–D64d): vacunas por visita, iguales que en vacunas (calendario común 2027). Contenido de las visitas según el Programa de Salud Infantil de la AEPap (2009) y PrevInfad (2026). Los 4 PDF de la AEPap, leídos en el original y con sus 21 citas localizadas; el artículo de PrevInfad, a través de un resumen con citas. Al salir el calendario 2028, actualizar a la vez que vacunas.",
       "ultima_revision": "2026-12-28",
       "relacionadas": [
         "vacunas",
