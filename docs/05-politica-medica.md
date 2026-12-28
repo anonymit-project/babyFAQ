@@ -16,8 +16,8 @@ El sitio es anónimo y sin revisor médico: la fiabilidad se garantiza **por pro
 
 | Nivel | Qué es | Quién aprueba el PR | Requisitos |
 |---|---|---|---|
-| **1** | Un error podría dañar (dosis, fiebre, urgencias, primeros auxilios, alcohol y lactancia, alimentos y sólidos, tomas de leche, contracciones, ruido, temperatura/sueño seguro, silla de coche) | Siempre el autor, con el botón «Publicar» en el chat tras ver la tabla (D57e); nunca auto-merge | Tabla "dato actual / dato en la fuente / enlace"; tests funcionales con valores esperados; monitor de cambios en fuentes (sin implantar, ver `08`; mientras tanto, `validate:sources`) |
-| **2** | Cálculo o guía contra tablas oficiales (percentiles, vacunas, edad corregida, fecha de parto, hitos…) | El autor, con el botón «Publicar» en el chat tras ver la tabla comparativa (D57e) | Fuente por dato; tests de cálculo |
+| **1** | Un error podría dañar (dosis, fiebre, urgencias, primeros auxilios, alcohol y lactancia, alimentos y sólidos, tomas de leche, contracciones, ruido, temperatura/sueño seguro, silla de coche) | Siempre el autor, con el botón «Publicar» en el hilo tras ver la tabla (D57e); nunca auto-merge | Tabla "dato actual / dato en la fuente / enlace"; tests funcionales con valores esperados; monitor de cambios en fuentes (sin implantar, ver `08`; mientras tanto, `validate:sources`) |
+| **2** | Cálculo o guía contra tablas oficiales (percentiles, vacunas, edad corregida, fecha de parto, hitos…) | El autor, con el botón «Publicar» en el hilo tras ver la tabla comparativa (D57e) | Fuente por dato; tests de cálculo |
 | **3** | No médicas (tallas, bolsa del hospital, juguetes, porteo, checker) | Claude, cuando pasen todos los validadores (D57e) | Validadores SEO y funcionales en verde |
 
 ## Líneas rojas (el PR se rechaza automáticamente)

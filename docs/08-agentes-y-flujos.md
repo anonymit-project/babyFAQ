@@ -27,12 +27,10 @@ Duodécima migración (2026-12-16): `contracciones`, cuarta de Nivel 1 (D49a–D
 - **Redactor:** actualiza o crea textos siguiendo estándares y voz.
 - **Revisor adversarial de seguridad:** busca dosis, diagnósticos o promesas peligrosas.
 - **Analista:** resume el informe semanal y propone prioridades.
-Mientras no haya API, los mismos flujos se hacen en chat, supervisados.
+Mientras no haya API, los mismos flujos se hacen en hilos, supervisados.
 
-## Flujo por conversación
-- Manda el «Protocolo de sesión» de `docs/CLAUDE.md` (D51a): un chat por tarea, Claude clona el repo, edita en una rama y abre un pull request.
-- Al cerrar, Claude entrega un prompt de relevo que solo lleva lo que no esté ya en el repo.
-- Si el chat acumula muchos mensajes o cambia de tema, cerrar y abrir uno nuevo con el prompt de relevo.
+## Flujo por hilo
+- Manda el «Protocolo de sesión» de `docs/CLAUDE.md` (D61a): un hilo por tarea, Claude clona el repo, edita en una rama y abre un pull request.
 
 ## Orden de migración a Eleventy
 1. `talla-zapato` (Nivel 3) como piloto: comprobar mismo URL, canonical y JSON-LD que el HTML actual.

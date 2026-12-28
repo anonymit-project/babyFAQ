@@ -55,11 +55,11 @@ Ubicación en el repo: `docs/CLAUDE.md` y `docs/ESTADO.md` (el resto de rutas so
 **Lo normal: un pull request por tarea.** Rama nueva desde `main`, compilar con Eleventy, pasar validadores, comparaciones y tests, y abrir el pull request con: qué cambia, qué comprobar en el móvil y resultado de los tests.
 
 **Quién publica (D57e).** Claude fusiona el pull request, solo si los dos checks de GitHub (`estatico` y `fuentes-y-tests`) están en verde en el último commit; con uno en rojo o sin terminar, no se fusiona.
-- **Cambia un dato o un texto de salud (Nivel 1 o 2):** antes, enseñar en el chat la tabla «dato actual / dato en la fuente / enlace» y preguntar con botones «Publicar / Esperar». Sin un «Publicar» del autor en ese chat, no se fusiona. Si después cambia algún dato, se vuelve a preguntar.
+- **Cambia un dato o un texto de salud (Nivel 1 o 2):** antes, enseñar en el hilo la tabla «dato actual / dato en la fuente / enlace» y preguntar con botones «Publicar / Esperar». Sin un «Publicar» del autor en ese hilo, no se fusiona. Si después cambia algún dato, se vuelve a preguntar.
 - **Lo demás (Nivel 3, documentación, tests, scripts, diseño):** se publica sin preguntar. En caso de duda, se trata como salud.
 - Después de fusionar, comprobar que «Publicar en GitHub Pages» termina bien y decir al autor qué se ha publicado y qué mirar en el móvil.
 
-**Plan B, solo si Claude no puede subir cambios al repo (se avisa al principio del chat): fichas.** Ejemplo:
+**Plan B, solo si Claude no puede subir cambios al repo (se avisa al principio del hilo): fichas.** Ejemplo:
 
 ```
 FICHA 1 · docs/ESTADO.md
@@ -75,13 +75,22 @@ Acciones posibles: SUSTITUIR LÍNEA, SUSTITUIR BLOQUE, INSERTAR DESPUÉS DE, INS
 - JSON: objeto completo, atención a las comas, validar antes del commit.
 - Si el texto a localizar no aparece en tu fichero: no improvises, envía esa parte y se rehace la ficha.
 
-## Protocolo de sesión (un chat por tarea)
-- **Inicio:** leer ESTADO, resumir en 3 líneas dónde estamos y, antes de proponer nada, **preguntar con botones las decisiones y aprobaciones pendientes del autor** (la más importante primero; ver «Pendientes del autor» en `ESTADO.md`). Después proponer la tarea siguiente. Si el chat se abre con un prompt de relevo, usarlo como punto de partida y no volver a explicar el contexto.
-- **Cierre:** incluir en el mismo pull request `ESTADO.md` actualizado y, si hubo decisiones, la línea de `09-decisiones.md`; dar el enlace al pull request y explicar en una frase sencilla cualquier paso de GitHub que se mencione (PR, merge, CI). Antes del prompt de relevo, **preguntar con botones las decisiones del autor que se puedan responder ya**. Terminar con el bloque «Prompt para el siguiente chat», que **abre con «DECISIONES PENDIENTES DEL AUTOR (preguntar primero con botones)»** y sigue con tarea, contexto que no esté en el repo, restricciones y modelo y esfuerzo recomendados. Cada tarea se hace en su propio chat.
-- **Decisiones:** cada decisión del autor se plantea como una pregunta con 2–3 opciones, la recomendada marcada y sus pros y contras; el autor responde y se avanza. El autor solo lee lo que se le pregunta por pantalla (botones) o lo que abre el prompt de relevo: ninguna decisión ni aprobación puede quedar solo en un fichero o en el texto de una ficha. La línea de `09-decisiones.md` recoge la opción elegida.
+## Entorno de trabajo
+- **Pull requests:** con `gh api` (REST); `gh pr create` falla.
+- **Commits:** con la identidad `anonymit-project`, no la de Claude.
+- **Tests en local:** `npm install --no-package-lock` y un fichero de configuración de Playwright fuera del repo, con `executablePath` al Chromium de `/opt/pw-browsers` (el número de versión cambia) y `testDir` con la ruta completa de `tests/`.
+- **Webs:** `babyfaq.es` y `dgt.es` no se abren desde el terminal, sí en el navegador. WebFetch puede devolver copias de hace días.
+- **Saltos de línea:** `index.html` usa CRLF; conservarlos.
+
+## Protocolo de sesión (un hilo por tarea)
+- **Antes de empezar (D61a):** un hilo por tarea y solo uno a la vez. La conversación principal propone la tarea y espera el visto bueno del autor. Las preguntas rápidas se contestan ahí, sin abrir hilo.
+- **Inicio:** leer de ESTADO «Siguiente» y «Pendientes del autor» y resumir en 3 líneas dónde estamos. Las **decisiones y aprobaciones pendientes del autor se preguntan con botones en la conversación principal** (la más importante primero), con opción recomendada, pros y contras. El hilo solo pregunta lo de su tarea.
+- **Cierre:** incluir en el mismo pull request `ESTADO.md` actualizado y, si hubo decisiones, la línea de `09-decisiones.md`; dar el enlace al pull request y explicar en una frase sencilla cualquier paso de GitHub que se mencione (PR, merge, CI). No hay prompt de relevo: lo que quede pendiente del autor se anota en «Pendientes del autor» de `ESTADO.md`. Al terminar, decir qué se ha publicado y proponer lo siguiente de `ESTADO.md`. Al fusionar el pull request, el hilo deja de vigilarlo.
+- **Modelo y esfuerzo:** salud (Nivel 1 o 2) y herramientas nuevas, Opus 5.6 con esfuerzo medio; el resto, y la coma decimal, Sonnet 5.6 con esfuerzo medio.
+- **Decisiones:** cada decisión del autor se plantea como una pregunta con 2–3 opciones, la recomendada marcada y sus pros y contras; el autor responde y se avanza. El autor solo lee lo que se le pregunta por pantalla (botones): ninguna decisión ni aprobación puede quedar solo en un fichero o en el texto de una ficha. La línea de `09-decisiones.md` recoge la opción elegida.
 - **Ficheros al día:** manda `main` en GitHub. El conocimiento del proyecto puede ir por detrás: clonar el repo al empezar y no usar la copia sincronizada. Si hay un pull request sin fusionar que toque los mismos ficheros, avisar antes de empezar.
-- **Dónde se trabaja (D51a):** en un chat del proyecto babyFAQ de Claude, uno por tarea. Claude Code (claude.ai/code) es la alternativa para tareas solo de código; no carga las instrucciones ni la memoria del proyecto, solo esta guía.
-- **Repaso de documentación (D21c):** al cerrar cada lote de la ronda de aprobación, y un repaso completo al mes (si `ESTADO` indica que han pasado más de 30 días desde el último, proponerlo al abrir el chat). Busca decisiones pendientes del autor, frases obsoletas (cifras, fechas o estados que ya no cuadran), duplicados y contradicciones entre `ESTADO`, `09`, `05`, el inventario y las páginas, y entrega las correcciones en un pull request. La fecha del último repaso completo se anota en `ESTADO`.
+- **Dónde se trabaja (D61a):** en el proyecto babyFAQ de Claude, con una conversación principal y un hilo por tarea.
+- **Repaso de documentación (D21c):** al cerrar cada lote de la ronda de aprobación, y un repaso completo al mes (si `ESTADO` indica que han pasado más de 30 días desde el último, proponerlo en la conversación principal). Busca decisiones pendientes del autor, frases obsoletas (cifras, fechas o estados que ya no cuadran), duplicados y contradicciones entre `ESTADO`, `09`, `05`, el inventario y las páginas, y entrega las correcciones en un pull request. La fecha del último repaso completo se anota en `ESTADO`.
 - PROTOCOLO DE ACTUALIZACIÓN (al cerrar cada tarea, sin que te lo pida)
 Revisa esta tabla y actualiza en el mismo pull request solo lo que cambie:
 
