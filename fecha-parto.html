@@ -2,7 +2,7 @@
 <html lang="es">
 <head>
 <title>Calculadora fecha probable de parto · Semanas de embarazo · babyFAQ</title>
-<meta name="description" content="Calcula tu fecha probable de parto a partir de la última regla. Semana de embarazo, trimestre e hitos clave. Método Naegele ajustado a tu ciclo.">
+<meta name="description" content="Calcula tu fecha probable de parto con la última regla y la duración de tu ciclo. Mira tus semanas, el trimestre y las fechas de tus ecografías.">
 <meta property="og:title" content="Calculadora fecha probable de parto · Semanas de embarazo · babyFAQ">
 <meta property="og:description" content="Introduce la fecha de tu última regla y calcula la fecha probable de parto, las semanas de embarazo, el trimestre y los hitos más importantes.">
 <meta property="og:type" content="website">
@@ -18,13 +18,61 @@
   "@context": "https://schema.org",
   "@type": "WebApplication",
   "name": "Calculadora fecha probable de parto",
-  "description": "Calcula la fecha probable de parto y las semanas de embarazo a partir de la fecha de tu última regla, mediante el método de Naegele ajustado al ciclo.",
+  "description": "Calcula la fecha probable de parto y las semanas de embarazo a partir de la fecha de tu última regla, sumando 280 días y ajustando la duración del ciclo.",
   "url": "https://babyfaq.es/fecha-parto.html",
   "applicationCategory": "HealthApplication",
   "inLanguage": "es",
   "isAccessibleForFree": true,
   "offers": { "@type": "Offer", "price": "0", "priceCurrency": "EUR" },
   "publisher": { "@type": "Organization", "name": "babyFAQ", "url": "https://babyfaq.es" }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "¿Cómo se calcula la fecha probable de parto?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Se suman 280 días (40 semanas) al primer día de la última regla. Si tu ciclo no es de 28 días, esta calculadora suma o resta la diferencia: con un ciclo de 30 días, la fecha se retrasa 2 días."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "¿Qué pasa si la ecografía da otra fecha?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Vale la que te indique tu equipo médico. La SEGO recomienda cambiar las semanas de embarazo si la ecografía del primer trimestre y la última regla se diferencian en más de 5 días."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "¿Nacen muchos bebés justo en la fecha prevista?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. Un artículo de investigadores de los NIH (Estados Unidos) recoge que solo el 4 % de las mujeres da a luz a los 280 días, y que el 70 % lo hace a menos de 10 días de la fecha prevista."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "¿Y si no recuerdo la fecha de la última regla o mis ciclos son irregulares?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "El resultado será poco fiable. Díselo a tu matrona o a tu médico: la ecografía del primer trimestre permite calcular las semanas midiendo al bebé."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "¿Sirve para un embarazo por fecundación in vitro?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. Según la SEGO, en reproducción asistida se cuenta desde el día de la transferencia y la edad que tenía el embrión. Pide la fecha en tu clínica."
+      }
+    }
+  ]
 }
 </script>
 
@@ -145,12 +193,6 @@
   .week-title { font-size: 13px; font-weight: 500; color: var(--deep); margin-bottom: 3px; }
   .week-tri { font-size: 11px; color: var(--soft); }
 
-  .baby-size { display: flex; align-items: center; gap: 8px; background: var(--cream); border-radius: 10px; padding: 9px 12px; margin-bottom: 10px; }
-  .baby-size-icon { font-size: 22px; flex-shrink: 0; }
-  .baby-size-info { flex: 1; }
-  .baby-size-label { font-size: 9px; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; color: var(--soft); display: block; }
-  .baby-size-val { font-size: 13px; font-weight: 500; color: var(--deep); }
-
   .week-desc { font-size: 12px; color: var(--mid); line-height: 1.6; text-align: justify; }
 
   /* ── Milestones ── */
@@ -159,6 +201,7 @@
   .milestone-item.past    { opacity: 0.55; }
   .milestone-item.current { background: var(--tag-bg); border-color: var(--blush); }
   .ms-week { font-family: 'Fraunces', serif; font-size: 15px; font-weight: 400; color: var(--terracota); flex-shrink: 0; width: 36px; }
+  .ms-date { font-size: 11px; color: var(--mid); margin-bottom: 2px; }
   .ms-body { flex: 1; }
   .ms-title { font-size: 12px; font-weight: 500; color: var(--deep); margin-bottom: 2px; }
   .ms-sub { font-size: 11px; color: var(--soft); line-height: 1.4; }
@@ -177,6 +220,9 @@
   .born-sub { font-size: 13px; color: var(--mid); text-align: justify; }
 
   .context-note { background: var(--cream); border-radius: 12px; padding: 12px 14px; font-size: 12px; color: var(--mid); line-height: 1.6; border: 1px solid var(--card-border); margin-top: 14px; text-align: justify; }
+  .aviso { background: #fdecea; border: 1px solid #f0b8b0; border-radius: 12px; padding: 12px 14px; font-size: 13px; color: #7a1a1a; line-height: 1.6; margin-bottom: 14px; }
+  .seo-section a, .context-note a, .aviso a, .week-desc a { color: var(--terracota); }
+  .aviso a { color: inherit; }
   .context-note strong { color: var(--deep); font-weight: 500; }
 
   /* ── SEO sections ── */
@@ -232,7 +278,7 @@
   <header>
     <span class="badge">Embarazo</span>
     <h1>¿Cuándo llega el <em>bebé</em>?</h1>
-    <p class="subtitle">Calcula la fecha probable de parto, las semanas de embarazo y los hitos más importantes de tu gestación.</p>
+    <p class="subtitle">Calcula la fecha probable de parto, las semanas de embarazo y las fechas de tus ecografías.</p>
   </header>
 
   <div class="page-grid">
@@ -243,7 +289,7 @@
         <div class="date-input-wrap">
           <input class="date-input" type="date" id="lmp-date" oninput="calculate()" aria-label="Fecha del primer día de tu última regla">
         </div>
-        <span class="date-hint">Primer día de tu última menstruación · Método de Naegele (estándar OMS)</span>
+        <span class="date-hint">Primer día de tu última menstruación · Se suman 280 días</span>
 
         <div class="cycle-row">
           <span class="cycle-label">Duración del ciclo:</span>
@@ -263,7 +309,7 @@
       <div id="empty-state">
         <div class="empty-state">
           <span class="empty-icon">🌸</span>
-          <p class="empty-text">Introduce la fecha del primer día de tu última regla para ver los resultados.</p>
+          <p class="empty-text" id="empty-text">Introduce la fecha del primer día de tu última regla para ver los resultados.</p>
         </div>
       </div>
 
@@ -272,8 +318,8 @@
 
         <!-- Already born banner -->
         <div id="born-banner" class="born-banner" style="display:none">
-          <span class="born-icon">🎉</span>
-          <div class="born-title" id="born-title">¡Ya ha nacido!</div>
+          <span class="born-icon">🗓️</span>
+          <div class="born-title" id="born-title">42 semanas o más</div>
           <div class="born-sub" id="born-sub"></div>
         </div>
 
@@ -284,10 +330,13 @@
           <span class="fpp-sub"  id="fpp-sub">—</span>
         </div>
 
+        <!-- Semana 41 o más -->
+        <div class="aviso" id="aviso-41" style="display:none"></div>
+
         <!-- Stats -->
         <div class="stats-grid" id="stats-grid">
           <div class="stat-block" id="stat-weeks">
-            <span class="stat-label">Semana actual</span>
+            <span class="stat-label">Semanas cumplidas</span>
             <span class="stat-value" id="sv-weeks">—</span>
             <span class="stat-sub"   id="ss-weeks">—</span>
           </div>
@@ -304,7 +353,7 @@
         </div>
 
         <!-- Progress bar -->
-        <div class="progress-wrap card" style="padding:18px 18px 14px">
+        <div class="progress-wrap card" id="progress-card" style="padding:18px 18px 14px">
           <div class="section-label" style="margin-bottom:10px">Progreso del embarazo</div>
           <div class="progress-label">
             <span id="prog-start">—</span>
@@ -324,7 +373,7 @@
 
         <!-- Countdown -->
         <div class="card" id="countdown-card">
-          <div class="section-label">Faltan</div>
+          <div class="section-label" id="cd-title">Faltan</div>
           <div class="countdown-grid">
             <div class="cd-block">
               <span class="cd-val" id="cd-weeks">—</span>
@@ -352,19 +401,13 @@
               <div class="week-tri"   id="wc-tri">—</div>
             </div>
           </div>
-          <div class="baby-size">
-            <span class="baby-size-icon" id="wc-icon">🫘</span>
-            <div class="baby-size-info">
-              <span class="baby-size-label">Tamaño del bebé</span>
-              <span class="baby-size-val"  id="wc-size">—</span>
-            </div>
-          </div>
           <div class="week-desc" id="wc-desc">—</div>
+          <div class="context-note">Resumen orientativo por tramos de semanas, según MedlinePlus (Biblioteca Nacional de Medicina de EE. UU.). ¿Quieres saber cuánto mide? Mira <a href="/tamano-bebe.html">el tamaño del bebé semana a semana</a>.</div>
         </div>
 
         <!-- Milestones -->
-        <div class="card">
-          <div class="section-label">Hitos del embarazo</div>
+        <div class="card" id="milestones-card">
+          <div class="section-label">Fechas clave</div>
           <div class="milestones-list" id="milestones-list"></div>
         </div>
 
@@ -374,119 +417,112 @@
 
   <!-- SEO / Texto informativo -->
   <div class="seo-section">
-    <h2>¿Cómo se calcula la fecha probable de parto?</h2>
+    <h2>De dónde sale la fecha</h2>
     <p>
-      La <strong>fecha probable de parto (FPP)</strong> se calcula siguiendo la regla de Naegele, el método estándar recomendado por la OMS: se suman 280 días (40 semanas) al primer día de la última regla. Esta calculadora ajusta automáticamente ese resultado según la duración de tu ciclo, ya que los ciclos más cortos o más largos que 28 días desplazan la fecha de ovulación — y por tanto la de fecundación.
+      El Ministerio de Sanidad indica que el embarazo dura unos <strong>280 días o 40 semanas</strong>, contados desde el primer día de la última regla. Por eso, en las primeras dos semanas de la cuenta todavía no hay embarazo. Las semanas se escriben con los días que llevas de la siguiente: 26 + 6 son 26 semanas y 6 días.
     </p>
     <p>
-      Es importante entender que esta fecha es una <strong>estimación estadística</strong>, no una predicción exacta. Tu ginecólogo o matrona la confirmará y, si es necesario, la corregirá con los datos de la ecografía de la semana 12, que mide directamente el tamaño del bebé y es el método más preciso para datar el embarazo.
+      Esa cuenta supone un ciclo de 28 días con la ovulación en el día 14. Si el tuyo es más largo o más corto, movemos la fecha y las semanas los mismos días. Es una <strong>estimación de babyFAQ</strong>: en la consulta pueden contar desde la fecha real de tu regla hasta tener la ecografía.
     </p>
 
     <h2>Los tres trimestres del embarazo</h2>
     <p>
-      El embarazo se divide en tres etapas con características muy distintas. El <strong>primer trimestre</strong> (semanas 1–12) es el período de mayor formación: todos los órganos y sistemas del bebé se organizan durante estos meses, y es cuando el riesgo de malformaciones es más elevado. Los síntomas como náuseas, cansancio y sensibilidad en los senos son habituales y completamente normales.
+      Usamos los tramos del Ministerio de Sanidad. El <strong>primer trimestre</strong> llega hasta la semana 13 + 6. Según la SEGO (Sociedad Española de Ginecología y Obstetricia), los órganos se forman en las 10 primeras semanas desde la última regla, y es cuando el embrión es más vulnerable. Las náuseas y los vómitos son frecuentes en los tres primeros meses; la SEGO aconseja consultarlos siempre.
     </p>
     <p>
-      El <strong>segundo trimestre</strong> (semanas 13–27) suele ser el más cómodo para la madre. Los síntomas del primer trimestre remiten, la barriga empieza a notarse y en torno a las 18–20 semanas muchas mujeres perciben los primeros movimientos del bebé. La ecografía morfológica, que se realiza entre las semanas 18 y 22, revisa en detalle todos los órganos fetales.
+      El <strong>segundo trimestre</strong> va de la semana 14 a la 27 + 6. Incluye la ecografía que busca problemas en la formación del bebé, entre la 18 y la 21 + 6. Hacia las semanas 19 a 21 puedes notar los primeros movimientos, según MedlinePlus.
     </p>
     <p>
-      El <strong>tercer trimestre</strong> (semanas 28–40) es la recta final. El bebé gana peso rápidamente y ocupa cada vez más espacio. La semana 37 marca el inicio del período «a término», cuando el nacimiento se considera seguro. La mayoría de bebés nacen espontáneamente entre las semanas 38 y 41.
+      El <strong>tercer trimestre</strong> empieza en la semana 28 y dura hasta el parto. La SEGO incluye otra ecografía entre la 34 y la 36 + 6. La guía del Ministerio, en cambio, sugiere no hacerla de rutina en embarazos sin factores de riesgo, así que depende de tu hospital.
     </p>
 
-    <h2>¿Cuándo nace realmente la mayoría de bebés?</h2>
+    <h2>¿Cuándo se considera a término?</h2>
     <p>
-      Contrariamente a lo que muchas familias esperan, <strong>solo alrededor del 5% de los bebés nace exactamente en la fecha probable de parto</strong>. El nacimiento es un proceso fisiológico con una ventana amplia: el rango normal se extiende desde la semana 37 hasta la 42. Nacer en la semana 38 o en la 41 es igualmente normal.
+      El parto es a término entre las semanas <strong>37 y 42</strong>, según el Ministerio de Sanidad. Antes de la 37 es un parto prematuro. Llegar a la 37 no significa que dé igual cuándo nazca: la SEGO advierte de que entre la 37 y la 38 + 6 todavía hay riesgo de problemas para respirar o para mamar, entre otros. Por eso pide programar las inducciones electivas después de la 39.
     </p>
     <p>
-      Antes de la semana 37 se considera <strong>parto prematuro</strong> y puede requerir atención especial para el bebé. Pasada la semana 42, el ginecólogo valorará la inducción del parto o la cesárea, ya que el envejecimiento de la placenta puede reducir su eficacia. En cualquier caso, tu equipo médico monitorizará de cerca el bienestar fetal en las semanas finales para garantizar la seguridad de madre e hijo.
+      Si llegas a la <strong>semana 41</strong>, la SEGO recomienda controlar al bebé una o dos veces por semana y ofrecerte provocar el parto entre la 41 y la 41 + 6. Pregunta por los beneficios y los riesgos para decidir con tu equipo médico.
     </p>
 
-    <h3>¿Y si mi ciclo no es de 28 días?</h3>
+    <h2>¿Cuándo debo consultar?</h2>
+    <div class="aviso" id="aviso-urgente"><strong>Acude de inmediato a tu médico o al hospital</strong>, según la SEGO, si en cualquier momento del embarazo tienes hemorragia o pérdida de líquido por los genitales, dolor abdominal intenso, contracciones intensas, fiebre de 38 °C o más, o un dolor de cabeza muy intenso.</div>
     <p>
-      La regla de Naegele asume un ciclo de 28 días con ovulación en el día 14. Si tu ciclo es más largo (por ejemplo, 35 días), la ovulación se produce más tarde y la FPP se desplaza hacia adelante. Si es más corto (21 días), ocurre lo contrario. Esta calculadora aplica ese ajuste automáticamente. De todas formas, la ecografía del primer trimestre prevalece sobre cualquier cálculo por fecha de regla cuando hay discrepancias significativas.
+      La SEGO también pide avisar a tu médico si el bebé se mueve menos o si tienes vómitos intensos y persistentes, entre otras molestias. Si crees que empieza el parto, puedes usar el <a href="/contracciones.html">contador de contracciones</a>.
     </p>
+
+    <h2>Preguntas frecuentes</h2>
+    <h3>¿Cómo se calcula la fecha probable de parto?</h3>
+    <p>Se suman 280 días (40 semanas) al primer día de la última regla. Si tu ciclo no es de 28 días, esta calculadora suma o resta la diferencia: con un ciclo de 30 días, la fecha se retrasa 2 días.</p>
+    <h3>¿Qué pasa si la ecografía da otra fecha?</h3>
+    <p>Vale la que te indique tu equipo médico. La SEGO recomienda cambiar las semanas de embarazo si la ecografía del primer trimestre y la última regla se diferencian en más de 5 días.</p>
+    <h3>¿Nacen muchos bebés justo en la fecha prevista?</h3>
+    <p>No. Un artículo de investigadores de los NIH (Estados Unidos) recoge que solo el 4 % de las mujeres da a luz a los 280 días, y que el 70 % lo hace a menos de 10 días de la fecha prevista.</p>
+    <h3>¿Y si no recuerdo la fecha de la última regla o mis ciclos son irregulares?</h3>
+    <p>El resultado será poco fiable. Díselo a tu matrona o a tu médico: la ecografía del primer trimestre permite calcular las semanas midiendo al bebé.</p>
+    <h3>¿Sirve para un embarazo por fecundación in vitro?</h3>
+    <p>No. Según la SEGO, en reproducción asistida se cuenta desde el día de la transferencia y la edad que tenía el embrión. Pide la fecha en tu clínica.</p>
   </div>
 
   <!-- Fuentes consultadas -->
   <div class="sources-section">
     <h2>📚 Fuentes consultadas</h2>
     <ul class="sources-list">
-      <li>🌍 <a href="https://www.who.int/news-room/fact-sheets/detail/preterm-birth" target="_blank" rel="noopener">Organización Mundial de la Salud (OMS) — Definición de parto prematuro y a término</a></li>
-      <li>🩺 <a href="https://www.aeped.es/" target="_blank" rel="noopener">Asociación Española de Pediatría (AEP) — Seguimiento del embarazo y recién nacido</a></li>
-      <li>👩‍⚕️ <a href="https://sego.es/" target="_blank" rel="noopener">Sociedad Española de Ginecología y Obstetricia (SEGO) — Protocolos de embarazo</a></li>
-      <li>🏥 <a href="https://www.healthychildren.org/English/ages-stages/prenatal/Pages/default.aspx" target="_blank" rel="noopener">Academia Americana de Pediatría (AAP) — Guías prenatales</a></li>
+      <li>👩‍⚕️ <a href="https://bibliotecavirtual.sego.es/uploads/app/1297/elements/file/file1680162423.pdf" target="_blank" rel="noopener">SEGO — Exploración ecográfica del primer trimestre (2021, PDF)</a>: ciclo de 28 días, corrección por ecografía y reproducción asistida</li>
+      <li>👩‍⚕️ <a href="https://sego.es/documentos/progresos/v61-2018/n5/GAP_Control%20prenatal%20del%20embarazo%20normal_6105.pdf" target="_blank" rel="noopener">SEGO — Control prenatal del embarazo normal (2018, PDF)</a>: ecografías, semana 41 y cuándo consultar</li>
+      <li>👩‍⚕️ <a href="https://sego.es/documentos/progresos/v63-2020/n5/GAP-Parto_pretermino_2020.pdf" target="_blank" rel="noopener">SEGO — Parto pretérmino (2020, PDF)</a>: parto prematuro y riesgos entre la semana 37 y la 38 + 6</li>
+      <li>🏥 <a href="https://www.sanidad.gob.es/estadEstudios/estadisticas/normalizacion/CIE10/2020_Cuaderno_N10_Monogr_de_Obstetr_y_Act_COVID19.pdf" target="_blank" rel="noopener">Ministerio de Sanidad — Cuadernos de codificación, embarazo y parto (2020, PDF)</a>: 280 días y trimestres</li>
+      <li>🏥 <a href="https://www.sanidad.gob.es/organizacion/sns/planCalidadSNS/pdf/equidad/guiaPracParMujer.pdf" target="_blank" rel="noopener">Ministerio de Sanidad — Atención al parto normal, guía para mujeres (2010, PDF)</a>: parto a término</li>
+      <li>🏥 <a href="https://www.sanidad.gob.es/organizacion/sns/planCalidadSNS/pdf/GPC_de_embarazo_y_puerperio.pdf" target="_blank" rel="noopener">Ministerio de Sanidad — Guía de atención en el embarazo y puerperio (2014, PDF)</a>: ecografía del tercer trimestre y semana 41</li>
+      <li>🌍 <a href="https://medlineplus.gov/spanish/ency/article/002398.htm" target="_blank" rel="noopener">MedlinePlus — Desarrollo fetal</a>: cambios del bebé por semanas. Es una fuente estadounidense</li>
+      <li>🌍 <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC3777570/" target="_blank" rel="noopener">Human Reproduction (2013), artículo de investigadores de los NIH</a>: cuántos partos llegan en la fecha. Es una fuente estadounidense, en inglés</li>
+      <li>🌍 <a href="https://www.nhs.uk/pregnancy/finding-out/due-date-calculator/" target="_blank" rel="noopener">NHS — Calculadora de fecha de parto</a>: ajuste por la duración del ciclo. Es una fuente del Reino Unido, en inglés</li>
     </ul>
   </div>
 
   <p class="disclaimer">
-    Calculado mediante la regla de Naegele (FUR + 280 días), ajustada a la duración de tu ciclo.
-    La FPP es una estimación: solo el 5% de los bebés nacen exactamente en esa fecha. El rango normal es la semana 37–42.
-    Tu ginecólogo o matrona ajustará la fecha con la ecografía de la semana 12.
+    Última revisión: 29 de diciembre de 2026<br><a href="/como-verificamos.html" style="color:var(--mid)">Cómo verificamos la información</a><br>
+    Información orientativa basada en documentos de la SEGO y del Ministerio de Sanidad. No sustituye la valoración de un profesional sanitario. La fecha es una estimación: vale la que te indique tu matrona o tu médico tras la ecografía.
   </p>
 
 </div><!-- /container -->
 
 <script>
-// ── Week data ─────────────────────────────────────────────────────
+// ── Desarrollo por semanas (MedlinePlus) ───────────────────────────
+// MedlinePlus cuenta la semana en curso (la 1 empieza el día de la regla): semana en curso = semanas cumplidas + 1.
 const WEEK_DATA = [
-  { w:4,  icon:'🌱', size:'Semilla de amapola (1–2 mm)', desc:'El óvulo fecundado se ha implantado en el útero. El embrión tiene el tamaño de una semilla. Empieza a formarse el saco amniótico.' },
-  { w:5,  icon:'🫐', size:'Semilla de sésamo (2 mm)',    desc:'El corazón primitivo empieza a latir. Se forman las tres capas embrionarias que darán lugar a todos los órganos.' },
-  { w:6,  icon:'🫐', size:'Lenteja (4 mm)',              desc:'El corazón late unas 150 veces por minuto. Empiezan a formarse los brotes de brazos y piernas. El cerebro se desarrolla rápidamente.' },
-  { w:7,  icon:'🫐', size:'Arándano (1 cm)',             desc:'Los órganos principales están en formación. Aparecen los primeros rasgos faciales: ojos, nariz y boca primitivos.' },
-  { w:8,  icon:'🫘', size:'Judía (1,6 cm)',              desc:'Ya es un embrión con todos los órganos esenciales esbozados. Los dedos empiezan a diferenciarse. El cerebro crece muy rápido.' },
-  { w:9,  icon:'🍇', size:'Uva (2,3 cm)',                desc:'Los músculos ya se mueven, aunque no lo notarás todavía. Los párpados están formados. Los dientes de leche empiezan a desarrollarse.' },
-  { w:10, icon:'🍓', size:'Fresa (3 cm)',                desc:'Técnicamente ya es un feto. Todos los órganos esenciales están formados. Las uñas empiezan a crecer. Los genitales externos se están diferenciando.' },
-  { w:11, icon:'🍋', size:'Lima (4 cm)',                 desc:'El feto ya puede abrir y cerrar los puños. Los riñones empiezan a producir orina. El riesgo de malformaciones disminuye significativamente.' },
-  { w:12, icon:'🥝', size:'Kiwi (5,4 cm)',              desc:'Semana de la primera ecografía. Se puede ver al bebé moverse. Los reflejos son activos. Las cuerdas vocales están formadas.' },
-  { w:13, icon:'🍑', size:'Melocotón (7,4 cm)',         desc:'Empieza el segundo trimestre. La placenta asume el control hormonal. Las huellas dactilares ya están formadas.' },
-  { w:14, icon:'🍋', size:'Limón (8,7 cm)',             desc:'El pelo y las cejas empiezan a crecer. El bebé puede hacer muecas y chuparse el dedo. Los riñones producen orina activamente.' },
-  { w:15, icon:'🍎', size:'Manzana (10 cm)',            desc:'El esqueleto se está osificando. El bebé ya tiene el sentido del gusto. Puede percibir la luz a través del útero.' },
-  { w:16, icon:'🥑', size:'Aguacate (11,6 cm)',         desc:'Los movimientos son más coordinados. Es posible que empieces a notar los primeros movimientos (si es tu segundo embarazo). Ecografía morfológica en breve.' },
-  { w:17, icon:'🍐', size:'Pera (13 cm)',               desc:'La grasa subcutánea empieza a acumularse. El bebé puede oír sonidos del exterior. El cordón umbilical es más grueso y resistente.' },
-  { w:18, icon:'🫑', size:'Pimiento (14,2 cm)',         desc:'El bebé bosteza, estira y tiene hipo. Las primeras madres suelen notar los movimientos esta semana. Los genitales ya son visibles en ecografía.' },
-  { w:19, icon:'🥭', size:'Mango (15,3 cm)',            desc:'Se está formando el vérnix caseosa, una sustancia grasa protectora. Los sentidos del olfato, gusto, vista y oído se desarrollan.' },
-  { w:20, icon:'🍌', size:'Plátano (16,4 cm)',          desc:'¡Mitad del embarazo! Semana de la ecografía morfológica (18–22 semanas). Se pueden ver todos los órganos en detalle.' },
-  { w:21, icon:'🥕', size:'Zanahoria (26,7 cm)',        desc:'El bebé ya tiene ciclos de sueño y vigilia. Los movimientos son más perceptibles y regulares. Los párpados siguen sellados.' },
-  { w:22, icon:'🌽', size:'Mazorca de maíz (27,8 cm)', desc:'El cerebro y los pulmones se desarrollan intensamente. El bebé puede oír tu voz con claridad y la reconocerá al nacer.' },
-  { w:23, icon:'🍆', size:'Berenjena (28,9 cm)',        desc:'Los pulmones producen surfactante, esencial para respirar al nacer. El bebé tiene períodos de sueño profundo y ligero.' },
-  { w:24, icon:'🌽', size:'Mazorca grande (30 cm)',     desc:'Semana de viabilidad: a partir de ahora los bebés pueden sobrevivir fuera del útero con cuidados intensivos. Los pulmones siguen madurando.' },
-  { w:25, icon:'🫑', size:'Pimiento grande (34,6 cm)', desc:'El bebé está ganando grasa y músculo. La piel deja de ser translúcida. El cerebelo, encargado del equilibrio, crece rápidamente.' },
-  { w:26, icon:'🥬', size:'Col rizada (35,6 cm)',       desc:'Los ojos empiezan a abrirse. El cerebro está muy activo. El bebé ya reacciona a la luz y al sonido de forma más precisa.' },
-  { w:27, icon:'🥦', size:'Brócoli (36,6 cm)',          desc:'Último mes del segundo trimestre. Los pulmones y el sistema inmune se fortalecen. El bebé puede soñar (fase REM).' },
-  { w:28, icon:'🍆', size:'Berenjena grande (37,6 cm)',desc:'Empieza el tercer trimestre. El cerebro tiene ya sus circunvoluciones características. Los pulmones casi completados. La posición del bebé empieza a importar.' },
-  { w:29, icon:'🧅', size:'Calabacín (38,6 cm)',        desc:'El bebé acumula más grasa. Los huesos están totalmente formados aunque aún blandos. Los movimientos pueden ser más notorios y regulares.' },
-  { w:30, icon:'🥥', size:'Coco (39,9 cm)',             desc:'El cerebro crece muy rápido. Los pulmones siguen madurando. El bebé se coloca habitualmente en posición cefálica (cabeza abajo).' },
-  { w:31, icon:'🍍', size:'Piña pequeña (41,1 cm)',     desc:'El bebé tiene el iris con color. El sistema digestivo está casi listo. Los patrones de movimiento son ahora predecibles.' },
-  { w:32, icon:'🍍', size:'Piña (42,4 cm)',             desc:'Los pulmones ya pueden respirar aire si el bebé naciera ahora. El lanugo (pelo fino) empieza a desaparecer. Gana unos 200g por semana.' },
-  { w:33, icon:'🍍', size:'Piña grande (43,7 cm)',      desc:'Los huesos del cráneo no están soldados para facilitar el parto. El bebé ya distingue la voz de su madre. Los reflejos están casi completados.' },
-  { w:34, icon:'🎃', size:'Calabaza mediana (45 cm)',   desc:'El sistema nervioso central está maduro. Los pulmones son funcionales. El bebé descansa muchas horas preparándose para el esfuerzo del parto.' },
-  { w:35, icon:'🎃', size:'Calabaza (46,2 cm)',         desc:'Semana de la última ecografía de seguimiento en muchos protocolos. El espacio en el útero es cada vez más limitado.' },
-  { w:36, icon:'🎃', size:'Calabaza grande (47,4 cm)', desc:'El bebé es "prematuro tardío": nacería con muy buen pronóstico. Los pulmones siguen madurando. Se coloca en el canal del parto.' },
-  { w:37, icon:'👶', size:'Sandía pequeña (48,6 cm)',  desc:'¡A término temprano! El bebé está listo para nacer. El peso oscila entre 2,7 y 3,5 kg. Puede nacer en cualquier momento.' },
-  { w:38, icon:'👶', size:'Sandía (49,8 cm)',           desc:'A término completo. Todos los órganos están maduros. El bebé sigue ganando peso (30g/día). Las contracciones de Braxton Hicks son más frecuentes.' },
-  { w:39, icon:'👶', size:'Melón grande (50,7 cm)',     desc:'A término completo. El sistema inmune recibe los últimos anticuerpos maternos. El bebé puede nacer cualquier día.' },
-  { w:40, icon:'👶', size:'Sandía grande (51,2 cm)',    desc:'Semana de la FPP. Pero solo el 5% nace exactamente hoy. Es normal llegar hasta la semana 42. Mantén la calma y las visitas de control.' },
-  { w:41, icon:'👶', size:'Calabaza grande (51,5 cm)', desc:'Postérmino temprano. Tu ginecólogo monitorizará al bebé más de cerca. Se hablará de inducción si no hay parto espontáneo antes de la semana 42.' },
-  { w:42, icon:'👶', size:'Bebé a término (51,7 cm)',  desc:'Semana máxima de espera habitual. La mayoría de protocolos indican inducción o cesárea esta semana si el parto no ha comenzado.' },
+  { to: 2,  icon: '🗓️', desc: 'La cuenta empieza el primer día de la última regla, así que todavía no hay embarazo. El óvulo se libera hacia el final de la segunda semana.' },
+  { to: 3,  icon: '✨', desc: 'El espermatozoide y el óvulo se unen y forman el cigoto, que ya contiene toda la información genética.' },
+  { to: 4,  icon: '🌱', desc: 'El futuro embrión llega al útero y se implanta en su pared.' },
+  { to: 5,  icon: '🌱', desc: 'Empiezan a formarse el cerebro, la médula espinal y el corazón.' },
+  { to: 7,  icon: '❤️', desc: 'Brotan los brazos y las piernas, se forman los ojos y los oídos, y el corazón late a un ritmo regular.' },
+  { to: 8,  icon: '🌿', desc: 'Se alargan los brazos y las piernas, y empiezan a formarse las manos, los pies y los pulmones.' },
+  { to: 9,  icon: '🌿', desc: 'Ya se distinguen los dedos de los pies y se forman los folículos de donde saldrá el pelo.' },
+  { to: 10, icon: '🌿', desc: 'Siguen desarrollándose los párpados y las orejas.' },
+  { to: 14, icon: '🌸', desc: 'Aparecen las uñas, los genitales y los brotes de los dientes.' },
+  { to: 18, icon: '🌸', desc: 'La piel es casi transparente, aparece un pelo muy fino llamado lanugo y el bebé empieza a moverse.' },
+  { to: 21, icon: '👂', desc: 'El bebé puede oír y se mueve más. Puede que notes sus primeros movimientos.' },
+  { to: 22, icon: '🌼', desc: 'El lanugo le cubre todo el cuerpo y aparecen las cejas y las pestañas.' },
+  { to: 25, icon: '🌼', desc: 'Se desarrollan las vías respiratorias inferiores y el bebé empieza a almacenar grasa.' },
+  { to: 26, icon: '👀', desc: 'Los ojos están desarrollados, se forman las huellas de los dedos y puede sobresaltarse con ruidos fuertes.' },
+  { to: 30, icon: '🌙', desc: 'El cerebro crece rápido y los párpados pueden abrirse. El aparato respiratorio sigue inmaduro.' },
+  { to: 34, icon: '🌙', desc: 'El bebé acumula grasa. Sus huesos están desarrollados, pero todavía blandos, y los pulmones no han madurado del todo.' },
+  { to: 37, icon: '👶', desc: 'Pesa unos 2,5 kg y tiene patrones de sueño definidos.' },
+  { to: 99, icon: '👶', desc: 'El lanugo casi ha desaparecido. El bebé puede nacer en cualquier momento.' },
 ];
 
-// ── Milestones ─────────────────────────────────────────────────────
+// ── Fechas clave: días desde el inicio de la cuenta (semana + día) ──
+const wd = (w, d = 0) => w * 7 + d;
 const MILESTONES = [
-  { week: 6,  icon:'❤️', title:'Primer latido del corazón',              sub:'El corazón primitivo empieza a latir' },
-  { week: 8,  icon:'🧬', title:'Todos los órganos esbozados',            sub:'Pasa de embrión a feto' },
-  { week: 10, icon:'🤏', title:'Se mueven los dedos',                    sub:'Los músculos están activos' },
-  { week: 12, icon:'🔬', title:'1.ª Ecografía (10–14 semanas)',          sub:'Translucencia nucal y bienestar fetal' },
-  { week: 13, icon:'🌤️', title:'Inicio del 2.º trimestre',              sub:'Bajan los riesgos y la fatiga' },
-  { week: 16, icon:'💜', title:'Primeros movimientos (2.º embarazo)',    sub:'Las mamás con hijos previos lo notan antes' },
-  { week: 18, icon:'👀', title:'Ecografía morfológica (18–22 sem.)',     sub:'Se revisan todos los órganos' },
-  { week: 20, icon:'🌟', title:'¡Mitad del embarazo!',                  sub:'Semana 20 de 40' },
-  { week: 22, icon:'👂', title:'El bebé te oye con claridad',           sub:'Reconocerá tu voz al nacer' },
-  { week: 24, icon:'🏥', title:'Semana de viabilidad',                  sub:'El bebé podría sobrevivir fuera del útero' },
-  { week: 28, icon:'🌙', title:'Inicio del 3.er trimestre',             sub:'El bebé puede soñar' },
-  { week: 32, icon:'💨', title:'Pulmones casi maduros',                 sub:'Podría respirar si naciera ahora' },
-  { week: 36, icon:'📍', title:'El bebé encaja en el canal del parto',  sub:'Prematuro tardío: muy buen pronóstico' },
-  { week: 37, icon:'✅', title:'A término temprano',                    sub:'El bebé está listo para nacer' },
-  { week: 40, icon:'🎉', title:'Fecha probable de parto',               sub:'Momento estimado de llegada' },
+  { from: wd(11),    to: wd(13, 6), icon:'🔬', title:'Primera ecografía',                sub:'Semanas 11 a 13 + 6 (SEGO). Sirve también para confirmar las semanas de embarazo.' },
+  { from: wd(14),                   icon:'🌤️', title:'Empieza el 2.º trimestre',         sub:'Desde la semana 14 (Ministerio de Sanidad).' },
+  { from: wd(18),    to: wd(20, 6), icon:'💜', title:'Puedes notar sus movimientos',     sub:'Hacia las semanas 19 a 21 (MedlinePlus). Es orientativo.' },
+  { from: wd(18),    to: wd(21, 6), icon:'👀', title:'Segunda ecografía',                sub:'Semanas 18 a 21 + 6 (SEGO). Revisa la formación del bebé.' },
+  { from: wd(20),                   icon:'🌟', title:'Mitad de la cuenta',               sub:'Semana 20 de 40.' },
+  { from: wd(28),                   icon:'🌙', title:'Empieza el 3.er trimestre',        sub:'Desde la semana 28 (Ministerio de Sanidad).' },
+  { from: wd(34),    to: wd(36, 6), icon:'🔬', title:'Tercera ecografía',                sub:'Semanas 34 a 36 + 6 (SEGO). No se hace en todos los hospitales.' },
+  { from: wd(37),                   icon:'✅', title:'Empieza el periodo a término',     sub:'Antes de la semana 37 el parto es prematuro.' },
+  { from: wd(40),                   icon:'🗓️', title:'Fecha probable de parto',          sub:'Es una estimación, no un límite.' },
+  { from: wd(41),    to: wd(41, 6), icon:'🏥', title:'Más controles',                    sub:'La SEGO recomienda ofrecer la inducción del parto entre la 41 y la 41 + 6.' },
 ];
 
 // ── State ─────────────────────────────────────────────────────────
@@ -539,11 +575,12 @@ function formatDateShort(d) {
   return `${d.getDate()} ${MONTHS_ES[d.getMonth()].slice(0,3)}. ${d.getFullYear()}`;
 }
 
-// ── Get week data ─────────────────────────────────────────────────
-function getWeekData(w) {
-  const clamped = Math.max(4, Math.min(42, w));
-  return WEEK_DATA.find(wd => wd.w === clamped) || WEEK_DATA[WEEK_DATA.length - 1];
+// ── Desarrollo de la semana en curso ──────────────────────────────
+function getWeekData(enCurso) {
+  return WEEK_DATA.find(wd => enCurso <= wd.to);
 }
+function show(id, visible) { document.getElementById(id).style.display = visible ? '' : 'none'; }
+function plural(n, uno, varios) { return `${n} ${n === 1 ? uno : varios}`; }
 
 // ── Main calculate ────────────────────────────────────────────────
 function calculate() {
@@ -558,123 +595,112 @@ function calculate() {
   const today = new Date();
   today.setHours(0, 0, 0, 0);
 
-  const cycleAdj = cycleDays - 28;
-  const fpp = addDays(lmp, 280 + cycleAdj);
+  if (lmp > today || isNaN(lmp)) {
+    document.getElementById('empty-state').style.display = '';
+    document.getElementById('empty-text').textContent = 'Esa fecha todavía no ha llegado. Introduce el primer día de tu última regla.';
+    document.getElementById('results').classList.remove('visible');
+    return;
+  }
 
-  const daysPregnant  = daysBetween(lmp, today);
-  const weeksRaw      = daysPregnant / 7;
-  const weeksCurrent  = Math.floor(weeksRaw);
-  const daysCurrent   = Math.floor((weeksRaw - weeksCurrent) * 7);
+  // El ajuste por el ciclo mueve la fecha y también la cuenta de semanas: así, el día de la FPP son siempre 40 semanas.
+  const cycleAdj = cycleDays - 28;
+  const start = addDays(lmp, cycleAdj);
+  const fpp   = addDays(start, 280);
+
+  const daysPregnant = Math.max(0, daysBetween(start, today));
+  const weeksCurrent = Math.floor(daysPregnant / 7);
+  const daysCurrent  = daysPregnant % 7;
 
   const daysToFPP    = daysBetween(today, fpp);
   const weeksToFPP   = Math.floor(Math.abs(daysToFPP) / 7);
   const remDaysToFPP = Math.abs(daysToFPP) % 7;
 
-  let tri = 1, triLabel = '1.er trimestre', triClass = 'tri-1';
-  if (weeksCurrent >= 28) { tri = 3; triLabel = '3.er trimestre'; triClass = 'tri-3'; }
-  else if (weeksCurrent >= 13) { tri = 2; triLabel = '2.º trimestre'; triClass = 'tri-2'; }
+  let tri = 1, triLabel = 'Hasta la semana 13 + 6', triClass = 'tri-1';
+  if (weeksCurrent >= 28) { tri = 3; triLabel = 'Desde la semana 28'; triClass = 'tri-3'; }
+  else if (weeksCurrent >= 14) { tri = 2; triLabel = 'Semanas 14 a 27 + 6'; triClass = 'tri-2'; }
 
-  const pct = Math.max(0, Math.min(100, (daysPregnant / 280) * 100));
+  const pct = Math.min(100, (daysPregnant / 280) * 100);
 
-  const term37 = addDays(lmp, 259 + cycleAdj);
-  const term42 = addDays(lmp, 294 + cycleAdj);
+  const term37 = addDays(start, 259);
+  const term42 = addDays(start, 294);
 
   document.getElementById('empty-state').style.display = 'none';
   document.getElementById('results').classList.add('visible');
 
-  const alreadyBorn = daysToFPP < -14;
-  const past        = daysPregnant < 0;
+  // Desde las 42 semanas no se sabe si el bebé ha nacido: no se felicita sin más ni se siguen contando semanas.
+  const over = daysPregnant >= 294;
+  show('born-banner', over);
+  for (const id of ['fpp-hero', 'stats-grid', 'progress-card', 'countdown-card', 'week-card', 'milestones-card']) show(id, !over);
+  show('aviso-41', !over && weeksCurrent >= 41);
 
-  if (past) {
-    document.getElementById('empty-state').style.display = '';
-    document.getElementById('results').classList.remove('visible');
+  if (over) {
+    document.getElementById('born-sub').textContent =
+      `Con esa regla, la fecha probable de parto era el ${formatDate(fpp)}. Si sigues embarazada, contacta hoy mismo con tu matrona o tu hospital. Si la fecha no es correcta, cámbiala arriba. Y si tu bebé ya está aquí, ¡enhorabuena!`;
     return;
   }
 
-  const bornBanner = document.getElementById('born-banner');
-  const fppHero    = document.getElementById('fpp-hero');
-  const cdCard     = document.getElementById('countdown-card');
+  document.getElementById('aviso-41').textContent =
+    'Has cumplido 41 semanas. La SEGO recomienda controlar al bebé una o dos veces por semana y ofrecerte provocar el parto entre la 41 y la 41 + 6. Si no tienes cita, llama a tu matrona o a tu hospital.';
 
-  if (alreadyBorn) {
-    bornBanner.style.display = '';
-    fppHero.style.display    = 'none';
-    cdCard.style.display     = 'none';
-    document.getElementById('born-title').textContent = '¡Ya ha nacido!';
-    document.getElementById('born-sub').textContent   =
-      `Tu FPP fue el ${formatDate(fpp)}. Si tu bebé ya está en el mundo, ¡enhorabuena! Explora el resto de herramientas de babyFAQ.`;
-  } else {
-    bornBanner.style.display = 'none';
-    fppHero.style.display    = '';
-    cdCard.style.display     = '';
+  document.getElementById('fpp-date').textContent =
+    `${DAYS_ES[fpp.getDay()].charAt(0).toUpperCase() + DAYS_ES[fpp.getDay()].slice(1)}, ${formatDate(fpp)}`;
+  document.getElementById('fpp-sub').textContent =
+    daysToFPP > 0 ? `${daysToFPP === 1 ? 'Falta' : 'Faltan'} ${plural(daysToFPP, 'día', 'días')}`
+    : daysToFPP === 0 ? 'Hoy es tu fecha probable de parto'
+    : `Fue hace ${plural(-daysToFPP, 'día', 'días')}`;
 
-    document.getElementById('fpp-date').textContent =
-      `${DAYS_ES[fpp.getDay()].charAt(0).toUpperCase() + DAYS_ES[fpp.getDay()].slice(1)}, ${formatDate(fpp)}`;
-    document.getElementById('fpp-sub').textContent =
-      daysToFPP > 0
-        ? `Faltan ${daysToFPP} días · a término ${formatDateShort(term37)} – ${formatDateShort(term42)}`
-        : daysToFPP === 0 ? '🎉 ¡Hoy es tu fecha probable de parto!'
-        : `La FPP fue hace ${Math.abs(daysToFPP)} días`;
+  document.getElementById('cd-title').textContent = daysToFPP < 0 ? 'Han pasado desde la fecha' : 'Faltan';
+  document.getElementById('cd-weeks').textContent = weeksToFPP;
+  document.getElementById('cd-days').textContent  = remDaysToFPP;
+  document.getElementById('cd-total').textContent = Math.abs(daysToFPP);
 
-    document.getElementById('cd-weeks').textContent = weeksToFPP;
-    document.getElementById('cd-days').textContent  = remDaysToFPP;
-    document.getElementById('cd-total').textContent = Math.abs(daysToFPP);
+  document.getElementById('week-note').innerHTML =
+    '<strong>Ten en cuenta:</strong> es una estimación. Si la ecografía da otra fecha, vale la que te indique tu equipo médico.' +
+    (cycleAdj ? ` Como tu ciclo es de ${cycleDays} días, contamos las semanas ${plural(Math.abs(cycleAdj), 'día', 'días')} ${cycleAdj > 0 ? 'más tarde' : 'antes'} que con uno de 28. En la consulta pueden contar desde tu regla.` : '');
 
-    document.getElementById('week-note').innerHTML =
-      `<strong>Ten en cuenta:</strong> La fecha probable de parto es una estimación — el 95% de los bebés no nacen exactamente ese día. El rango normal de parto a término es entre la semana 37 y la 42.`;
-  }
-
-  document.getElementById('sv-weeks').textContent = weeksCurrent < 4 ? '< 4' : weeksCurrent;
-  document.getElementById('ss-weeks').textContent = `+${daysCurrent} día${daysCurrent !== 1 ? 's' : ''}`;
+  document.getElementById('sv-weeks').textContent = weeksCurrent;
+  document.getElementById('ss-weeks').textContent = `+ ${plural(daysCurrent, 'día', 'días')}`;
   document.getElementById('stat-weeks').className = `stat-block ${triClass}`;
 
-  document.getElementById('sv-tri').textContent = `${tri}.º`;
+  document.getElementById('sv-tri').textContent = tri === 1 ? '1.º' : tri === 2 ? '2.º' : '3.º';
   document.getElementById('ss-tri').textContent = triLabel;
   document.getElementById('stat-tri').className = `stat-block ${triClass}`;
 
   document.getElementById('sv-term').textContent = `${formatDateShort(term37)} – ${formatDateShort(term42)}`;
-  document.getElementById('ss-term').textContent = 'Semanas 37–42';
+  document.getElementById('ss-term').textContent = 'Antes de la semana 37, el parto es prematuro';
 
   document.getElementById('prog-fill').style.width   = pct + '%';
   document.getElementById('prog-marker').style.left  = pct + '%';
-  document.getElementById('prog-start').textContent  = formatDateShort(lmp);
+  document.getElementById('prog-start').textContent  = formatDateShort(start);
   document.getElementById('prog-end').textContent    = formatDateShort(fpp);
   document.getElementById('prog-pct').textContent    = Math.round(pct) + '%';
 
-  const wc = weeksCurrent >= 4 ? getWeekData(weeksCurrent) : getWeekData(4);
-  document.getElementById('wc-num').textContent   = weeksCurrent < 4 ? '<4' : weeksCurrent;
-  document.getElementById('wc-title').textContent = `Semana ${wc.w} de embarazo`;
-  document.getElementById('wc-tri').textContent   = triLabel;
-  document.getElementById('wc-icon').textContent  = wc.icon;
-  document.getElementById('wc-size').textContent  = wc.size;
+  const wc = getWeekData(weeksCurrent + 1);
+  document.getElementById('wc-num').textContent   = weeksCurrent + 1;
+  document.getElementById('wc-title').textContent = `Estás en la semana ${weeksCurrent + 1} ${wc.icon}`;
+  document.getElementById('wc-tri').textContent   = `${plural(weeksCurrent, 'semana cumplida', 'semanas cumplidas')} y ${plural(daysCurrent, 'día', 'días')}`;
   document.getElementById('wc-desc').textContent  = wc.desc;
 
-  const msList = document.getElementById('milestones-list');
-  msList.innerHTML = '';
-  MILESTONES.forEach(ms => {
-    const state = weeksCurrent > ms.week ? 'past' : weeksCurrent === ms.week ? 'current' : 'future';
-    const stateIcon = state === 'past' ? '✅' : state === 'current' ? '📍' : '○';
-    const li = document.createElement('div');
-    li.className = `milestone-item ${state}`;
-    li.innerHTML = `
-      <span class="ms-week">S${ms.week}</span>
+  document.getElementById('milestones-list').innerHTML = MILESTONES.map(ms => {
+    const end = ms.to ?? ms.from;
+    const state = daysPregnant > end ? 'past' : daysPregnant >= ms.from ? 'current' : 'future';
+    const fecha = ms.to ? `Del ${formatDateShort(addDays(start, ms.from))} al ${formatDateShort(addDays(start, ms.to))}` : formatDateShort(addDays(start, ms.from));
+    return `<div class="milestone-item ${state}">
+      <span class="ms-week">S${ms.from / 7}</span>
       <div class="ms-body">
         <div class="ms-title">${ms.title}</div>
+        <div class="ms-date">${fecha}</div>
         <div class="ms-sub">${ms.sub}</div>
       </div>
-      <span class="ms-icon">${state === 'current' ? ms.icon : stateIcon === '✅' ? '✅' : ms.icon}</span>`;
-    msList.appendChild(li);
-  });
-
-  const futureMsItems = msList.querySelectorAll('.milestone-item.future');
-  futureMsItems.forEach((el, i) => { if (i >= 5) el.style.display = 'none'; });
+      <span class="ms-icon">${state === 'past' ? '✅' : ms.icon}</span>
+    </div>`;
+  }).join('');
 }
 
 // ── Init ──────────────────────────────────────────────────────────
-const todayStr = new Date().toISOString().split('T')[0];
-document.getElementById('lmp-date').setAttribute('max', todayStr);
-const minDate = new Date();
-minDate.setDate(minDate.getDate() - 294);
-document.getElementById('lmp-date').setAttribute('min', minDate.toISOString().split('T')[0]);
+const isoLocal = d => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; // hora local: con UTC, de madrugada no dejaba elegir hoy
+document.getElementById('lmp-date').setAttribute('max', isoLocal(new Date()));
+document.getElementById('lmp-date').setAttribute('min', isoLocal(addDays(new Date(), -301))); // 42 semanas con un ciclo de 35 días
 </script>
 </body>
 </html>

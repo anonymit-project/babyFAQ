@@ -50,6 +50,7 @@ La revisión del Nivel 1 y 2 es **administrativa**: abrir el enlace de la fuente
 - Excepción documentada (2026-12-28, `peso-embarazo`): se admiten (1) el IOM/NAM (EE. UU., 2009) para los rangos por IMC, el primer trimestre, el ritmo semanal y los riesgos; (2) MedlinePlus (Biblioteca Nacional de Medicina de EE. UU.), solo para los síntomas de preeclampsia; y (3) interpolar en línea recta entre dos datos del IOM (semana 13 y semana 40), rotulado como estimación en pantalla, sin extrapolar y con test. No aplica a otras herramientas sin nueva decisión.
 - Excepción documentada (2026-12-29, `masaje-bebe`): se admiten (1) dos revisiones Cochrane, para lo que dicen los estudios; (2) el NHS (Reino Unido) y su servicio infantil de Derbyshire, para aceites, cuándo no dar masaje y estreñimiento; y (3) una ponencia de una enfermera de Osakidetza publicada por el Gobierno Vasco (2004), solo para cómo se hacen los movimientos y las señales del bebé. No aplica a otras herramientas sin nueva decisión.
 - Excepción documentada (2026-12-29, `bano-bebe`): se admite el NHS (Reino Unido), para el primer mes sin jabón ni aceites, la frecuencia, la profundidad del agua, cómo lavarlo y sujetarlo, la costra láctea y la rutina de sueño. No aplica a otras herramientas sin nueva decisión.
+- Excepción documentada (2026-12-29, `fecha-parto`): se admiten (1) MedlinePlus (Biblioteca Nacional de Medicina de EE. UU.), para los cambios del bebé por semanas y cuándo se notan los movimientos; (2) un artículo de investigadores de los NIH (Human Reproduction, 2013), solo para cuántos partos llegan en la fecha; (3) el NHS (Reino Unido), como referencia del ajuste por la duración del ciclo; y (4) mover la fecha y las semanas según el ciclo, rotulado como estimación en pantalla y con test. No aplica a otras herramientas sin nueva decisión.
 
 ## Orden de auditoría inicial (una herramienta a la vez)
 
@@ -58,4 +59,4 @@ La revisión del Nivel 1 y 2 es **administrativa**: abrir el enlace de la fuente
 3. `temperatura-habitacion` (recibe tráfico desde asistentes de IA y es de sueño seguro).
 4. Resto de Nivel 1, luego Nivel 2.
 
-Estado (2026-12-29): Nivel 1 completo. De Nivel 2, están auditadas `percentil`, `vacunas`, `revisiones-pediatra`, `peso-embarazo`, `masaje-bebe` y `bano-bebe`.
+Estado (2026-12-29): Nivel 1 completo. De Nivel 2, están auditadas `percentil`, `vacunas`, `revisiones-pediatra`, `peso-embarazo`, `masaje-bebe`, `bano-bebe` y `fecha-parto`.
