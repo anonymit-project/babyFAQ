@@ -184,16 +184,16 @@
           "cita_literal_breve": "se debe alentar a todas las gestantes a caminar durante su embarazo"
         },
         {
-          "fuente_organismo": "IOM / National Academies (Weight Gain During Pregnancy, 2009, resumen, tabla S-1; fuente estadounidense)",
-          "fuente_url": "https://www.ncbi.nlm.nih.gov/books/NBK32799/",
+          "fuente_organismo": "IOM 2009, tabla reproducida en Diabetes, Obesity and Metabolism (2012; 14: 195), total y ritmo semanal; fuente estadounidense",
+          "fuente_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3247649/",
           "fecha_consulta": "2026-12-28",
-          "cita_literal_breve": "New Recommendations for Total and Rate of Weight Gain During Pregnancy, by Prepregnancy BMI"
+          "cita_literal_breve": "2009 Institute of Medicine guidelines"
         },
         {
-          "fuente_organismo": "IOM / National Academies (Weight Gain During Pregnancy, 2009, capítulo 7, tabla 7-3; fuente estadounidense)",
-          "fuente_url": "https://www.ncbi.nlm.nih.gov/books/NBK32801/",
+          "fuente_organismo": "IOM 2009, tabla reproducida en Diabetes, Obesity and Metabolism (2012; 14: 195), nota del primer trimestre; fuente estadounidense",
+          "fuente_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3247649/",
           "fecha_consulta": "2026-12-28",
-          "cita_literal_breve": "New Recommendations for Total and Rate of Weight Gain During Pregnancy, by Prepregnancy BMI"
+          "cita_literal_breve": "weight gain in the first trimester"
         },
         {
           "fuente_organismo": "Ministerio de Sanidad (GPC de atención en el embarazo y puerperio, versión resumida, 2014, p. 106)",
@@ -239,7 +239,7 @@
         }
       ],
       "estado_verificacion": "verificado",
-      "notas_verificacion": "2026-12-28 (D65a–D65d): rangos de la SEGO (2018) y del IOM (2009); con sobrepeso, el tope más bajo. La cifra por semana es una estimación de babyFAQ entre dos datos del IOM. Guía del Ministerio leída en el PDF original; SEGO, IOM y MedlinePlus, a través de resúmenes con citas: comprobar a mano las de la SEGO y las tablas S-1 y 7-3 del IOM.",
+      "notas_verificacion": "2026-12-28 (D65a–D65d): rangos de la SEGO (2018) y del IOM (2009); con sobrepeso, el tope más bajo. La cifra por semana es una estimación de babyFAQ entre dos datos del IOM. SEGO y Ministerio, leídos en el PDF original. Las webs del IOM (NBK32799, tabla S-1; NBK32801, tabla 7-3) no se dejan leer por programas: la cita automática usa un artículo que reproduce la tabla. Los rangos coinciden en el informe y en 3 artículos, leídos a través de resúmenes: comparar a mano.",
       "ultima_revision": "2026-12-28",
       "relacionadas": [
         "fecha-parto",
