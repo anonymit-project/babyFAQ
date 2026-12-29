@@ -1820,11 +1820,230 @@
         "periodo": "2026-08-06 a 2026-11-03"
       },
       "organismos_candidatos": [
-        "AEP"
+        "AEP",
+        "AAP"
       ],
-      "fuentes": [],
-      "estado_verificacion": "pendiente",
-      "ultima_revision": null,
+      "fuentes": [
+        {
+          "fuente_organismo": "AEP, En Familia (aseo del recién nacido)",
+          "fuente_url": "https://www.aeped.es/enfamilia/salud-en-familia/aseo-en-recien-nacido",
+          "fecha_consulta": "2026-12-29",
+          "cita_literal_breve": "36-38 ºC"
+        },
+        {
+          "fuente_organismo": "AEP, En Familia (aseo del recién nacido)",
+          "fuente_url": "https://www.aeped.es/enfamilia/salud-en-familia/aseo-en-recien-nacido",
+          "fecha_consulta": "2026-12-29",
+          "cita_literal_breve": "22-24 ºC"
+        },
+        {
+          "fuente_organismo": "AEP, En Familia (aseo del recién nacido)",
+          "fuente_url": "https://www.aeped.es/enfamilia/salud-en-familia/aseo-en-recien-nacido",
+          "fecha_consulta": "2026-12-29",
+          "cita_literal_breve": "unos 15-20 centímetros de altura es adecuado"
+        },
+        {
+          "fuente_organismo": "AEP, En Familia (aseo del recién nacido)",
+          "fuente_url": "https://www.aeped.es/enfamilia/salud-en-familia/aseo-en-recien-nacido",
+          "fecha_consulta": "2026-12-29",
+          "cita_literal_breve": "Es igual de bueno hacerlo a diario que cada dos días"
+        },
+        {
+          "fuente_organismo": "AEP, En Familia (aseo del recién nacido)",
+          "fuente_url": "https://www.aeped.es/enfamilia/salud-en-familia/aseo-en-recien-nacido",
+          "fecha_consulta": "2026-12-29",
+          "cita_literal_breve": "incluso aunque no se le haya caído el cordón umbilical"
+        },
+        {
+          "fuente_organismo": "AEP, En Familia (aseo del recién nacido)",
+          "fuente_url": "https://www.aeped.es/enfamilia/salud-en-familia/aseo-en-recien-nacido",
+          "fecha_consulta": "2026-12-29",
+          "cita_literal_breve": "no es necesario el empleo de alcohol u otras soluciones antisépticas"
+        },
+        {
+          "fuente_organismo": "AEP, En Familia (aseo del recién nacido)",
+          "fuente_url": "https://www.aeped.es/enfamilia/salud-en-familia/aseo-en-recien-nacido",
+          "fecha_consulta": "2026-12-29",
+          "cita_literal_breve": "se desprenda entre los 7 y los 15 días de vida"
+        },
+        {
+          "fuente_organismo": "AEP, En Familia (aseo del recién nacido)",
+          "fuente_url": "https://www.aeped.es/enfamilia/salud-en-familia/aseo-en-recien-nacido",
+          "fecha_consulta": "2026-12-29",
+          "cita_literal_breve": "nunca con un bastoncillo"
+        },
+        {
+          "fuente_organismo": "AEP, En Familia (baño en los niños)",
+          "fuente_url": "https://www.aeped.es/enfamilia/salud-en-familia/bano-en-ninos",
+          "fecha_consulta": "2026-12-29",
+          "cita_literal_breve": "36-38 ºC"
+        },
+        {
+          "fuente_organismo": "AEP, En Familia (baño en los niños)",
+          "fuente_url": "https://www.aeped.es/enfamilia/salud-en-familia/bano-en-ninos",
+          "fecha_consulta": "2026-12-29",
+          "cita_literal_breve": "es frecuente que se manche lo suficiente como para necesitar un baño diario"
+        },
+        {
+          "fuente_organismo": "AEP, En Familia (baño en los niños)",
+          "fuente_url": "https://www.aeped.es/enfamilia/salud-en-familia/bano-en-ninos",
+          "fecha_consulta": "2026-12-29",
+          "cita_literal_breve": "superficie rugosa adherida en el suelo de la bañera"
+        },
+        {
+          "fuente_organismo": "AEP, En Familia (cuidados del cordón umbilical)",
+          "fuente_url": "https://www.aeped.es/enfamilia/salud-en-familia/cuidados-cordon-umbilical",
+          "fecha_consulta": "2026-12-29",
+          "cita_literal_breve": "Limpiar la zona del cordón con agua tibia y jabón neutro"
+        },
+        {
+          "fuente_organismo": "AEP, En Familia (cuidados del cordón umbilical)",
+          "fuente_url": "https://www.aeped.es/enfamilia/salud-en-familia/cuidados-cordon-umbilical",
+          "fecha_consulta": "2026-12-29",
+          "cita_literal_breve": "Retraso en la caída del cordón después de los 15 días"
+        },
+        {
+          "fuente_organismo": "AEP, En Familia (cuidados del cordón umbilical)",
+          "fuente_url": "https://www.aeped.es/enfamilia/salud-en-familia/cuidados-cordon-umbilical",
+          "fecha_consulta": "2026-12-29",
+          "cita_literal_breve": "Mal olor de la zona umbilical"
+        },
+        {
+          "fuente_organismo": "AEP, En Familia (asientos y anillos de baño)",
+          "fuente_url": "https://www.aeped.es/enfamilia/salud-en-familia/asientos-anillos-bano",
+          "fecha_consulta": "2026-12-29",
+          "cita_literal_breve": "No es recomendable la compra o el uso de asientos y anillos de baño"
+        },
+        {
+          "fuente_organismo": "AEP, En Familia (escaldaduras)",
+          "fuente_url": "https://www.aeped.es/enfamilia/salud-en-familia/escaldaduras",
+          "fecha_consulta": "2026-12-29",
+          "cita_literal_breve": "60 ºC durante 3 segundos produce quemaduras de tercer grado"
+        },
+        {
+          "fuente_organismo": "AEP (protocolo «Lactante febril», 2020, PDF)",
+          "fuente_url": "https://static.aeped.es/11_lactante_febril_4b1d3aeef7.pdf",
+          "fecha_consulta": "2026-12-29",
+          "cita_literal_breve": "recomendar practicar pruebas en todos estos pacientes"
+        },
+        {
+          "fuente_organismo": "AAP, HealthyChildren (cómo bañar a su bebé)",
+          "fuente_url": "https://www.healthychildren.org/Spanish/ages-stages/baby/bathing-skin-care/Paginas/Bathing-Your-Newborn.aspx",
+          "fecha_consulta": "2026-12-29",
+          "cita_literal_breve": "tres veces por semana durante su primer año"
+        },
+        {
+          "fuente_organismo": "AAP, HealthyChildren (cómo bañar a su bebé)",
+          "fuente_url": "https://www.healthychildren.org/Spanish/ages-stages/baby/bathing-skin-care/Paginas/Bathing-Your-Newborn.aspx",
+          "fecha_consulta": "2026-12-29",
+          "cita_literal_breve": "hasta que se le caiga el muñón del cordón umbilical"
+        },
+        {
+          "fuente_organismo": "AAP, HealthyChildren (cómo bañar a su bebé)",
+          "fuente_url": "https://www.healthychildren.org/Spanish/ages-stages/baby/bathing-skin-care/Paginas/Bathing-Your-Newborn.aspx",
+          "fecha_consulta": "2026-12-29",
+          "cita_literal_breve": "2 pulgadas (5 cm)"
+        },
+        {
+          "fuente_organismo": "AAP, HealthyChildren (cómo bañar a su bebé)",
+          "fuente_url": "https://www.healthychildren.org/Spanish/ages-stages/baby/bathing-skin-care/Paginas/Bathing-Your-Newborn.aspx",
+          "fecha_consulta": "2026-12-29",
+          "cita_literal_breve": "49 ºC (120 ºF)"
+        },
+        {
+          "fuente_organismo": "AAP, HealthyChildren (cómo bañar a su bebé)",
+          "fuente_url": "https://www.healthychildren.org/Spanish/ages-stages/baby/bathing-skin-care/Paginas/Bathing-Your-Newborn.aspx",
+          "fecha_consulta": "2026-12-29",
+          "cita_literal_breve": "dos o tres veces por semana con un champú suave"
+        },
+        {
+          "fuente_organismo": "AAP, HealthyChildren (cómo bañar a su bebé)",
+          "fuente_url": "https://www.healthychildren.org/Spanish/ages-stages/baby/bathing-skin-care/Paginas/Bathing-Your-Newborn.aspx",
+          "fecha_consulta": "2026-12-29",
+          "cita_literal_breve": "Evite usar asientos para tinas"
+        },
+        {
+          "fuente_organismo": "AAP, HealthyChildren (seguridad en el baño)",
+          "fuente_url": "https://www.healthychildren.org/Spanish/safety-prevention/at-home/Paginas/Bathroom-Safety.aspx",
+          "fecha_consulta": "2026-12-29",
+          "cita_literal_breve": "pueden ahogarse en tan solo unas cuantas pulgadas de agua"
+        },
+        {
+          "fuente_organismo": "AAP, HealthyChildren (seguridad en el baño)",
+          "fuente_url": "https://www.healthychildren.org/Spanish/safety-prevention/at-home/Paginas/Bathroom-Safety.aspx",
+          "fecha_consulta": "2026-12-29",
+          "cita_literal_breve": "Coloque una cubierta acolchonada sobre la llave del agua"
+        },
+        {
+          "fuente_organismo": "AAP, HealthyChildren (costra láctea)",
+          "fuente_url": "https://www.healthychildren.org/Spanish/ages-stages/baby/bathing-skin-care/Paginas/cradle-cap.aspx",
+          "fecha_consulta": "2026-12-29",
+          "cita_literal_breve": "aplique un poco de aceite mineral, aceite de coco o vaselina"
+        },
+        {
+          "fuente_organismo": "AAP, HealthyChildren (Los beneficios del masaje para bebés)",
+          "fuente_url": "https://www.healthychildren.org/spanish/ages-stages/baby/paginas/the-benefits-of-baby-massage.aspx",
+          "fecha_consulta": "2026-12-29",
+          "cita_literal_breve": "aceites a base de frutos secos"
+        },
+        {
+          "fuente_organismo": "NHS, Reino Unido (baño del bebé)",
+          "fuente_url": "https://www.nhs.uk/best-start-in-life/baby/baby-basics/caring-for-your-baby/bathing-your-baby/",
+          "fecha_consulta": "2026-12-29",
+          "cita_literal_breve": "Fill the bath with cold water first"
+        },
+        {
+          "fuente_organismo": "NHS, Reino Unido (baño del bebé)",
+          "fuente_url": "https://www.nhs.uk/best-start-in-life/baby/baby-basics/caring-for-your-baby/bathing-your-baby/",
+          "fecha_consulta": "2026-12-29",
+          "cita_literal_breve": "2 or 3 times a week"
+        },
+        {
+          "fuente_organismo": "NHS, Reino Unido (baño del bebé)",
+          "fuente_url": "https://www.nhs.uk/best-start-in-life/baby/baby-basics/caring-for-your-baby/bathing-your-baby/",
+          "fecha_consulta": "2026-12-29",
+          "cita_literal_breve": "8 to 10cm"
+        },
+        {
+          "fuente_organismo": "NHS, Reino Unido (baño del bebé)",
+          "fuente_url": "https://www.nhs.uk/best-start-in-life/baby/baby-basics/caring-for-your-baby/bathing-your-baby/",
+          "fecha_consulta": "2026-12-29",
+          "cita_literal_breve": "Avoid using lotions or oils until they are at least 1 month old"
+        },
+        {
+          "fuente_organismo": "NHS, Reino Unido (costra láctea)",
+          "fuente_url": "https://www.nhs.uk/conditions/cradle-cap/",
+          "fecha_consulta": "2026-12-29",
+          "cita_literal_breve": "do not use olive oil"
+        },
+        {
+          "fuente_organismo": "NHS, Reino Unido (costra láctea)",
+          "fuente_url": "https://www.nhs.uk/conditions/cradle-cap/",
+          "fecha_consulta": "2026-12-29",
+          "cita_literal_breve": "do not use peanut oil"
+        },
+        {
+          "fuente_organismo": "NHS, Reino Unido (costra láctea)",
+          "fuente_url": "https://www.nhs.uk/conditions/cradle-cap/",
+          "fecha_consulta": "2026-12-29",
+          "cita_literal_breve": "coconut oil"
+        },
+        {
+          "fuente_organismo": "NHS, Reino Unido (costra láctea)",
+          "fuente_url": "https://www.nhs.uk/conditions/cradle-cap/",
+          "fecha_consulta": "2026-12-29",
+          "cita_literal_breve": "does not get better after a few weeks of treatment"
+        },
+        {
+          "fuente_organismo": "NHS, Reino Unido (ayudar al bebé a dormir)",
+          "fuente_url": "https://www.nhs.uk/baby/caring-for-a-newborn/helping-your-baby-to-sleep/",
+          "fecha_consulta": "2026-12-29",
+          "cita_literal_breve": "having a bath"
+        }
+      ],
+      "estado_verificacion": "verificado",
+      "notas_verificacion": "2026-12-29 (D67a–D67d): fuentes leídas a través de resúmenes con citas (las webs están cerradas al terminal). Profundidad del agua y baño antes de caer el cordón: las fuentes discrepan, se muestran todas y se aplica la más prudente.",
+      "ultima_revision": "2026-12-29",
       "relacionadas": [
         "masaje-bebe",
         "temperatura-habitacion",
