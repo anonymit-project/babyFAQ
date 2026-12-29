@@ -134,9 +134,113 @@
         "IOM/NAM (ganancia de peso)",
         "SEGO"
       ],
-      "fuentes": [],
-      "estado_verificacion": "pendiente",
-      "ultima_revision": null,
+      "fuentes": [
+        {
+          "fuente_organismo": "SEGO (Control prenatal del embarazo normal, 2018, p. 520)",
+          "fuente_url": "https://sego.es/documentos/progresos/v61-2018/n5/GAP_Control%20prenatal%20del%20embarazo%20normal_6105.pdf",
+          "fecha_consulta": "2026-12-28",
+          "cita_literal_breve": "entre 11,5 y 16 kg de peso."
+        },
+        {
+          "fuente_organismo": "SEGO (Control prenatal del embarazo normal, 2018, p. 520)",
+          "fuente_url": "https://sego.es/documentos/progresos/v61-2018/n5/GAP_Control%20prenatal%20del%20embarazo%20normal_6105.pdf",
+          "fecha_consulta": "2026-12-28",
+          "cita_literal_breve": "entre 7 y 12,5 kg de peso."
+        },
+        {
+          "fuente_organismo": "SEGO (Control prenatal del embarazo normal, 2018, p. 520)",
+          "fuente_url": "https://sego.es/documentos/progresos/v61-2018/n5/GAP_Control%20prenatal%20del%20embarazo%20normal_6105.pdf",
+          "fecha_consulta": "2026-12-28",
+          "cita_literal_breve": "entre 5 y 9 kg de peso."
+        },
+        {
+          "fuente_organismo": "SEGO (Control prenatal del embarazo normal, 2018, p. 520)",
+          "fuente_url": "https://sego.es/documentos/progresos/v61-2018/n5/GAP_Control%20prenatal%20del%20embarazo%20normal_6105.pdf",
+          "fecha_consulta": "2026-12-28",
+          "cita_literal_breve": "entre 16,8 y 24,5 kg de peso."
+        },
+        {
+          "fuente_organismo": "SEGO (Control prenatal del embarazo normal, 2018, p. 520)",
+          "fuente_url": "https://sego.es/documentos/progresos/v61-2018/n5/GAP_Control%20prenatal%20del%20embarazo%20normal_6105.pdf",
+          "fecha_consulta": "2026-12-28",
+          "cita_literal_breve": "La ganancia de peso durante la gestación tiende a ser menor cuanto mayor es"
+        },
+        {
+          "fuente_organismo": "SEGO (Control prenatal del embarazo normal, 2018, p. 520)",
+          "fuente_url": "https://sego.es/documentos/progresos/v61-2018/n5/GAP_Control%20prenatal%20del%20embarazo%20normal_6105.pdf",
+          "fecha_consulta": "2026-12-28",
+          "cita_literal_breve": "se deben añadir 340-450 Kcal/día durante el 2º y 3º trimestre del embarazo"
+        },
+        {
+          "fuente_organismo": "SEGO (Control prenatal del embarazo normal, 2018, p. 519)",
+          "fuente_url": "https://sego.es/documentos/progresos/v61-2018/n5/GAP_Control%20prenatal%20del%20embarazo%20normal_6105.pdf",
+          "fecha_consulta": "2026-12-28",
+          "cita_literal_breve": "La gestante sana no debe restringir la ingesta de energía"
+        },
+        {
+          "fuente_organismo": "SEGO (Control prenatal del embarazo normal, 2018, p. 523)",
+          "fuente_url": "https://sego.es/documentos/progresos/v61-2018/n5/GAP_Control%20prenatal%20del%20embarazo%20normal_6105.pdf",
+          "fecha_consulta": "2026-12-28",
+          "cita_literal_breve": "se debe alentar a todas las gestantes a caminar durante su embarazo"
+        },
+        {
+          "fuente_organismo": "IOM 2009, tabla reproducida en Diabetes, Obesity and Metabolism (2012; 14: 195), total y ritmo semanal; fuente estadounidense",
+          "fuente_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3247649/",
+          "fecha_consulta": "2026-12-28",
+          "cita_literal_breve": "2009 Institute of Medicine guidelines"
+        },
+        {
+          "fuente_organismo": "IOM 2009, tabla reproducida en Diabetes, Obesity and Metabolism (2012; 14: 195), nota del primer trimestre; fuente estadounidense",
+          "fuente_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3247649/",
+          "fecha_consulta": "2026-12-28",
+          "cita_literal_breve": "weight gain in the first trimester"
+        },
+        {
+          "fuente_organismo": "Ministerio de Sanidad (GPC de atención en el embarazo y puerperio, versión resumida, 2014, p. 106)",
+          "fuente_url": "https://www.sanidad.gob.es/organizacion/sns/planCalidadSNS/pdf/GPC_de_embarazo_y_puerperio.pdf",
+          "fecha_consulta": "2026-12-28",
+          "cita_literal_breve": "IMC entre 19,8 y 26 kg/m2"
+        },
+        {
+          "fuente_organismo": "Ministerio de Sanidad (GPC de atención en el embarazo y puerperio, versión resumida, 2014, p. 106)",
+          "fuente_url": "https://www.sanidad.gob.es/organizacion/sns/planCalidadSNS/pdf/GPC_de_embarazo_y_puerperio.pdf",
+          "fecha_consulta": "2026-12-28",
+          "cita_literal_breve": "Al menos 6 kg"
+        },
+        {
+          "fuente_organismo": "Ministerio de Sanidad (GPC de atención en el embarazo y puerperio, versión resumida, 2014, p. 23)",
+          "fuente_url": "https://www.sanidad.gob.es/organizacion/sns/planCalidadSNS/pdf/GPC_de_embarazo_y_puerperio.pdf",
+          "fecha_consulta": "2026-12-28",
+          "cita_literal_breve": "No se recomienda una pérdida de peso durante el embarazo."
+        },
+        {
+          "fuente_organismo": "Ministerio de Sanidad (GPC de atención en el embarazo y puerperio, versión resumida, 2014, p. 43)",
+          "fuente_url": "https://www.sanidad.gob.es/organizacion/sns/planCalidadSNS/pdf/GPC_de_embarazo_y_puerperio.pdf",
+          "fecha_consulta": "2026-12-28",
+          "cita_literal_breve": "evitando pesar rutinariamente en todas las visitas prenatales"
+        },
+        {
+          "fuente_organismo": "Ministerio de Sanidad (GPC de atención en el embarazo y puerperio, versión resumida, 2014, p. 107)",
+          "fuente_url": "https://www.sanidad.gob.es/organizacion/sns/planCalidadSNS/pdf/GPC_de_embarazo_y_puerperio.pdf",
+          "fecha_consulta": "2026-12-28",
+          "cita_literal_breve": "Destaca el calcio, el ácido fólico y el hierro como nutrientes esenciales"
+        },
+        {
+          "fuente_organismo": "MedlinePlus (Preeclampsia; Biblioteca Nacional de Medicina de EE. UU.; revisión 29-5-2026)",
+          "fuente_url": "https://medlineplus.gov/spanish/ency/article/000898.htm",
+          "fecha_consulta": "2026-12-28",
+          "cita_literal_breve": "Aumento repentino de peso en un período de 1 a 2 días"
+        },
+        {
+          "fuente_organismo": "MedlinePlus (Preeclampsia; Biblioteca Nacional de Medicina de EE. UU.; revisión 29-5-2026)",
+          "fuente_url": "https://medlineplus.gov/spanish/ency/article/000898.htm",
+          "fecha_consulta": "2026-12-28",
+          "cita_literal_breve": "Hinchazón de manos y cara"
+        }
+      ],
+      "estado_verificacion": "verificado",
+      "notas_verificacion": "2026-12-28 (D65a–D65d): rangos de la SEGO (2018) y del IOM (2009); con sobrepeso, el tope más bajo. La cifra por semana es una estimación de babyFAQ entre dos datos del IOM. SEGO y Ministerio, leídos en el PDF original. Las webs del IOM (NBK32799, tabla S-1; NBK32801, tabla 7-3) no se dejan leer por programas: la cita automática usa un artículo que reproduce la tabla. Los rangos coinciden en el informe y en 3 artículos, leídos a través de resúmenes: comparar a mano.",
+      "ultima_revision": "2026-12-28",
       "relacionadas": [
         "fecha-parto",
         "semanas-a-meses",

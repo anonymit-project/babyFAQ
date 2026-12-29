@@ -2,7 +2,7 @@
 // Comprueba que las fuentes del inventario responden y que la cita literal aparece en el texto.
 import { readFileSync } from 'node:fs';
 
-const slugs = process.argv.slice(2).length ? process.argv.slice(2) : ['tomas-leche', 'calculadora-lactancia', 'primeros-auxilios', 'dosis-fiebre', 'fiebre', 'cuando-urgencias', 'temperatura-habitacion', 'talla-zapato', 'bolsa-hospital', 'alimentos-edad', 'introduccion-solidos', 'solidos-agua', 'contracciones', 'ruido-bebe', 'ruido-blanco', 'silla-coche', 'vacunas', 'revisiones-pediatra'];
+const slugs = process.argv.slice(2).length ? process.argv.slice(2) : ['tomas-leche', 'calculadora-lactancia', 'primeros-auxilios', 'dosis-fiebre', 'fiebre', 'cuando-urgencias', 'temperatura-habitacion', 'talla-zapato', 'bolsa-hospital', 'alimentos-edad', 'introduccion-solidos', 'solidos-agua', 'contracciones', 'ruido-bebe', 'ruido-blanco', 'silla-coche', 'vacunas', 'revisiones-pediatra', 'peso-embarazo'];
 const inventario = JSON.parse(readFileSync('data/inventario.json', 'utf8'));
 const norm = s => s
   .replace(/<script[\s\S]*?<\/script>/gi, ' ').replace(/<style[\s\S]*?<\/style>/gi, ' ').replace(/<[^>]+>/g, ' ')
@@ -18,7 +18,9 @@ let errors = 0, warnings = 0;
 
 // Caída de la web de la DGT (D60b): responde «200 OK» con el título «Página sin servicio», así que la cita no puede aparecer.
 // Se trata como web sin servicio (aviso). Cualquier otro contenido sin la cita sigue siendo un error.
-const sinServicio = (url, html) => new URL(url).hostname === 'www.dgt.es' && /<title>\s*P(?:á|&aacute;|&#225;|&#xe1;)gina sin servicio/i.test(html);
+// Desde el 2026-12-29 la DGT usa otra página de mantenimiento (D65e): se reconoce por su título y su aviso, los dos a la vez.
+const mantenimiento = html => /<title>[^<]*acceso al portal\s*<\/title>/i.test(html) && /El servicio se restablecer(?:á|&aacute;|&#225;|&#xe1;) progresivamente/i.test(html);
+const sinServicio = (url, html) => new URL(url).hostname === 'www.dgt.es' && (/<title>\s*P(?:á|&aacute;|&#225;|&#xe1;)gina sin servicio/i.test(html) || mantenimiento(html));
 
 async function get(url) {
   for (let i = 0; i < 3; i++) {
