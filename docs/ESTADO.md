@@ -1,6 +1,6 @@
 # Estado actual — babyFAQ
 
-Actualizar al terminar cada sesión. Última actualización: 2026-12-28.
+Actualizar al terminar cada sesión. Última actualización: 2026-12-29.
 
 ## Línea base real (periodo 2026-08-06 a 2026-11-03, GA4 + Search Console)
 
@@ -101,6 +101,7 @@ Actualizar al terminar cada sesión. Última actualización: 2026-12-28.
 - Auditoría de `vacunas` (2026-12-28, D63a–D63d), la segunda de Nivel 2: pasa del calendario de 2024 al común de 2027 (Ministerio de Sanidad). Corregidas 12 edades o dosis (hepatitis B al nacer, meningococos, triple vírica, varicela, papiloma, 6 y 14 años) y añadidos VRS, gripe, 6 meses y rotavirus en la tabla, que ahora sale de los mismos datos que las fichas. Fiebre de 38 °C o más en menores de 3 meses, a urgencias también tras vacunar, como en `fiebre`. 34 citas en el inventario; test nuevo `tests/vacunas.spec.mjs`; alta en `DEFAULT_FILES` y `validate:sources`, que ahora entiende las tildes escritas como `&oacute;`.
 - Auditoría de `revisiones-pediatra` (2026-12-28, D64a–D64d), la tercera de Nivel 2: vacunas por visita iguales que en `vacunas` (calendario común 2027), con visita nueva a los 11 meses; contenido y signos de alerta según la AEPap (2009) y PrevInfad (2026); fiebre en menores de 3 meses, a urgencias. 33 citas en el inventario; test nuevo `tests/revisiones-pediatra.spec.mjs`, que también compara con `vacunas.html`; alta en `DEFAULT_FILES` y `validate:sources`.
 - Auditoría de `peso-embarazo` (2026-12-28, D65a–D65d), la cuarta de Nivel 2: rangos de la SEGO (2018) y del IOM (2009), cifra por semana rotulada como estimación, aviso de preeclampsia nuevo y textos sin fuente retirados. Ya no calcula con datos vacíos o imposibles. 17 citas en el inventario; test nuevo `tests/peso-embarazo.spec.mjs`; alta en `DEFAULT_FILES` y `validate:sources`.
+- Auditoría de `masaje-bebe` (2026-12-29, D66a–D66d), la quinta de Nivel 2: el aceite de almendras deja de recomendarse, sin aceite el primer mes, avisos de sueño seguro y caídas, beneficios según la OMS y Cochrane, y movimientos corregidos. Citas en el inventario; test nuevo `tests/masaje-bebe.spec.mjs`; alta en `DEFAULT_FILES` y `validate:sources`.
 
 ## Siguiente
 1. Nivel 2: el resto de herramientas con tráfico, una por hilo. Al auditar `edad-corregida` y `sueno-bebe`, comprobar sus PDF de la AEP con dirección antigua (`prematuros.pdf` y `guia_trastornos_sueno.pdf`).
@@ -151,6 +152,7 @@ Tras cada lote se actualizan `09` (quitar «pendiente de confirmación») y las 
 - **vacunas (13 avisos: 11 del calendario común 2027, 1 de seguridad de las vacunas y 1 de «Lactante febril»):** comparar la tabla de la p. 1 del calendario con «Ver calendario completo» de la página; es una imagen con colores y el test la lleva transcrita. Cada diciembre, mirar si ya está el calendario del año siguiente.
 - **revisiones-pediatra (24 avisos: 21 del programa de la AEPap, 1 del calendario común 2027, 1 de alimentación complementaria y 1 de «Lactante febril»):** las 21 citas de la AEPap aparecen en los PDF originales (comprobado por Claude el 2026-12-28). Queda la pasada a mano con Ctrl+F. Al salir el calendario 2028, actualizar a la vez que `vacunas`.
 - **peso-embarazo (13 avisos: 8 de la SEGO y 5 de la guía del Ministerio):** Claude ya las leyó en los PDF originales. Falta comparar a mano la tabla S-1 (resumen) y la 7-3 (capítulo 7) del IOM con «Tabla completa de recomendaciones»: su web no deja leerlas a programas.
+- **masaje-bebe (7 avisos: 6 de la ponencia del Gobierno Vasco y 1 de la AEP):** Claude las leyó a través de resúmenes con citas. Falta buscarlas con Ctrl+F en los dos PDF.
 - **calculadora-lactancia:** no hay PDF. La Tabla 1 de Koren es una imagen y la comprueba el test.
 - **introduccion-solidos (18 citas del mismo PDF de la AEP 2018, avisos «!»):** busca con Ctrl+F cada cita del inventario (enlace en `04`). Comprueba además, sin cita individual: «alrededor de los 6 meses» para prematuros («debe individualizarse»), las fuentes de hierro (carne roja, yema, cereales enriquecidos), 4–5 tomas de pecho sin otros lácteos, al menos 2 raciones de lácteos (unos 500 ml), sal menos de 1 g hasta 12 meses y 2 g de 1 a 3 años, y la ventaja del BLW sobre la lactancia.
 - **solidos-agua (14 citas) y alimentos-edad (9 citas):** son del mismo PDF de la AEP 2018 y se comprueban en la misma pasada. La AESAN y R7 de `alimentos-edad` ya están resueltas (D44a, D44c).
