@@ -33,7 +33,7 @@ test('costra láctea: ni oliva, ni cacahuete, ni almendras', async ({ page }) =>
 
 test('cordón: agua y jabón, sin alcohol, y cuándo consultar', async ({ page }) => {
   await open(page);
-  for (const t of ['agua y jabón neutro', 'no hace falta alcohol', 'a los 15 días', 'huele mal', '38 °C o más, acude a urgencias', 'Las fuentes no coinciden']) await expect(page.locator('#cordon')).toContainText(t);
+  for (const t of ['agua y jabón neutro', 'no hace falta alcohol', 'a los 15 días', 'supura o huele mal', '38 °C o más, acude a urgencias', 'Las fuentes no coinciden']) await expect(page.locator('#cordon')).toContainText(t);
   await etapa(page, '0–4 semanas');
   await expect(page.locator('#age-content')).toContainText('hasta que caiga el cordón');
 });

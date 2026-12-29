@@ -1840,12 +1840,6 @@
           "fuente_organismo": "AEP, En Familia (aseo del recién nacido)",
           "fuente_url": "https://www.aeped.es/enfamilia/salud-en-familia/aseo-en-recien-nacido",
           "fecha_consulta": "2026-12-29",
-          "cita_literal_breve": "unos 15-20 centímetros de altura es adecuado"
-        },
-        {
-          "fuente_organismo": "AEP, En Familia (aseo del recién nacido)",
-          "fuente_url": "https://www.aeped.es/enfamilia/salud-en-familia/aseo-en-recien-nacido",
-          "fecha_consulta": "2026-12-29",
           "cita_literal_breve": "Es igual de bueno hacerlo a diario que cada dos días"
         },
         {
@@ -1903,10 +1897,10 @@
           "cita_literal_breve": "Retraso en la caída del cordón después de los 15 días"
         },
         {
-          "fuente_organismo": "AEP, En Familia (cuidados del cordón umbilical)",
-          "fuente_url": "https://www.aeped.es/enfamilia/salud-en-familia/cuidados-cordon-umbilical",
+          "fuente_organismo": "AAP, HealthyChildren (cuidado del cordón umbilical)",
+          "fuente_url": "https://www.healthychildren.org/Spanish/ages-stages/baby/bathing-skin-care/Paginas/Umbilical-Cord-Care.aspx",
           "fecha_consulta": "2026-12-29",
-          "cita_literal_breve": "Mal olor de la zona umbilical"
+          "cita_literal_breve": "Secreción amarillenta maloliente"
         },
         {
           "fuente_organismo": "AEP, En Familia (asientos y anillos de baño)",
