@@ -1847,11 +1847,189 @@
         "periodo": "2026-08-06 a 2026-11-03"
       },
       "organismos_candidatos": [
+        "OMS",
+        "AAP",
         "AEP"
       ],
-      "fuentes": [],
-      "estado_verificacion": "pendiente",
-      "ultima_revision": null,
+      "fuentes": [
+        {
+          "fuente_organismo": "OMS (recomendaciones de atención posnatal, 2022; ficha de la biblioteca de la OPS/OMS)",
+          "fuente_url": "https://bigg-rec.bvsalud.org/en/recommendations/4d362470744cda8ba461fc857c91e3e402ef117b",
+          "fecha_consulta": "2026-12-29",
+          "cita_literal_breve": "Gentle whole-body massage may be considered for term, healthy newborns"
+        },
+        {
+          "fuente_organismo": "OMS (recomendaciones de atención posnatal, 2022; ficha de la biblioteca de la OPS/OMS)",
+          "fuente_url": "https://bigg-rec.bvsalud.org/en/recommendations/4d362470744cda8ba461fc857c91e3e402ef117b",
+          "fecha_consulta": "2026-12-29",
+          "cita_literal_breve": "10 to 20 minutes per day for six to eight weeks"
+        },
+        {
+          "fuente_organismo": "Cochrane (masaje en bebés sanos menores de 6 meses)",
+          "fuente_url": "https://www.cochrane.org/evidence/CD005038_massage-promoting-mental-and-physical-health-infants-under-age-six-months",
+          "fecha_consulta": "2026-12-29",
+          "cita_literal_breve": "do not currently support the use of infant massage with low-risk groups"
+        },
+        {
+          "fuente_organismo": "Cochrane (masaje en bebés sanos menores de 6 meses)",
+          "fuente_url": "https://www.cochrane.org/evidence/CD005038_massage-promoting-mental-and-physical-health-infants-under-age-six-months",
+          "fecha_consulta": "2026-12-29",
+          "cita_literal_breve": "Non-significant results were obtained for cortisol levels"
+        },
+        {
+          "fuente_organismo": "Cochrane (masaje en bebés prematuros, 2004)",
+          "fuente_url": "https://www.cochrane.org/evidence/CD000390_massage-promoting-growth-and-development-premature-and-low-birth-weight-infants",
+          "fecha_consulta": "2026-12-29",
+          "cita_literal_breve": "for preterm infants is of benefit for developmental outcomes is weak"
+        },
+        {
+          "fuente_organismo": "AAP, HealthyChildren (Los beneficios del masaje para bebés)",
+          "fuente_url": "https://www.healthychildren.org/spanish/ages-stages/baby/paginas/the-benefits-of-baby-massage.aspx",
+          "fecha_consulta": "2026-12-29",
+          "cita_literal_breve": "al menos 30 minutos después de que haya comido"
+        },
+        {
+          "fuente_organismo": "AAP, HealthyChildren (Los beneficios del masaje para bebés)",
+          "fuente_url": "https://www.healthychildren.org/spanish/ages-stages/baby/paginas/the-benefits-of-baby-massage.aspx",
+          "fecha_consulta": "2026-12-29",
+          "cita_literal_breve": "aceites a base de frutos secos"
+        },
+        {
+          "fuente_organismo": "AAP, HealthyChildren (Los beneficios del masaje para bebés)",
+          "fuente_url": "https://www.healthychildren.org/spanish/ages-stages/baby/paginas/the-benefits-of-baby-massage.aspx",
+          "fecha_consulta": "2026-12-29",
+          "cita_literal_breve": "No utilice aceites de masaje para adultos"
+        },
+        {
+          "fuente_organismo": "AAP, HealthyChildren (Los beneficios del masaje para bebés)",
+          "fuente_url": "https://www.healthychildren.org/spanish/ages-stages/baby/paginas/the-benefits-of-baby-massage.aspx",
+          "fecha_consulta": "2026-12-29",
+          "cita_literal_breve": "detenga el masaje si parece sentir alguna molestia"
+        },
+        {
+          "fuente_organismo": "AAP, HealthyChildren (Los beneficios del masaje para bebés)",
+          "fuente_url": "https://www.healthychildren.org/spanish/ages-stages/baby/paginas/the-benefits-of-baby-massage.aspx",
+          "fecha_consulta": "2026-12-29",
+          "cita_literal_breve": "Ofrezca a su bebé un masaje calmante diario"
+        },
+        {
+          "fuente_organismo": "AAP, HealthyChildren (Los beneficios del masaje para bebés)",
+          "fuente_url": "https://www.healthychildren.org/spanish/ages-stages/baby/paginas/the-benefits-of-baby-massage.aspx",
+          "fecha_consulta": "2026-12-29",
+          "cita_literal_breve": "Acaricie a lo largo de la frente y sobre las cejas"
+        },
+        {
+          "fuente_organismo": "AAP, HealthyChildren (gases)",
+          "fuente_url": "https://www.healthychildren.org/Spanish/ages-stages/baby/diapers-clothing/Paginas/Breaking-Up-Gas.aspx",
+          "fecha_consulta": "2026-12-29",
+          "cita_literal_breve": "moviendo las piernas en un movimiento de bicicleta"
+        },
+        {
+          "fuente_organismo": "AAP, HealthyChildren (cólico)",
+          "fuente_url": "https://www.healthychildren.org/Spanish/ages-stages/baby/crying-colic/Paginas/Colic.aspx",
+          "fecha_consulta": "2026-12-29",
+          "cita_literal_breve": "consulte con su pediatra"
+        },
+        {
+          "fuente_organismo": "AAP, HealthyChildren (sueño seguro)",
+          "fuente_url": "https://www.healthychildren.org/Spanish/ages-stages/baby/sleep/Paginas/preventing-sids.aspx",
+          "fecha_consulta": "2026-12-29",
+          "cita_literal_breve": "siempre deben colocarse boca arriba para dormir la siesta y por la noche"
+        },
+        {
+          "fuente_organismo": "AAP, HealthyChildren (sueño seguro)",
+          "fuente_url": "https://www.healthychildren.org/Spanish/ages-stages/baby/sleep/Paginas/preventing-sids.aspx",
+          "fecha_consulta": "2026-12-29",
+          "cita_literal_breve": "Siempre quédese con su bebé mientras esté boca abajo"
+        },
+        {
+          "fuente_organismo": "AAP, HealthyChildren (seguridad en el cambiador)",
+          "fuente_url": "https://www.healthychildren.org/Spanish/safety-prevention/at-home/Paginas/Changing-Table-Safety.aspx",
+          "fecha_consulta": "2026-12-29",
+          "cita_literal_breve": "Nunca deje a un niño sin supervisión en un vestidor"
+        },
+        {
+          "fuente_organismo": "AEP (Trastornos funcionales gastrointestinales en el niño menor de cuatro años, 2023, PDF)",
+          "fuente_url": "https://static.aeped.es/07_trast_func_n_menor_9bc0857937.pdf",
+          "fecha_consulta": "2026-12-29",
+          "cita_literal_breve": "Las maniobras suaves, con masajes y con balanceo rítmico en un ambiente tranquilo"
+        },
+        {
+          "fuente_organismo": "NHS, Reino Unido (baño del bebé)",
+          "fuente_url": "https://www.nhs.uk/best-start-in-life/baby/baby-basics/caring-for-your-baby/bathing-your-baby/",
+          "fecha_consulta": "2026-12-29",
+          "cita_literal_breve": "Avoid using lotions or oils until they are at least 1 month old"
+        },
+        {
+          "fuente_organismo": "NHS, Reino Unido (estreñimiento)",
+          "fuente_url": "https://www.nhs.uk/best-start-in-life/baby/feeding-your-baby/breastfeeding/breastfeeding-challenges/constipation/",
+          "fecha_consulta": "2026-12-29",
+          "cita_literal_breve": "give them a gentle tummy massage"
+        },
+        {
+          "fuente_organismo": "NHS, servicio infantil de Derbyshire (Reino Unido)",
+          "fuente_url": "https://derbyshirefamilyhealthservice.nhs.uk/our-services/0-5-years/your-babys-first-year/baby-massage",
+          "fecha_consulta": "2026-12-29",
+          "cita_literal_breve": "straight after a feed"
+        },
+        {
+          "fuente_organismo": "NHS, servicio infantil de Derbyshire (Reino Unido)",
+          "fuente_url": "https://derbyshirefamilyhealthservice.nhs.uk/our-services/0-5-years/your-babys-first-year/baby-massage",
+          "fecha_consulta": "2026-12-29",
+          "cita_literal_breve": "have any open wounds on their skin"
+        },
+        {
+          "fuente_organismo": "NHS, servicio infantil de Derbyshire (Reino Unido)",
+          "fuente_url": "https://derbyshirefamilyhealthservice.nhs.uk/our-services/0-5-years/your-babys-first-year/baby-massage",
+          "fecha_consulta": "2026-12-29",
+          "cita_literal_breve": "warm enough naked in"
+        },
+        {
+          "fuente_organismo": "NHS, servicio infantil de Derbyshire (Reino Unido)",
+          "fuente_url": "https://derbyshirefamilyhealthservice.nhs.uk/our-services/0-5-years/your-babys-first-year/baby-massage",
+          "fecha_consulta": "2026-12-29",
+          "cita_literal_breve": "Olive, mustard or mineral"
+        },
+        {
+          "fuente_organismo": "Gobierno Vasco (comunicación «Masaje infantil» de una enfermera de Osakidetza, 2004, PDF)",
+          "fuente_url": "https://www.euskadi.eus/contenidos/informacion/public_vida_sana/es_4052/adjuntos/masajeinfantil.pdf",
+          "fecha_consulta": "2026-12-29",
+          "cita_literal_breve": "siguiendo el sentido de las agujas del reloj en el caso de movimientos circulares"
+        },
+        {
+          "fuente_organismo": "Gobierno Vasco (comunicación «Masaje infantil» de una enfermera de Osakidetza, 2004, PDF)",
+          "fuente_url": "https://www.euskadi.eus/contenidos/informacion/public_vida_sana/es_4052/adjuntos/masajeinfantil.pdf",
+          "fecha_consulta": "2026-12-29",
+          "cita_literal_breve": "traza una media luna invertida, de izquierda a derecha"
+        },
+        {
+          "fuente_organismo": "Gobierno Vasco (comunicación «Masaje infantil» de una enfermera de Osakidetza, 2004, PDF)",
+          "fuente_url": "https://www.euskadi.eus/contenidos/informacion/public_vida_sana/es_4052/adjuntos/masajeinfantil.pdf",
+          "fecha_consulta": "2026-12-29",
+          "cita_literal_breve": "movimientos de ordeñar, del tobillo a la cadera"
+        },
+        {
+          "fuente_organismo": "Gobierno Vasco (comunicación «Masaje infantil» de una enfermera de Osakidetza, 2004, PDF)",
+          "fuente_url": "https://www.euskadi.eus/contenidos/informacion/public_vida_sana/es_4052/adjuntos/masajeinfantil.pdf",
+          "fecha_consulta": "2026-12-29",
+          "cita_literal_breve": "presione hacia los lados, siguiendo la caja torácica"
+        },
+        {
+          "fuente_organismo": "Gobierno Vasco (comunicación «Masaje infantil» de una enfermera de Osakidetza, 2004, PDF)",
+          "fuente_url": "https://www.euskadi.eus/contenidos/informacion/public_vida_sana/es_4052/adjuntos/masajeinfantil.pdf",
+          "fecha_consulta": "2026-12-29",
+          "cita_literal_breve": "Trace círculos pequeños con sus dedos a lo largo de toda la espalda"
+        },
+        {
+          "fuente_organismo": "Gobierno Vasco (comunicación «Masaje infantil» de una enfermera de Osakidetza, 2004, PDF)",
+          "fuente_url": "https://www.euskadi.eus/contenidos/informacion/public_vida_sana/es_4052/adjuntos/masajeinfantil.pdf",
+          "fecha_consulta": "2026-12-29",
+          "cita_literal_breve": "Gemidos, bostezos o hipo"
+        }
+      ],
+      "estado_verificacion": "verificado",
+      "notas_verificacion": "2026-12-29 (D66a–D66d): fuentes leídas a través de resúmenes con citas (las webs están cerradas al terminal). La AEP y el Gobierno Vasco son PDF: comprobar a mano. Tiempos, repeticiones y orden, rotulados como orientación de babyFAQ.",
+      "ultima_revision": "2026-12-29",
       "relacionadas": [
         "colicos-bebe",
         "bano-bebe",
