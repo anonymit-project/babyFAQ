@@ -14,16 +14,16 @@ const txt = async (page, sel) => (await page.locator(sel).innerText()).replace(/
 const chip = (page, id, inicio) =>
   page.evaluate(([i, n]) => STAGES.find(s => s.id === i).foods.find(f => f.name.startsWith(n))?.type, [id, inicio]);
 
-test('etapas: 4 etapas, sin cifras de comidas, cucharadas ni tomas', async ({ page }) => {
+test('etapas: 4 etapas, sin cifras de cucharadas ni tomas', async ({ page }) => {
   await open(page);
   const r = await page.evaluate(() => ({
     ids: STAGES.map(s => s.id),
     claves: [...new Set(STAGES.flatMap(s => Object.keys(s)))].sort(),
   }));
   expect(r.ids).toEqual(['6m', '7-8m', '9-11m', '12m']);
-  expect(r.claves).toEqual(['foods', 'icon', 'id', 'label', 'milk', 'sub', 'texture', 'tip', 'title']);
+  expect(r.claves).toEqual(['dia', 'foods', 'icon', 'id', 'label', 'milk', 'sub', 'texture', 'tip', 'title']);
   const todo = await page.evaluate(() => JSON.stringify(STAGES) + JSON.stringify(METHODS));
-  expect(todo).not.toMatch(/cucharada|snack|pescado azul|gagging|arcadas|ESPGHAN|\d\s*(?:[–-]\s*\d+\s*)?tomas|\d\s*comidas/i);
+  expect(todo).not.toMatch(/cucharada|snack|pescado azul|gagging|arcadas|ESPGHAN|\d\s*(?:[–-]\s*\d+\s*)?tomas/i);
 });
 
 test('yogur y queso: no a los 7–8 meses y sí a los 9–11 (coherente con alimentos-edad)', async ({ page }) => {
@@ -49,9 +49,9 @@ test('página: fuente AEP enlazada una vez, revisión, enlace a primeros auxilio
   expect(await page.locator(`a[href="${AEP}"]`).count()).toBe(1);
   expect(await page.locator('a[href="/primeros-auxilios.html"]').count()).toBeGreaterThan(0);
   const body = (await page.locator('body').innerText()).replace(/\s+/g, ' ');
-  expect(body).toContain('Última revisión: 2 de diciembre de 2026');
+  expect(body).toContain('Última revisión: 30 de diciembre de 2026');
   expect(body).toContain('No sustituye');
-  expect(body).not.toMatch(/amilasa|contraindicado|reflejo de gag|2–3 días|ESPGHAN|\bAAP\b|presión social|cucharadas/i);
+  expect(body).not.toMatch(/amilasa|contraindicado|reflejo de gag|2–3 días|ESPGHAN|presión social|cucharadas/i);
   expect(await page.locator('button:not([aria-label])').count()).toBe(0);
 });
 
@@ -63,4 +63,20 @@ test('FAQ visible idéntica al JSON-LD', async ({ page }) => {
   });
   const visibles = await page.locator('.faq-item').evaluateAll(els => els.map(e => ({ q: e.querySelector('h3').innerText.trim(), a: e.querySelector('p').innerText.trim() })));
   expect(visibles).toEqual(faq);
+});
+
+test('comidas y agua al día: iguales que en solidos-agua', async ({ page, context }) => {
+  await open(page);
+  const etapas = await page.evaluate(() => STAGES.map(s => [s.id, s.dia]));
+  const otra = await context.newPage();
+  await otra.route(/googletagmanager\.com|google-analytics\.com|fonts\.(googleapis|gstatic)\.com/, r => r.abort());
+  await otra.goto(pathToFileURL(path.resolve('_site/solidos-agua.html')).href, { waitUntil: 'domcontentloaded' });
+  const meses = { '6m': [6], '7-8m': [7, 8], '9-11m': [9, 11], '12m': [12] };
+  for (const [id, dia] of etapas) for (const m of meses[id]) {
+    const [agua, comidas] = await otra.evaluate(x => [getStage(x).agua[0], getStage(x).comidas[0]], m);
+    expect(dia, `${id} · agua`).toContain(agua);
+    expect(dia, `${id} · comidas`).toContain(comidas);
+  }
+  await page.locator('#age-nav button', { hasText: '9–11 meses' }).click();
+  expect(await txt(page, '.dia-note')).toContain('3–4 comidas al día');
 });

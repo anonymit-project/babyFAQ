@@ -1,8 +1,27 @@
 {
   "sustituciones": [
-    ["Información orientativa basada en la AEP y la AESAN.", "Cómo verificamos la información Información orientativa basada en la AEP y la AESAN."]
+    [
+      "R0 Sin criterio",
+      "R11 Agua Desde los 6 meses. Cuánta al día, en Sólidos y agua . AEPap, 2018 R0 Sin criterio"
+    ],
+    [
+      "(2019) : regla R10.",
+      "(2019) : regla R10. 📖 AEPap, Familia y Salud, «¿Puede beber agua mi bebé?» (2018) : regla R11."
+    ],
+    [
+      "Información orientativa basada en la AEP y la AESAN.",
+      "Cómo verificamos la información Información orientativa basada en la AEP, la AESAN y la AEPap."
+    ],
+    [
+      "Última revisión: 30 de noviembre de 2026",
+      "Última revisión: {FECHA}"
+    ]
   ],
-  "cssPropsAdmitidas": { ".subtitle": ["text-align"] },
+  "cssPropsAdmitidas": {
+    ".subtitle": [
+      "text-align"
+    ]
+  },
   "textosObligatorios": [
     "Última revisión:",
     "Fuentes consultadas",
@@ -10,13 +29,31 @@
     "No sustituye"
   ],
   "retirados": [
-    "más de 150", "botulismo", "celiaqu", "120 ml", "cada 3 días", "ESPGHAN", "EFSA", "Salmonella"
+    "más de 150",
+    "botulismo",
+    "celiaqu",
+    "120 ml",
+    "cada 3 días",
+    "ESPGHAN",
+    "EFSA",
+    "Salmonella"
   ],
   "portadas": [],
   "enlacesObligatorios": [
     "https://static.aeped.es/recomendaciones_aep_sobre_alimentacio_n_complementaria_nov2018_v3_final_0d83dbbd5a.pdf",
-    "https://www.aesan.gob.es/dam/jcr:37655af5-1ba6-4a9e-a756-79a51810aac7/RECOMENDACIONES_consumo_pescado_MERCURIO_AESAN_WEB.pdf"
+    "https://www.aesan.gob.es/dam/jcr:37655af5-1ba6-4a9e-a756-79a51810aac7/RECOMENDACIONES_consumo_pescado_MERCURIO_AESAN_WEB.pdf",
+    "https://www.familiaysalud.es/vivimos-sanos/alimentacion/los-alimentos/puede-beber-agua-mi-bebe"
   ],
   "metaSoloEnGenerado": [],
-  "cssExacto": false
+  "cssExacto": false,
+  "jsSustituciones": [
+    [
+      "  R10l: {",
+      "  R11:  { first: 6,  v: a => mk(a >= 6 ? 'ok' : 'no', 'La AEPap indica que se puede ofrecer desde los 6 meses. Cuánta al día: mira nuestra página «Sólidos y agua».', 6) },\n  R10l: {"
+    ],
+    [
+      "'Agua|R0'",
+      "'Agua|R11'"
+    ]
+  ]
 }

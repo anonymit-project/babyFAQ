@@ -1,8 +1,47 @@
 {
   "sustituciones": [
-    ["Información orientativa basada en las recomendaciones de la AEP.", "Cómo verificamos la información Información orientativa basada en las recomendaciones de la AEP."]
+    [
+      "Guía mes a mes sobre qué alimentos introducir según la edad de tu bebé, basada en las recomendaciones de la AEP (2018). Sobre el agua no damos cifras: no hemos verificado una pauta oficial.",
+      "Elige la edad de tu bebé y mira cuánta agua y cuántas comidas al día le tocan, y qué alimentos introducir en cada etapa."
+    ],
+    [
+      "✨ Novedades de este período 🔵 Alimentos nuevos y alergias 💧 Agua",
+      "💧 Agua al día 🍽️ Comidas al día 💧 Sobre el agua ✨ Novedades de este período 🔵 Alimentos nuevos y alergias"
+    ],
+    [
+      "Esta página no da cantidades de agua ni indica a partir de qué edad ofrecerla. No hemos verificado una pauta oficial, y preferimos no repetir cifras que no podemos respaldar. Es una pregunta para tu pediatra o tu enfermera pediátrica, que pueden orientarte según la edad y las comidas de tu bebé. Mientras tanto, recuerda lo que sí dice la AEP: entre los 6 y los 12 meses la leche materna sigue siendo el alimento principal y los demás alimentos la complementan.",
+      "Antes de los 6 meses no necesita agua: la leche materna o de fórmula ya se la aporta, según la Asociación Española de Pediatría de Atención Primaria (AEPap). A partir de los 6 meses, con los primeros alimentos, ya se le puede ofrecer. Las cantidades son de la Academia Americana de Pediatría (AAP): unos 120–240 ml al día hasta el año y 240–960 ml de 1 a 2 años. Es una fuente estadounidense, no normativa española: las guías de la AEP y la AEPap que hemos consultado no dan una cifra. Da el dato en onzas y aquí se redondea a 30 ml por onza."
+    ],
+    [
+      "La leche sigue siendo lo principal",
+      "¿Cuántas comidas al día ? La Organización Mundial de la Salud (OMS) indica 2–3 comidas al día de los 6 a los 8 meses y 3–4 de los 9 a los 23 meses, con 1–2 tentempiés más si los necesita. La AEPap da el mismo número de comidas en su programa de salud infantil. Se cuentan aparte de las tomas de leche. La leche sigue siendo lo principal"
+    ],
+    [
+      "noviembre de 2018) : fuente de todo el contenido de esta página.",
+      "noviembre de 2018) : qué alimentos ofrecer, cuándo empezar y qué evitar. 📖 OMS, «Alimentación del lactante y del niño pequeño» (4 de agosto de 2026) : número de comidas y tentempiés al día. 📖 AEPap, Programa de Salud Infantil, «Alimentación de 6 a 24 meses» (2009) : número de comidas al día. 📖 AEPap, Familia y Salud, «¿Puede beber agua mi bebé?» (2018) : agua antes y después de los 6 meses, y en vaso. 📖 AAP, «Bebidas recomendadas para niños de 0 a 5 años» (2023; EE. UU.) : cantidad de agua al día. 📖 AAP, «Elija el agua para una hidratación saludable» (2021; EE. UU.) : vasos de bebida al día de 1 a 3 años."
+    ],
+    [
+      "Información orientativa basada en las recomendaciones de la AEP.",
+      "Cómo verificamos la información Información orientativa basada en las recomendaciones de la AEP, la AEPap, la OMS y la AAP."
+    ],
+    [
+      "Esta página no da cantidades de agua ni indica a partir de qué edad ofrecerla, porque no hemos verificado una pauta oficial. Consúltalo con tu pediatra o con tu enfermera pediátrica.",
+      "Antes de los 6 meses no necesita agua, según la AEPap. A partir de los 6 meses se le puede ofrecer: la AAP, una fuente estadounidense, orienta unos 120–240 ml al día hasta el año y 240–960 ml al día de 1 a 2 años."
+    ],
+    [
+      "Antes de los 6 meses no necesita agua, según la AEPap. A partir de los 6 meses se le puede ofrecer: la AAP, una fuente estadounidense, orienta unos 120–240 ml al día hasta el año y 240–960 ml al día de 1 a 2 años.",
+      "Antes de los 6 meses no necesita agua, según la AEPap. A partir de los 6 meses se le puede ofrecer: la AAP, una fuente estadounidense, orienta unos 120–240 ml al día hasta el año y 240–960 ml al día de 1 a 2 años. ¿Cuántas comidas al día debe hacer? La OMS indica 2–3 comidas al día de los 6 a los 8 meses y 3–4 de los 9 a los 23 meses, con 1–2 tentempiés más si los necesita. Se cuentan aparte de las tomas de leche."
+    ],
+    [
+      "Última revisión: 5 de diciembre de 2026",
+      "Última revisión: {FECHA}"
+    ]
   ],
-  "cssPropsAdmitidas": { ".subtitle": ["text-align"] },
+  "cssPropsAdmitidas": {
+    ".subtitle": [
+      "text-align"
+    ]
+  },
   "textosObligatorios": [
     "Última revisión:",
     "Fuentes consultadas",
@@ -10,13 +49,78 @@
     "No sustituye"
   ],
   "retirados": [
-    "ESPGHAN", "OMS", "AESAN", "botulismo", "hiponatremia", "amilasa", "contraindicado",
-    "3-5 días", "3–5 días", "20-30 veces", "ml/día", "cacahuete", "sésamo", "doblado el peso", "mira el plato"
+    "ESPGHAN",
+    "AESAN",
+    "botulismo",
+    "hiponatremia",
+    "amilasa",
+    "contraindicado",
+    "3-5 días",
+    "3–5 días",
+    "20-30 veces",
+    "ml/día",
+    "cacahuete",
+    "sésamo",
+    "doblado el peso",
+    "mira el plato",
+    "no da cantidades de agua",
+    "no hemos verificado una pauta oficial"
   ],
   "portadas": [],
   "enlacesObligatorios": [
-    "https://static.aeped.es/recomendaciones_aep_sobre_alimentacio_n_complementaria_nov2018_v3_final_0d83dbbd5a.pdf"
+    "https://static.aeped.es/recomendaciones_aep_sobre_alimentacio_n_complementaria_nov2018_v3_final_0d83dbbd5a.pdf",
+    "https://www.who.int/es/news-room/fact-sheets/detail/infant-and-young-child-feeding",
+    "https://aepap.org/wp-content/uploads/2024/02/PSI-Alimentacion-de-6-a-24-meses.pdf",
+    "https://www.familiaysalud.es/vivimos-sanos/alimentacion/los-alimentos/puede-beber-agua-mi-bebe",
+    "https://www.healthychildren.org/Spanish/healthy-living/nutrition/Paginas/Recommended-Drinks-for-Young-Children-Ages-0-5.aspx",
+    "https://www.healthychildren.org/Spanish/healthy-living/nutrition/Paginas/Choose-Water-for-Healthy-Hydration.aspx"
   ],
   "metaSoloEnGenerado": [],
-  "cssExacto": false
+  "cssExacto": false,
+  "jsSustituciones": [
+    [
+      "const WATER = 'Esta página no da cantidades de agua ni indica cuándo ofrecerla: no hemos verificado una pauta oficial. Consúltalo con tu pediatra.';",
+      "// Al día: [cifra, aclaración]. Agua: AEPap (menores de 6 meses) y AAP (4-8 y 8-32 onzas; 1 onza ≈ 30 ml; vaso de 240 ml). Comidas: OMS y AEPap.\nconst COMIDAS_24M = ['Como la familia', 'La pauta de la OMS llega hasta los 23 meses'];"
+    ],
+    [
+      "waterNote: WATER,",
+      "agua: ['No necesita', 'Solo leche hasta los 6 meses'],\n    comidas: ['Ninguna', 'De momento, solo leche'],\n    waterNote: 'Los menores de 6 meses no necesitan agua, según la AEPap: la leche materna o de fórmula ya se la aporta. Si crees que la necesita, consulta antes con su pediatra.',"
+    ],
+    [
+      "waterNote: WATER,",
+      "agua: ['No necesita', 'Solo leche hasta los 6 meses'],\n    comidas: ['Aún no', 'Se cuentan desde los 6 meses. Si no toma el pecho y ya ha empezado, sigue la pauta de su pediatra'],\n    waterNote: 'Los menores de 6 meses no necesitan agua, según la AEPap: la leche materna o de fórmula ya se la aporta. Si crees que la necesita, consulta antes con su pediatra.',"
+    ],
+    [
+      "waterNote: WATER,",
+      "agua: ['120–240 ml', 'Entre medio vaso y un vaso'],\n    comidas: ['2–3 comidas', 'Además de la leche. Al principio, poca cantidad'],\n    waterNote: 'Con medio vaso al día ya está en el margen; la leche sigue aportando el resto de los líquidos. Ofrécesela en vaso: si toma el pecho, así no interfiere con la lactancia (AEPap).',"
+    ],
+    [
+      "waterNote: WATER,",
+      "agua: ['120–240 ml', 'Entre medio vaso y un vaso'],\n    comidas: ['2–3 comidas', 'Además de la leche'],\n    waterNote: 'Con medio vaso al día ya está en el margen; la leche sigue aportando el resto de los líquidos. Ofrécesela en vaso: si toma el pecho, así no interfiere con la lactancia (AEPap).',"
+    ],
+    [
+      "waterNote: WATER,",
+      "agua: ['120–240 ml', 'Entre medio vaso y un vaso'],\n    comidas: ['3–4 comidas', 'Además de la leche, y 1–2 tentempiés si los necesita'],\n    waterNote: 'Con medio vaso al día ya está en el margen; la leche sigue aportando el resto de los líquidos. Ofrécesela en vaso: si toma el pecho, así no interfiere con la lactancia (AEPap).',"
+    ],
+    [
+      "waterNote: WATER,",
+      "agua: ['240–960 ml', 'De 1 a 4 vasos'],\n    comidas: ['3–4 comidas', 'Y 1–2 tentempiés si los necesita'],\n    waterNote: 'Para situarte: la AAP habla de unos 4 vasos de bebidas al día de 1 a 3 años, contando el agua y la leche. Si toma 2 vasos de leche, quedan unos 2 de agua (cuenta de babyFAQ).',"
+    ],
+    [
+      "  document.getElementById('water-note').textContent = stage.waterNote;",
+      "  const comidas = month >= 24 ? COMIDAS_24M : stage.comidas;\n  document.querySelector('.dia-agua .dia-valor').textContent    = stage.agua[0];\n  document.querySelector('.dia-agua .dia-nota').textContent     = stage.agua[1];\n  document.querySelector('.dia-comidas .dia-valor').textContent = comidas[0];\n  document.querySelector('.dia-comidas .dia-nota').textContent  = comidas[1];\n  document.getElementById('water-note').textContent = stage.waterNote;"
+    ]
+  ],
+  "cssSustituciones": [
+    [
+      ".block-water .info-block-label { color: #3a6a9a; }",
+      ".block-water .info-block-label { color: #3a6a9a; }\n  .dia-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 10px; }\n  .dia-dato { background: var(--warm-white); border-radius: 12px; padding: 12px; }\n  .dia-label { display: block; font-size: 12px; font-weight: 500; color: var(--mid); margin-bottom: 4px; }\n  .dia-valor { display: block; font-family: 'Fraunces', serif; font-size: 21px; line-height: 1.2; color: var(--deep); margin-bottom: 4px; }\n  .dia-nota { display: block; font-size: 12px; line-height: 1.5; color: var(--mid); }"
+    ]
+  ],
+  "metaSustituciones": [
+    [
+      "Guía mes a mes para empezar con los sólidos según la AEP: señales, qué ofrecer en cada etapa y qué evitar. Consulta a tu pediatra ante dudas.",
+      "Cuánta agua y cuántas comidas al día según la edad de tu bebé, de 0 a 24 meses. Qué alimentos ofrecer en cada etapa y qué evitar, con fuentes oficiales."
+    ]
+  ]
 }
