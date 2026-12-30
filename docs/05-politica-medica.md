@@ -51,6 +51,7 @@ La revisión del Nivel 1 y 2 es **administrativa**: abrir el enlace de la fuente
 - Excepción documentada (2026-12-29, `masaje-bebe`): se admiten (1) dos revisiones Cochrane, para lo que dicen los estudios; (2) el NHS (Reino Unido) y su servicio infantil de Derbyshire, para aceites, cuándo no dar masaje y estreñimiento; y (3) una ponencia de una enfermera de Osakidetza publicada por el Gobierno Vasco (2004), solo para cómo se hacen los movimientos y las señales del bebé. No aplica a otras herramientas sin nueva decisión.
 - Excepción documentada (2026-12-29, `bano-bebe`): se admite el NHS (Reino Unido), para el primer mes sin jabón ni aceites, la frecuencia, la profundidad del agua, cómo lavarlo y sujetarlo, la costra láctea y la rutina de sueño. No aplica a otras herramientas sin nueva decisión.
 - Excepción documentada (2026-12-29, `fecha-parto`): se admiten (1) MedlinePlus (Biblioteca Nacional de Medicina de EE. UU.), para los cambios del bebé por semanas y cuándo se notan los movimientos; (2) un artículo de investigadores de los NIH (Human Reproduction, 2013), solo para cuántos partos llegan en la fecha; (3) el NHS (Reino Unido), como referencia del ajuste por la duración del ciclo; y (4) mover la fecha y las semanas según el ciclo, rotulado como estimación en pantalla y con test. No aplica a otras herramientas sin nueva decisión.
+- Excepción documentada (2026-12-30, `sueno-bebe`): se admite Familia y Salud, la web para familias de la AEPap, para las siestas, los despertares, la rutina y cuándo consultar. Las horas salen de la OMS. No aplica a otras herramientas sin nueva decisión.
 
 ## Orden de auditoría inicial (una herramienta a la vez)
 
@@ -59,4 +60,4 @@ La revisión del Nivel 1 y 2 es **administrativa**: abrir el enlace de la fuente
 3. `temperatura-habitacion` (recibe tráfico desde asistentes de IA y es de sueño seguro).
 4. Resto de Nivel 1, luego Nivel 2.
 
-Estado (2026-12-29): Nivel 1 completo. De Nivel 2, están auditadas `percentil`, `vacunas`, `revisiones-pediatra`, `peso-embarazo`, `masaje-bebe`, `bano-bebe` y `fecha-parto`.
+Estado (2026-12-30): Nivel 1 completo. De Nivel 2, están auditadas `percentil`, `vacunas`, `revisiones-pediatra`, `peso-embarazo`, `masaje-bebe`, `bano-bebe`, `fecha-parto` y `sueno-bebe`.
