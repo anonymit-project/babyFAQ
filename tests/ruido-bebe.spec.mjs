@@ -175,3 +175,23 @@ test('buscador y móvil: «apnea» encuentra las pausas y no hay desborde a 360 
   for (const h of await page.locator('.sound-header').all()) await h.click();
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
 });
+
+test('el buscador sale en la primera pantalla del móvil, con el 112 y la fiebre enteros por encima', async ({ page }) => {
+  for (const [width, height] of [[390, 844], [360, 740]]) {
+    await page.setViewportSize({ width, height });
+    await open(page);
+    const buscador = await page.locator('#search').boundingBox();
+    expect(buscador.y + buscador.height, `${width} px`).toBeLessThanOrEqual(height);
+    const avisos = page.locator('.alert-card');
+    await expect(avisos).toHaveCount(2);
+    await expect(avisos.nth(0).locator('.alert-item')).toHaveCount(5);
+    await expect(avisos.nth(1)).toContainText('3 meses o menos y 38 °C o más, ve a urgencias');
+    for (const item of await avisos.locator('.alert-item').all()) {
+      await expect(item).toBeVisible();
+      expect(await item.evaluate(e => getComputedStyle(e).fontSize)).toBe('12px');
+      const b = await item.boundingBox();
+      expect(b.y + b.height).toBeLessThanOrEqual(buscador.y);
+    }
+  }
+  await expect(page.locator('.info-section', { hasText: 'Cómo evaluar la respiración' })).toContainText('La AEP indica avisar al 112 si respira con dificultad o su piel tiene un color anormal');
+});

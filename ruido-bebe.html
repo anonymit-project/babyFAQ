@@ -150,6 +150,13 @@
   h1 em { font-style: italic; color: var(--terracota); }
   .subtitle { font-size: 13px; color: var(--mid); line-height: 1.6; font-weight: 300; text-align: justify; }
 
+  /* Móvil: menos aire arriba para que el buscador salga en la primera pantalla */
+  @media (max-width: 639px) {
+    .container { padding-top: 24px; }
+    .back-link { margin-bottom: 16px; }
+    header { margin-bottom: 18px; }
+  }
+
   /* ── Buscador ── */
   .search-wrap { position: relative; margin-bottom: 12px; }
   .search-icon { position: absolute; left: 14px; top: 50%; transform: translateY(-50%); font-size: 15px; opacity: 0.4; pointer-events: none; }
@@ -241,10 +248,10 @@
   .no-results-icon { font-size: 36px; display: block; margin-bottom: 10px; }
 
   /* ── Alerta respiración ── */
-  .alert-card { background: var(--red-bg); border: 1.5px solid var(--red-border); border-radius: 20px; padding: 20px 18px; margin-bottom: 14px; }
-  .alert-title { font-size: 13px; font-weight: 600; color: var(--red); margin-bottom: 10px; display: flex; align-items: center; gap: 8px; }
-  .alert-items { display: flex; flex-direction: column; gap: 6px; }
-  .alert-item  { font-size: 12px; color: #7a1a1a; line-height: 1.6; padding-left: 14px; position: relative; }
+  .alert-card { background: var(--red-bg); border: 1.5px solid var(--red-border); border-radius: 16px; padding: 12px 14px; margin-bottom: 10px; }
+  .alert-title { font-size: 13px; font-weight: 600; color: var(--red); margin-bottom: 6px; display: flex; align-items: center; gap: 8px; }
+  .alert-items { display: flex; flex-direction: column; gap: 3px; }
+  .alert-item  { font-size: 12px; color: #7a1a1a; line-height: 1.45; padding-left: 14px; position: relative; }
   .alert-item::before { content: '·'; position: absolute; left: 4px; font-weight: 700; }
 
   /* ── Info sections ── */
@@ -323,7 +330,6 @@
       <div class="alert-item">Labios, uñas o cara con color azulado o grisáceo, o cara muy pálida.</div>
       <div class="alert-item">Una pausa al respirar con cambio de color, o el bebé se queda flácido.</div>
       <div class="alert-item">No puede toser ni llorar con fuerza, por ejemplo tras atragantarse, o no responde y no respira con normalidad: llama al 112 y sigue la guía de <a href="/primeros-auxilios.html" style="color:inherit;text-decoration:underline">primeros auxilios</a>.</div>
-      <div class="alert-item">La AEP indica avisar al 112 si respira con dificultad o su piel tiene un color anormal (capítulo «Primeros auxilios»).</div>
     </div>
   </div>
 
@@ -367,6 +373,7 @@
       <p>Más que el sonido, fíjate en tres cosas: <strong>cuántas veces respira por minuto, si le cuesta y de qué color está</strong>. La Sociedad Española de Urgencias de Pediatría (SEUP) da como frecuencia normal de 30 a 60 respiraciones por minuto hasta los 3 meses, y de 24 a 40 desde los 3 meses hasta los 2 años. Cuéntalas durante un minuto entero, con el bebé tranquilo.</p>
       <p>Señales de que le cuesta respirar: <strong>tiraje</strong> (se le hunden los espacios entre las costillas, por debajo de ellas o por encima del esternón), <strong>aleteo nasal</strong> (se le abren mucho las aletas de la nariz), <strong>quejido</strong> al soltar el aire o <strong>cabeceo</strong> al respirar. Si respira con dificultad, la AEP indica avisar al 112.</p>
       <p>El color también cuenta. Los labios azulados o grisáceos, las uñas azuladas o moradas y la palidez de la cara son signos de alarma para la AEP: llama al 112.</p>
+      <p>La AEP indica avisar al 112 si respira con dificultad o su piel tiene un color anormal (capítulo «Primeros auxilios»).</p>
     </div>
 
     <div class="info-section info-section-full">

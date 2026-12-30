@@ -14,7 +14,7 @@ test('avisos de cuándo no dar masaje y de seguridad', async ({ page }) => {
   await open(page);
   for (const t of ['justo después de comer', 'enfermo', 'heridas abiertas', 'prematuro']) await expect(page.locator('#cuandoNo')).toContainText(t);
   for (const t of ['No lo dejes solo', 'solo despierto', 'boca arriba en su cuna']) await expect(page.locator('#seguridad')).toContainText(t);
-  await expect(page.locator('.before-card')).toContainText('Al menos 30 min después de comer');
+  await expect(page.locator('.before-card', { has: page.locator('.before-grid') })).toContainText('Al menos 30 min después de comer');
 });
 
 test('aceites: ninguno el primer mes, y frutos secos y oliva entre los que se evitan', async ({ page }) => {
@@ -82,5 +82,21 @@ test('todas las técnicas se abren sin desbordar a 360 px ni cortar el texto', a
       expect(await page.evaluate(() => document.documentElement.scrollWidth), `${z} ${i}`).toBeLessThanOrEqual(360);
       expect(await page.locator('.technique.active .tech-body').evaluate(e => e.scrollHeight - e.clientHeight), `${z} ${i}`).toBeLessThanOrEqual(1);
     }
+  }
+});
+
+test('el selector de zona sale en la primera pantalla del móvil, con los avisos de seguridad encima', async ({ page }) => {
+  for (const [width, height] of [[390, 844], [360, 740]]) {
+    await page.setViewportSize({ width, height });
+    await open(page);
+    const caja = sel => page.locator(sel).boundingBox();
+    const tabs = await caja('#zone-tabs');
+    for (const sel of ['#cuandoNo', '#seguridad']) {
+      const b = await caja(sel);
+      expect(b.y + b.height, sel).toBeLessThanOrEqual(tabs.y);
+    }
+    const primera = await page.locator('.tech-header').first().boundingBox();
+    expect(primera.y + primera.height, `${width} px`).toBeLessThanOrEqual(height);
+    expect((await caja('.before-grid')).y).toBeGreaterThan(tabs.y);
   }
 });

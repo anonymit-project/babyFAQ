@@ -107,6 +107,8 @@
   .before-icon { font-size: 18px; flex-shrink: 0; margin-top: 1px; }
   .before-text { font-size: 12px; color: var(--mid); line-height: 1.55; text-align: justify; }
   .before-text strong { color: var(--deep); font-weight: 500; display: block; margin-bottom: 2px; }
+  .avisos-card { padding: 14px 16px; }
+  .avisos-card .signal-note:first-child { margin-top: 0; }
 
   /* ── Zona selector ── */
   .zone-tabs { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 14px; }
@@ -232,6 +234,20 @@
     <p class="subtitle">Técnicas paso a paso con temporizador por zona del cuerpo. Un rato de contacto tranquilo con tu bebé, a su ritmo.</p>
   </header>
 
+  <!-- Cuándo no darlo y seguridad: siempre por encima del selector -->
+  <div class="before-card avisos-card">
+    <p class="signal-note" id="cuandoNo" style="font-size:12px;color:var(--mid)"><strong>No le des masaje</strong> justo después de comer, si está cansado o tiene hambre, si está enfermo o si tiene heridas abiertas en la piel. Si nació prematuro, pregunta antes a su equipo médico.</p>
+    <p class="signal-note" id="seguridad" style="font-size:12px;color:var(--mid)"><strong>No lo dejes solo ni un momento</strong> en el cambiador. Boca abajo, solo despierto y contigo al lado. Si se duerme, para y acuéstalo boca arriba en su cuna.</p>
+  </div>
+
+  <!-- Selector de zona -->
+  <div class="section-label" style="padding-left:2px">Elige la zona a masajear</div>
+  <div class="zone-tabs" id="zone-tabs" role="group" aria-label="Zonas del cuerpo para masaje"></div>
+
+  <!-- Técnicas -->
+  <div class="technique-wrap" id="techniques"></div>
+  <p class="signal-note" id="notaTiempos" style="margin:10px 2px 14px;color:var(--mid)">Los tiempos, las repeticiones y el orden son orientativos, elaborados por babyFAQ, salvo que se indique otra cosa. No hemos encontrado un organismo oficial que fije una técnica: puedes saltarte pasos o cambiarlos según lo que le guste a tu bebé.</p>
+
   <!-- Antes de empezar -->
   <div class="before-card">
     <div class="section-label">Antes de empezar</div>
@@ -253,17 +269,7 @@
         <div class="before-text"><strong>Aceite</strong>Es opcional. Durante el primer mes, sin aceites ni lociones.</div>
       </div>
     </div>
-    <p class="signal-note" id="cuandoNo" style="font-size:12px;color:var(--mid)"><strong>No le des masaje</strong> justo después de comer, si está cansado o tiene hambre, si está enfermo o si tiene heridas abiertas en la piel. Si nació prematuro, pregunta antes a su equipo médico.</p>
-    <p class="signal-note" id="seguridad" style="font-size:12px;color:var(--mid)"><strong>No lo dejes solo ni un momento</strong> en el cambiador. Boca abajo, solo despierto y contigo al lado. Si se duerme, para y acuéstalo boca arriba en su cuna.</p>
   </div>
-
-  <!-- Selector de zona -->
-  <div class="section-label" style="padding-left:2px">Elige la zona a masajear</div>
-  <div class="zone-tabs" id="zone-tabs" role="group" aria-label="Zonas del cuerpo para masaje"></div>
-
-  <!-- Técnicas -->
-  <div class="technique-wrap" id="techniques"></div>
-  <p class="signal-note" id="notaTiempos" style="margin:10px 2px 14px;color:var(--mid)">Los tiempos, las repeticiones y el orden son orientativos, elaborados por babyFAQ, salvo que se indique otra cosa. No hemos encontrado un organismo oficial que fije una técnica: puedes saltarte pasos o cambiarlos según lo que le guste a tu bebé.</p>
 
   <!-- Señales + Aceites en grid lateral -->
   <div class="side-grid">
