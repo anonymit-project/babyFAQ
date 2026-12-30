@@ -138,7 +138,8 @@ cmpList([...medias(css(A)), ...mediaExtra].sort(), medias(css(B)), `media querie
 // ── Estructura ──
 const ids = h => [...body(h).matchAll(/\sid="([^"]+)"/g)].map(m => m[1]).sort();
 const aria = h => [...body(h).matchAll(/aria-label="([^"]+)"/g)].map(m => m[1]).sort();
-cmpList(ids(A), ids(B), 'ids');
+const idsExtra = cfg.idsSoloEnGenerado || []; // ids nuevos declarados (D72a)
+cmpList([...ids(A), ...idsExtra].sort(), ids(B), `ids (${idsExtra.length} añadido(s) declarado(s))`);
 const ariaExtra = cfg.ariaSoloEnGenerado || [];
 cmpList([...aria(A), ...ariaExtra].sort(), aria(B), `aria-labels (${ariaExtra.length} añadido(s) declarado(s))`);
 
