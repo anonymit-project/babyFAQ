@@ -241,11 +241,520 @@
         "periodo": "2026-08-06 a 2026-11-03"
       },
       "organismos_candidatos": [
-        "SEGO"
+        "OMS",
+        "NHS",
+        "SEGO",
+        "Ministerio de Sanidad"
       ],
-      "fuentes": [],
-      "estado_verificacion": "pendiente",
-      "ultima_revision": null,
+      "fuentes": [
+        {
+          "fuente_organismo": "OMS (tablas de crecimiento fetal, PLOS Medicine, 2017, tabla 11)",
+          "fuente_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5261648/",
+          "fecha_consulta": "2026-12-30",
+          "cita_literal_breve": "14 70 73 78 83 90 98 104 109 113"
+        },
+        {
+          "fuente_organismo": "OMS (tablas de crecimiento fetal, PLOS Medicine, 2017, tabla 11)",
+          "fuente_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5261648/",
+          "fecha_consulta": "2026-12-30",
+          "cita_literal_breve": "15 89 93 99 106 114 124 132 138 144"
+        },
+        {
+          "fuente_organismo": "OMS (tablas de crecimiento fetal, PLOS Medicine, 2017, tabla 11)",
+          "fuente_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5261648/",
+          "fecha_consulta": "2026-12-30",
+          "cita_literal_breve": "16 113 117 124 133 144 155 166 174 181"
+        },
+        {
+          "fuente_organismo": "OMS (tablas de crecimiento fetal, PLOS Medicine, 2017, tabla 11)",
+          "fuente_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5261648/",
+          "fecha_consulta": "2026-12-30",
+          "cita_literal_breve": "17 141 146 155 166 179 193 207 217 225"
+        },
+        {
+          "fuente_organismo": "OMS (tablas de crecimiento fetal, PLOS Medicine, 2017, tabla 11)",
+          "fuente_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5261648/",
+          "fecha_consulta": "2026-12-30",
+          "cita_literal_breve": "18 174 181 192 206 222 239 255 268 278"
+        },
+        {
+          "fuente_organismo": "OMS (tablas de crecimiento fetal, PLOS Medicine, 2017, tabla 11)",
+          "fuente_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5261648/",
+          "fecha_consulta": "2026-12-30",
+          "cita_literal_breve": "19 214 223 235 252 272 292 313 328 340"
+        },
+        {
+          "fuente_organismo": "OMS (tablas de crecimiento fetal, PLOS Medicine, 2017, tabla 11)",
+          "fuente_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5261648/",
+          "fecha_consulta": "2026-12-30",
+          "cita_literal_breve": "20 260 271 286 307 330 355 380 399 413"
+        },
+        {
+          "fuente_organismo": "OMS (tablas de crecimiento fetal, PLOS Medicine, 2017, tabla 11)",
+          "fuente_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5261648/",
+          "fecha_consulta": "2026-12-30",
+          "cita_literal_breve": "21 314 327 345 370 398 428 458 481 497"
+        },
+        {
+          "fuente_organismo": "OMS (tablas de crecimiento fetal, PLOS Medicine, 2017, tabla 11)",
+          "fuente_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5261648/",
+          "fecha_consulta": "2026-12-30",
+          "cita_literal_breve": "22 375 392 412 443 476 512 548 575 595"
+        },
+        {
+          "fuente_organismo": "OMS (tablas de crecimiento fetal, PLOS Medicine, 2017, tabla 11)",
+          "fuente_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5261648/",
+          "fecha_consulta": "2026-12-30",
+          "cita_literal_breve": "23 445 465 489 525 565 608 650 682 705"
+        },
+        {
+          "fuente_organismo": "OMS (tablas de crecimiento fetal, PLOS Medicine, 2017, tabla 11)",
+          "fuente_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5261648/",
+          "fecha_consulta": "2026-12-30",
+          "cita_literal_breve": "24 523 548 576 618 665 715 765 803 830"
+        },
+        {
+          "fuente_organismo": "OMS (tablas de crecimiento fetal, PLOS Medicine, 2017, tabla 11)",
+          "fuente_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5261648/",
+          "fecha_consulta": "2026-12-30",
+          "cita_literal_breve": "25 611 641 673 723 778 836 894 938 970"
+        },
+        {
+          "fuente_organismo": "OMS (tablas de crecimiento fetal, PLOS Medicine, 2017, tabla 11)",
+          "fuente_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5261648/",
+          "fecha_consulta": "2026-12-30",
+          "cita_literal_breve": "26 707 743 780 838 902 971 1,038 1,087 1,125"
+        },
+        {
+          "fuente_organismo": "OMS (tablas de crecimiento fetal, PLOS Medicine, 2017, tabla 11)",
+          "fuente_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5261648/",
+          "fecha_consulta": "2026-12-30",
+          "cita_literal_breve": "27 813 855 898 964 1,039 1,118 1,196 1,251 1,295"
+        },
+        {
+          "fuente_organismo": "OMS (tablas de crecimiento fetal, PLOS Medicine, 2017, tabla 11)",
+          "fuente_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5261648/",
+          "fecha_consulta": "2026-12-30",
+          "cita_literal_breve": "28 929 977 1,026 1,102 1,189 1,279 1,368 1,429 1,481"
+        },
+        {
+          "fuente_organismo": "OMS (tablas de crecimiento fetal, PLOS Medicine, 2017, tabla 11)",
+          "fuente_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5261648/",
+          "fecha_consulta": "2026-12-30",
+          "cita_literal_breve": "29 1,053 1,108 1,165 1,251 1,350 1,453 1,554 1,622 1,682"
+        },
+        {
+          "fuente_organismo": "OMS (tablas de crecimiento fetal, PLOS Medicine, 2017, tabla 11)",
+          "fuente_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5261648/",
+          "fecha_consulta": "2026-12-30",
+          "cita_literal_breve": "30 1,185 1,247 1,313 1,410 1,523 1,640 1,753 1,828 1,897"
+        },
+        {
+          "fuente_organismo": "OMS (tablas de crecimiento fetal, PLOS Medicine, 2017, tabla 11)",
+          "fuente_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5261648/",
+          "fecha_consulta": "2026-12-30",
+          "cita_literal_breve": "31 1,326 1,394 1,470 1,579 1,707 1,838 1,964 2,046 2,126"
+        },
+        {
+          "fuente_organismo": "OMS (tablas de crecimiento fetal, PLOS Medicine, 2017, tabla 11)",
+          "fuente_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5261648/",
+          "fecha_consulta": "2026-12-30",
+          "cita_literal_breve": "32 1,473 1,548 1,635 1,757 1,901 2,047 2,187 2,276 2,367"
+        },
+        {
+          "fuente_organismo": "OMS (tablas de crecimiento fetal, PLOS Medicine, 2017, tabla 11)",
+          "fuente_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5261648/",
+          "fecha_consulta": "2026-12-30",
+          "cita_literal_breve": "33 1,626 1,708 1,807 1,942 2,103 2,266 2,419 2,516 2,619"
+        },
+        {
+          "fuente_organismo": "OMS (tablas de crecimiento fetal, PLOS Medicine, 2017, tabla 11)",
+          "fuente_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5261648/",
+          "fecha_consulta": "2026-12-30",
+          "cita_literal_breve": "34 1,785 1,872 1,985 2,134 2,312 2,492 2,659 2,764 2,880"
+        },
+        {
+          "fuente_organismo": "OMS (tablas de crecimiento fetal, PLOS Medicine, 2017, tabla 11)",
+          "fuente_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5261648/",
+          "fecha_consulta": "2026-12-30",
+          "cita_literal_breve": "35 1,948 2,038 2,167 2,330 2,527 2,723 2,904 3,018 3,148"
+        },
+        {
+          "fuente_organismo": "OMS (tablas de crecimiento fetal, PLOS Medicine, 2017, tabla 11)",
+          "fuente_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5261648/",
+          "fecha_consulta": "2026-12-30",
+          "cita_literal_breve": "36 2,113 2,205 2,352 2,531 2,745 2,959 3,153 3,277 3,422"
+        },
+        {
+          "fuente_organismo": "OMS (tablas de crecimiento fetal, PLOS Medicine, 2017, tabla 11)",
+          "fuente_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5261648/",
+          "fecha_consulta": "2026-12-30",
+          "cita_literal_breve": "37 2,280 2,372 2,537 2,733 2,966 3,195 3,403 3,538 3,697"
+        },
+        {
+          "fuente_organismo": "OMS (tablas de crecimiento fetal, PLOS Medicine, 2017, tabla 11)",
+          "fuente_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5261648/",
+          "fecha_consulta": "2026-12-30",
+          "cita_literal_breve": "38 2,446 2,536 2,723 2,935 3,186 3,432 3,652 3,799 3,973"
+        },
+        {
+          "fuente_organismo": "OMS (tablas de crecimiento fetal, PLOS Medicine, 2017, tabla 11)",
+          "fuente_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5261648/",
+          "fecha_consulta": "2026-12-30",
+          "cita_literal_breve": "39 2,612 2,696 2,905 3,135 3,403 3,664 3,897 4,058 4,247"
+        },
+        {
+          "fuente_organismo": "OMS (tablas de crecimiento fetal, PLOS Medicine, 2017, tabla 11)",
+          "fuente_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5261648/",
+          "fecha_consulta": "2026-12-30",
+          "cita_literal_breve": "40 2,775 2,849 3,084 3,333 3,617 3,892 4,135 4,312 4,515"
+        },
+        {
+          "fuente_organismo": "OMS (tablas de crecimiento fetal, PLOS Medicine, 2017)",
+          "fuente_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5261648/",
+          "fecha_consulta": "2026-12-30",
+          "cita_literal_breve": "There were also significant differences in growth of EFW between countries"
+        },
+        {
+          "fuente_organismo": "OMS (tablas de crecimiento fetal, PLOS Medicine, 2017)",
+          "fuente_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5261648/",
+          "fecha_consulta": "2026-12-30",
+          "cita_literal_breve": "may need to be adjusted for local clinical use"
+        },
+        {
+          "fuente_organismo": "NHS, Reino Unido (embarazo, semana 4)",
+          "fuente_url": "https://www.nhs.uk/best-start-in-life/pregnancy/week-by-week-guide-to-pregnancy/1st-trimester/week-4/",
+          "fecha_consulta": "2026-12-30",
+          "cita_literal_breve": "2mm long"
+        },
+        {
+          "fuente_organismo": "NHS, Reino Unido (embarazo, semana 5)",
+          "fuente_url": "https://www.nhs.uk/best-start-in-life/pregnancy/week-by-week-guide-to-pregnancy/1st-trimester/week-5/",
+          "fecha_consulta": "2026-12-30",
+          "cita_literal_breve": "2mm long"
+        },
+        {
+          "fuente_organismo": "NHS, Reino Unido (embarazo, semana 6)",
+          "fuente_url": "https://www.nhs.uk/best-start-in-life/pregnancy/week-by-week-guide-to-pregnancy/1st-trimester/week-6/",
+          "fecha_consulta": "2026-12-30",
+          "cita_literal_breve": "6mm long"
+        },
+        {
+          "fuente_organismo": "NHS, Reino Unido (embarazo, semana 7)",
+          "fuente_url": "https://www.nhs.uk/best-start-in-life/pregnancy/week-by-week-guide-to-pregnancy/1st-trimester/week-7/",
+          "fecha_consulta": "2026-12-30",
+          "cita_literal_breve": "10mm long"
+        },
+        {
+          "fuente_organismo": "NHS, Reino Unido (embarazo, semana 8)",
+          "fuente_url": "https://www.nhs.uk/best-start-in-life/pregnancy/week-by-week-guide-to-pregnancy/1st-trimester/week-8/",
+          "fecha_consulta": "2026-12-30",
+          "cita_literal_breve": "16mm long"
+        },
+        {
+          "fuente_organismo": "NHS, Reino Unido (embarazo, semana 9)",
+          "fuente_url": "https://www.nhs.uk/best-start-in-life/pregnancy/week-by-week-guide-to-pregnancy/1st-trimester/week-9/",
+          "fecha_consulta": "2026-12-30",
+          "cita_literal_breve": "22mm long"
+        },
+        {
+          "fuente_organismo": "NHS, Reino Unido (embarazo, semana 10)",
+          "fuente_url": "https://www.nhs.uk/best-start-in-life/pregnancy/week-by-week-guide-to-pregnancy/1st-trimester/week-10/",
+          "fecha_consulta": "2026-12-30",
+          "cita_literal_breve": "30mm long"
+        },
+        {
+          "fuente_organismo": "NHS, Reino Unido (embarazo, semana 11)",
+          "fuente_url": "https://www.nhs.uk/best-start-in-life/pregnancy/week-by-week-guide-to-pregnancy/1st-trimester/week-11/",
+          "fecha_consulta": "2026-12-30",
+          "cita_literal_breve": "41mm long"
+        },
+        {
+          "fuente_organismo": "NHS, Reino Unido (embarazo, semana 12)",
+          "fuente_url": "https://www.nhs.uk/best-start-in-life/pregnancy/week-by-week-guide-to-pregnancy/1st-trimester/week-12/",
+          "fecha_consulta": "2026-12-30",
+          "cita_literal_breve": "5.4cm long"
+        },
+        {
+          "fuente_organismo": "NHS, Reino Unido (embarazo, semana 13)",
+          "fuente_url": "https://www.nhs.uk/best-start-in-life/pregnancy/week-by-week-guide-to-pregnancy/2nd-trimester/week-13/",
+          "fecha_consulta": "2026-12-30",
+          "cita_literal_breve": "7.4cm long"
+        },
+        {
+          "fuente_organismo": "NHS, Reino Unido (embarazo, semana 14)",
+          "fuente_url": "https://www.nhs.uk/best-start-in-life/pregnancy/week-by-week-guide-to-pregnancy/2nd-trimester/week-14/",
+          "fecha_consulta": "2026-12-30",
+          "cita_literal_breve": "8.5cm long"
+        },
+        {
+          "fuente_organismo": "NHS, Reino Unido (embarazo, semana 15)",
+          "fuente_url": "https://www.nhs.uk/best-start-in-life/pregnancy/week-by-week-guide-to-pregnancy/2nd-trimester/week-15/",
+          "fecha_consulta": "2026-12-30",
+          "cita_literal_breve": "10.1cm long"
+        },
+        {
+          "fuente_organismo": "NHS, Reino Unido (embarazo, semana 16)",
+          "fuente_url": "https://www.nhs.uk/best-start-in-life/pregnancy/week-by-week-guide-to-pregnancy/2nd-trimester/week-16/",
+          "fecha_consulta": "2026-12-30",
+          "cita_literal_breve": "11.6cm long"
+        },
+        {
+          "fuente_organismo": "NHS, Reino Unido (embarazo, semana 17)",
+          "fuente_url": "https://www.nhs.uk/best-start-in-life/pregnancy/week-by-week-guide-to-pregnancy/2nd-trimester/week-17/",
+          "fecha_consulta": "2026-12-30",
+          "cita_literal_breve": "12cm long"
+        },
+        {
+          "fuente_organismo": "NHS, Reino Unido (embarazo, semana 18)",
+          "fuente_url": "https://www.nhs.uk/best-start-in-life/pregnancy/week-by-week-guide-to-pregnancy/2nd-trimester/week-18/",
+          "fecha_consulta": "2026-12-30",
+          "cita_literal_breve": "14.2cm long"
+        },
+        {
+          "fuente_organismo": "NHS, Reino Unido (embarazo, semana 19)",
+          "fuente_url": "https://www.nhs.uk/best-start-in-life/pregnancy/week-by-week-guide-to-pregnancy/2nd-trimester/week-19/",
+          "fecha_consulta": "2026-12-30",
+          "cita_literal_breve": "15.3cm long"
+        },
+        {
+          "fuente_organismo": "NHS, Reino Unido (embarazo, semana 20)",
+          "fuente_url": "https://www.nhs.uk/best-start-in-life/pregnancy/week-by-week-guide-to-pregnancy/2nd-trimester/week-20/",
+          "fecha_consulta": "2026-12-30",
+          "cita_literal_breve": "25.6cm long"
+        },
+        {
+          "fuente_organismo": "NHS, Reino Unido (embarazo, semana 21)",
+          "fuente_url": "https://www.nhs.uk/best-start-in-life/pregnancy/week-by-week-guide-to-pregnancy/2nd-trimester/week-21/",
+          "fecha_consulta": "2026-12-30",
+          "cita_literal_breve": "26.7cm long"
+        },
+        {
+          "fuente_organismo": "NHS, Reino Unido (embarazo, semana 22)",
+          "fuente_url": "https://www.nhs.uk/best-start-in-life/pregnancy/week-by-week-guide-to-pregnancy/2nd-trimester/week-22/",
+          "fecha_consulta": "2026-12-30",
+          "cita_literal_breve": "27.8cm long"
+        },
+        {
+          "fuente_organismo": "NHS, Reino Unido (embarazo, semana 23)",
+          "fuente_url": "https://www.nhs.uk/best-start-in-life/pregnancy/week-by-week-guide-to-pregnancy/2nd-trimester/week-23/",
+          "fecha_consulta": "2026-12-30",
+          "cita_literal_breve": "28.9cm long"
+        },
+        {
+          "fuente_organismo": "NHS, Reino Unido (embarazo, semana 24)",
+          "fuente_url": "https://www.nhs.uk/best-start-in-life/pregnancy/week-by-week-guide-to-pregnancy/2nd-trimester/week-24/",
+          "fecha_consulta": "2026-12-30",
+          "cita_literal_breve": "30cm long"
+        },
+        {
+          "fuente_organismo": "NHS, Reino Unido (embarazo, semana 25)",
+          "fuente_url": "https://www.nhs.uk/best-start-in-life/pregnancy/week-by-week-guide-to-pregnancy/2nd-trimester/week-25/",
+          "fecha_consulta": "2026-12-30",
+          "cita_literal_breve": "34.6cm long"
+        },
+        {
+          "fuente_organismo": "NHS, Reino Unido (embarazo, semana 26)",
+          "fuente_url": "https://www.nhs.uk/best-start-in-life/pregnancy/week-by-week-guide-to-pregnancy/2nd-trimester/week-26/",
+          "fecha_consulta": "2026-12-30",
+          "cita_literal_breve": "35.6cm long"
+        },
+        {
+          "fuente_organismo": "NHS, Reino Unido (embarazo, semana 27)",
+          "fuente_url": "https://www.nhs.uk/best-start-in-life/pregnancy/week-by-week-guide-to-pregnancy/2nd-trimester/week-27/",
+          "fecha_consulta": "2026-12-30",
+          "cita_literal_breve": "36.6cm long"
+        },
+        {
+          "fuente_organismo": "NHS, Reino Unido (embarazo, semana 28)",
+          "fuente_url": "https://www.nhs.uk/best-start-in-life/pregnancy/week-by-week-guide-to-pregnancy/3rd-trimester/week-28/",
+          "fecha_consulta": "2026-12-30",
+          "cita_literal_breve": "37.6cm long"
+        },
+        {
+          "fuente_organismo": "NHS, Reino Unido (embarazo, semana 29)",
+          "fuente_url": "https://www.nhs.uk/best-start-in-life/pregnancy/week-by-week-guide-to-pregnancy/3rd-trimester/week-29/",
+          "fecha_consulta": "2026-12-30",
+          "cita_literal_breve": "38.6cm long"
+        },
+        {
+          "fuente_organismo": "NHS, Reino Unido (embarazo, semana 30)",
+          "fuente_url": "https://www.nhs.uk/best-start-in-life/pregnancy/week-by-week-guide-to-pregnancy/3rd-trimester/week-30/",
+          "fecha_consulta": "2026-12-30",
+          "cita_literal_breve": "39.9cm long"
+        },
+        {
+          "fuente_organismo": "NHS, Reino Unido (embarazo, semana 31)",
+          "fuente_url": "https://www.nhs.uk/best-start-in-life/pregnancy/week-by-week-guide-to-pregnancy/3rd-trimester/week-31/",
+          "fecha_consulta": "2026-12-30",
+          "cita_literal_breve": "41.1cm long"
+        },
+        {
+          "fuente_organismo": "NHS, Reino Unido (embarazo, semana 32)",
+          "fuente_url": "https://www.nhs.uk/best-start-in-life/pregnancy/week-by-week-guide-to-pregnancy/3rd-trimester/week-32/",
+          "fecha_consulta": "2026-12-30",
+          "cita_literal_breve": "42.4cm long"
+        },
+        {
+          "fuente_organismo": "NHS, Reino Unido (embarazo, semana 33)",
+          "fuente_url": "https://www.nhs.uk/best-start-in-life/pregnancy/week-by-week-guide-to-pregnancy/3rd-trimester/week-33/",
+          "fecha_consulta": "2026-12-30",
+          "cita_literal_breve": "43.7cm long"
+        },
+        {
+          "fuente_organismo": "NHS, Reino Unido (embarazo, semana 34)",
+          "fuente_url": "https://www.nhs.uk/best-start-in-life/pregnancy/week-by-week-guide-to-pregnancy/3rd-trimester/week-34/",
+          "fecha_consulta": "2026-12-30",
+          "cita_literal_breve": "45cm long"
+        },
+        {
+          "fuente_organismo": "NHS, Reino Unido (embarazo, semana 35)",
+          "fuente_url": "https://www.nhs.uk/best-start-in-life/pregnancy/week-by-week-guide-to-pregnancy/3rd-trimester/week-35/",
+          "fecha_consulta": "2026-12-30",
+          "cita_literal_breve": "46.2cm long"
+        },
+        {
+          "fuente_organismo": "NHS, Reino Unido (embarazo, semana 36)",
+          "fuente_url": "https://www.nhs.uk/best-start-in-life/pregnancy/week-by-week-guide-to-pregnancy/3rd-trimester/week-36/",
+          "fecha_consulta": "2026-12-30",
+          "cita_literal_breve": "47.4cm long"
+        },
+        {
+          "fuente_organismo": "NHS, Reino Unido (embarazo, semana 37)",
+          "fuente_url": "https://www.nhs.uk/best-start-in-life/pregnancy/week-by-week-guide-to-pregnancy/3rd-trimester/week-37/",
+          "fecha_consulta": "2026-12-30",
+          "cita_literal_breve": "48.6cm long"
+        },
+        {
+          "fuente_organismo": "NHS, Reino Unido (embarazo, semana 38)",
+          "fuente_url": "https://www.nhs.uk/best-start-in-life/pregnancy/week-by-week-guide-to-pregnancy/3rd-trimester/week-38/",
+          "fecha_consulta": "2026-12-30",
+          "cita_literal_breve": "49.8cm long"
+        },
+        {
+          "fuente_organismo": "NHS, Reino Unido (embarazo, semana 39)",
+          "fuente_url": "https://www.nhs.uk/best-start-in-life/pregnancy/week-by-week-guide-to-pregnancy/3rd-trimester/week-39/",
+          "fecha_consulta": "2026-12-30",
+          "cita_literal_breve": "50.7cm long"
+        },
+        {
+          "fuente_organismo": "NHS, Reino Unido (embarazo, semana 40)",
+          "fuente_url": "https://www.nhs.uk/best-start-in-life/pregnancy/week-by-week-guide-to-pregnancy/3rd-trimester/week-40/",
+          "fecha_consulta": "2026-12-30",
+          "cita_literal_breve": "51.2cm long"
+        },
+        {
+          "fuente_organismo": "NHS, Reino Unido (embarazo, semana 5)",
+          "fuente_url": "https://www.nhs.uk/best-start-in-life/pregnancy/week-by-week-guide-to-pregnancy/1st-trimester/week-5/",
+          "fecha_consulta": "2026-12-30",
+          "cita_literal_breve": "will beat for the first time around now"
+        },
+        {
+          "fuente_organismo": "NHS, Reino Unido (embarazo, semana 10)",
+          "fuente_url": "https://www.nhs.uk/best-start-in-life/pregnancy/week-by-week-guide-to-pregnancy/1st-trimester/week-10/",
+          "fecha_consulta": "2026-12-30",
+          "cita_literal_breve": "beating extremely quickly at 180bpm"
+        },
+        {
+          "fuente_organismo": "NHS, Reino Unido (embarazo, semana 15)",
+          "fuente_url": "https://www.nhs.uk/best-start-in-life/pregnancy/week-by-week-guide-to-pregnancy/2nd-trimester/week-15/",
+          "fecha_consulta": "2026-12-30",
+          "cita_literal_breve": "your baby will start hearing too"
+        },
+        {
+          "fuente_organismo": "NHS, Reino Unido (embarazo, semana 24)",
+          "fuente_url": "https://www.nhs.uk/best-start-in-life/pregnancy/week-by-week-guide-to-pregnancy/2nd-trimester/week-24/",
+          "fecha_consulta": "2026-12-30",
+          "cita_literal_breve": "could survive if they were born right now and given the right support"
+        },
+        {
+          "fuente_organismo": "NHS, Reino Unido (embarazo, semana 28)",
+          "fuente_url": "https://www.nhs.uk/best-start-in-life/pregnancy/week-by-week-guide-to-pregnancy/3rd-trimester/week-28/",
+          "fecha_consulta": "2026-12-30",
+          "cita_literal_breve": "it's slowed down to around 140 bpm"
+        },
+        {
+          "fuente_organismo": "NHS, Reino Unido (embarazo, semana 32)",
+          "fuente_url": "https://www.nhs.uk/best-start-in-life/pregnancy/week-by-week-guide-to-pregnancy/3rd-trimester/week-32/",
+          "fecha_consulta": "2026-12-30",
+          "cita_literal_breve": "at the same rate, until you give birth"
+        },
+        {
+          "fuente_organismo": "NHS, Reino Unido (embarazo, semana 36)",
+          "fuente_url": "https://www.nhs.uk/best-start-in-life/pregnancy/week-by-week-guide-to-pregnancy/3rd-trimester/week-36/",
+          "fecha_consulta": "2026-12-30",
+          "cita_literal_breve": "probably mature enough to breathe outside the womb"
+        },
+        {
+          "fuente_organismo": "NHS, Reino Unido (embarazo, semana 37)",
+          "fuente_url": "https://www.nhs.uk/best-start-in-life/pregnancy/week-by-week-guide-to-pregnancy/3rd-trimester/week-37/",
+          "fecha_consulta": "2026-12-30",
+          "cita_literal_breve": "Around 95% of babies will now be head down"
+        },
+        {
+          "fuente_organismo": "NHS, Reino Unido (movimientos del bebé)",
+          "fuente_url": "https://www.nhs.uk/pregnancy/keeping-well/your-babys-movements/",
+          "fecha_consulta": "2026-12-30",
+          "cita_literal_breve": "Do not wait until the next day – call immediately"
+        },
+        {
+          "fuente_organismo": "NHS, Reino Unido (movimientos del bebé)",
+          "fuente_url": "https://www.nhs.uk/pregnancy/keeping-well/your-babys-movements/",
+          "fecha_consulta": "2026-12-30",
+          "cita_literal_breve": "If you have not felt your baby move by 24 weeks, tell your midwife"
+        },
+        {
+          "fuente_organismo": "SEGO (Exploración ecográfica del I trimestre, 2021, p. 28)",
+          "fuente_url": "https://bibliotecavirtual.sego.es/uploads/app/1297/elements/file/file1680162423.pdf",
+          "fecha_consulta": "2026-12-29",
+          "cita_literal_breve": "un ciclo de 28 días en el que ovulan el día 14"
+        },
+        {
+          "fuente_organismo": "SEGO (Control prenatal del embarazo normal, 2018, p. 511)",
+          "fuente_url": "https://sego.es/documentos/progresos/v61-2018/n5/GAP_Control%20prenatal%20del%20embarazo%20normal_6105.pdf",
+          "fecha_consulta": "2026-12-29",
+          "cita_literal_breve": "tiene lugar en las 10 primeras semanas después de la última menstruación"
+        },
+        {
+          "fuente_organismo": "SEGO (Control prenatal del embarazo normal, 2018, p. 516, tabla III)",
+          "fuente_url": "https://sego.es/documentos/progresos/v61-2018/n5/GAP_Control%20prenatal%20del%20embarazo%20normal_6105.pdf",
+          "fecha_consulta": "2026-12-29",
+          "cita_literal_breve": "18+0 a 21+6"
+        },
+        {
+          "fuente_organismo": "SEGO (Parto pretérmino, 2020, p. 283)",
+          "fuente_url": "https://sego.es/documentos/progresos/v63-2020/n5/GAP-Parto_pretermino_2020.pdf",
+          "fecha_consulta": "2026-12-29",
+          "cita_literal_breve": "Entre las 37.0 y 38.6 semanas existe un riesgo no despreciable de morbilidad respiratoria"
+        },
+        {
+          "fuente_organismo": "Ministerio de Sanidad (Cuadernos de codificación CIE-10-ES n.º 10, 2020, p. 15)",
+          "fuente_url": "https://www.sanidad.gob.es/estadEstudios/estadisticas/normalizacion/CIE10/2020_Cuaderno_N10_Monogr_de_Obstetr_y_Act_COVID19.pdf",
+          "fecha_consulta": "2026-12-29",
+          "cita_literal_breve": "280 días, 9 meses o 40 semanas completas"
+        },
+        {
+          "fuente_organismo": "Ministerio de Sanidad (Cuadernos de codificación CIE-10-ES n.º 10, 2020, p. 16, tabla 1)",
+          "fuente_url": "https://www.sanidad.gob.es/estadEstudios/estadisticas/normalizacion/CIE10/2020_Cuaderno_N10_Monogr_de_Obstetr_y_Act_COVID19.pdf",
+          "fecha_consulta": "2026-12-29",
+          "cita_literal_breve": "Desde las 14 semanas y 0 días hasta menos de 28 semanas"
+        },
+        {
+          "fuente_organismo": "Ministerio de Sanidad (Atención al parto normal, guía para mujeres, 2010, p. 9)",
+          "fuente_url": "https://www.sanidad.gob.es/organizacion/sns/planCalidadSNS/pdf/equidad/guiaPracParMujer.pdf",
+          "fecha_consulta": "2026-12-29",
+          "cita_literal_breve": "las 37 y las 42 semanas cumplidas"
+        },
+        {
+          "fuente_organismo": "NIH, EE. UU. (Jukic y otros, Human Reproduction, 2013)",
+          "fuente_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3777570/",
+          "fecha_consulta": "2026-12-29",
+          "cita_literal_breve": "Only 4% of women deliver at 280 days and only 70% deliver within 10 days"
+        }
+      ],
+      "estado_verificacion": "verificado",
+      "notas_verificacion": "2026-12-30 (D81a–D81c): la tabla de la OMS y las páginas del NHS las leyó Claude a través de resúmenes con citas; validate-sources comprueba en la web cada fila de peso y cada longitud. Los PDF de la SEGO y del Ministerio son los de fecha-parto.",
+      "ultima_revision": "2026-12-30",
       "relacionadas": [
         "semanas-a-meses",
         "patadas",

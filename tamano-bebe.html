@@ -4,10 +4,11 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Tamaño del bebé por semanas de embarazo · Fruta y desarrollo fetal · babyFAQ</title>
-  <meta name="description" content="¿A qué fruta equivale tu bebé esta semana? Consulta tamaño, peso y desarrollo fetal semana a semana, de la semana 4 a la 40. Actualizado con tablas Hadlock.">
+  <meta name="description" content="¿A qué fruta equivale tu bebé esta semana? Mira cuánto mide, cuánto pesa según la OMS y cómo se desarrolla, de la semana 4 a la 40 de embarazo.">
   <meta property="og:title" content="Tamaño del bebé por semanas de embarazo · Fruta y desarrollo fetal · babyFAQ">
   <meta property="og:description" content="Descubre a qué fruta equivale tu bebé cada semana del embarazo. Peso, longitud y desarrollo fetal de la semana 4 a la 40.">
   <meta property="og:type" content="website">
+  <meta property="og:url" content="https://babyfaq.es/tamano-bebe.html">
   <meta name="theme-color" content="#fdf6ee">
   <link rel="canonical" href="https://babyfaq.es/tamano-bebe.html">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
@@ -247,6 +248,18 @@
       text-transform: uppercase; color: var(--soft); display: block; margin-top: 2px;
     }
 
+    .metric-value.sin-dato { font-family: 'DM Sans', sans-serif; font-size: 13px; line-height: 24px; color: var(--mid); }
+    .fruit-hint { font-size: 11px; color: var(--mid); margin: -14px 0 16px; }
+    .weight-range { font-size: 12px; color: var(--mid); line-height: 1.6; margin-bottom: 16px; }
+    .week-status { font-size: 12px; color: var(--mid); line-height: 1.6; text-align: center; margin-bottom: 14px; }
+    .week-status:empty { display: none; }
+    .move-note {
+      font-size: 12px; color: var(--deep); line-height: 1.6; margin-top: 14px;
+      background: var(--amber-light); border-radius: 12px; padding: 10px 12px;
+    }
+    .move-note a, .dev-source a, .info-card a { color: #8f5a14; }
+    .dev-source { font-size: 11px; color: var(--mid); margin-top: 12px; }
+
     /* Size bar */
     .size-bar-label {
       display: flex; justify-content: space-between;
@@ -308,7 +321,7 @@
       transition: transform 0.25s; flex-shrink: 0;
     }
     .expand-body { max-height: 0; overflow: hidden; transition: max-height 0.35s ease; }
-    .expand-body.open { max-height: 320px; }
+    .expand-body.open { max-height: 640px; }
     .expand-content { padding-top: 12px; }
     .expand-content p {
       font-size: 13px; color: var(--mid); line-height: 1.65;
@@ -392,6 +405,8 @@
           <button class="date-jump-btn" onclick="jumpToMyWeek()" aria-label="Ir a mi semana de embarazo">Mi semana →</button>
         </div>
 
+        <div class="week-status" id="weekStatus" role="status"></div>
+
         <!-- Trimester pills -->
         <div class="trimester-pills">
           <button class="t-pill" onclick="setTrimester(1)" id="t1" aria-label="Ir al primer trimestre">1.er trim.</button>
@@ -403,7 +418,7 @@
         <div class="week-selector">
           <button class="week-btn" id="btnMinus" aria-label="Semana anterior">−</button>
           <div class="week-display">
-            <span class="week-number" id="weekNum">12</span>
+            <span class="week-number" id="weekNum">20</span>
             <span class="week-label">semana</span>
           </div>
           <button class="week-btn" id="btnPlus" aria-label="Semana siguiente">+</button>
@@ -412,11 +427,10 @@
         <!-- Dev note -->
         <div class="dev-card">
           <div class="section-label">Esta semana</div>
-          <div class="dev-text" id="devText">Tu bebé ya tiene todos los órganos formados. Sus dedos se separan y puede abrir y cerrar el puño. El cerebro crece muy rápido.</div>
-          <div class="dev-highlights" id="devHighlights">
-            <span class="dev-tag">Órganos formados</span>
-            <span class="dev-tag">Dedos visibles</span>
-          </div>
+          <div class="dev-text" id="devText"></div>
+          <div class="dev-highlights" id="devHighlights"></div>
+          <div class="move-note" id="moveNote" hidden>¿Se mueve menos que otros días, o distinto? Llama ya a tu matrona o a la maternidad, sin esperar a mañana. <a href="/patadas.html">Cuándo llamar</a></div>
+          <div class="dev-source">Fuente: <a id="devSource" href="https://www.nhs.uk/best-start-in-life/pregnancy/week-by-week-guide-to-pregnancy/" target="_blank" rel="noopener">NHS (Reino Unido), en inglés</a></div>
         </div>
 
         <!-- Context note -->
@@ -429,9 +443,9 @@
           </button>
           <div class="expand-body">
             <div class="expand-content">
-              <p><strong>Longitud CRL</strong> (corona-rabadilla): hasta la semana 20 se mide de la coronilla al cóccix porque las piernas están encogidas. A partir de la semana 21 se mide la longitud completa.</p>
-              <p><strong>Peso estimado:</strong> Los valores son promedios poblacionales. Tu bebé puede pesar un 15–20 % más o menos y ser perfectamente sano. Tu matrona o ginecólogo confirmará con la ecografía.</p>
-              <p><strong>Las frutas son una comparativa orientativa</strong>, no una medida exacta. Lo importante es el seguimiento ecográfico regular.</p>
+              <p><strong>Longitud:</strong> son las cifras del NHS (Reino Unido). Hasta la semana 19 van de la cabeza a las nalgas, y desde la 20, de la cabeza a los pies. Por eso parece que crece de golpe, de 15,3 a 25,6 cm: cambia la forma de medir.</p>
+              <p><strong>Peso:</strong> es el valor central de las tablas de la OMS (2017), que empiezan en la semana 14. No se pesa al bebé: se calcula con las medidas de la cabeza, el abdomen y el fémur en la ecografía.</p>
+              <p><strong>Las frutas son una comparación orientativa de babyFAQ</strong>, no una medida. Muchas coinciden con las del NHS.</p>
             </div>
           </div>
         </div>
@@ -441,25 +455,27 @@
       <div class="desktop-right">
         <!-- Fruit card -->
         <div class="fruit-card">
-          <span class="fruit-emoji" id="fruitEmoji">🍋</span>
-          <div class="fruit-name" id="fruitName">Lima</div>
+          <span class="fruit-emoji" id="fruitEmoji">🍌</span>
+          <div class="fruit-name" id="fruitName">Plátano</div>
+          <div class="fruit-hint">Comparación orientativa de babyFAQ</div>
           <div class="metrics">
             <div class="metric">
-              <span class="metric-value" id="metricLength">5,4 cm</span>
-              <span class="metric-label">📏 Longitud</span>
+              <span class="metric-value" id="metricLength">25,6 cm</span>
+              <span class="metric-label" id="metricLengthLabel">📏 De cabeza a pies</span>
             </div>
             <div class="metric">
-              <span class="metric-value" id="metricWeight">14 g</span>
-              <span class="metric-label">⚖️ Peso</span>
+              <span class="metric-value" id="metricWeight">330 g</span>
+              <span class="metric-label">⚖️ Peso estimado</span>
             </div>
           </div>
+          <div class="weight-range" id="weightRange"></div>
           <div class="size-bar-wrap">
             <div class="size-bar-label">
               <span>Semana 4</span>
               <span>Semana 40</span>
             </div>
             <div class="size-bar-track">
-              <div class="size-bar-fill" id="sizeBar" style="width: 22%"></div>
+              <div class="size-bar-fill" id="sizeBar" style="width: 44%"></div>
             </div>
           </div>
         </div>
@@ -472,24 +488,23 @@
 
       <div class="info-card">
         <h2>Cómo se cuentan las <em>semanas de embarazo</em></h2>
-        <p>El embarazo se cuenta desde el primer día de la última menstruación (FUM), no desde la concepción. Esto significa que en las primeras dos semanas técnicamente aún no hay feto: la semana 1 es la semana de la regla y la semana 2 es la de la ovulación.</p>
-        <p>La fecundación ocurre alrededor del día 14 del ciclo, y la implantación entre el día 6 y el 10 tras la fecundación. Por eso, cuando el test de embarazo da positivo suelen ser ya 4 o 5 semanas de embarazo por FUM, aunque el embrión tenga apenas 2 o 3 semanas de vida real.</p>
-        <p>La <strong>fecha probable de parto (FPP)</strong> se calcula sumando 280 días —40 semanas— desde la FUM. Solo un 5 % de bebés nacen exactamente ese día; lo normal es nacer entre la semana 38 y la 42.</p>
+        <p>Se cuentan desde el primer día de la última regla, no desde la concepción. En un ciclo de 28 días la ovulación llega hacia el día 14, según la SEGO (Sociedad Española de Ginecología y Obstetricia). Por eso el embrión tiene unas dos semanas menos de lo que dice la cuenta.</p>
+        <p>Aquí usamos semanas cumplidas: si estás de 20 semanas y 5 días, mira la semana 20. Si la ecografía te ha dado otra fecha, usa las semanas que te haya dicho tu equipo médico.</p>
+        <p>La <strong>fecha probable de parto</strong> son 280 días (40 semanas) desde la última regla. Solo un 4 % de las mujeres da a luz ese día, según un estudio de los NIH (Estados Unidos). El parto se considera a término entre las semanas 37 y 42, según el Ministerio de Sanidad. Puedes calcular la tuya en <a href="/fecha-parto.html">fecha probable de parto</a>.</p>
       </div>
 
       <div class="info-card">
         <h2>Los tres <em>trimestres</em> del embarazo</h2>
-        <p>El embarazo se divide en tres trimestres de duración aproximada similar, cada uno con características propias para el bebé y para la madre.</p>
-        <p>El <strong>primer trimestre</strong> (semanas 1–13) es el más crítico para el desarrollo: se forman todos los órganos, el sistema nervioso y el corazón empieza a latir. Es también cuando el riesgo de aborto espontáneo es mayor, por lo que las primeras ecografías son tan importantes.</p>
-        <p>El <strong>segundo trimestre</strong> (semanas 14–27) es generalmente el más llevadero. Las náuseas suelen remitir, la barriga empieza a notarse y las primeras patadas aparecen alrededor de la semana 18–22. La ecografía morfológica, que revisa todos los órganos en detalle, se realiza entre las semanas 18 y 22.</p>
-        <p>El <strong>tercer trimestre</strong> (semanas 28–40) es el de la maduración final. Los pulmones son lo último en estar listos. El bebé engorda rápido y se prepara para el parto adoptando la posición cefálica —cabeza abajo—.</p>
+        <p>Usamos los tramos del Ministerio de Sanidad. El <strong>primer trimestre</strong> llega hasta la semana 13 + 6. Según la SEGO, los órganos se forman en las 10 primeras semanas desde la última regla.</p>
+        <p>El <strong>segundo trimestre</strong> va de la semana 14 a la 27 + 6. Incluye la ecografía que revisa cómo se está formando el bebé, entre la 18 y la 21 + 6 según la SEGO. Los primeros movimientos suelen notarse entre las semanas 16 y 24, según el NHS. Si llegas a la 24 sin haber notado nada, díselo a tu matrona.</p>
+        <p>El <strong>tercer trimestre</strong> empieza en la semana 28 y dura hasta el parto. El bebé gana peso y termina de madurar. Antes de la semana 37 el parto es prematuro.</p>
       </div>
 
       <div class="info-card">
-        <h2>El tamaño fetal: qué es <em>normal</em></h2>
-        <p>Los datos de tamaño y peso que muestra esta herramienta son <strong>promedios estadísticos</strong> basados en las tablas de Hadlock, una de las referencias más usadas en obstetricia a nivel mundial. Son promedios de grandes poblaciones, no medidas exactas de lo que debería medir tu bebé.</p>
-        <p>En la práctica, un bebé puede medir un 15–20 % más o menos que el promedio para su semana y estar absolutamente sano. Lo que importa es la <strong>curva de crecimiento</strong>: que el bebé mantenga un patrón consistente en sus revisiones, no que coincida exactamente con el percentil 50.</p>
-        <p>Las comparaciones con frutas son una forma visual y simpática de hacerse una idea del tamaño, pero las frutas varían mucho entre sí. Tu matrona o ginecólogo, con la ecografía, tiene la medida real de tu bebé y es quien mejor puede valorar su desarrollo.</p>
+        <h2>¿Y si mi bebé pesa <em>más o menos</em>?</h2>
+        <p>El peso que ves es el del centro de la tabla: la mitad de los bebés del estudio pesaba más y la otra mitad, menos. Debajo tienes el margen en el que estaban 9 de cada 10. En la semana 32, por ejemplo, va de 1,55 a 2,28 kg.</p>
+        <p>Las tablas de la OMS salen de 1.387 embarazadas de 10 países. El propio estudio encontró diferencias entre países y dice que puede hacer falta adaptarlas a cada lugar. Tu hospital puede usar otras tablas y darte otro percentil.</p>
+        <p>Estar fuera de ese margen no es un diagnóstico, y estar dentro tampoco descarta un problema. Quien interpreta la medida es tu matrona o tu ginecólogo, con tus ecografías delante. Si te han dicho que viene grande o pequeño, pregúntales qué tabla usan y cuándo lo volverán a medir.</p>
       </div>
 
     </div><!-- /info-two-col -->
@@ -498,64 +513,72 @@
     <div class="fuentes-card">
       <div class="fuentes-title">📚 Fuentes consultadas</div>
       <div class="fuentes-list">
-        <div class="fuente-item">📌 <a href="https://www.sego.es" target="_blank" rel="noopener">Sociedad Española de Ginecología y Obstetricia (SEGO)</a> — Guías de control prenatal y ecografía fetal.</div>
-        <div class="fuente-item">📌 <a href="https://www.who.int/es" target="_blank" rel="noopener">Organización Mundial de la Salud (OMS)</a> — Estándares de crecimiento fetal y recomendaciones de atención prenatal.</div>
-        <div class="fuente-item">📌 <a href="https://www.aeped.es" target="_blank" rel="noopener">Asociación Española de Pediatría (AEP)</a> — Desarrollo embrionario y fetal, hitos por trimestre.</div>
-        <div class="fuente-item">📌 Hadlock FP et al. (1985) — Tablas de referencia de biometría fetal ampliamente utilizadas en ecografía obstétrica.</div>
+        <div class="fuente-item">📌 <span><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC5261648/" target="_blank" rel="noopener">OMS: tablas de crecimiento fetal (PLOS Medicine, 2017, en inglés)</a> — peso estimado de la semana 14 a la 40</span></div>
+        <div class="fuente-item">📌 <span><a href="https://www.nhs.uk/best-start-in-life/pregnancy/week-by-week-guide-to-pregnancy/" target="_blank" rel="noopener">NHS, Reino Unido: guía del embarazo semana a semana (en inglés)</a> — longitud y desarrollo de cada semana</span></div>
+        <div class="fuente-item">📌 <span><a href="https://www.nhs.uk/pregnancy/keeping-well/your-babys-movements/" target="_blank" rel="noopener">NHS, Reino Unido: movimientos del bebé (en inglés)</a> — cuándo se notan y cuándo llamar</span></div>
+        <div class="fuente-item">📌 <span><a href="https://sego.es/documentos/progresos/v61-2018/n5/GAP_Control%20prenatal%20del%20embarazo%20normal_6105.pdf" target="_blank" rel="noopener">SEGO: Control prenatal del embarazo normal (2018, PDF)</a> — formación de los órganos y fechas de las ecografías</span></div>
+        <div class="fuente-item">📌 <span><a href="https://bibliotecavirtual.sego.es/uploads/app/1297/elements/file/file1680162423.pdf" target="_blank" rel="noopener">SEGO: Exploración ecográfica del primer trimestre (2021, PDF)</a> — ovulación hacia el día 14</span></div>
+        <div class="fuente-item">📌 <span><a href="https://sego.es/documentos/progresos/v63-2020/n5/GAP-Parto_pretermino_2020.pdf" target="_blank" rel="noopener">SEGO: Parto pretérmino (2020, PDF)</a> — riesgos respiratorios entre la semana 37 y la 38 + 6</span></div>
+        <div class="fuente-item">📌 <span><a href="https://www.sanidad.gob.es/estadEstudios/estadisticas/normalizacion/CIE10/2020_Cuaderno_N10_Monogr_de_Obstetr_y_Act_COVID19.pdf" target="_blank" rel="noopener">Ministerio de Sanidad: Cuadernos de codificación (2020, PDF)</a> — 280 días y trimestres</span></div>
+        <div class="fuente-item">📌 <span><a href="https://www.sanidad.gob.es/organizacion/sns/planCalidadSNS/pdf/equidad/guiaPracParMujer.pdf" target="_blank" rel="noopener">Ministerio de Sanidad: Atención al parto normal (2010, PDF)</a> — parto a término</span></div>
+        <div class="fuente-item">📌 <span><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC3777570/" target="_blank" rel="noopener">NIH, EE. UU. (Human Reproduction, 2013, en inglés)</a> — cuántos partos llegan en la fecha</span></div>
       </div>
     </div>
 
     <p class="disclaimer">
-      Datos de referencia basados en las tablas de Hadlock (1985) y guías de la SEGO. Los valores son promedios orientativos.<br>
-      Consulta siempre con tu matrona o ginecólogo para el seguimiento de tu embarazo.
+      Última revisión: 30 de diciembre de 2026<br><a href="/como-verificamos.html" style="color:var(--mid)">Cómo verificamos la información</a><br>
+      Información orientativa basada en la OMS, el NHS, la SEGO y el Ministerio de Sanidad. No sustituye la valoración de tu matrona o ginecólogo, que son quienes miden a tu bebé en la ecografía.
     </p>
 
   </div><!-- /container -->
 
   <script>
     // ── DATA: semanas 4-40 ──────────────────────────────────
+    // mm: longitud según el NHS (hasta la 19, cabeza a nalgas; desde la 20, cabeza a pies).
+    // peso: percentiles 5, 50 y 95 en gramos, OMS 2017 (tabla 11, ambos sexos). La tabla empieza en la semana 14.
+    // text y tags: NHS, semana a semana (la 37 y la 40 añaden SEGO y NIH). Frutas: orientación de babyFAQ.
     const WEEKS = {
-      4:  { emoji:'🌱', name:'Semilla de amapola',  length:'0,2 cm', weight:'<1 g',   pct:1,   text:'El embrión acaba de implantarse. Se forman las tres capas que darán origen a todos tus órganos: ectodermo, mesodermo y endodermo.', tags:['Implantación','3 capas germinales'] },
-      5:  { emoji:'🌾', name:'Semilla de sésamo',   length:'0,4 cm', weight:'<1 g',   pct:2,   text:'Empieza a latir el corazón primitivo. Se distingue la cabeza del cuerpo y se forman los primeros esbozos del tubo neural.', tags:['Primer latido','Tubo neural'] },
-      6:  { emoji:'🟤', name:'Lenteja',             length:'0,6 cm', weight:'<1 g',   pct:3,   text:'El corazón ya late unas 100–160 veces por minuto. Aparecen los primeros esbozos de brazos y piernas.', tags:['Latido visible','Yemas de extremidades'] },
-      7:  { emoji:'🫐', name:'Arándano',            length:'1,2 cm', weight:'<1 g',   pct:4,   text:'Los órganos internos principales empiezan a formarse. Los párpados se desarrollan cubriendo los ojos, aunque fusionados.', tags:['Órganos en formación','Párpados'] },
-      8:  { emoji:'🍓', name:'Frambuesa',           length:'1,6 cm', weight:'1 g',    pct:5,   text:'El embrión empieza a llamarse feto. Los dedos de manos y pies se distinguen, aunque aún están unidos por membranas.', tags:['Ya es feto','Dedos en formación'] },
-      9:  { emoji:'🍇', name:'Uva',                 length:'2,3 cm', weight:'2 g',    pct:7,   text:'Las articulaciones de codos y rodillas empiezan a funcionar. El bebé puede moverse, aunque aún no lo notas.', tags:['Articulaciones','Primeros movimientos'] },
-      10: { emoji:'🫒', name:'Aceituna',            length:'3,1 cm', weight:'4 g',    pct:9,   text:'Todos los órganos vitales están formados y empiezan a funcionar. Las uñas comienzan a crecer y el labio superior ya es visible.', tags:['Órganos funcionales','Uñas visibles'] },
-      11: { emoji:'🍑', name:'Higo pequeño',        length:'4,1 cm', weight:'7 g',    pct:11,  text:'El bebé puede abrir y cerrar el puño. Se forman los folículos pilosos y las papilas gustativas ya están presentes.', tags:['Puño cerrado','Papilas gustativas'] },
-      12: { emoji:'🍋', name:'Lima',                length:'5,4 cm', weight:'14 g',   pct:14,  text:'Todos los órganos están formados. El bebé mueve los brazos y piernas activamente. Termina el trimestre más crítico del embarazo.', tags:['Fin 1.er trimestre','Muy activo'] },
-      13: { emoji:'🫛', name:'Vaina de guisante',   length:'7,4 cm', weight:'23 g',   pct:17,  text:'El bebé ya tiene huellas dactilares únicas. Su esqueleto pasa de cartílago a hueso. Los riñones producen orina.', tags:['Huellas dactilares','Osificación'] },
-      14: { emoji:'🍋', name:'Limón',               length:'8,7 cm', weight:'43 g',   pct:20,  text:'El bebé puede chupar y tragar. Su cuello ya aguanta la cabeza. Puede determinarse el sexo con ecografía.', tags:['Chupar y tragar','Sexo visible'] },
-      15: { emoji:'🍎', name:'Manzana',             length:'10,1 cm',weight:'70 g',   pct:24,  text:'El bebé empieza a escuchar sonidos a través del líquido amniótico. Se forman las cejas y el pelo de la cabeza.', tags:['Oye tu voz','Cejas','Cabello'] },
-      16: { emoji:'🥑', name:'Aguacate',            length:'11,6 cm',weight:'100 g',  pct:27,  text:'Sus ojos pueden percibir la luz aunque los párpados estén cerrados. Empieza a hacer movimientos de respiración practicando para el nacimiento.', tags:['Percibe la luz','Practica respirar'] },
-      17: { emoji:'🍐', name:'Pera',                length:'13 cm',  weight:'140 g',  pct:30,  text:'Se forma la grasa parda que le ayudará a regular la temperatura. El cordón umbilical es más grueso y resistente.', tags:['Grasa parda','Cordón reforzado'] },
-      18: { emoji:'🫑', name:'Pimiento',            length:'14,2 cm',weight:'190 g',  pct:33,  text:'Esta semana es posible notar los primeros movimientos si es tu segundo embarazo. El bebé bosteza, se estira y hace muecas.', tags:['Primeras patadas','Bosteza','Muecas'] },
-      19: { emoji:'🥭', name:'Mango',               length:'15,3 cm',weight:'240 g',  pct:36,  text:'Los sentidos se desarrollan: olfato, gusto, vista, tacto y oído. El bebé reacciona a los sabores del líquido amniótico.', tags:['5 sentidos','Reacciona al sabor'] },
-      20: { emoji:'🍌', name:'Plátano',             length:'16,4 cm',weight:'300 g',  pct:39,  text:'¡Ecuador del embarazo! La ecografía morfológica de esta semana revisa todos los órganos. El bebé tiene un patrón de sueño y vigilia.', tags:['Ecografía morfológica','Ritmo sueño-vigilia'] },
-      21: { emoji:'🥕', name:'Zanahoria',           length:'26,7 cm',weight:'360 g',  pct:42,  text:'A partir de ahora se mide de cabeza a pies. El bebé tiene cejas y pestañas. Su piel está cubierta de vérnix caseosa que la protege.', tags:['Vérnix caseosa','Cejas y pestañas'] },
-      22: { emoji:'🥥', name:'Coco',                length:'27,8 cm',weight:'430 g',  pct:45,  text:'El bebé puede oírte y responde a tu voz. Su cara está completamente formada y sus labios son cada vez más definidos.', tags:['Reconoce tu voz','Cara completa'] },
-      23: { emoji:'🍆', name:'Berenjena',           length:'28,9 cm',weight:'500 g',  pct:48,  text:'Los pulmones producen surfactante, sustancia clave para respirar al nacer. Las huellas dactilares ya son únicas y permanentes.', tags:['Surfactante pulmonar','Huellas permanentes'] },
-      24: { emoji:'🌽', name:'Mazorca de maíz',     length:'30 cm',  weight:'600 g',  pct:51,  text:'Semana clave: a partir de aquí el bebé tiene posibilidades de sobrevivir fuera del útero. El cerebro crece muy rápido esta semana.', tags:['Viabilidad fetal','Desarrollo cerebral'] },
-      25: { emoji:'🧅', name:'Nabo',                length:'34,6 cm',weight:'660 g',  pct:54,  text:'El bebé duerme y se despierta en ciclos regulares de unos 30 minutos. Sus pulmones siguen madurando y sus narinas se abren.', tags:['Ciclos de sueño','Pulmones maduran'] },
-      26: { emoji:'🥬', name:'Lechuga romana',      length:'35,6 cm',weight:'760 g',  pct:57,  text:'Sus ojos se abren por primera vez. Puede percibir la diferencia entre luz y oscuridad. Las huellas plantares ya son visibles.', tags:['Ojos se abren','Percibe la luz'] },
-      27: { emoji:'🥦', name:'Coliflor',            length:'36,6 cm',weight:'875 g',  pct:59,  text:'Termina el segundo trimestre. El cerebro desarrolla los surcos y pliegues característicos. El bebé puede tener hipo —lo notarás como pulsaciones rítmicas.', tags:['Fin 2.º trimestre','Surcos cerebrales','Hipo'] },
-      28: { emoji:'🍆', name:'Berenjena grande',    length:'37,6 cm',weight:'1 kg',   pct:62,  text:'Empieza el tercer trimestre. Los ojos distinguen colores y el bebé parpadea. El sistema inmune recibe anticuerpos maternos.', tags:['Inicio 3.er trim.','Parpadea','Inmunidad materna'] },
-      29: { emoji:'🥒', name:'Calabacín',           length:'38,6 cm',weight:'1,15 kg',pct:65,  text:'Los músculos y pulmones maduran con rapidez. El bebé comienza a acumular grasa bajo la piel y se ve menos arrugado.', tags:['Acumula grasa','Pulmones maduran'] },
-      30: { emoji:'🥬', name:'Col',                 length:'39,9 cm',weight:'1,3 kg', pct:67,  text:'El cerebro y los pulmones siguen desarrollándose. El bebé puede distinguir colores y es sensible a los cambios de temperatura.', tags:['Distingue colores','Sensible al calor'] },
-      31: { emoji:'🥥', name:'Coco grande',         length:'41,1 cm',weight:'1,5 kg', pct:70,  text:'El bebé se prepara para el parto: va girando poco a poco hacia la posición cefálica (cabeza abajo). Sus pulmones casi han madurado.', tags:['Posición cefálica','Pulmones casi listos'] },
-      32: { emoji:'🥬', name:'Col china',           length:'42,4 cm',weight:'1,7 kg', pct:73,  text:'El lanugo (pelo fino corporal) empieza a desaparecer. Tus visitas prenatales serán más frecuentes desde ahora. El bebé practica la respiración.', tags:['Lanugo desaparece','Practica respirar'] },
-      33: { emoji:'🍍', name:'Piña',                length:'43,7 cm',weight:'1,9 kg', pct:76,  text:'El bebé está muy apretado pero sigue moviéndose. Sus huesos se endurecen salvo el cráneo, que permanece flexible para el parto.', tags:['Huesos endurecen','Cráneo flexible'] },
-      34: { emoji:'🍈', name:'Melón cantalupo',     length:'45 cm',  weight:'2,1 kg', pct:78,  text:'Las uñas de las manos alcanzan los dedos. El sistema nervioso central está casi maduro. La mayoría de bebés ya están en posición cefálica.', tags:['Uñas completas','SNC maduro'] },
-      35: { emoji:'🍈', name:'Melón honeydew',      length:'46,2 cm',weight:'2,4 kg', pct:81,  text:'Los riñones están totalmente desarrollados y el hígado procesa residuos. A partir de esta semana el bebé gana unos 200 g por semana.', tags:['Riñones completos','Gana 200 g/semana'] },
-      36: { emoji:'🍈', name:'Papaya',              length:'47,4 cm',weight:'2,6 kg', pct:84,  text:'El bebé está listo para nacer si naciera ahora. La cabeza suele encajarse en la pelvis. Notarás que respiras un poco mejor.', tags:['Casi a término','Encajamiento','Respiras mejor'] },
-      37: { emoji:'🥬', name:'Acelgas',             length:'48,6 cm',weight:'2,9 kg', pct:87,  text:'A término precoz. Los pulmones están completamente maduros. El bebé tiene reflejos de succión bien establecidos y acumula grasa para regular su temperatura.', tags:['A término precoz','Pulmones maduros'] },
-      38: { emoji:'🥬', name:'Puerro grande',       length:'49,8 cm',weight:'3,1 kg', pct:90,  text:'El meconio (primeras heces) se acumula en los intestinos. El cráneo sigue siendo flexible para poder pasar por el canal del parto.', tags:['Meconio listo','Cráneo adaptable'] },
-      39: { emoji:'🍉', name:'Sandía pequeña',      length:'50,7 cm',weight:'3,3 kg', pct:95,  text:'¡Casi de cuentas! El bebé gana más grasa y sus pulmones producen surfactante en cantidad suficiente. El vérnix caseosa casi ha desaparecido.', tags:['A término completo','Surfactante máximo'] },
-      40: { emoji:'🎃', name:'Calabaza pequeña',    length:'51,2 cm',weight:'3,4 kg', pct:100, text:'¡Fecha probable de parto! El bebé está completamente formado y listo para nacer. Solo un 5 % nacen exactamente en esta semana; lo normal es entre ±2 semanas.', tags:['FPP','¡Preparados!','Solo el 5 % nace hoy'] },
+      4: { emoji:'🌱', name:'Semilla de amapola', mm:2, text:'El embrión mide como una semilla de amapola. Lo protege una bolsa con líquido (el saco amniótico) y se alimenta de una pequeña bolsa, el saco vitelino. La capa de fuera formará después la placenta.', tags:['Saco amniótico', 'Futura placenta'] },
+      5: { emoji:'🌾', name:'Semilla de sésamo', mm:2, text:'Se están formando el cerebro y la médula espinal. El corazón empieza a formarse y late por primera vez hacia ahora. Ya tiene algunos vasos sanguíneos, de los que saldrá el cordón umbilical.', tags:['Primer latido', 'Cerebro y médula'] },
+      6: { emoji:'🟤', name:'Lenteja', mm:6, text:'Empiezan a salir los brazos y las piernas, todavía como pequeños brotes. Hay unos hoyuelos donde estarán las orejas y un bulto donde está el corazón. A veces el latido ya se ve en una ecografía vaginal.', tags:['Brotes de brazos y piernas', 'A veces, latido visible'] },
+      7: { emoji:'🫐', name:'Arándano', mm:10, text:'El cerebro crece más rápido que el resto del cuerpo, por eso tiene la frente grande. Los párpados empiezan a cubrir los ojos y los brotes de los brazos se alargan: pronto serán manos.', tags:['El cerebro crece rápido', 'Párpados'] },
+      8: { emoji:'🍓', name:'Frambuesa', mm:16, text:'Hacia ahora el embrión pasa a llamarse feto. La cabeza empieza a desenrollarse y los brazos ya son más largos que las piernas. Las rodillas, los tobillos y los dedos de los pies aún no se han formado.', tags:['Ya se llama feto', 'Brazos más largos'] },
+      9: { emoji:'🍇', name:'Uva', mm:22, text:'La cara se reconoce mejor: ojos con párpados, boca y una lengua con papilas gustativas diminutas. El corazón, el cerebro, los pulmones, los riñones y el intestino se están desarrollando, y empiezan a formarse los huesos.', tags:['Papilas gustativas', 'Empiezan los huesos'] },
+      10: { emoji:'🫒', name:'Aceituna', mm:30, text:'Hace movimientos bruscos que todavía no notas. Ya se ven el labio superior y los dos agujeros de la nariz, y dentro de la mandíbula están los futuros dientes de leche. El corazón late a unas 180 pulsaciones por minuto.', tags:['180 latidos por minuto', 'Futuros dientes'] },
+      11: { emoji:'🍑', name:'Higo pequeño', mm:41, text:'Los dedos de las manos y de los pies se están separando y ya tiene uñas diminutas. Se mueve, aunque tardarás semanas en notarlo. La placenta está a punto de encargarse de alimentarlo.', tags:['Dedos separados', 'Uñas'] },
+      12: { emoji:'🍋', name:'Lima', mm:54, text:'Los órganos y los músculos han crecido, y el esqueleto se va endureciendo hasta ser hueso. Los órganos sexuales ya se han formado, aunque en la mayoría de las ecografías todavía no se distingue el sexo.', tags:['El esqueleto se endurece', 'Latido en la ecografía'] },
+      13: { emoji:'🫛', name:'Vaina de guisante', mm:74, text:'Se mueve: al principio a sacudidas y luego de forma que parece más intencionada. Algunos bebés se chupan el dedo, y así practican la succión que usarán para comer. Es la última semana del primer trimestre.', tags:['Fin del 1.er trimestre', 'Algunos se chupan el dedo'] },
+      14: { emoji:'🍋', name:'Limón', mm:85, peso:[73, 90, 109], text:'La cabeza es más redonda y más proporcionada con el cuerpo. Traga un poco de líquido amniótico, que pasa por los riñones y sale como orina. Empieza el segundo trimestre.', tags:['Inicio del 2.º trimestre', 'Traga y hace pis'] },
+      15: { emoji:'🍎', name:'Manzana', mm:101, peso:[93, 114, 138], text:'Le ha salido por todo el cuerpo un vello suave, el lanugo, y empiezan las cejas y las pestañas. Sus ojos ya son sensibles a la luz y hacia ahora empieza a oír: tu corazón, tu digestión y, probablemente, tu voz.', tags:['Empieza a oír', 'Sensible a la luz', 'Lanugo'] },
+      16: { emoji:'🥑', name:'Aguacate', mm:116, peso:[117, 144, 174], text:'Empieza a poner caras, pero al azar: aún no controla los músculos. Mueve los brazos y las piernas y puede cerrar los puños.', tags:['Pone caras', 'Cierra los puños'] },
+      17: { emoji:'🍐', name:'Pera', mm:120, peso:[146, 179, 217], text:'Mueve los ojos, aunque siguen cerrados, y abre y cierra la boca. Reacciona a los ruidos fuertes. Le crecen las uñas y tendrá unas huellas dactilares únicas: ni los gemelos idénticos las comparten.', tags:['Reacciona al ruido', 'Huellas únicas'] },
+      18: { emoji:'🫑', name:'Pimiento', mm:142, peso:[181, 222, 268], text:'Esta semana se desarrollan el oído, el tacto y los reflejos de tragar y de succionar. Se mueve mucho, aunque quizá todavía no lo notes.', tags:['Oído y tacto', 'Reflejo de succión'] },
+      19: { emoji:'🥭', name:'Mango', mm:153, peso:[223, 272, 328], text:'Le empiezan a crecer los dientes definitivos, colocados detrás de los de leche. Va ganando peso y pronto reconocerás sus movimientos.', tags:['Dientes definitivos', 'Gana peso'] },
+      20: { emoji:'🍌', name:'Plátano', mm:256, peso:[271, 330, 399], text:'Mitad del embarazo. Lo cubre una capa blanca y grasa, el vérnix, que se cree que protege su piel del líquido amniótico. Cada día está más activo: da patadas, se gira y puede chuparse el dedo.', tags:['Mitad del embarazo', 'Vérnix'] },
+      21: { emoji:'🥕', name:'Zanahoria', mm:267, peso:[327, 398, 481], text:'Se mueve mucho y empieza a tener ratos de sueño y ratos despierto. Ya pesa más que la placenta y oye ruidos y voces de fuera.', tags:['Sueño y vigilia', 'Oye voces de fuera'] },
+      22: { emoji:'🍠', name:'Boniato', mm:278, peso:[392, 476, 575], text:'Los pulmones se están desarrollando y practica la respiración. Traga líquido amniótico y se desarrollan sus papilas gustativas, en las que puede influir lo que comes.', tags:['Practica la respiración', 'Papilas gustativas'] },
+      23: { emoji:'🍆', name:'Berenjena', mm:289, peso:[465, 565, 682], text:'Sigue practicando la respiración y tiene sus ratos de sueño y de estar despierto. Los brazos y las piernas ya están proporcionados con el cuerpo.', tags:['Practica la respiración', 'Bien proporcionado'] },
+      24: { emoji:'🌽', name:'Mazorca de maíz', mm:300, peso:[548, 665, 803], text:'Si naciera ahora, podría sobrevivir con los cuidados adecuados: las unidades neonatales ayudan a respirar, comer, mantener el calor y evitar infecciones. Está proporcionado, pero todavía es muy pequeño.', tags:['Puede sobrevivir con cuidados'] },
+      25: { emoji:'🥒', name:'Calabacín', mm:346, peso:[641, 778, 938], text:'Está bastante activo: un ruido fuerte puede hacerle saltar o dar una patada. A veces notarás que tiene hipo. El líquido amniótico lo amortigua y mantiene estable su temperatura.', tags:['Salta con los ruidos', 'Hipo'] },
+      26: { emoji:'🥬', name:'Lechuga romana', mm:356, peso:[743, 902, 1087], text:'Hacia ahora abre los ojos por primera vez, y pronto aprenderá a parpadear. El color definitivo de los ojos tardará en saberse: puede cambiar después de nacer.', tags:['Abre los ojos'] },
+      27: { emoji:'🥦', name:'Coliflor', mm:366, peso:[855, 1039, 1251], text:'Va engordando: la grasa rellena los pliegues de la piel y se ve menos arrugado. Sus órganos siguen madurando. Es la última semana del segundo trimestre.', tags:['Fin del 2.º trimestre', 'Menos arrugado'] },
+      28: { emoji:'🍆', name:'Berenjena grande', mm:376, peso:[977, 1189, 1429], text:'Su corazón late más despacio que antes: unas 140 pulsaciones por minuto, frente a las 170 de las semanas 9 y 10. Ya se oye con un estetoscopio. Empieza el tercer trimestre.', tags:['Inicio del 3.er trimestre', '140 latidos por minuto'] },
+      29: { emoji:'🎃', name:'Calabaza alargada', mm:386, peso:[1108, 1350, 1622], text:'Ya está formado, pero sus órganos tienen que madurar. Empiezan a desaparecer el vérnix y el vello suave. Tiene sus propios horarios de sueño: muchos bebés se mueven justo cuando quieres dormir.', tags:['Los órganos maduran', 'Sus propios horarios'] },
+      30: { emoji:'🥬', name:'Col', mm:399, peso:[1247, 1523, 1828], text:'Ya puede enfocar la vista, que seguirá desarrollándose después de nacer. Al principio verá bien tu cara a unos 20–25 cm.', tags:['Enfoca la vista'] },
+      31: { emoji:'🥥', name:'Coco grande', mm:411, peso:[1394, 1707, 2046], text:'Practica la succión, se chupa los dedos y da alguna voltereta. Empieza a reconocer voces de fuera. Algunos bebés ya están cabeza abajo; si el tuyo no, aún tiene tiempo de girarse.', tags:['Reconoce voces', 'Alguna voltereta'] },
+      32: { emoji:'🥬', name:'Col china', mm:424, peso:[1548, 1901, 2276], text:'Ahora le toca ganar peso: la grasa le ayudará a mantener la temperatura al nacer. Es probable que ya esté cabeza abajo. Tiene menos sitio, pero debes seguir notando los mismos movimientos hasta el parto.', tags:['Gana grasa', 'Probablemente, cabeza abajo'] },
+      33: { emoji:'🍍', name:'Piña', mm:437, peso:[1708, 2103, 2516], text:'Los huesos se endurecen, menos los del cráneo, que siguen blandos y separados para facilitar el paso por el canal del parto. El cerebro y el sistema nervioso ya están desarrollados.', tags:['Huesos más duros', 'Cráneo flexible'] },
+      34: { emoji:'🍈', name:'Melón cantalupo', mm:450, peso:[1872, 2312, 2764], text:'Está encogido, con las piernas dobladas hacia el pecho. Aunque tenga poco sitio, debes seguir notando cómo se mueve. Si es un niño, los testículos están bajando al escroto.', tags:['Piernas dobladas', 'Sigue moviéndose'] },
+      35: { emoji:'🍈', name:'Melón honeydew', mm:462, peso:[2038, 2527, 3018], text:'Cada vez está más rellenito, y eso le ayudará a mantener la temperatura al nacer. Aunque tenga menos sitio, debes notar sus movimientos con la misma fuerza y frecuencia que antes.', tags:['Más rellenito', 'Sigue moviéndose'] },
+      36: { emoji:'🍈', name:'Papaya', mm:474, peso:[2205, 2745, 3277], text:'Es posible que ya haya bajado la cabeza a la pelvis. Es probable que sus pulmones ya puedan respirar sin ayuda, y puede succionar y digerir la leche. Aun así, si naciera antes de la 37 sería prematuro.', tags:['Puede succionar', 'Aún sería prematuro'] },
+      37: { emoji:'🥬', name:'Acelgas', mm:486, peso:[2372, 2966, 3538], text:'El parto ya se considera a término. Cerca del 95 % de los bebés está cabeza abajo. Aun así, la SEGO avisa de que entre la 37 y la 38 + 6 hay más riesgo de problemas respiratorios al nacer.', tags:['A término', '95 % cabeza abajo'] },
+      38: { emoji:'🥬', name:'Puerro grande', mm:498, peso:[2536, 3186, 3799], text:'Ha perdido casi todo el vello suave que lo cubría, aunque algunos bebés nacen con restos. En el intestino acumula el meconio, que será su primera caca.', tags:['Casi sin lanugo', 'Meconio'] },
+      39: { emoji:'🍉', name:'Sandía pequeña', mm:507, peso:[2696, 3403, 4058], text:'Le está saliendo una capa de piel más resistente, que protege mejor los órganos y ayuda a mantener la temperatura. Puede nacer cubierto de vérnix o casi sin él.', tags:['Piel más resistente', 'Vérnix'] },
+      40: { emoji:'🎃', name:'Calabaza pequeña', mm:512, peso:[2849, 3617, 4312], text:'Es la semana de la fecha probable de parto, pero solo un 4 % de las mujeres da a luz justo ese día (NIH, EE. UU.). Tiene poco sitio, pero debe seguir moviéndose como siempre: si se mueve menos, llama.', tags:['Fecha probable de parto', 'Sigue moviéndose'] },
     };
 
     // ── STATE ──────────────────────────────────────────────
-    let currentWeek = 12;
+    let currentWeek = 20;
 
     // ── DOM refs ───────────────────────────────────────────
     const weekNumEl    = document.getElementById('weekNum');
@@ -567,7 +590,13 @@
     const devText      = document.getElementById('devText');
     const devHighlights= document.getElementById('devHighlights');
 
-    document.getElementById('fumDate').max = new Date().toISOString().split('T')[0];
+    const hoy = new Date();
+    document.getElementById('fumDate').max = [hoy.getFullYear(), String(hoy.getMonth() + 1).padStart(2, '0'), String(hoy.getDate()).padStart(2, '0')].join('-');
+
+    const coma    = (n, dec) => n.toFixed(dec).replace('.', ',');
+    const fmtMm   = mm => mm < 10 ? `${mm} mm` : `${coma(mm / 10, mm % 10 ? 1 : 0)} cm`;
+    const fmtPeso = g  => g < 1000 ? `${g} g` : `${coma(g / 1000, 2)} kg`;
+    const NHS     = 'https://www.nhs.uk/best-start-in-life/pregnancy/week-by-week-guide-to-pregnancy/';
 
     // ── RENDER ─────────────────────────────────────────────
     function render(week, animate = true) {
@@ -587,9 +616,20 @@
       setTimeout(() => {
         fruitEmoji.textContent   = d.emoji;
         fruitName.textContent    = d.name;
-        metricLength.textContent = d.length;
-        metricWeight.textContent = d.weight;
-        sizeBar.style.width      = d.pct + '%';
+        metricLength.textContent = fmtMm(d.mm);
+        document.getElementById('metricLengthLabel').textContent =
+          '📏 ' + (currentWeek < 7 ? 'Longitud' : currentWeek < 20 ? 'De cabeza a nalgas' : 'De cabeza a pies');
+        metricWeight.textContent = d.peso ? fmtPeso(d.peso[1]) : 'Desde la semana 14';
+        metricWeight.classList.toggle('sin-dato', !d.peso);
+        document.getElementById('weightRange').textContent = d.peso
+          ? `En las tablas de la OMS, 9 de cada 10 bebés pesan entre ${fmtPeso(d.peso[0])} y ${fmtPeso(d.peso[2])} esta semana.`
+          : 'Todavía pesa muy poco: las tablas de la OMS empiezan en la semana 14.';
+        document.getElementById('moveNote').hidden = currentWeek < 24;
+        const tramo = currentWeek < 13 ? '1st' : currentWeek < 28 ? '2nd' : '3rd';
+        const src = document.getElementById('devSource');
+        src.href = `${NHS}${tramo}-trimester/week-${currentWeek}/`;
+        src.textContent = `NHS (Reino Unido), semana ${currentWeek}, en inglés`;
+        sizeBar.style.width      = Math.max(1, Math.round((currentWeek - 4) / 36 * 100)) + '%';
         devText.textContent      = d.text;
         devHighlights.innerHTML  = d.tags.map(t => `<span class="dev-tag">${t}</span>`).join('');
         els.forEach(e => e.classList.remove('changing'));
@@ -647,11 +687,17 @@
     // ── JUMP TO MY WEEK ────────────────────────────────────
     function jumpToMyWeek() {
       const val = document.getElementById('fumDate').value;
-      if (!val) return;
-      const fum = new Date(val);
-      const today = new Date();
-      const diffDays = Math.floor((today - fum) / (1000 * 60 * 60 * 24));
-      const week = Math.max(4, Math.min(40, Math.floor(diffDays / 7)));
+      const status = document.getElementById('weekStatus');
+      if (!val) { status.textContent = 'Pon primero la fecha del primer día de tu última regla.'; return; }
+      // Días de calendario, sin depender de la hora ni del cambio de hora.
+      const [y, m, dia] = val.split('-').map(Number);
+      const now = new Date();
+      const diffDays = Math.round((Date.UTC(now.getFullYear(), now.getMonth(), now.getDate()) - Date.UTC(y, m - 1, dia)) / 86400000);
+      const week = Math.floor(diffDays / 7), resto = diffDays % 7;
+      if (diffDays < 0 || week > 42) { status.textContent = 'Revisa la fecha: con ella no sale un embarazo en curso.'; return; }
+      const cuenta = `Estás de ${week} ${week === 1 ? 'semana' : 'semanas'}${resto ? ` y ${resto} ${resto === 1 ? 'día' : 'días'}` : ''}.`;
+      status.textContent = week < 4 ? `${cuenta} Esta guía empieza en la 4.`
+        : week > 40 ? `${cuenta} Esta guía llega hasta la 40. Sigue las citas que te haya dado tu matrona.` : cuenta;
       render(week);
       weekNumEl.style.transform  = 'scale(1.3)';
       weekNumEl.style.transition = 'transform 0.25s';
@@ -668,7 +714,7 @@
     }
 
     // ── INIT ───────────────────────────────────────────────
-    render(12, false);
+    render(20, false);
   </script>
 </body>
 </html>
