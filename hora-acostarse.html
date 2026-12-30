@@ -4,10 +4,11 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>¿A qué hora acostar al bebé? Calculadora de sueño por edad · babyFAQ</title>
-  <meta name="description" content="Calcula la hora ideal de acostarse y las siestas según la edad y la hora de despertar de tu bebé. Basado en ventanas de sueño y ciclos recomendados por la NSF y la AAP.">
+  <meta name="description" content="Calcula a qué hora acostar a tu bebé y cuándo le tocan las siestas, según su edad y la hora a la que se despierta. Guía orientativa, de 0 a 5 años.">
   <meta property="og:title" content="¿A qué hora acostar al bebé? Calculadora de sueño por edad · babyFAQ">
-  <meta property="og:description" content="Introduce la hora a la que se despierta tu bebé y su edad. Calcula al instante la hora de acostarse por la noche y las siestas del día.">
+  <meta property="og:description" content="Calcula a qué hora acostar a tu bebé y cuándo le tocan las siestas, según su edad y la hora a la que se despierta. Guía orientativa, de 0 a 5 años.">
   <meta property="og:type" content="website">
+  <meta property="og:url" content="https://babyfaq.es/hora-acostarse.html">
   <meta name="theme-color" content="#fdf6ee">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="canonical" href="https://babyfaq.es/hora-acostarse.html">
@@ -29,7 +30,7 @@
     "@context": "https://schema.org",
     "@type": "WebApplication",
     "name": "Calculadora de hora de acostarse para bebés y niños",
-    "description": "Calcula la hora ideal de acostarse y las siestas según la edad y la hora de despertar de tu bebé, basado en ventanas de sueño recomendadas.",
+    "description": "Calcula una hora orientativa de acostarse y las siestas según la edad y la hora de despertar de tu bebé. Horas de sueño al día según la OMS.",
     "url": "https://babyfaq.es/hora-acostarse.html",
     "applicationCategory": "HealthApplication",
     "operatingSystem": "Web",
@@ -37,6 +38,47 @@
     "isPartOf": { "@type": "WebSite", "url": "https://babyfaq.es" },
     "offers": { "@type": "Offer", "price": "0", "priceCurrency": "EUR" },
     "publisher": { "@type": "Organization", "name": "babyFAQ", "url": "https://babyfaq.es" }
+  }
+  </script>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "¿A qué hora se acuesta un bebé de 6 meses?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Las fuentes médicas consultadas no dan una hora. Como orientación de babyFAQ, contamos unas 11 horas de noche: si se despierta a las 7:00, le tocaría acostarse hacia las 20:00, media hora arriba o abajo."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "¿Si lo acuesto más tarde, se despertará más tarde?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Las fuentes consultadas no lo aclaran. La calculadora supone que la noche dura siempre lo mismo, pero tu bebé puede no seguir esa cuenta. La AAP aconseja que la hora de dormir sea la misma todas las noches."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "¿Quitarle la siesta ayuda a que duerma mejor por la noche?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "La AEPap dice que no suele ayudar, y que los niños que no duermen siesta pueden estar más irritables y costarles más dormirse."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "¿A qué edad dejan la siesta?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Según la AEPap, las siestas suelen desaparecer hacia los 3–4 años, y a partir de los 4 o 5 años ya no suelen necesitarlas. Al dejar la siesta, algunos niños necesitan acostarse más temprano."
+        }
+      }
+    ]
   }
   </script>
 
@@ -395,6 +437,20 @@
     .fuentes-list a { color: var(--purple); text-decoration: none; transition: color 0.2s; }
     .fuentes-list a:hover { color: var(--deep); text-decoration: underline; }
 
+    /* ── Orientación de babyFAQ ── */
+    [hidden] { display: none !important; }
+    .no-oficial {
+      display: inline-block; background: var(--amber-bg); color: var(--amber);
+      font-size: 11px; font-weight: 500; padding: 4px 12px; border-radius: 20px; margin-bottom: 12px;
+    }
+    .stat-val { font-size: 17px; }
+    .nap-total { font-size: 12px; color: var(--mid); line-height: 1.6; }
+    .info-section a, .context-note a { color: var(--purple); }
+    .fuente-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 12px; }
+    .fuente-grid .stat-lbl { margin: 0 0 6px; }
+    .fuente-sub { font-size: 11px; color: var(--mid); display: block; margin-top: 5px; line-height: 1.4; }
+    .context-note + .context-note { margin-top: 8px; }
+
     /* ── Disclaimer ── */
     .disclaimer {
       font-size: 11px; color: var(--soft);
@@ -421,7 +477,7 @@
   <header>
     <span class="badge">🌙 Sueño · Horarios</span>
     <h1>¿A qué hora lo <em>acuesto</em>?</h1>
-    <p class="subtitle">Introduce la edad y la hora a la que se despierta tu bebé para calcular la hora ideal de acostarse y las siestas del día.</p>
+    <p class="subtitle">Introduce la edad y la hora a la que se despierta tu bebé para calcular una hora orientativa de acostarse y las siestas del día.</p>
   </header>
 
   <!-- Controls: age + wake time -->
@@ -444,6 +500,10 @@
     </div>
   </div>
 
+  <!-- Todo lo calculado es orientación de babyFAQ -->
+  <div class="orientacion">
+  <span class="no-oficial">Orientación de babyFAQ, no oficial</span>
+
   <!-- Window alert (full width always) -->
   <div class="window-alert" id="window-alert" style="display:none" role="status" aria-live="polite">
     <span aria-hidden="true">⚠️</span><span id="window-alert-text"></span>
@@ -455,7 +515,7 @@
     <!-- Columna izquierda: hora + stats -->
     <div class="results-col">
       <div class="bedtime-hero" id="bedtime-hero" aria-live="polite">
-        <span class="bh-label">🌙 Hora ideal de acostarse</span>
+        <span class="bh-label">🌙 Hora orientativa de acostarse</span>
         <span class="bh-time" id="bh-time">—</span>
         <span class="bh-range" id="bh-range">—</span>
         <div class="bh-note" id="bh-note"></div>
@@ -464,7 +524,7 @@
       <div class="stats-row">
         <div class="stat-block">
           <span class="stat-val" id="stat-night">—</span>
-          <span class="stat-lbl">Sueño nocturno</span>
+          <span class="stat-lbl">Noche</span>
         </div>
         <div class="stat-block">
           <span class="stat-val" id="stat-naps">—</span>
@@ -472,7 +532,7 @@
         </div>
         <div class="stat-block">
           <span class="stat-val" id="stat-window">—</span>
-          <span class="stat-lbl">Ventana máx.</span>
+          <span class="stat-lbl">Ventana de sueño</span>
         </div>
       </div>
     </div>
@@ -482,14 +542,14 @@
       <div class="card" id="nap-card" style="margin-bottom:0">
         <div class="section-label" id="nap-title">Siestas del día</div>
         <div class="nap-grid" id="nap-grid"></div>
-        <div class="context-note" id="nap-note"></div>
+        <p class="nap-total" id="nap-total"></p>
       </div>
     </div>
 
   </div><!-- /results-grid -->
 
   <!-- Day timeline (full width) -->
-  <div class="timeline-card">
+  <div class="timeline-card" id="timeline">
     <div class="section-label">Tu día orientativo</div>
     <div class="day-bar" id="day-bar" role="img" aria-label="Línea de tiempo visual del día del bebé"></div>
     <div class="bar-ticks">
@@ -501,23 +561,44 @@
     </div>
   </div>
 
-  <!-- Signs of overtiredness -->
-  <div class="card">
-    <div class="section-label">Señales de sobrecansancio</div>
-    <div class="signs-grid">
+  </div><!-- /orientacion -->
+
+  <!-- Datos con fuente para la edad elegida -->
+  <div class="card" id="datos-fuente">
+    <div class="section-label">Lo que dicen las fuentes a esta edad</div>
+    <div class="fuente-grid">
       <div class="sign-block">
-        <div class="sign-title">🔴 En bebés pequeños</div>
-        <div class="sign-item">Se frota los ojos o las orejas</div>
-        <div class="sign-item">Bostezo exagerado</div>
-        <div class="sign-item">Mirada perdida o fija</div>
-        <div class="sign-item">Llanto sin causa aparente</div>
+        <span class="stat-lbl">Sueño total al día</span>
+        <span class="stat-val" id="f-total">—</span>
+        <span class="fuente-sub">noche y siestas juntas, según la OMS</span>
       </div>
       <div class="sign-block">
-        <div class="sign-title">🟡 En bebés mayores</div>
-        <div class="sign-item">Hiperactividad o excitación repentina</div>
-        <div class="sign-item">Torpeza o más caídas</div>
-        <div class="sign-item">Irritabilidad ante pequeñas frustraciones</div>
-        <div class="sign-item">Se resiste a acostarse pero está agotado</div>
+        <span class="stat-lbl">Siestas al día</span>
+        <span class="stat-val" id="f-naps">—</span>
+        <span class="fuente-sub" id="f-naps-sub"></span>
+      </div>
+    </div>
+    <div class="context-note" id="nap-note"></div>
+    <div class="context-note" id="sueno-seguro"></div>
+  </div>
+
+  <!-- Señales de sueño -->
+  <div class="card">
+    <div class="section-label">Señales de que tiene sueño</div>
+    <div class="signs-grid">
+      <div class="sign-block">
+        <div class="sign-title">Recién nacidos</div>
+        <div class="sign-item">Bosteza</div>
+        <div class="sign-item">Se tira de las orejas</div>
+        <div class="sign-item">Cierra los puños</div>
+        <span class="fuente-sub">Raising Children Network (Australia)</span>
+      </div>
+      <div class="sign-block">
+        <div class="sign-title">Más mayores</div>
+        <div class="sign-item">Está inquieto</div>
+        <div class="sign-item">Se frota los ojos</div>
+        <div class="sign-item">Más irritable si no ha dormido siesta</div>
+        <span class="fuente-sub">AEPap</span>
       </div>
     </div>
   </div>
@@ -527,76 +608,113 @@
   <div class="info-grid">
 
     <div class="info-section">
-      <h2>La <em>ventana de sueño</em>: qué es y por qué importa</h2>
-      <p>La ventana de sueño es el período de tiempo durante el cual el bebé puede mantenerse despierto sin acumular demasiado cansancio. Cuando esta ventana se respeta, el bebé llega a la cuna en el momento justo: lo suficientemente cansado para dormirse, pero sin haber entrado en el estado de sobrecansancio que dificulta el inicio y la calidad del sueño.</p>
-      <p>Cada etapa del desarrollo tiene su propia ventana. En recién nacidos puede ser de apenas 45 minutos, mientras que en niños de 3 años puede superar las 5–6 horas. La calculadora usa estas ventanas para distribuir las siestas a lo largo del día y calcular la hora de acostarse más adecuada para cada bebé.</p>
+      <h2>Cómo <em>calculamos</em> la hora</h2>
+      <p>Restamos a la hora de despertar lo que suele durar la noche a esa edad: de 9 a 11,5 horas, contando los despertares. Las siestas se reparten con el mismo rato despierto entre una y otra, y comprobamos que el total cuadre con las horas de la OMS.</p>
+      <p>La duración de la noche, la de las siestas y la ventana de sueño son una <strong>orientación de babyFAQ, no oficial</strong>. Ni la OMS, ni la AAP, ni la AEPap dan una hora de acostarse en los documentos consultados. Son las mismas cifras que usamos en <a href="/sueno-bebe.html">Sueño del bebé por meses</a>.</p>
+      <p>Antes de los 6 meses no dibujamos el día entero: según la AEPap, hasta los 4 meses el reloj interno del bebé no se organiza por completo. En su lugar te decimos cuándo le tocaría el primer sueño.</p>
     </div>
 
     <div class="info-section">
-      <h2>Por qué acostarse <em>pronto no hace despertar antes</em></h2>
-      <p>Uno de los mitos del sueño infantil más extendidos es que si el bebé se acuesta pronto, se despertará más temprano por la mañana. La realidad es la contraria: los bebés que se acuestan con sobrecansancio duermen peor y suelen despertarse antes, porque el cortisol acumulado interrumpe los ciclos de sueño profundo.</p>
-      <p>Un bebé que se acuesta entre las 18:30 y las 19:30 habitualmente duerme hasta las 6:00–7:00 de la mañana o incluso más, independientemente de la hora de acostarse. La hora de despertar está regulada por el ritmo circadiano y la luz solar, no por la hora a la que se durmió.</p>
+      <h2>La <em>ventana de sueño</em>: cómo usarla</h2>
+      <p>Es el tiempo que el bebé suele aguantar despierto entre un sueño y otro. Súmala a la hora a la que se ha despertado y sabrás, a ojo, cuándo le tocará dormir.</p>
+      <p>Para comparar: la <a href="https://raisingchildren.net.au/babies/sleep/understanding-sleep/tired-signs" target="_blank" rel="noopener">Raising Children Network</a>, una web australiana para familias, habla de 1–1,5 horas en recién nacidos, 1,5–3 horas de los 3 a los 6 meses y 2–3 horas de los 6 a los 12. La <a href="https://www.sleepfoundation.org/baby-sleep/newborn-wake-windows" target="_blank" rel="noopener">Sleep Foundation</a>, de divulgación, da de 1 a 3 horas entre 1 y 4 meses. Hacia el final del primer año, nuestra ventana es algo más larga (3–3,5 horas).</p>
+      <p>Por eso, manda tu bebé y no el reloj. La AAP recomienda acostarlo cuando esté somnoliento.</p>
     </div>
 
     <div class="info-section info-wide">
-      <h2>Las <em>transiciones de siestas</em>: cómo identificarlas</h2>
-      <p>Las transiciones de siestas son cambios en el número de siestas que el bebé necesita durante el día. Ocurren varias veces en el primer año y medio de vida y pueden ser momentos confusos para los padres, porque los bebés envían señales contradictorias durante semanas antes de que el cambio se consolide.</p>
+      <h2>De tres siestas <em>a ninguna</em></h2>
       <ul class="info-tips">
-        <li><span>😴</span><span><strong>De 4 a 3 siestas (2–3 meses):</strong> cuando el bebé empieza a tener ventanas de sueño de más de 1,5 horas de forma consistente, puede empezar a necesitar menos siestas al día.</span></li>
-        <li><span>😴</span><span><strong>De 3 a 2 siestas (5–8 meses):</strong> la tercera siesta empieza a resistirse o a desplazarse tan tarde que interfiere con el sueño nocturno. Cuando pasan dos semanas seguidas así, es la señal.</span></li>
-        <li><span>😴</span><span><strong>De 2 a 1 siesta (12–18 meses):</strong> la siesta de la mañana empieza a desaparecer. El niño puede aguantar hasta después de comer sin señales de sobrecansancio. Es la transición más larga y a menudo la más agotadora para los padres.</span></li>
-        <li><span>😴</span><span><strong>De 1 siesta a ninguna (3–5 años):</strong> la siesta empieza a retrasarse tanto o a ser tan corta que no compensa. Si la siesta provoca que tarde más de una hora en dormirse por la noche, puede que sea el momento de eliminarla gradualmente.</span></li>
+        <li><span>😴</span><span><strong>De 6 a 12 meses:</strong> lo habitual son 2 siestas, una por la mañana y otra después de comer. Algunos bebés hacen una tercera, corta, que suele desaparecer hacia los 9 meses.</span></li>
+        <li><span>😴</span><span><strong>Hacia los 18 meses:</strong> hasta esa edad son habituales dos siestas. Después suele bastar una, tras la comida.</span></li>
+        <li><span>😴</span><span><strong>Hacia los 3–4 años:</strong> suelen desaparecer. A partir de los 4 o 5 años ya no suelen necesitarla, aunque algunos niños sí, o necesitan acostarse antes.</span></li>
       </ul>
-      <p style="margin-top:10px">Durante las transiciones, es normal que el niño tenga días con siesta y días sin ella. Ofrece siempre la oportunidad de descansar y deja que el propio ritmo del bebé marque el camino.</p>
+      <p style="margin-top:10px">Son las edades que da la AEPap, y cada niño cambia a su ritmo. También aconseja no forzar la siesta: si no quiere dormir, puede descansar con libros o juegos tranquilos.</p>
     </div>
 
     <div class="info-section">
-      <h2>La regresión del sueño <em>de los 4 meses</em></h2>
-      <p>La regresión del sueño de los 4 meses es probablemente la más comentada y temida, y con razón: es permanente. A esta edad, el cerebro del bebé madura y los ciclos de sueño cambian para parecerse más a los de un adulto. Esto significa que el bebé pasa por fases de sueño ligero con mayor frecuencia y, si no ha aprendido a unir ciclos solo, se despertará cada vez que termine uno.</p>
-      <p>Las siestas de 30 minutos exactos son la firma de esta regresión: el bebé despierta al final del primer ciclo de sueño. La forma más efectiva de superarla es acompañar al bebé hacia la autonomía para dormirse, aunque la estrategia concreta depende de los valores y las circunstancias de cada familia.</p>
+      <h2>Una <em>rutina</em> antes de dormir</h2>
+      <p>La AEPap aconseja crear una rutina tranquila, como un baño o un cuento, evitar los juegos activos antes de dormir y acostarlo casi siempre a la misma hora. Entre los 6 y los 12 meses, recuerda que lo importante es que sea sencilla, repetida y agradable.</p>
+      <p>¿Dormía mejor y ahora se despierta más? Mira <a href="/regresiones-sueno.html">Regresiones del sueño</a>.</p>
     </div>
 
     <div class="info-section">
-      <h2>Rutina previa al sueño: <em>el ancla del sueño infantil</em></h2>
-      <p>Una rutina de sueño consistente —siempre los mismos pasos, en el mismo orden, a la misma hora— es la herramienta más poderosa para facilitar que el bebé se duerma. No necesita ser larga ni elaborada: 20–30 minutos es suficiente. Lo importante es la repetición.</p>
-      <p>Una rutina nocturna eficaz puede incluir baño (no es imprescindible cada noche), cambio de pañal o pijama, una toma si el bebé todavía mama o toma biberón, un rato de calma con poca estimulación, lectura de un cuento o una canción suave, y despedida breve pero consistente. El cerebro del bebé asocia estos pasos con el sueño y empieza a prepararse para dormir desde los primeros pasos de la rutina.</p>
+      <h2>¿Cuándo <em>consultar</em>?</h2>
+      <p>La AEPap aconseja consultar si el bebé ronca mucho o hace pausas al respirar, si duerme muy poco para su edad, si parece tener dolor a menudo o si cuesta mucho calmarlo incluso de día.</p>
+      <p>Si le cuesta respirar o su piel tiene un color anormal, llama al 112. Más detalles en <a href="/cuando-urgencias.html">¿Cuándo ir a urgencias?</a>.</p>
+    </div>
+
+    <div class="info-section info-wide">
+      <h2>Preguntas <em>frecuentes</em></h2>
+      <h3>¿A qué hora se acuesta un bebé de 6 meses?</h3>
+      <p>Las fuentes médicas consultadas no dan una hora. Como orientación de babyFAQ, contamos unas 11 horas de noche: si se despierta a las 7:00, le tocaría acostarse hacia las 20:00, media hora arriba o abajo.</p>
+      <h3>¿Si lo acuesto más tarde, se despertará más tarde?</h3>
+      <p>Las fuentes consultadas no lo aclaran. La calculadora supone que la noche dura siempre lo mismo, pero tu bebé puede no seguir esa cuenta. La AAP aconseja que la hora de dormir sea la misma todas las noches.</p>
+      <h3>¿Quitarle la siesta ayuda a que duerma mejor por la noche?</h3>
+      <p>La AEPap dice que no suele ayudar, y que los niños que no duermen siesta pueden estar más irritables y costarles más dormirse.</p>
+      <h3>¿A qué edad dejan la siesta?</h3>
+      <p>Según la AEPap, las siestas suelen desaparecer hacia los 3–4 años, y a partir de los 4 o 5 años ya no suelen necesitarlas. Al dejar la siesta, algunos niños necesitan acostarse más temprano.</p>
     </div>
 
   </div><!-- /info-grid -->
 
 
   <!-- Fuentes consultadas -->
-  <div class="fuentes-card">
+  <div class="fuentes-card" style="margin-top:14px">
     <h3>📚 Fuentes consultadas</h3>
     <ul class="fuentes-list">
-      <li>📖 <a href="https://www.sleepfoundation.org/baby-sleep" target="_blank" rel="noopener">National Sleep Foundation (NSF)</a> — Baby and toddler sleep recommendations</li>
-      <li>📖 <a href="https://www.aap.org/en/patient-care/healthy-sleep/" target="_blank" rel="noopener">American Academy of Pediatrics (AAP)</a> — Healthy sleep habits for infants and toddlers</li>
-      <li>📖 <a href="https://www.aeped.es" target="_blank" rel="noopener">Asociación Española de Pediatría (AEP)</a> — Sueño en la infancia: recomendaciones</li>
-      <li>📖 <a href="https://www.who.int/es/news-room/fact-sheets/detail/physical-activity" target="_blank" rel="noopener">Organización Mundial de la Salud (OMS)</a> — Directrices sobre actividad física, comportamiento sedentario y sueño para menores de 5 años</li>
+      <li>📄 <a href="https://www.who.int/es/news/item/24-04-2019-to-grow-up-healthy-children-need-to-sit-less-and-play-more" target="_blank" rel="noopener">OMS, recomendaciones para menores de 5 años (2019)</a>: horas de sueño al día por edad.</li>
+      <li>📄 <a href="https://www.healthychildren.org/Spanish/news/Paginas/AAP-Supports-Childhood-Sleep-Guidelines.aspx" target="_blank" rel="noopener">AAP, HealthyChildren (horas de sueño)</a>: las mismas horas desde los 4 meses, y de 3 a 5 años. Fuente estadounidense, no normativa española.</li>
+      <li>📄 <a href="https://www.healthychildren.org/Spanish/ages-stages/baby/sleep/Paginas/getting-your-baby-to-sleep.aspx" target="_blank" rel="noopener">AAP, HealthyChildren (consejos para dormir al bebé)</a>: acostarlo somnoliento y boca arriba. Fuente estadounidense.</li>
+      <li>📄 <a href="https://www.healthychildren.org/Spanish/healthy-living/sleep/Paginas/Bedtime-Trouble.aspx" target="_blank" rel="noopener">AAP, HealthyChildren (problemas para dormir)</a>: rutina y misma hora cada noche. Fuente estadounidense.</li>
+      <li>📄 <a href="https://www.aap.org/en/patient-care/safe-sleep/" target="_blank" rel="noopener">AAP, Safe Sleep</a>: cuna y sueño seguro. Fuente estadounidense, en inglés.</li>
+      <li>📄 <a href="https://www.aepap.org/sites/default/files/documento/archivos-adjuntos/familia_y_salud_-_el_sueno_en_los_primeros_6_meses_de_vida_-_2017-01-09.pdf" target="_blank" rel="noopener">AEPap, Familia y Salud (primeros 6 meses, PDF)</a>: despertares, y día y noche.</li>
+      <li>📄 <a href="https://www.familiaysalud.es/crecemos/de-los-seis-los-doce-meses/el-sueno-del-nino-los-6-12-meses" target="_blank" rel="noopener">AEPap, Familia y Salud (de 6 a 12 meses)</a>: número de siestas y rutinas.</li>
+      <li>📄 <a href="https://www.familiaysalud.es/crecemos/el-segundo-ano/el-sueno-del-nino-de-1-2-anos" target="_blank" rel="noopener">AEPap, Familia y Salud (de 1 a 2 años)</a>: rutina, siestas tardías y horario.</li>
+      <li>📄 <a href="https://www.familiaysalud.es/vivimos-sanos/sueno/higiene-del-sueno/y-ahora-dormir-la-siesta-es-necesario-hasta-cuando" target="_blank" rel="noopener">AEPap, Familia y Salud (la siesta)</a>: siestas por edad y señales de sueño.</li>
+      <li>📄 <a href="https://www.familiaysalud.es/vivimos-sanos/sueno/trastornos-del-sueno/trastornos-del-sueno-en-el-nino-de-6-12-meses" target="_blank" rel="noopener">AEPap, Familia y Salud (trastornos del sueño)</a>: cuándo consultar.</li>
+      <li>📄 <a href="https://raisingchildren.net.au/babies/sleep/understanding-sleep/tired-signs" target="_blank" rel="noopener">Raising Children Network (Australia)</a>: señales de sueño del recién nacido y, solo para comparar, tiempo despierto. En inglés.</li>
+      <li>📄 <a href="https://www.sleepfoundation.org/baby-sleep/newborn-wake-windows" target="_blank" rel="noopener">Sleep Foundation (ventanas de sueño)</a>: solo para comparar la ventana. No es un organismo oficial y no cita de dónde salen sus cifras. En inglés.</li>
     </ul>
   </div>
 
   <p class="disclaimer">
-    Basado en recomendaciones de la NSF, la AAP y la AEP. Las ventanas de sueño son orientativas — cada bebé tiene su propio ritmo. Si ves señales de sobrecansancio antes de la hora calculada, acuéstalo antes. babyFAQ no proporciona consejo médico.
+    Última revisión: 30 de diciembre de 2026<br><a href="/como-verificamos.html" style="color:var(--mid)">Cómo verificamos la información</a><br>
+    Información orientativa basada en la OMS, la AAP y la AEPap. La hora de acostarse, la ventana de sueño y el horario de siestas son orientación de babyFAQ. No sustituye la valoración de un profesional sanitario.<br>
+    Cada bebé es diferente: consulta siempre con tu pediatra.
   </p>
 
 </div><!-- /container -->
 
 <script>
-// ── Age groups with sleep parameters ─────────────────────────────
+// ── Grupos de edad ────────────────────────────────────────────────
+// oms, naps: con fuente (data/inventario.json). ventana, horas, noche y dia: orientación de babyFAQ, no oficial (D77a).
+// Van a la par que sueno-bebe.html (meses desde–hasta): un test compara las dos páginas. Al cambiar una, cambiar la otra.
 const AGE_GROUPS = [
-  { id:'0-1',  label:'0–1 m',   months:1,  windowH:0.75, nightH:9,  naps:4, napDur:0.75, note:'Con menos de 2 meses el ritmo es casi imprevisible. Las ventanas de sueño son muy cortas — en cuanto veas signos de cansancio, actúa.' },
-  { id:'2-3',  label:'2–3 m',   months:3,  windowH:1.25, nightH:10, naps:4, napDur:0.75, note:'Las ventanas empiezan a alargarse un poco. Empieza a establecer una pequeña rutina antes de cada siesta y de la noche (oscuridad, canción, toma).' },
-  { id:'4-5',  label:'4–5 m',   months:5,  windowH:1.75, nightH:11, naps:3, napDur:0.75, note:'Época de regresión del sueño a los 4 meses — las siestas se acortan a 30 min exactos. Es normal y pasajero. Mantén la rutina.' },
-  { id:'6-7',  label:'6–7 m',   months:7,  windowH:2.25, nightH:11, naps:2, napDur:1.25, note:'Transición habitual de 3 a 2 siestas. Cuando el bebé rechace la tercera dos semanas seguidas, es la señal de que está listo.' },
-  { id:'8-9',  label:'8–9 m',   months:9,  windowH:3,    nightH:11, naps:2, napDur:1.25, note:'Las siestas se consolidan en mañana y tarde. Intenta que la segunda siesta acabe antes de las 16:00 para que el bebé tenga apetito de noche.' },
-  { id:'10-12',label:'10–12 m', months:12, windowH:3.5,  nightH:11, naps:2, napDur:1.25, note:'Algunos bebés dan señales de querer pasar a 1 siesta, pero la mayoría aún necesitan 2. No adelantes el cambio — espera señales claras dos semanas seguidas.' },
-  { id:'12-15',label:'12–15 m', months:15, windowH:4,    nightH:11, naps:1, napDur:1.5,  note:'Transición a 1 siesta. Puede haber una fase de fatiga a media mañana al principio — aguanta hasta después de comer. La siesta única a las 12:30–13:00 es lo ideal.' },
-  { id:'15-18',label:'15–18 m', months:18, windowH:5,    nightH:11, naps:1, napDur:1.5,  note:'Con 1 siesta consolidada, la ventana de sueño antes de acostarse es larga. Si se acuesta tarde y le cuesta dormir, prueba adelantando 30 minutos.' },
-  { id:'18-24',label:'18–24 m', months:24, windowH:5.5,  nightH:11, naps:1, napDur:1.25, note:'La siesta puede empezar a resistirse. Aunque no duerma, ofrece un rato de descanso tranquilo — ayuda a regular el ritmo y evita el sobrecansancio vespertino.' },
-  { id:'2-3a', label:'2–3 años',months:36, windowH:6,    nightH:11, naps:1, napDur:1,    note:'Algunos niños de 2–3 años dejan la siesta. Si la siesta provoca que tarde más de 1 hora en dormirse por la noche, prueba a eliminarla o acortarla.' },
-  { id:'3-5a', label:'3–5 años',months:60, windowH:null, nightH:11, naps:0, napDur:0,    note:'La mayoría deja la siesta entre los 3 y los 5 años. Sin siesta, la hora de acostarse puede adelantarse hasta las 19:00. Sigue siendo importante dormir 10–11 horas.' },
+  { id:'0-1',   label:'0–1 m',    desde:0,  hasta:1,  oms:'14–17', naps:'Sin número fijo', napsSub:'las fuentes no dan una cifra', ventana:'45–60 min', horas:[0.75, 1], noche:9,
+    note:'Según la AEPap, el recién nacido suele despertarse cada 1–3 horas, de día y de noche.' },
+  { id:'2-3',   label:'2–3 m',    desde:2,  hasta:3,  oms:'14–17', naps:'Sin número fijo', napsSub:'las fuentes no dan una cifra', ventana:'1–2 h', horas:[1, 2], noche:10,
+    note:'Hasta los 4 meses, según la AEPap, su reloj interno no se organiza por completo.' },
+  { id:'4-5',   label:'4–5 m',    desde:4,  hasta:5,  oms:'12–16', naps:'Sin número fijo', napsSub:'las fuentes no dan una cifra', ventana:'1,5–2 h', horas:[1.5, 2], noche:11,
+    note:'La AAP recomienda acostarlo cuando esté somnoliento, sin esperar a que se duerma.' },
+  { id:'6-8',   label:'6–8 m',    desde:6,  hasta:8,  oms:'12–16', naps:'2–3', napsSub:'mañana y después de comer; algunos, otra corta por la tarde', ventana:'2–3 h', horas:[2, 3], noche:11, dia:{ siestas:3, siesta:0.75 },
+    note:'Si ya no quiere la tercera siesta, prueba el horario de 9–11 meses. Según la AEPap, suele desaparecer hacia los 9 meses.' },
+  { id:'9-11',  label:'9–11 m',   desde:9,  hasta:11, oms:'12–16', naps:'2', napsSub:'la tercera suele desaparecer hacia los 9 meses', ventana:'3–3,5 h', horas:[3, 3.5], noche:11, dia:{ siestas:2, siesta:1.5 },
+    note:'Quitarle siestas no suele ayudar a que duerma mejor por la noche, según la AEPap.' },
+  { id:'12-14', label:'12–14 m',  desde:12, hasta:14, oms:'11–14', naps:'1–2', napsSub:'dos es lo habitual hasta los 18 meses', ventana:'3,5–5 h', horas:[3.5, 5], noche:11, dia:{ siestas:2, siesta:1 },
+    note:'Si ya hace una sola siesta, mira el horario de 15–17 meses.' },
+  { id:'15-17', label:'15–17 m',  desde:15, hasta:17, oms:'11–14', naps:'1–2', napsSub:'dos es lo habitual hasta los 18 meses', ventana:'5 h', horas:[5, 5], noche:11.5, dia:{ siestas:1, siesta:1.75 },
+    note:'El horario de ejemplo es con una siesta. Si todavía hace dos, mira el de 12–14 meses.' },
+  { id:'18-23', label:'18–23 m',  desde:18, hasta:23, oms:'11–14', naps:'1', napsSub:'después de comer', ventana:'5–6 h', horas:[5, 6], noche:11.5, dia:{ siestas:1, siesta:1.5 },
+    note:'La AEPap aconseja acostarlo casi siempre a la misma hora y evitar las siestas tardías o prolongadas.' },
+  { id:'2a',    label:'2 años',   desde:24, hasta:35, oms:'11–14', naps:'1', napsSub:'después de comer', ventana:'6 h', horas:[6, 6], noche:11.5, dia:{ siestas:1, siesta:1.25 },
+    note:'Si un día no quiere dormir la siesta, la AEPap aconseja no forzarla: puede descansar con libros o juegos tranquilos.' },
+  { id:'3-5a',  label:'3–5 años', desde:36, hasta:60, oms:'10–13', naps:'0–1', napsSub:'suelen desaparecer hacia los 3–4 años', ventana:'—', horas:null, noche:11, dia:{ siestas:0, siesta:0 },
+    note:'El horario de ejemplo es sin siesta. Si todavía la hace, mira el de 2 años. La OMS da estas horas para los 3 y 4 años; la AAP, las mismas de 3 a 5.' },
 ];
+const SEGURO = {
+  menor: '<strong>Siempre boca arriba,</strong> también en las siestas, hasta que cumpla 1 año. Colchón firme y cuna sin mantas sueltas, almohadas ni peluches (AAP).',
+  mayor: '<strong>¿Ronca mucho o hace pausas al respirar?</strong> La AEPap aconseja consultarlo con el pediatra.',
+};
 
 // ── Time values (5-min steps, 5:00–10:00) ─────────────────────────
 const TIME_VALUES = [];
@@ -607,21 +725,32 @@ for (let h = 5; h <= 10; h++) {
   }
 }
 
-let selectedAge = '6-7';
+let selectedAge = '6-8';
 let timeIdx = TIME_VALUES.findIndex(t => t.h === 7 && t.m === 0);
 
-// ── Helpers ───────────────────────────────────────────────────────
-function addHours(h, m, hoursToAdd) {
-  const totalMin = h * 60 + m + Math.round(hoursToAdd * 60);
-  return { h: Math.floor(totalMin / 60) % 24, m: totalMin % 60 };
-}
-function subHours(h, m, hoursToSub) {
-  let totalMin = h * 60 + m - Math.round(hoursToSub * 60);
-  if (totalMin < 0) totalMin += 24 * 60;
-  return { h: Math.floor(totalMin / 60) % 24, m: totalMin % 60 };
-}
+// ── Helpers (minutos desde las 0:00) ──────────────────────────────
 const num = x => String(x).replace('.', ',');
-function fmt(h, m) { return `${h}:${m.toString().padStart(2,'0')}`; }
+function hora(min) { const t = ((Math.round(min) % 1440) + 1440) % 1440; return `${Math.floor(t / 60)}:${String(t % 60).padStart(2, '0')}`; }
+const a5 = min => Math.round(min / 5) * 5;
+function dur(min) {
+  const h = Math.floor(min / 60), m = Math.round(min % 60);
+  return [h ? `${h} h` : '', m ? `${m} min` : ''].filter(Boolean).join(' ');
+}
+// Reparte las siestas con el mismo rato despierto entre ellas. Horas redondeadas a 5 minutos.
+function calcular(ag, wake) {
+  const despertar = wake.h * 60 + wake.m;
+  const acostarse = despertar + 1440 - ag.noche * 60;
+  const naps = [];
+  if (ag.dia) {
+    const siesta = ag.dia.siesta * 60;
+    const despierto = (acostarse - despertar - ag.dia.siestas * siesta) / (ag.dia.siestas + 1);
+    for (let i = 0; i < ag.dia.siestas; i++) {
+      const ini = a5(despertar + despierto * (i + 1) + siesta * i);
+      naps.push({ ini, fin: ini + siesta });
+    }
+  }
+  return { despertar, acostarse, naps };
+}
 
 // ── Build age pills ───────────────────────────────────────────────
 function buildPills() {
@@ -650,162 +779,77 @@ function buildPills() {
 function render() {
   const ag   = AGE_GROUPS.find(a => a.id === selectedAge);
   const wake = TIME_VALUES[timeIdx];
+  const d    = calcular(ag, wake);
+  const $    = id => document.getElementById(id);
+  const tarde = d.acostarse >= 21 * 60, pronto = d.acostarse < 18.5 * 60; // d.acostarse pasa de 1440 si cae de madrugada
 
-  document.getElementById('time-val').textContent = wake.label;
+  $('time-val').textContent = wake.label;
 
-  const bt      = subHours(wake.h, wake.m, ag.nightH);
-  const btEarly = subHours(bt.h, bt.m, 0.5);
-  const btLate  = addHours(bt.h, bt.m, 0.5);
+  $('bh-time').textContent  = hora(d.acostarse);
+  $('bh-range').textContent = `Entre ${hora(d.acostarse - 30)} y ${hora(d.acostarse + 30)}`;
+  $('bh-note').textContent  = pronto
+    ? `Sale temprano porque se despierta a las ${wake.label}. Cambia la hora de despertar para ver cómo quedaría el día si se levantara más tarde.`
+    : 'Si ves que tiene sueño antes, acuéstalo antes: manda tu bebé, no el reloj.';
 
-  document.getElementById('bh-time').textContent  = fmt(bt.h, bt.m);
-  document.getElementById('bh-range').textContent = `Rango: ${fmt(btEarly.h, btEarly.m)} – ${fmt(btLate.h, btLate.m)}`;
-  document.getElementById('bh-note').textContent  =
-    bt.h < 19
-      ? `Una hora de acostarse temprana (antes de las 19:00) es perfectamente normal y saludable. Los bebés que se acuestan pronto suelen despertar igual o más tarde — no antes.`
-      : bt.h >= 21
-      ? `Las ${fmt(bt.h, bt.m)} es algo tardío. Si el bebé muestra señales de cansancio antes, acuéstalo — la ventana de sueño manda sobre el reloj.`
-      : `Esta es una hora de acostarse habitual y saludable para esta edad.`;
+  $('stat-night').textContent  = `${num(ag.noche)} h`;
+  $('stat-naps').textContent   = !ag.dia ? 'Varias' : ag.dia.siestas || 'Sin siesta';
+  $('stat-window').textContent = ag.ventana;
 
-  // Stats
-  document.getElementById('stat-night').textContent  = `${ag.nightH}h`;
-  document.getElementById('stat-naps').textContent   = ag.naps === 0 ? 'Sin siesta' : ag.naps;
-  document.getElementById('stat-window').textContent = ag.windowH ? `${num(ag.windowH)}h` : '—';
+  // Aviso: solo si la hora cae tarde y hay siestas que mover
+  const ultima = d.naps[d.naps.length - 1];
+  $('window-alert').className = 'window-alert late';
+  $('window-alert').style.display = tarde && ultima ? 'flex' : 'none';
+  if (tarde && ultima) $('window-alert-text').textContent =
+    `La hora de acostarse cae tarde. Con este horario, la última siesta acaba hacia las ${hora(ultima.fin)}.`
+    + (ag.desde >= 12 && ag.hasta < 24 ? ' La AEPap aconseja evitar las siestas tardías o prolongadas.' : '');
 
-  // Window alert
-  const alertEl = document.getElementById('window-alert');
-  if (bt.h >= 21 && ag.windowH) {
-    document.getElementById('window-alert-text').textContent =
-      `La hora de acostarse cae tarde. Con una ventana de sueño de ${num(ag.windowH)}h, asegúrate de que la última siesta no acabe muy tarde — calcula ${num(ag.windowH)}h antes de las ${fmt(bt.h, bt.m)}.`;
-    alertEl.className = 'window-alert late';
-    alertEl.style.display = 'flex';
-  } else if (bt.h < 19) {
-    document.getElementById('window-alert-text').textContent =
-      `Acostarse pronto no significa despertar pronto. Una hora de acostarse antes de las 19:00 es muy común en bebés y no adelanta el despertar matutino.`;
-    alertEl.className = 'window-alert ok';
-    alertEl.style.display = 'flex';
-  } else {
-    alertEl.style.display = 'none';
-  }
-
-  // Nap schedule
-  const napGrid = document.getElementById('nap-grid');
-  napGrid.innerHTML = '';
-
-  if (ag.naps === 0) {
-    document.getElementById('nap-title').textContent = 'Sin siestas';
-    napGrid.innerHTML = `<div style="font-size:13px;color:var(--soft);padding:4px 0;text-align:justify">A esta edad la mayoría de niños ya no necesitan siesta. Sin embargo, si muestra señales de cansancio a primera hora de la tarde, un descanso quieto de 20–30 min puede ayudar.</div>`;
-    document.getElementById('nap-note').textContent = '';
-  } else {
-    document.getElementById('nap-title').textContent = `Siestas del día (${ag.naps})`;
-
-    const naps = [];
-    const totalAwakeH = 24 - ag.nightH - ag.naps * ag.napDur;
-    const numGaps     = ag.naps + 1;
-    const gapH        = totalAwakeH / numGaps;
-
-    let cursor = { h: wake.h, m: wake.m };
-    cursor = addHours(cursor.h, cursor.m, gapH);
-    for (let i = 0; i < ag.naps; i++) {
-      const napStart = { ...cursor };
-      const napEnd   = addHours(napStart.h, napStart.m, ag.napDur);
-      naps.push({ start: napStart, end: napEnd, num: i + 1 });
-      cursor = addHours(napEnd.h, napEnd.m, i < ag.naps - 1 ? gapH : 0);
-    }
-
-    const colors   = ['nap-color-1', 'nap-color-2', 'nap-color-3'];
-    const napNames = ag.naps === 1
-      ? ['Siesta']
-      : ag.naps === 2 ? ['Siesta de mañana', 'Siesta de tarde'] : ['1.ª siesta', '2.ª siesta', '3.ª siesta'];
-
-    naps.forEach((nap, i) => {
-      const div = document.createElement('div');
-      div.className = `nap-block ${colors[i % colors.length]}`;
-      div.innerHTML = `
-        <span class="nap-num">${napNames[i]}</span>
+  // Siestas
+  const napGrid = $('nap-grid');
+  const bloque = (i, nombre, h, detalle) => `
+      <div class="nap-block nap-color-${i + 1}">
+        <span class="nap-num">${nombre}</span>
         <div class="nap-info">
-          <span class="nap-time">${fmt(nap.start.h, nap.start.m)}</span>
-          <span class="nap-detail">hasta ~${fmt(nap.end.h, nap.end.m)} · ${ag.napDur >= 1 ? num(ag.napDur) + 'h' : ag.napDur * 60 + 'min'} aprox.</span>
-        </div>`;
-      napGrid.appendChild(div);
-    });
-
-    document.getElementById('nap-note').textContent = ag.note;
+          <span class="nap-time">${h}</span>
+          <span class="nap-detail">${detalle}</span>
+        </div>
+      </div>`;
+  if (!ag.dia) {
+    const [a, b] = ag.horas.map(x => hora(d.despertar + x * 60));
+    $('nap-title').textContent = 'Primer sueño del día';
+    napGrid.innerHTML = bloque(0, '1.ª siesta', `${a}–${b}`, `tras ${ag.ventana} despierto, aprox.`);
+    $('nap-total').textContent = `Para las siguientes, suma ${ag.ventana} a la hora a la que se despierte de cada siesta. Antes de los 6 meses no damos un horario cerrado: cada bebé reparte el sueño a su manera.`;
+  } else {
+    const n = ag.dia.siestas;
+    const nombres = n === 1 ? ['Siesta'] : n === 2 ? ['Siesta de mañana', 'Siesta de tarde'] : ['1.ª siesta', '2.ª siesta', '3.ª siesta'];
+    $('nap-title').textContent = n ? `Siestas del día (${n})` : 'Sin siestas';
+    napGrid.innerHTML = d.naps.map((x, i) => bloque(i, nombres[i], hora(x.ini), `hasta las ${hora(x.fin)} · ${dur(x.fin - x.ini)} aprox.`)).join('');
+    $('nap-total').textContent = `${n ? 'Noche y siestas suman' : 'La noche suma'} ${dur(ag.noche * 60 + n * ag.dia.siesta * 60)}. La OMS indica ${ag.oms} h al día.`;
   }
 
-  renderBar(wake, bt, ag);
+  // Datos con fuente
+  $('f-total').textContent    = `${ag.oms} h`;
+  $('f-naps').textContent     = ag.naps;
+  $('f-naps-sub').textContent = ag.napsSub + (/^\d/.test(ag.naps) ? ', según la AEPap' : '');
+  $('nap-note').textContent   = ag.note;
+  $('sueno-seguro').innerHTML = ag.desde < 12 ? SEGURO.menor : SEGURO.mayor;
+
+  $('timeline').hidden = !ag.dia;
+  if (ag.dia) renderBar(d, wake);
 }
 
 // ── Day bar ───────────────────────────────────────────────────────
-function renderBar(wake, bt, ag) {
-  const bar = document.getElementById('day-bar');
-  bar.innerHTML = '';
-
-  const startH    = wake.h + wake.m / 60;
-  const btH       = bt.h + bt.m / 60;
-
-  function offsetFrom(h, m) {
-    let diff = (h + m / 60) - startH;
-    if (diff < 0) diff += 24;
-    return diff;
-  }
-
-  const bedOffset = offsetFrom(bt.h, bt.m);
-
-  const naps = [];
-  if (ag.naps > 0) {
-    const totalAwakeH = 24 - ag.nightH - ag.naps * ag.napDur;
-    const gapH = totalAwakeH / (ag.naps + 1);
-    let cursor = startH + gapH;
-    for (let i = 0; i < ag.naps; i++) {
-      naps.push({ start: offsetFrom(Math.floor(cursor), Math.round((cursor % 1) * 60)), dur: ag.napDur });
-      cursor += ag.napDur + (i < ag.naps - 1 ? gapH : 0);
-    }
-  }
-
-  const segments = [];
-  let pos = 0;
-  let napIdx = 0;
-
-  while (pos < bedOffset) {
-    if (napIdx < naps.length && naps[napIdx].start <= bedOffset) {
-      const nap = naps[napIdx];
-      if (nap.start > pos) segments.push({ type: 'awake', start: pos, dur: nap.start - pos });
-      segments.push({ type: 'nap', start: nap.start, dur: Math.min(nap.dur, bedOffset - nap.start), label: ag.naps > 1 ? `S${napIdx+1}` : 'Siesta' });
-      pos = nap.start + nap.dur;
-      napIdx++;
-    } else {
-      segments.push({ type: 'awake', start: pos, dur: bedOffset - pos });
-      break;
-    }
-  }
-  segments.push({ type: 'night', start: bedOffset, dur: 24 - bedOffset });
-
-  segments.forEach(seg => {
-    if (seg.dur <= 0) return;
-    const el = document.createElement('div');
-    el.className = `bar-seg seg-${seg.type}`;
-    el.style.left  = `${(seg.start / 24) * 100}%`;
-    el.style.width = `${(seg.dur  / 24) * 100}%`;
-    if (seg.label || seg.type === 'night') {
-      const lbl = document.createElement('span');
-      lbl.className = 'bar-seg-label';
-      lbl.textContent = seg.type === 'night' ? '🌙' : seg.label || '';
-      el.appendChild(lbl);
-    }
-    bar.appendChild(el);
+function renderBar(d, wake) {
+  const segs = [];
+  let pos = d.despertar;
+  d.naps.forEach((x, i) => {
+    segs.push({ type: 'awake', ini: pos, fin: x.ini }, { type: 'nap', ini: x.ini, fin: x.fin, label: d.naps.length > 1 ? `S${i + 1}` : 'Siesta' });
+    pos = x.fin;
   });
-
-  const wake2 = TIME_VALUES[timeIdx];
-  const ticks = [
-    wake2.label,
-    fmt(...Object.values(addHours(wake2.h, wake2.m, 6))),
-    fmt(...Object.values(addHours(wake2.h, wake2.m, 12))),
-    fmt(...Object.values(addHours(wake2.h, wake2.m, 18))),
-    wake2.label + '+1',
-  ];
-  ['tick-0','tick-1','tick-2','tick-3','tick-4'].forEach((id, i) => {
-    document.getElementById(id).textContent = ticks[i];
-  });
+  segs.push({ type: 'awake', ini: pos, fin: d.acostarse }, { type: 'night', ini: d.acostarse, fin: d.despertar + 1440, label: '🌙' });
+  document.getElementById('day-bar').innerHTML = segs.map(x =>
+    `<div class="bar-seg seg-${x.type}" style="left:${(x.ini - d.despertar) / 14.4}%;width:${(x.fin - x.ini) / 14.4}%">${x.label ? `<span class="bar-seg-label">${x.label}</span>` : ''}</div>`).join('');
+  [0, 6, 12, 18].forEach((h, i) => { document.getElementById(`tick-${i}`).textContent = hora(d.despertar + h * 60); });
+  document.getElementById('tick-4').textContent = `${wake.label}+1`;
 }
 
 // ── Hold-repeat engine ────────────────────────────────────────────

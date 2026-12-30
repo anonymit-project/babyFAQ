@@ -932,9 +932,197 @@
       "organismos_candidatos": [
         "AEP"
       ],
-      "fuentes": [],
-      "estado_verificacion": "pendiente",
-      "ultima_revision": null,
+      "fuentes": [
+        {
+          "fuente_organismo": "OMS (recomendaciones para menores de 5 años, 2019)",
+          "fuente_url": "https://www.who.int/es/news/item/24-04-2019-to-grow-up-healthy-children-need-to-sit-less-and-play-more",
+          "fecha_consulta": "2026-12-30",
+          "cita_literal_breve": "14 a 17 horas (0 a 3 meses de edad)"
+        },
+        {
+          "fuente_organismo": "OMS (recomendaciones para menores de 5 años, 2019)",
+          "fuente_url": "https://www.who.int/es/news/item/24-04-2019-to-grow-up-healthy-children-need-to-sit-less-and-play-more",
+          "fecha_consulta": "2026-12-30",
+          "cita_literal_breve": "12 a 16 horas (4 a 11 meses de edad)"
+        },
+        {
+          "fuente_organismo": "OMS (recomendaciones para menores de 5 años, 2019)",
+          "fuente_url": "https://www.who.int/es/news/item/24-04-2019-to-grow-up-healthy-children-need-to-sit-less-and-play-more",
+          "fecha_consulta": "2026-12-30",
+          "cita_literal_breve": "11 a 14 horas de sueño de buena calidad"
+        },
+        {
+          "fuente_organismo": "OMS (recomendaciones para menores de 5 años, 2019)",
+          "fuente_url": "https://www.who.int/es/news/item/24-04-2019-to-grow-up-healthy-children-need-to-sit-less-and-play-more",
+          "fecha_consulta": "2026-12-30",
+          "cita_literal_breve": "10 a 13 horas de sueño de buena calidad"
+        },
+        {
+          "fuente_organismo": "AAP, HealthyChildren (directrices de sueño; fuente estadounidense)",
+          "fuente_url": "https://www.healthychildren.org/Spanish/news/Paginas/AAP-Supports-Childhood-Sleep-Guidelines.aspx",
+          "fecha_consulta": "2026-12-30",
+          "cita_literal_breve": "3 a 5 años de edad deben dormir de 10 a 13 horas"
+        },
+        {
+          "fuente_organismo": "AAP, HealthyChildren (consejos para dormir al bebé; fuente estadounidense)",
+          "fuente_url": "https://www.healthychildren.org/Spanish/ages-stages/baby/sleep/Paginas/getting-your-baby-to-sleep.aspx",
+          "fecha_consulta": "2026-12-30",
+          "cita_literal_breve": "Acueste a los bebés cuando estén somnolientos"
+        },
+        {
+          "fuente_organismo": "AAP, HealthyChildren (consejos para dormir al bebé; fuente estadounidense)",
+          "fuente_url": "https://www.healthychildren.org/Spanish/ages-stages/baby/sleep/Paginas/getting-your-baby-to-sleep.aspx",
+          "fecha_consulta": "2026-12-30",
+          "cita_literal_breve": "colocar a los bebés boca arriba para dormir"
+        },
+        {
+          "fuente_organismo": "AAP, HealthyChildren (problemas para dormir; fuente estadounidense)",
+          "fuente_url": "https://www.healthychildren.org/Spanish/healthy-living/sleep/Paginas/Bedtime-Trouble.aspx",
+          "fecha_consulta": "2026-12-30",
+          "cita_literal_breve": "Haga que la hora de dormir sea la misma todas las noches"
+        },
+        {
+          "fuente_organismo": "AAP (Safe Sleep; fuente estadounidense)",
+          "fuente_url": "https://www.aap.org/en/patient-care/safe-sleep/",
+          "fecha_consulta": "2026-12-30",
+          "cita_literal_breve": "Keep loose blankets, pillows, stuffed toys, bumpers and other soft items"
+        },
+        {
+          "fuente_organismo": "AEPap, Familia y Salud (el sueño en los primeros 6 meses, PDF)",
+          "fuente_url": "https://www.aepap.org/sites/default/files/documento/archivos-adjuntos/familia_y_salud_-_el_sueno_en_los_primeros_6_meses_de_vida_-_2017-01-09.pdf",
+          "fecha_consulta": "2026-12-30",
+          "cita_literal_breve": "El recién nacido suele despertarse cada 1 a 3 horas."
+        },
+        {
+          "fuente_organismo": "AEPap, Familia y Salud (el sueño en los primeros 6 meses, PDF)",
+          "fuente_url": "https://www.aepap.org/sites/default/files/documento/archivos-adjuntos/familia_y_salud_-_el_sueno_en_los_primeros_6_meses_de_vida_-_2017-01-09.pdf",
+          "fecha_consulta": "2026-12-30",
+          "cita_literal_breve": "el reloj interno del bebé no se organiza completamente"
+        },
+        {
+          "fuente_organismo": "AEPap, Familia y Salud (el sueño de 6 a 12 meses)",
+          "fuente_url": "https://www.familiaysalud.es/crecemos/de-los-seis-los-doce-meses/el-sueno-del-nino-los-6-12-meses",
+          "fecha_consulta": "2026-12-30",
+          "cita_literal_breve": "Lo habitual es hacer 2 siestas al día"
+        },
+        {
+          "fuente_organismo": "AEPap, Familia y Salud (el sueño de 6 a 12 meses)",
+          "fuente_url": "https://www.familiaysalud.es/crecemos/de-los-seis-los-doce-meses/el-sueno-del-nino-los-6-12-meses",
+          "fecha_consulta": "2026-12-30",
+          "cita_literal_breve": "suele desaparecer en torno a los 9 meses"
+        },
+        {
+          "fuente_organismo": "AEPap, Familia y Salud (el sueño de 6 a 12 meses)",
+          "fuente_url": "https://www.familiaysalud.es/crecemos/de-los-seis-los-doce-meses/el-sueno-del-nino-los-6-12-meses",
+          "fecha_consulta": "2026-12-30",
+          "cita_literal_breve": "Quitar siestas no suele ayudar a dormir mejor por la noche"
+        },
+        {
+          "fuente_organismo": "AEPap, Familia y Salud (el sueño de 1 a 2 años)",
+          "fuente_url": "https://www.familiaysalud.es/crecemos/el-segundo-ano/el-sueno-del-nino-de-1-2-anos",
+          "fecha_consulta": "2026-12-30",
+          "cita_literal_breve": "Hay que crear una rutina tranquila antes de la hora de dormir"
+        },
+        {
+          "fuente_organismo": "AEPap, Familia y Salud (el sueño de 1 a 2 años)",
+          "fuente_url": "https://www.familiaysalud.es/crecemos/el-segundo-ano/el-sueno-del-nino-de-1-2-anos",
+          "fecha_consulta": "2026-12-30",
+          "cita_literal_breve": "acostarlo casi siempre a la misma hora"
+        },
+        {
+          "fuente_organismo": "AEPap, Familia y Salud (el sueño de 1 a 2 años)",
+          "fuente_url": "https://www.familiaysalud.es/crecemos/el-segundo-ano/el-sueno-del-nino-de-1-2-anos",
+          "fecha_consulta": "2026-12-30",
+          "cita_literal_breve": "Evitar siestas tardías o prolongadas"
+        },
+        {
+          "fuente_organismo": "AEPap, Familia y Salud (el sueño de 1 a 2 años)",
+          "fuente_url": "https://www.familiaysalud.es/crecemos/el-segundo-ano/el-sueno-del-nino-de-1-2-anos",
+          "fecha_consulta": "2026-12-30",
+          "cita_literal_breve": "hasta llegar a desaparecer sobre los 3-4 años"
+        },
+        {
+          "fuente_organismo": "AEPap, Familia y Salud (el sueño de 1 a 2 años)",
+          "fuente_url": "https://www.familiaysalud.es/crecemos/el-segundo-ano/el-sueno-del-nino-de-1-2-anos",
+          "fecha_consulta": "2026-12-30",
+          "cita_literal_breve": "Es mejor evitar juegos activos antes de dormir"
+        },
+        {
+          "fuente_organismo": "AEPap, Familia y Salud (la siesta, 2018)",
+          "fuente_url": "https://www.familiaysalud.es/vivimos-sanos/sueno/higiene-del-sueno/y-ahora-dormir-la-siesta-es-necesario-hasta-cuando",
+          "fecha_consulta": "2026-12-30",
+          "cita_literal_breve": "Hasta los 18 meses es normal que duerman dos siestas al día"
+        },
+        {
+          "fuente_organismo": "AEPap, Familia y Salud (la siesta, 2018)",
+          "fuente_url": "https://www.familiaysalud.es/vivimos-sanos/sueno/higiene-del-sueno/y-ahora-dormir-la-siesta-es-necesario-hasta-cuando",
+          "fecha_consulta": "2026-12-30",
+          "cita_literal_breve": "A partir de los cuatro o cinco años en condiciones normales no necesitan siesta"
+        },
+        {
+          "fuente_organismo": "AEPap, Familia y Salud (la siesta, 2018)",
+          "fuente_url": "https://www.familiaysalud.es/vivimos-sanos/sueno/higiene-del-sueno/y-ahora-dormir-la-siesta-es-necesario-hasta-cuando",
+          "fecha_consulta": "2026-12-30",
+          "cita_literal_breve": "acostarse mas temprano al suprimirla"
+        },
+        {
+          "fuente_organismo": "AEPap, Familia y Salud (la siesta, 2018)",
+          "fuente_url": "https://www.familiaysalud.es/vivimos-sanos/sueno/higiene-del-sueno/y-ahora-dormir-la-siesta-es-necesario-hasta-cuando",
+          "fecha_consulta": "2026-12-30",
+          "cita_literal_breve": "estar inquieto o frotarse los ojos"
+        },
+        {
+          "fuente_organismo": "AEPap, Familia y Salud (la siesta, 2018)",
+          "fuente_url": "https://www.familiaysalud.es/vivimos-sanos/sueno/higiene-del-sueno/y-ahora-dormir-la-siesta-es-necesario-hasta-cuando",
+          "fecha_consulta": "2026-12-30",
+          "cita_literal_breve": "Si el niño no quiere dormir no lo forzaremos"
+        },
+        {
+          "fuente_organismo": "AEPap, Familia y Salud (la siesta, 2018)",
+          "fuente_url": "https://www.familiaysalud.es/vivimos-sanos/sueno/higiene-del-sueno/y-ahora-dormir-la-siesta-es-necesario-hasta-cuando",
+          "fecha_consulta": "2026-12-30",
+          "cita_literal_breve": "pueden estar mas irritables y costarles más dormir"
+        },
+        {
+          "fuente_organismo": "AEPap, Familia y Salud (trastornos del sueño de 6 a 12 meses)",
+          "fuente_url": "https://www.familiaysalud.es/vivimos-sanos/sueno/trastornos-del-sueno/trastornos-del-sueno-en-el-nino-de-6-12-meses",
+          "fecha_consulta": "2026-12-30",
+          "cita_literal_breve": "Ronca de forma habitual o hace pausas respiratorias"
+        },
+        {
+          "fuente_organismo": "AEPap, Familia y Salud (trastornos del sueño de 6 a 12 meses)",
+          "fuente_url": "https://www.familiaysalud.es/vivimos-sanos/sueno/trastornos-del-sueno/trastornos-del-sueno-en-el-nino-de-6-12-meses",
+          "fecha_consulta": "2026-12-30",
+          "cita_literal_breve": "Duerme muy poco para su edad"
+        },
+        {
+          "fuente_organismo": "AEPap, Familia y Salud (trastornos del sueño de 6 a 12 meses)",
+          "fuente_url": "https://www.familiaysalud.es/vivimos-sanos/sueno/trastornos-del-sueno/trastornos-del-sueno-en-el-nino-de-6-12-meses",
+          "fecha_consulta": "2026-12-30",
+          "cita_literal_breve": "Parece tener dolor frecuente"
+        },
+        {
+          "fuente_organismo": "AEPap, Familia y Salud (trastornos del sueño de 6 a 12 meses)",
+          "fuente_url": "https://www.familiaysalud.es/vivimos-sanos/sueno/trastornos-del-sueno/trastornos-del-sueno-en-el-nino-de-6-12-meses",
+          "fecha_consulta": "2026-12-30",
+          "cita_literal_breve": "Resulta muy difícil de calmar incluso durante el día"
+        },
+        {
+          "fuente_organismo": "Raising Children Network (Australia; señales de sueño)",
+          "fuente_url": "https://raisingchildren.net.au/babies/sleep/understanding-sleep/tired-signs",
+          "fecha_consulta": "2026-12-30",
+          "cita_literal_breve": "At 6-12 months, babies might be tired after 2-3 hours awake"
+        },
+        {
+          "fuente_organismo": "Sleep Foundation (ventanas de sueño; divulgación, no oficial, solo para comparar)",
+          "fuente_url": "https://www.sleepfoundation.org/baby-sleep/newborn-wake-windows",
+          "fecha_consulta": "2026-12-30",
+          "cita_literal_breve": "1 to 3 hours"
+        }
+      ],
+      "estado_verificacion": "verificado",
+      "notas_verificacion": "2026-12-30 (D77a–D77c): fuentes leídas a través de resúmenes con citas. Ninguna da una hora de acostarse: hora, noche, siestas de ejemplo y ventana son orientación de babyFAQ, rotulada en pantalla e igual que en sueno-bebe (un test compara las dos). El PDF de la AEPap y las webs de Raising Children y la Sleep Foundation hay que comprobarlos a mano.",
+      "ultima_revision": "2026-12-30",
       "relacionadas": [
         "sueno-bebe",
         "regresiones-sueno",
