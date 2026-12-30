@@ -23,13 +23,20 @@ let errors = 0, warnings = 0;
 const mantenimiento = html => /<title>[^<]*acceso al portal\s*<\/title>/i.test(html) && /El servicio se restablecer(?:á|&aacute;|&#225;|&#xe1;) progresivamente/i.test(html);
 const sinServicio = (url, html) => new URL(url).hostname === 'www.dgt.es' && (/<title>\s*P(?:á|&aacute;|&#225;|&#xe1;)gina sin servicio/i.test(html) || mantenimiento(html));
 
+// En Familia (AEP) guarda el texto del artículo en los datos de la página (self.__next_f), dentro de <script> (D78d).
+// Se añade ese texto al HTML para buscar la cita; tiene que aparecer literal igualmente.
+const cuerpoNext = html => {
+  const datos = [...html.matchAll(/self\.__next_f\.push\(\[1,("(?:[^"\\]|\\.)*")\]\)/g)].map(m => JSON.parse(m[1])).join('');
+  return [...datos.matchAll(/"text":("(?:[^"\\]|\\.)*")/g)].map(m => JSON.parse(m[1])).join('').replace(/</g, '&lt;');
+};
+
 async function get(url) {
   for (let i = 0; i < 3; i++) {
     try {
       const r = await fetch(url, { headers: { 'User-Agent': 'Mozilla/5.0 (compatible; babyFAQ-validator)' }, signal: AbortSignal.timeout(20000) });
       if (r.ok) {
         const html = await r.text();
-        return sinServicio(url, html) ? { error: 'web sin servicio' } : { html };
+        return sinServicio(url, html) ? { error: 'web sin servicio' } : { html: `${html} ${cuerpoNext(html)}` };
       }
       if (i === 2) return { error: `HTTP ${r.status}` };
     } catch (e) { if (i === 2) return { error: e.message }; }

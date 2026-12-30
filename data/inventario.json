@@ -2355,106 +2355,142 @@
       ],
       "fuentes": [
         {
-          "fuente_organismo": "AEP, En Familia (prematuros: edad corregida)",
-          "fuente_url": "https://www.aeped.es/enfamilia/salud-en-familia/prematuros-edad-corregida",
+          "fuente_organismo": "AEP, En Familia (edad corregida en los bebés prematuros)",
+          "fuente_url": "https://www.aeped.es/enfamilia/salud-en-familia/edad-corregida-bebes-prematuros",
           "fecha_consulta": "2026-12-30",
-          "cita_literal_breve": "La edad corregida es la edad que tendría el bebé"
+          "cita_literal_breve": "es la edad que tendría el bebé si hubiera nacido en la fecha prevista"
         },
         {
-          "fuente_organismo": "AEP, En Familia (prematuros: edad corregida)",
-          "fuente_url": "https://www.aeped.es/enfamilia/salud-en-familia/prematuros-edad-corregida",
+          "fuente_organismo": "AEP, En Familia (edad corregida en los bebés prematuros)",
+          "fuente_url": "https://www.aeped.es/enfamilia/salud-en-familia/edad-corregida-bebes-prematuros",
           "fecha_consulta": "2026-12-30",
-          "cita_literal_breve": "se utilice solo hasta los 2 años de edad (24 meses de edad corregida)"
+          "cita_literal_breve": "la edad corregida será aproximadamente 4 meses"
         },
         {
-          "fuente_organismo": "AEP, En Familia (prematuros: edad corregida)",
-          "fuente_url": "https://www.aeped.es/enfamilia/salud-en-familia/prematuros-edad-corregida",
+          "fuente_organismo": "AEP, En Familia (edad corregida en los bebés prematuros)",
+          "fuente_url": "https://www.aeped.es/enfamilia/salud-en-familia/edad-corregida-bebes-prematuros",
           "fecha_consulta": "2026-12-30",
-          "cita_literal_breve": "deben evaluarse teniendo en cuenta la edad corregida"
+          "cita_literal_breve": "se utiliza la edad corregida hasta los 2 años de edad"
         },
         {
-          "fuente_organismo": "AEP, En Familia (prematuros: edad corregida)",
-          "fuente_url": "https://www.aeped.es/enfamilia/salud-en-familia/prematuros-edad-corregida",
+          "fuente_organismo": "AEP, En Familia (edad corregida en los bebés prematuros)",
+          "fuente_url": "https://www.aeped.es/enfamilia/salud-en-familia/edad-corregida-bebes-prematuros",
           "fecha_consulta": "2026-12-30",
-          "cita_literal_breve": "No es conveniente introducir alimentación complementaria antes de los 4 meses de edad corregida"
+          "cita_literal_breve": "el crecimiento (peso, talla y perímetro craneal)"
         },
         {
-          "fuente_organismo": "AEP, En Familia (desarrollo neurológico del bebé prematuro)",
+          "fuente_organismo": "AEP, En Familia (edad corregida en los bebés prematuros)",
+          "fuente_url": "https://www.aeped.es/enfamilia/salud-en-familia/edad-corregida-bebes-prematuros",
+          "fecha_consulta": "2026-12-30",
+          "cita_literal_breve": "no se recomienda iniciar la alimentación complementaria antes de los 4 meses de edad corregida"
+        },
+        {
+          "fuente_organismo": "AEP, En Familia (edad corregida en los bebés prematuros)",
+          "fuente_url": "https://www.aeped.es/enfamilia/salud-en-familia/edad-corregida-bebes-prematuros",
+          "fecha_consulta": "2026-12-30",
+          "cita_literal_breve": "estarán preparados entre los 5 y 7 meses de edad cronológica"
+        },
+        {
+          "fuente_organismo": "AEP, En Familia (edad corregida en los bebés prematuros)",
+          "fuente_url": "https://www.aeped.es/enfamilia/salud-en-familia/edad-corregida-bebes-prematuros",
+          "fecha_consulta": "2026-12-30",
+          "cita_literal_breve": "Las vacunas se administran siempre según la edad cronológica"
+        },
+        {
+          "fuente_organismo": "AEP, En Familia (bebé prematuro: desarrollo neurológico)",
           "fuente_url": "https://www.aeped.es/enfamilia/salud-en-familia/bebe-prematuro-desarrollo-neurologico",
           "fecha_consulta": "2026-12-30",
-          "cita_literal_breve": "puede girar la cabeza al escuchar ruidos"
+          "cita_literal_breve": "Alrededor de los 2 meses"
         },
         {
-          "fuente_organismo": "AEP, En Familia (desarrollo neurológico del bebé prematuro)",
+          "fuente_organismo": "AEP, En Familia (bebé prematuro: desarrollo neurológico)",
           "fuente_url": "https://www.aeped.es/enfamilia/salud-en-familia/bebe-prematuro-desarrollo-neurologico",
           "fecha_consulta": "2026-12-30",
-          "cita_literal_breve": "A los 4 meses puede alcanzar objetos"
+          "cita_literal_breve": "sonría en respuesta a quienes le cuidan"
         },
         {
-          "fuente_organismo": "AEP, En Familia (desarrollo neurológico del bebé prematuro)",
+          "fuente_organismo": "AEP, En Familia (bebé prematuro: desarrollo neurológico)",
           "fuente_url": "https://www.aeped.es/enfamilia/salud-en-familia/bebe-prematuro-desarrollo-neurologico",
           "fecha_consulta": "2026-12-30",
-          "cita_literal_breve": "comienza a voltearse y a mantenerse sentado con apoyo"
+          "cita_literal_breve": "llevarse las manos a la boca"
         },
         {
-          "fuente_organismo": "AEP, En Familia (desarrollo neurológico del bebé prematuro)",
+          "fuente_organismo": "AEP, En Familia (bebé prematuro: desarrollo neurológico)",
           "fuente_url": "https://www.aeped.es/enfamilia/salud-en-familia/bebe-prematuro-desarrollo-neurologico",
           "fecha_consulta": "2026-12-30",
-          "cita_literal_breve": "se mantiene sentado sin apoyo, gatea"
+          "cita_literal_breve": "mantenerse sentado con apoyo"
         },
         {
-          "fuente_organismo": "AEP, En Familia (desarrollo neurológico del bebé prematuro)",
+          "fuente_organismo": "AEP, En Familia (bebé prematuro: desarrollo neurológico)",
           "fuente_url": "https://www.aeped.es/enfamilia/salud-en-familia/bebe-prematuro-desarrollo-neurologico",
           "fecha_consulta": "2026-12-30",
-          "cita_literal_breve": "puede comenzar a dar pasos solo"
+          "cita_literal_breve": "desplazarse gateando o de otras formas"
         },
         {
-          "fuente_organismo": "AEP, En Familia (desarrollo neurológico del bebé prematuro)",
+          "fuente_organismo": "AEP, En Familia (bebé prematuro: desarrollo neurológico)",
           "fuente_url": "https://www.aeped.es/enfamilia/salud-en-familia/bebe-prematuro-desarrollo-neurologico",
           "fecha_consulta": "2026-12-30",
-          "cita_literal_breve": "Construye torres de 3-4 bloques"
+          "cita_literal_breve": "comienzan a dar sus primeros pasos"
         },
         {
-          "fuente_organismo": "AEP, En Familia (desarrollo neurológico del bebé prematuro)",
+          "fuente_organismo": "AEP, En Familia (bebé prematuro: desarrollo neurológico)",
           "fuente_url": "https://www.aeped.es/enfamilia/salud-en-familia/bebe-prematuro-desarrollo-neurologico",
           "fecha_consulta": "2026-12-30",
-          "cita_literal_breve": "En torno a los 24 meses puede apilar 6 bloques"
+          "cita_literal_breve": "Entre los 18 y los 24 meses"
         },
         {
-          "fuente_organismo": "AEP, En Familia (desarrollo neurológico del bebé prematuro)",
+          "fuente_organismo": "AEP, En Familia (bebé prematuro: desarrollo neurológico)",
           "fuente_url": "https://www.aeped.es/enfamilia/salud-en-familia/bebe-prematuro-desarrollo-neurologico",
           "fecha_consulta": "2026-12-30",
-          "cita_literal_breve": "Si no sostiene la cabeza"
+          "cita_literal_breve": "utilicen frases de dos palabras"
         },
         {
-          "fuente_organismo": "AEP, En Familia (desarrollo neurológico del bebé prematuro)",
+          "fuente_organismo": "AEP, En Familia (bebé prematuro: desarrollo neurológico)",
           "fuente_url": "https://www.aeped.es/enfamilia/salud-en-familia/bebe-prematuro-desarrollo-neurologico",
           "fecha_consulta": "2026-12-30",
-          "cita_literal_breve": "Si no agarra los objetos y mantiene las manos cerradas"
+          "cita_literal_breve": "No fija la mirada ni sonríe hacia los 3 meses"
         },
         {
-          "fuente_organismo": "AEP, En Familia (desarrollo neurológico del bebé prematuro)",
+          "fuente_organismo": "AEP, En Familia (bebé prematuro: desarrollo neurológico)",
           "fuente_url": "https://www.aeped.es/enfamilia/salud-en-familia/bebe-prematuro-desarrollo-neurologico",
           "fecha_consulta": "2026-12-30",
-          "cita_literal_breve": "Si no pasa objetos de una mano a otra"
+          "cita_literal_breve": "No coge objetos hacia los 5-6 meses"
         },
         {
-          "fuente_organismo": "AEP, En Familia (desarrollo neurológico del bebé prematuro)",
+          "fuente_organismo": "AEP, En Familia (bebé prematuro: desarrollo neurológico)",
           "fuente_url": "https://www.aeped.es/enfamilia/salud-en-familia/bebe-prematuro-desarrollo-neurologico",
           "fecha_consulta": "2026-12-30",
-          "cita_literal_breve": "Si no pronuncia palabras simples"
+          "cita_literal_breve": "No se mantiene sentado alrededor de los 9 meses"
         },
         {
-          "fuente_organismo": "AEP, En Familia (desarrollo neurológico del bebé prematuro)",
+          "fuente_organismo": "AEP, En Familia (bebé prematuro: desarrollo neurológico)",
           "fuente_url": "https://www.aeped.es/enfamilia/salud-en-familia/bebe-prematuro-desarrollo-neurologico",
           "fecha_consulta": "2026-12-30",
-          "cita_literal_breve": "Si no comprende órdenes sencillas"
+          "cita_literal_breve": "No señala para pedir o compartir cosas alrededor del año"
         },
         {
-          "fuente_organismo": "AEP, En Familia (desarrollo neurológico del bebé prematuro)",
+          "fuente_organismo": "AEP, En Familia (bebé prematuro: desarrollo neurológico)",
           "fuente_url": "https://www.aeped.es/enfamilia/salud-en-familia/bebe-prematuro-desarrollo-neurologico",
           "fecha_consulta": "2026-12-30",
-          "cita_literal_breve": "Si no es capaz de completar un rompecabezas"
+          "cita_literal_breve": "No dice ninguna palabra con significado hacia los 18 meses"
+        },
+        {
+          "fuente_organismo": "AEP, En Familia (bebé prematuro: desarrollo neurológico)",
+          "fuente_url": "https://www.aeped.es/enfamilia/salud-en-familia/bebe-prematuro-desarrollo-neurologico",
+          "fecha_consulta": "2026-12-30",
+          "cita_literal_breve": "No camina de forma independiente alrededor de los 18 meses"
+        },
+        {
+          "fuente_organismo": "AEP, En Familia (bebé prematuro: desarrollo neurológico)",
+          "fuente_url": "https://www.aeped.es/enfamilia/salud-en-familia/bebe-prematuro-desarrollo-neurologico",
+          "fecha_consulta": "2026-12-30",
+          "cita_literal_breve": "Pierde habilidades que ya había adquirido en cualquier momento"
+        },
+        {
+          "fuente_organismo": "AEP, En Familia (seguimiento del prematuro tras el alta)",
+          "fuente_url": "https://www.aeped.es/enfamilia/salud-en-familia/seguimiento-bebe-prematuro-tras-alta-hospitalaria",
+          "fecha_consulta": "2026-12-30",
+          "cita_literal_breve": "es preferible consultar sin esperar a la siguiente revisión programada"
         },
         {
           "fuente_organismo": "SENeo, con la AEPap (protocolo de seguimiento, 2017, PDF)",
@@ -2479,12 +2515,6 @@
           "fuente_url": "https://aepap.org/wp-content/uploads/2024/02/Protocolo-Seguimiento_recien_nacido_SENeo-OK-web.pdf",
           "fecha_consulta": "2026-12-30",
           "cita_literal_breve": "pueden alcanzar la sedestación y la marcha más tarde que los niños a término"
-        },
-        {
-          "fuente_organismo": "SENeo, con la AEPap (protocolo de seguimiento, 2017, PDF)",
-          "fuente_url": "https://aepap.org/wp-content/uploads/2024/02/Protocolo-Seguimiento_recien_nacido_SENeo-OK-web.pdf",
-          "fecha_consulta": "2026-12-30",
-          "cita_literal_breve": "no existen estudios que demuestren las ventajas o desventajas"
         },
         {
           "fuente_organismo": "SENeo, con la AEPap (protocolo de seguimiento, 2017, PDF)",
@@ -2572,7 +2602,7 @@
         }
       ],
       "estado_verificacion": "verificado",
-      "notas_verificacion": "2026-12-30 (D78a–D78c): los 3 PDF (SENeo, AEPap y Ministerio) los leyó Claude en el original; la AEP, la AAP y la OMS, a través de resúmenes con citas. En la lista de los 24 meses, la copia leída de la AEP tenía una frase ilegible sobre órdenes sencillas: no se usa.",
+      "notas_verificacion": "2026-12-30 (D78a–D78c): las 3 fichas de la AEP (versión vigente, reescrita respecto a la antigua) y los 3 PDF (SENeo, AEPap y Ministerio) los leyó Claude en el original; la AAP y la OMS, a través de resúmenes con citas.",
       "ultima_revision": "2026-12-30",
       "relacionadas": [
         "percentil",

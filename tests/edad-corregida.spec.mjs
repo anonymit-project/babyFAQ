@@ -14,7 +14,8 @@ test('edad corregida con valores esperados', async ({ page }) => {
   // Primero, el ejemplo de la AAP (semana 32, 4 meses: 2 meses) tal como abre la página.
   await expect(page.locator('#corr-val')).toHaveText('2 meses');
   for (const [g, m, w, esperado, semanas] of [
-    [28, 6, 0, '3m 1sem.', 14], // ejemplo de la AEP: 3 meses, con meses de 4 semanas
+    [32, 6, 0, '4 meses', 18], // ejemplo de la AEP: aproximadamente 4 meses
+    [28, 6, 0, '3m 1sem.', 14],
     [36, 1, 0, '0 sem.', 0], [36, 12, 0, '11 meses', 48], [24, 12, 0, '8m 1sem.', 36], [35, 2, 1, '1 mes', 4],
   ]) {
     await poner(page, g, m, w);
@@ -47,12 +48,14 @@ test('la cuenta es edad menos (40 − semanas) en todas las combinaciones, sin t
 
 test('hitos: el último alcanzado y el siguiente, y cuándo consultar', async ({ page }) => {
   await open(page);
-  const t = await page.evaluate(() => [0, 1.9, 2, 5.9, 9, 13, 15, 18, 23.9, 24].map(m => [hitosHTML(m), consultarHTML(m)].map(h => (h.match(/\d+ meses corregidos/g) || []).map(x => parseInt(x)))));
-  expect(t).toEqual([[[2], [3]], [[2], [3]], [[2, 4], [3]], [[4, 6], [3]], [[9, 12], [9]], [[12, 15], [12]], [[15, 18], [12]], [[18, 24], [18]], [[18, 24], [18]], [[24], [24]]]);
+  const t = await page.evaluate(() => [0, 1.9, 2, 5.9, 9, 13, 15, 18, 24].map(m => [(hitosHTML(m).match(/\d+ meses corregidos/g) || []).map(x => parseInt(x)), consultarHTML(m).split('<br>').length]));
+  // Señales de la AEP que ya tocan: 3, 6, 9, 12 y dos a los 18 meses, más las dos sin edad y el título.
+  expect(t).toEqual([[[2], 1], [[2], 1], [[2, 4], 1], [[4, 6], 4], [[9, 12], 6], [[12, 15], 7], [[15, 24], 7], [[24], 9], [[24], 9]]);
+  expect(await page.evaluate(() => CONSULTAR.map(c => c.m))).toEqual([3, 6, 9, 12, 18, 18]);
   await poner(page, 32, 20);
-  await expect(page.locator('#alert-block')).toContainText('no camina sin ayuda');
-  await poner(page, 32, 30); // pasados los 2 años, sigue la lista de los 24 meses
-  await expect(page.locator('#alert-block')).toContainText('24 meses corregidos');
+  await expect(page.locator('#alert-block')).toContainText('no camina solo');
+  await poner(page, 32, 30); // pasados los 2 años, sigue la lista
+  await expect(page.locator('#alert-block')).toContainText('no camina solo');
 });
 
 test('grupos de la OMS por semanas', async ({ page }) => {
