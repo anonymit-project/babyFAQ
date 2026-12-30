@@ -105,8 +105,21 @@ Actualizar al terminar cada sesión. Última actualización: 2026-12-30.
 - Auditoría de `bano-bebe` (2026-12-29, D67a–D67d), la sexta de Nivel 2: costra láctea sin aceite de oliva ni de almendras, temperatura de 36–38 °C corregida, asientos de baño desaconsejados, cordón según la AEP y textos sin fuente retirados. Citas en el inventario; test nuevo `tests/bano-bebe.spec.mjs`; alta en `DEFAULT_FILES` y `validate:sources`.
 - Auditoría de `fecha-parto` (2026-12-29, D68a–D68d), la séptima de Nivel 2: semanas y días exactos, ciclo aplicado también a las semanas, trimestres del Ministerio, fechas de las ecografías según la SEGO, avisos desde la semana 41 y textos sin fuente retirados. Citas en el inventario; test nuevo `tests/fecha-parto.spec.mjs`; alta en `DEFAULT_FILES` y `validate:sources`.
 - Auditoría de `sueno-bebe` (2026-12-30, D69a–D69c), la octava de Nivel 2: horas de la OMS, siestas de la AEPap y la guía del Ministerio, sueño seguro añadido, regresiones por edad retiradas, y ventana de sueño, hora de acostarse y día de ejemplo rotulados como orientación de babyFAQ, no oficial. Citas en el inventario; test nuevo `tests/sueno-bebe.spec.mjs`; alta en `DEFAULT_FILES` y `validate:sources`.
+- Repaso de utilidad (2026-12-30, D70a): revisadas en móvil las 42 herramientas con el criterio «útil de entrada», recogido en `02` y `05`. No se ha cambiado ninguna página. La propuesta está en «Siguiente».
 
 ## Siguiente
+0. Recuperar utilidad (propuesta del repaso D70a; el autor elige por cuál empezar), una por hilo:
+
+| Orden | Herramienta | Qué falla hoy | Propuesta |
+|---|---|---|---|
+| 1 | calculadora-lactancia | Las bebidas se salen de la tarjeta en móviles de 360 y 390 px; el «65» del peso parece puesto, pero es un ejemplo y al calcular sale «Introduce tu peso» | Ajustar el ancho y dejar claro que el peso está vacío. Sin tocar el cálculo |
+| 2 | solidos-agua e introduccion-solidos | La primera promete el agua y no responde (D45b); la segunda perdió las comidas al día (D41a) | Hay fuentes candidatas, por comprobar con cita literal: En Familia (AEP) y la AAP para el agua; la AEPap (PSI, «Alimentación de 6 a 24 meses») para las comidas al día |
+| 3 | contracciones | Cuenta, pero no dice nada de tu caso (D47b) | Preguntar si es el primer parto y avisar cuando el registro alcance la referencia de la Junta de Andalucía ya citada. Nunca decir «quédate en casa». Cambia D47b: lo decide el autor |
+| 4 | temperatura-habitacion | El tog y la ropa salen tras dos tarjetas de referencias (a unos 1.200 px) | Subir la respuesta justo debajo del selector, con su rótulo. Mismos datos |
+| 5 | porteo (Nivel 3) | Solo se lee: se quitaron los rasgos para elegir (D33d) | Dos o tres preguntas (edad, uso, práctica) que sugieran un tipo, como orientación de babyFAQ |
+| 6 | masaje-bebe y ruido-bebe | El selector y el buscador empiezan a unos 800 px | Subirlos. En `ruido-bebe`, el 112 sigue arriba, más compacto |
+
+   Las demás auditadas conservan su parte interactiva. En las que faltan por auditar, conservar: horario de `hora-acostarse`, selector de `regresiones-sueno`, contador de `patadas`, listas con resultado de `cuna-a-cama` y `control-esfinteres`, causas por edad de `llanto-bebe`, frutas de `tamano-bebe`, diagrama de `denticion`, y temporizadores de `colicos-bebe` y `denticion-alivio`.
 1. Nivel 2: el resto de herramientas con tráfico, una por hilo. Al auditar `hora-acostarse`, usar las ventanas de `sueno-bebe` y su rótulo «no oficial» (D69b), porque hoy no coinciden en todas las edades; `regresiones-sueno` da edades y duraciones sin fuente que `sueno-bebe` ya no da. Al auditar `edad-corregida`, comprobar su PDF de la AEP con dirección antigua (`prematuros.pdf`). Al auditar `semanas-a-meses` y `tamano-bebe`, usar los trimestres de `fecha-parto` (D68b).
 2. Migrar a Eleventy las 9 de Nivel 1 ya auditadas (las de `DEFAULT_FILES`), una por hilo.
 3. Fase 4 (backlinks) en paralelo: 4 correos enviados por el autor el 2026-12-28 (textos en el proyecto de Claude). Revisar respuestas y enlaces hacia el 2027-01-25.
@@ -116,6 +129,7 @@ Actualizar al terminar cada sesión. Última actualización: 2026-12-30.
 Reestructurada el 2026-11-19 (D18b) en 4 bloques.
 
 ### 0. Pendientes del autor (se preguntan con botones en la conversación principal; la más importante primero)
+0. Elegir por cuál de las mejoras de utilidad se empieza (punto 0 de «Siguiente»).
 1. Exportar los CSV de Search Console y GA4 a partir del 31 de diciembre (acordado el 2026-12-27; la última ventana de diciembre acaba el 28). En hilo propio.
 2. Comprobar a mano las citas en PDF (bloque 2). Primero las de más riesgo: `dosis-fiebre`, `cuando-urgencias` y `primeros-auxilios`.
 3. Opcional: buscar «agua» en el PDF de la AEP y, si da pauta, reincorporarla a `solidos-agua` con cita literal (D45b).
