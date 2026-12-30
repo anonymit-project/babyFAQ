@@ -84,3 +84,20 @@ test('mantener pulsado el selector lo acelera (de 30 a 14 °C en menos de 3 s)',
   await page.mouse.up();
   expect(await txt(page, '#temp-val')).toBe('14');
 });
+
+test('la respuesta (tog, rótulo y ropa) sale justo debajo del selector y cabe en la primera pantalla del móvil', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await open(page);
+  const etiquetas = await page.locator('.desktop-two-col .card > .section-label:first-child').allTextContents();
+  expect(etiquetas).toEqual(['Temperatura de la habitación', 'Tog orientativo', 'Cómo saber si tiene calor o frío', 'Referencias de temperatura']);
+  const tarjeta = page.locator('.card', { has: page.locator('#tog-val') });
+  await expect(tarjeta.locator('.tag-nooficial')).toBeVisible();
+  // 15 °C es el tramo con el texto de ropa más largo.
+  for (const t of [15, 20, 25]) {
+    await fijar(page, t);
+    for (const sel of ['#temp-p', '#tog-val', '.tag-nooficial', '#wear-items']) {
+      const b = await page.locator(sel).boundingBox();
+      expect(b.y + b.height, `${sel} a ${t} °C`).toBeLessThanOrEqual(844);
+    }
+  }
+});
