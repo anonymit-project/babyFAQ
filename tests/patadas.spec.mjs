@@ -88,6 +88,7 @@ test('el aviso de no contar va antes del contador y no vuelven los textos sin fu
   expect(await y('#callNow')).toBeLessThan(await y('#tapBtn'));
   await expect(page.locator('#callNow')).toContainText('No te pongas a contar: llama ya');
   await expect(page.locator('#tablaQueHacer')).toContainText('menos de 10 movimientos, consulta');
+  await expect(page.locator('#tablaQueHacer')).toContainText('muy rápido o muy fuerte un rato corto');
   const boton = await page.locator('#startBtn').boundingBox();
   expect(boton.y + boton.height).toBeLessThan(844); // el contador entero, en la primera pantalla
   expect(await page.locator('.seo-table-wrap').evaluate(e => e.scrollWidth <= e.clientWidth)).toBe(true); // la columna «Qué hacer» no se corta

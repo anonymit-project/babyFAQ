@@ -336,34 +336,46 @@
           "cita_literal_breve": "This is not a reliable way to check your baby's health"
         },
         {
-          "fuente_organismo": "RCOG, Reino Unido (movimientos del bebé en el embarazo)",
+          "fuente_organismo": "RCOG, Reino Unido (movimientos del bebé en el embarazo, 2026)",
           "fuente_url": "https://www.rcog.org.uk/for-the-public/browse-our-patient-information/your-babys-movements-in-pregnancy/",
           "fecha_consulta": "2026-12-30",
-          "cita_literal_breve": "There is no specific number of movements that is considered normal"
+          "cita_literal_breve": "There is no specific number of movements that is normal"
         },
         {
-          "fuente_organismo": "RCOG, Reino Unido (movimientos del bebé en el embarazo)",
+          "fuente_organismo": "RCOG, Reino Unido (movimientos del bebé en el embarazo, 2026)",
           "fuente_url": "https://www.rcog.org.uk/for-the-public/browse-our-patient-information/your-babys-movements-in-pregnancy/",
           "fecha_consulta": "2026-12-30",
-          "cita_literal_breve": "tends to increase until 32 weeks of pregnancy"
+          "cita_literal_breve": "increase until 32 weeks of pregnancy and then stay about the same"
         },
         {
-          "fuente_organismo": "RCOG, Reino Unido (movimientos del bebé en el embarazo)",
+          "fuente_organismo": "RCOG, Reino Unido (movimientos del bebé en el embarazo, 2026)",
           "fuente_url": "https://www.rcog.org.uk/for-the-public/browse-our-patient-information/your-babys-movements-in-pregnancy/",
           "fecha_consulta": "2026-12-30",
           "cita_literal_breve": "sleep periods that mostly last between 20 and 40 minutes"
         },
         {
-          "fuente_organismo": "RCOG, Reino Unido (movimientos del bebé en el embarazo)",
+          "fuente_organismo": "RCOG, Reino Unido (movimientos del bebé en el embarazo, 2026)",
           "fuente_url": "https://www.rcog.org.uk/for-the-public/browse-our-patient-information/your-babys-movements-in-pregnancy/",
           "fecha_consulta": "2026-12-30",
           "cita_literal_breve": "afternoon and evening periods are times of peak activity"
         },
         {
-          "fuente_organismo": "RCOG, Reino Unido (movimientos del bebé en el embarazo)",
+          "fuente_organismo": "RCOG, Reino Unido (movimientos del bebé en el embarazo, 2026)",
           "fuente_url": "https://www.rcog.org.uk/for-the-public/browse-our-patient-information/your-babys-movements-in-pregnancy/",
           "fecha_consulta": "2026-12-30",
-          "cita_literal_breve": "You must not wait until the next day to seek help"
+          "cita_literal_breve": "Never go to sleep ignoring a change in your baby's movements"
+        },
+        {
+          "fuente_organismo": "RCOG, Reino Unido (movimientos del bebé en el embarazo, 2026)",
+          "fuente_url": "https://www.rcog.org.uk/for-the-public/browse-our-patient-information/your-babys-movements-in-pregnancy/",
+          "fecha_consulta": "2026-12-30",
+          "cita_literal_breve": "using a chart to record the number of movements is not recommended"
+        },
+        {
+          "fuente_organismo": "RCOG, Reino Unido (movimientos del bebé en el embarazo, 2026)",
+          "fuente_url": "https://www.rcog.org.uk/for-the-public/browse-our-patient-information/your-babys-movements-in-pregnancy/",
+          "fecha_consulta": "2026-12-30",
+          "cita_literal_breve": "suddenly have a short period of very rapid or intense movement"
         },
         {
           "fuente_organismo": "OMS (atención prenatal, 2016; ficha en BIGG-REC, OPS)",
