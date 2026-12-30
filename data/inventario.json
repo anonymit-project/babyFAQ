@@ -25,9 +25,173 @@
       "organismos_candidatos": [
         "SEGO"
       ],
-      "fuentes": [],
-      "estado_verificacion": "pendiente",
-      "ultima_revision": null,
+      "fuentes": [
+        {
+          "fuente_organismo": "SEGO (Exploración ecográfica del I trimestre, 2021, p. 28)",
+          "fuente_url": "https://bibliotecavirtual.sego.es/uploads/app/1297/elements/file/file1680162423.pdf",
+          "fecha_consulta": "2026-12-29",
+          "cita_literal_breve": "un ciclo de 28 días en el que ovulan el día 14"
+        },
+        {
+          "fuente_organismo": "SEGO (Exploración ecográfica del I trimestre, 2021, p. 29)",
+          "fuente_url": "https://bibliotecavirtual.sego.es/uploads/app/1297/elements/file/file1680162423.pdf",
+          "fecha_consulta": "2026-12-29",
+          "cita_literal_breve": "la discordancia entre FUR y ECO es superior a 5 días"
+        },
+        {
+          "fuente_organismo": "SEGO (Exploración ecográfica del I trimestre, 2021, p. 29)",
+          "fuente_url": "https://bibliotecavirtual.sego.es/uploads/app/1297/elements/file/file1680162423.pdf",
+          "fecha_consulta": "2026-12-29",
+          "cita_literal_breve": "la datación se realizará considerando el día de la transferencia"
+        },
+        {
+          "fuente_organismo": "SEGO (Control prenatal del embarazo normal, 2018, p. 511)",
+          "fuente_url": "https://sego.es/documentos/progresos/v61-2018/n5/GAP_Control%20prenatal%20del%20embarazo%20normal_6105.pdf",
+          "fecha_consulta": "2026-12-29",
+          "cita_literal_breve": "tiene lugar en las 10 primeras semanas después de la última menstruación"
+        },
+        {
+          "fuente_organismo": "SEGO (Control prenatal del embarazo normal, 2018, p. 514)",
+          "fuente_url": "https://sego.es/documentos/progresos/v61-2018/n5/GAP_Control%20prenatal%20del%20embarazo%20normal_6105.pdf",
+          "fecha_consulta": "2026-12-29",
+          "cita_literal_breve": "entre la 41ª-42ª 41+0 y la 41+6 semanas"
+        },
+        {
+          "fuente_organismo": "SEGO (Control prenatal del embarazo normal, 2018, p. 514)",
+          "fuente_url": "https://sego.es/documentos/progresos/v61-2018/n5/GAP_Control%20prenatal%20del%20embarazo%20normal_6105.pdf",
+          "fecha_consulta": "2026-12-29",
+          "cita_literal_breve": "(perfil biofísico modificado) 1-2 veces por semana"
+        },
+        {
+          "fuente_organismo": "SEGO (Control prenatal del embarazo normal, 2018, p. 516, tabla III)",
+          "fuente_url": "https://sego.es/documentos/progresos/v61-2018/n5/GAP_Control%20prenatal%20del%20embarazo%20normal_6105.pdf",
+          "fecha_consulta": "2026-12-29",
+          "cita_literal_breve": "11+0 a 13+6"
+        },
+        {
+          "fuente_organismo": "SEGO (Control prenatal del embarazo normal, 2018, p. 516, tabla III)",
+          "fuente_url": "https://sego.es/documentos/progresos/v61-2018/n5/GAP_Control%20prenatal%20del%20embarazo%20normal_6105.pdf",
+          "fecha_consulta": "2026-12-29",
+          "cita_literal_breve": "18+0 a 21+6"
+        },
+        {
+          "fuente_organismo": "SEGO (Control prenatal del embarazo normal, 2018, p. 516, tabla III)",
+          "fuente_url": "https://sego.es/documentos/progresos/v61-2018/n5/GAP_Control%20prenatal%20del%20embarazo%20normal_6105.pdf",
+          "fecha_consulta": "2026-12-29",
+          "cita_literal_breve": "34+0 a 36+6"
+        },
+        {
+          "fuente_organismo": "SEGO (Control prenatal del embarazo normal, 2018, p. 524)",
+          "fuente_url": "https://sego.es/documentos/progresos/v61-2018/n5/GAP_Control%20prenatal%20del%20embarazo%20normal_6105.pdf",
+          "fecha_consulta": "2026-12-29",
+          "cita_literal_breve": "son frecuentes durante los tres primeros meses del embarazo"
+        },
+        {
+          "fuente_organismo": "SEGO (Control prenatal del embarazo normal, 2018, p. 524)",
+          "fuente_url": "https://sego.es/documentos/progresos/v61-2018/n5/GAP_Control%20prenatal%20del%20embarazo%20normal_6105.pdf",
+          "fecha_consulta": "2026-12-29",
+          "cita_literal_breve": "Disminución de movimientos fetales."
+        },
+        {
+          "fuente_organismo": "SEGO (Control prenatal del embarazo normal, 2018, p. 524)",
+          "fuente_url": "https://sego.es/documentos/progresos/v61-2018/n5/GAP_Control%20prenatal%20del%20embarazo%20normal_6105.pdf",
+          "fecha_consulta": "2026-12-29",
+          "cita_literal_breve": "Fiebre: temperatura corporal igual o superior a 38ºC."
+        },
+        {
+          "fuente_organismo": "SEGO (Parto pretérmino, 2020, p. 283)",
+          "fuente_url": "https://sego.es/documentos/progresos/v63-2020/n5/GAP-Parto_pretermino_2020.pdf",
+          "fecha_consulta": "2026-12-29",
+          "cita_literal_breve": "Entre las 37.0 y 38.6 semanas existe un riesgo no despreciable de morbilidad respiratoria"
+        },
+        {
+          "fuente_organismo": "SEGO (Parto pretérmino, 2020, p. 283)",
+          "fuente_url": "https://sego.es/documentos/progresos/v63-2020/n5/GAP-Parto_pretermino_2020.pdf",
+          "fecha_consulta": "2026-12-29",
+          "cita_literal_breve": "programar las inducciones electivas después de la semana 39.0"
+        },
+        {
+          "fuente_organismo": "Ministerio de Sanidad (Cuadernos de codificación CIE-10-ES n.º 10, 2020, p. 15)",
+          "fuente_url": "https://www.sanidad.gob.es/estadEstudios/estadisticas/normalizacion/CIE10/2020_Cuaderno_N10_Monogr_de_Obstetr_y_Act_COVID19.pdf",
+          "fecha_consulta": "2026-12-29",
+          "cita_literal_breve": "280 días, 9 meses o 40 semanas completas"
+        },
+        {
+          "fuente_organismo": "Ministerio de Sanidad (Cuadernos de codificación CIE-10-ES n.º 10, 2020, p. 15)",
+          "fuente_url": "https://www.sanidad.gob.es/estadEstudios/estadisticas/normalizacion/CIE10/2020_Cuaderno_N10_Monogr_de_Obstetr_y_Act_COVID19.pdf",
+          "fecha_consulta": "2026-12-29",
+          "cita_literal_breve": "contando desde el primer día de la última menstruación"
+        },
+        {
+          "fuente_organismo": "Ministerio de Sanidad (Cuadernos de codificación CIE-10-ES n.º 10, 2020, p. 16, tabla 1)",
+          "fuente_url": "https://www.sanidad.gob.es/estadEstudios/estadisticas/normalizacion/CIE10/2020_Cuaderno_N10_Monogr_de_Obstetr_y_Act_COVID19.pdf",
+          "fecha_consulta": "2026-12-29",
+          "cita_literal_breve": "Desde las 14 semanas y 0 días hasta menos de 28 semanas"
+        },
+        {
+          "fuente_organismo": "Ministerio de Sanidad (Atención al parto normal, guía para mujeres, 2010, p. 9)",
+          "fuente_url": "https://www.sanidad.gob.es/organizacion/sns/planCalidadSNS/pdf/equidad/guiaPracParMujer.pdf",
+          "fecha_consulta": "2026-12-29",
+          "cita_literal_breve": "las 37 y las 42 semanas cumplidas"
+        },
+        {
+          "fuente_organismo": "Ministerio de Sanidad (GPC de atención en el embarazo y puerperio, versión resumida, 2014, p. 84)",
+          "fuente_url": "https://www.sanidad.gob.es/organizacion/sns/planCalidadSNS/pdf/GPC_de_embarazo_y_puerperio.pdf",
+          "fecha_consulta": "2026-12-29",
+          "cita_literal_breve": "Se sugiere no realizar una ecografía rutinaria durante el tercer trimestre del embarazo."
+        },
+        {
+          "fuente_organismo": "Ministerio de Sanidad (GPC de atención en el embarazo y puerperio, versión resumida, 2014, p. 167)",
+          "fuente_url": "https://www.sanidad.gob.es/organizacion/sns/planCalidadSNS/pdf/GPC_de_embarazo_y_puerperio.pdf",
+          "fecha_consulta": "2026-12-29",
+          "cita_literal_breve": "a partir de la semana 41 y antes de alcanzar la semana 42 de gestación"
+        },
+        {
+          "fuente_organismo": "MedlinePlus (Desarrollo fetal; fuente estadounidense)",
+          "fuente_url": "https://medlineplus.gov/spanish/ency/article/002398.htm",
+          "fecha_consulta": "2026-12-29",
+          "cita_literal_breve": "se incrusta en la pared uterina"
+        },
+        {
+          "fuente_organismo": "MedlinePlus (Desarrollo fetal; fuente estadounidense)",
+          "fuente_url": "https://medlineplus.gov/spanish/ency/article/002398.htm",
+          "fecha_consulta": "2026-12-29",
+          "cita_literal_breve": "ahora late a un ritmo regular"
+        },
+        {
+          "fuente_organismo": "MedlinePlus (Desarrollo fetal; fuente estadounidense)",
+          "fuente_url": "https://medlineplus.gov/spanish/ency/article/002398.htm",
+          "fecha_consulta": "2026-12-29",
+          "cita_literal_breve": "Su bebé puede oír"
+        },
+        {
+          "fuente_organismo": "MedlinePlus (Desarrollo fetal; fuente estadounidense)",
+          "fuente_url": "https://medlineplus.gov/spanish/ency/article/002398.htm",
+          "fecha_consulta": "2026-12-29",
+          "cita_literal_breve": "los pulmones del bebé no están completamente maduros"
+        },
+        {
+          "fuente_organismo": "MedlinePlus (Desarrollo fetal; fuente estadounidense)",
+          "fuente_url": "https://medlineplus.gov/spanish/ency/article/002398.htm",
+          "fecha_consulta": "2026-12-29",
+          "cita_literal_breve": "su bebé podría nacer en cualquier momento"
+        },
+        {
+          "fuente_organismo": "NIH, EE. UU. (Jukic y otros, Human Reproduction, 2013)",
+          "fuente_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3777570/",
+          "fecha_consulta": "2026-12-29",
+          "cita_literal_breve": "Only 4% of women deliver at 280 days and only 70% deliver within 10 days"
+        },
+        {
+          "fuente_organismo": "NHS, Reino Unido (Pregnancy due date calculator)",
+          "fuente_url": "https://www.nhs.uk/pregnancy/finding-out/due-date-calculator/",
+          "fecha_consulta": "2026-12-29",
+          "cita_literal_breve": "28 days"
+        }
+      ],
+      "estado_verificacion": "verificado",
+      "notas_verificacion": "2026-12-29 (D68a–D68d): PDF de sego.es y del Ministerio leídos por Claude en el original; la guía de ecografía de la SEGO (2021), MedlinePlus, NIH y NHS, a través de resúmenes con citas. Ciclo distinto de 28 días: estimación de babyFAQ con test.",
+      "ultima_revision": "2026-12-29",
       "relacionadas": [
         "semanas-a-meses",
         "tamano-bebe",
