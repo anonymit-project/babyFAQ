@@ -3,10 +3,10 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Contador de patadas del bebé · Método Cardiff · babyFAQ</title>
-  <meta name="description" content="Cuenta los movimientos de tu bebé con el método Cardiff. Registra 10 patadas, mide el tiempo y guarda el historial. Herramienta gratuita para el embarazo.">
-  <meta property="og:title" content="Contador de patadas del bebé · Método Cardiff · babyFAQ">
-  <meta property="og:description" content="Cuenta los movimientos de tu bebé con el método Cardiff. Registra 10 patadas, mide el tiempo y guarda el historial. Herramienta gratuita para el embarazo.">
+  <title>Contador de patadas del bebé: 10 en 2 horas · babyFAQ</title>
+  <meta name="description" content="¿Dudas si tu bebé se mueve menos? Cuenta sus patadas: el contador te avisa si en 2 horas no llega a 10. Y mira cuándo llamar ya, sin contar.">
+  <meta property="og:title" content="Contador de patadas del bebé: 10 en 2 horas · babyFAQ">
+  <meta property="og:description" content="¿Dudas si tu bebé se mueve menos? Cuenta sus patadas: el contador te avisa si en 2 horas no llega a 10. Y mira cuándo llamar ya, sin contar.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://babyfaq.es/patadas.html">
   <meta name="theme-color" content="#fdf6ee">
@@ -27,8 +27,8 @@
   {
     "@context": "https://schema.org",
     "@type": "WebApplication",
-    "name": "Contador de patadas del bebé · Método Cardiff",
-    "description": "Registra los movimientos fetales de tu bebé con el método Cardiff durante el tercer trimestre del embarazo. Cuenta 10 patadas y mide el tiempo transcurrido.",
+    "name": "Contador de patadas del bebé",
+    "description": "Cuenta los movimientos de tu bebé en el tercer trimestre del embarazo y avisa si en 2 horas son menos de 10.",
     "url": "https://babyfaq.es/patadas.html",
     "applicationCategory": "HealthApplication",
     "inLanguage": "es",
@@ -288,6 +288,16 @@
       text-transform: uppercase; letter-spacing: 0.1em;
     }
 
+    .timer-left { font-size: 12px; color: var(--mid); text-align: center; line-height: 1.5; margin-top: 10px; }
+
+    /* Aviso para no contar */
+    .call-now {
+      background: #fde8e8; color: #7a1f1f;
+      border: 1px solid rgba(160, 32, 32, 0.25); border-radius: 16px;
+      padding: 14px 16px; margin-bottom: 16px;
+      font-size: 13px; line-height: 1.55;
+    }
+
     /* Controls */
     .controls { display: flex; gap: 10px; margin-top: 20px; }
     .btn-secondary {
@@ -306,6 +316,8 @@
     .btn-secondary:hover { background: var(--rose-light); }
     .btn-primary { background: var(--rose); color: white; border-color: var(--rose); }
     .btn-primary:hover { background: #a04d6b; }
+    .btn-start { display: block; width: 100%; margin-top: 16px; }
+    .btn-start[hidden] { display: none; }
 
     /* Result card */
     .result-card {
@@ -334,8 +346,9 @@
       border-radius: 20px; font-size: 12px; font-weight: 500;
     }
     .result-tag.good  { background: #e8f7ee; color: #2d7a4f; }
-    .result-tag.warn  { background: #fff4e0; color: #b06a00; }
     .result-tag.alert { background: #fde8e8; color: #a02020; }
+
+    .result-text { font-size: 13px; color: var(--mid); line-height: 1.6; margin-top: 14px; }
 
     /* History */
     .history-list { display: flex; flex-direction: column; gap: 10px; }
@@ -349,7 +362,6 @@
     }
     .history-dot { width: 10px; height: 10px; border-radius: 50%; background: var(--rose-mid); flex-shrink: 0; }
     .history-dot.slow { background: #e8a640; }
-    .history-dot.fast { background: #52a87a; }
     .history-info { flex: 1; }
     .history-kicks { font-size: 13px; font-weight: 500; color: var(--deep); }
     .history-time { font-family: 'Fraunces', serif; font-weight: 300; font-size: 18px; color: var(--mid); }
@@ -424,6 +436,7 @@
     }
     .seo-table tbody td:first-child { font-weight: 500; color: var(--deep); white-space: nowrap; }
     .seo-table tbody tr:last-child td { border-bottom: none; }
+    #tablaQueHacer tbody td:first-child { white-space: normal; width: 42%; }
 
     /* Sources */
     .sources-card {
@@ -492,11 +505,16 @@
     <header>
       <div class="badge">🤰 Embarazo · Tercer trimestre</div>
       <h1>Cuenta las <em>patadas</em> de tu bebé</h1>
-      <p class="subtitle">Método Cardiff: registra cuánto tarda tu bebé en hacer 10 movimientos. Una rutina diaria de tranquilidad durante el embarazo.</p>
+      <p class="subtitle">¿Dudas si hoy se mueve menos? Toca el botón con cada movimiento: te decimos si llega a 10 en 2 horas y qué hacer.</p>
     </header>
 
     <div class="page-grid">
       <div class="left-col">
+
+        <!-- Aviso: cuándo no hay que contar -->
+        <div class="call-now" id="callNow">
+          <strong>¿No lo notas, o se mueve claramente menos de lo habitual?</strong> No te pongas a contar: llama ya a tu matrona o a la maternidad, o ve al hospital. También de noche.
+        </div>
 
         <!-- Main counter card -->
         <div class="card" id="counterCard">
@@ -521,11 +539,24 @@
               <div class="timer-label" style="text-align:center">tiempo transcurrido</div>
             </div>
           </div>
+          <p class="timer-left" id="timerLeft"></p>
+
+          <button class="btn-secondary btn-primary btn-start" id="startBtn" onclick="startSession()" aria-label="Poner en marcha el tiempo sin registrar ningún movimiento">Empezar a contar</button>
 
           <div class="controls">
             <button class="btn-secondary" id="undoBtn" onclick="undoKick()" disabled aria-label="Deshacer último movimiento registrado">↩ Deshacer</button>
             <button class="btn-secondary btn-primary" id="resetBtn" onclick="resetSession()" aria-label="Iniciar una nueva sesión de conteo">Nueva sesión</button>
           </div>
+        </div>
+
+        <!-- Result card -->
+        <div class="result-card" id="resultCard" role="status" aria-live="polite">
+          <div class="result-emoji" id="resultEmoji"></div>
+          <div class="result-title" id="resultTitle"></div>
+          <div class="result-time" id="resultTime">--:--</div>
+          <div class="result-time-label" id="resultTimeLabel"></div>
+          <div class="result-tag" id="resultTag"></div>
+          <p class="result-text" id="resultText"></p>
         </div>
 
         <!-- Context note (expandable) -->
@@ -538,10 +569,11 @@
           </button>
           <div class="expand-body">
             <div class="expand-content">
-              <p><strong>¿Cuándo empezar?</strong> A partir de la semana 28 (o antes si tu matrona lo indica). Hazlo una vez al día, a la misma hora —tras comer o por la noche el bebé suele estar más activo.</p>
-              <p><strong>¿Qué cuenta como movimiento?</strong> Patadas, giros, empujones o golpes. El hipo no cuenta porque es involuntario.</p>
-              <p><strong>Método Cardiff:</strong> Tumbada de lado izquierdo, anota la hora y empieza a contar. Cuando llegues a 10 movimientos, para el cronómetro. Lo normal es alcanzarlos en menos de 2 horas.</p>
-              <p><strong>¿Cuándo llamar a tu matrona?</strong> Si en 2 horas no llegas a 10 movimientos, si notas una bajada significativa respecto a días anteriores, o si simplemente tienes la sensación de que el bebé se mueve menos de lo habitual. No esperes, llama.</p>
+              <p><strong>¿Cuándo?</strong> En el tercer trimestre, si dudas de si se mueve como siempre. La Junta de Andalucía propone contar durante las 2 horas siguientes a una comida.</p>
+              <p><strong>¿Cómo?</strong> Túmbate sobre el lado izquierdo, pulsa «Empezar a contar» aunque aún no lo notes y toca el botón rosa con cada movimiento.</p>
+              <p><strong>¿Qué cuenta?</strong> Patadas, giros, aleteos o vueltas. El hipo no.</p>
+              <p><strong>¿Y si son menos de 10 en 2 horas?</strong> Consulta con tu matrona o la maternidad en ese momento, sin esperar a mañana.</p>
+              <p><strong>Deja esta página abierta y a la vista.</strong> No suena, el aviso no sale con el móvil bloqueado y, si la cierras, la cuenta empieza de cero.</p>
             </div>
           </div>
         </div>
@@ -549,15 +581,6 @@
       </div><!-- /left-col -->
 
       <div class="sticky-col">
-
-        <!-- Result card -->
-        <div class="result-card" id="resultCard" role="status" aria-live="polite">
-          <div class="result-emoji" id="resultEmoji">🎉</div>
-          <div class="result-title">¡10 movimientos registrados!</div>
-          <div class="result-time" id="resultTime">--:--</div>
-          <div class="result-time-label">tiempo en completar 10 movimientos</div>
-          <div class="result-tag" id="resultTag">Evaluando...</div>
-        </div>
 
         <!-- History card -->
         <div class="card" id="historyCard">
@@ -575,46 +598,45 @@
          ═══════════════════════════════════════ -->
     <div class="info-section">
 
-      <!-- Card 1: Qué es el método Cardiff -->
+      <!-- Card 1: Qué hacer -->
       <div class="info-card">
-        <h2>¿Qué es el método Cardiff de conteo de movimientos?</h2>
+        <h2>¿Cuándo llamar si el bebé se mueve menos?</h2>
         <p>
-          El método Cardiff, también llamado «cuenta hasta diez», es la técnica de monitorización fetal más extendida para el tercer trimestre del embarazo. Fue desarrollado en Cardiff (Gales) en los años 70 y consiste en registrar el tiempo que tarda el bebé en realizar 10 movimientos perceptibles: patadas, giros, empujones o golpes. El objetivo no es contar muchos movimientos, sino detectar patrones y posibles cambios en la actividad habitual del bebé.
+          Tú conoces mejor que nadie cómo se mueve tu bebé. Lo que importa es que cambie respecto a lo suyo, más que llegar a una cifra. La Sociedad Española de Ginecología y Obstetricia (SEGO) incluye la disminución de movimientos entre lo que hay que contar al médico.
         </p>
-        <p>
-          A diferencia de otros métodos que fijan un periodo de tiempo (por ejemplo, contar cuántos movimientos hay en una hora), el Cardiff mide cuánto tiempo necesita el bebé para alcanzar 10 movimientos. Si los completa en menos de 2 horas, se considera que la actividad es normal. Si supera ese umbral, se recomienda contactar con el equipo médico.
-        </p>
-        <p>
-          La rutina diaria de conteo ayuda a las madres a familiarizarse con el patrón de actividad de su bebé, lo que facilita detectar cualquier cambio llamativo. No se trata de una prueba diagnóstica definitiva, sino de un hábito de observación que, practicado con regularidad, puede dar información valiosa.
-        </p>
-      </div>
-
-      <!-- Card 2: Cuándo y cómo contar -->
-      <div class="info-card">
-        <h2>¿Cuándo y cómo hacer el conteo correctamente?</h2>
-        <p>
-          El momento ideal para contar movimientos es después de una comida o por la tarde-noche, cuando el bebé suele estar más activo. Busca un momento tranquilo, siéntate o túmbate de lado (preferiblemente el izquierdo, para mejorar la circulación), y empieza a contar en cuanto notes el primer movimiento.
-        </p>
-        <h3>¿Qué cuenta como movimiento fetal?</h3>
-        <p>
-          Cuentan las patadas, los golpes, los empujones y los giros. Una racha de movimientos seguidos (por ejemplo, tres patadas rápidas) puede contarse como un solo movimiento o como varios, dependiendo del criterio de tu matrona. Lo importante es ser consistente de un día a otro. El hipo fetal, aunque es perceptible, <strong>no cuenta</strong> porque es un reflejo involuntario y no indica actividad voluntaria del bebé.
-        </p>
-        <h3>Tabla de referencia por tiempo</h3>
         <div class="seo-table-wrap">
-          <table class="seo-table">
+          <table class="seo-table" id="tablaQueHacer">
             <thead>
-              <tr><th>Tiempo para 10 movimientos</th><th>Interpretación</th><th>Qué hacer</th></tr>
+              <tr><th>Qué notas</th><th>Qué hacer</th></tr>
             </thead>
             <tbody>
-              <tr><td>Menos de 30 minutos</td><td>Bebé muy activo</td><td>Todo bien, sigue con tu rutina</td></tr>
-              <tr><td>30 min – 2 horas</td><td>Actividad normal</td><td>Todo bien, repite mañana</td></tr>
-              <tr><td>Más de 2 horas</td><td>Actividad reducida</td><td>Llama a tu matrona o ginecólogo</td></tr>
-              <tr><td>Sin 10 movimientos en 2 h</td><td>Posible reducción</td><td>Consulta médica sin esperar</td></tr>
+              <tr><td>No se mueve</td><td>Ve al hospital (Junta de Andalucía)</td></tr>
+              <tr><td>Se mueve menos o distinto</td><td>Llama de inmediato a tu matrona o a la maternidad, sin esperar a mañana (NHS y RCOG, Reino Unido)</td></tr>
+              <tr><td>De repente se mueve muy rápido o muy fuerte un rato corto</td><td>Ve a la maternidad de inmediato: también puede indicar que no está bien (RCOG)</td></tr>
+              <tr><td>Tienes dudas</td><td>Cuenta 2 horas. Si son menos de 10 movimientos, consulta (Junta de Andalucía)</td></tr>
+              <tr><td>Llega a 10, pero lo notas menos que otros días</td><td>Llama igual: manda el cambio, no la cifra</td></tr>
+              <tr><td>Semana 24 y aún no lo has notado nunca</td><td>Díselo a tu matrona (NHS y RCOG)</td></tr>
             </tbody>
           </table>
         </div>
         <p style="margin-top:12px">
-          Recuerda que los bebés tienen ciclos de sueño-vigilia de entre 20 y 40 minutos. Si llevas un rato sin sentir nada, espera un poco, toma algo dulce o cambia de posición. Si sigue sin moverse, contacta con tu equipo médico.
+          Si ya consultaste y vuelve a pasar, llama otra vez. Y no uses un doppler en casa para salir de dudas: el servicio de salud británico (NHS) avisa de que no es una forma fiable de comprobar cómo está el bebé.
+        </p>
+      </div>
+
+      <!-- Card 2: De dónde sale -->
+      <div class="info-card">
+        <h2>¿De dónde salen los 10 movimientos en 2 horas?</h2>
+        <p>
+          Del Documento de Salud de la Embarazada de la Junta de Andalucía (2020). En caso de duda, propone contar los movimientos durante las 2 horas siguientes a las comidas, mejor tumbada sobre el costado izquierdo, y consultar con profesionales si son menos de 10. Es la referencia de una sola comunidad: si tu matrona te ha dado otra pauta, sigue la suya.
+        </p>
+        <h3>¿Es lo mismo que el método Cardiff?</h3>
+        <p>
+          No del todo. El método Cardiff, o «cuenta hasta diez», también cuenta 10 movimientos, pero con un plazo de 12 horas, según lo describe la Organización Mundial de la Salud (OMS). Este contador usa el plazo de 2 horas, que avisa antes.
+        </p>
+        <h3>¿Hay que contar las patadas todos los días?</h3>
+        <p>
+          No. El RCOG (2026) no recomienda contar de forma habitual ni llevar un registro, sino conocer el patrón de tu bebé. La OMS (2016) solo recomienda el recuento diario dentro de investigaciones, y una revisión de Cochrane con más de 71.000 mujeres no encontró pruebas suficientes para aconsejarlo. Lo que sí pide la OMS es que conozcas la importancia de los movimientos en el tercer trimestre y avises si disminuyen. Usa el contador solo cuando tengas dudas, no como rutina.
         </p>
       </div>
 
@@ -622,24 +644,29 @@
       <div class="info-card">
         <h2>Preguntas frecuentes sobre los movimientos del bebé</h2>
 
+        <h3>¿Cuántas patadas tiene que dar al día?</h3>
+        <p>
+          No hay un número fijo: lo dicen tanto el NHS como el colegio británico de obstetras (RCOG). Cada bebé tiene su patrón, y conocer el del tuyo es lo que te ayuda a notar un cambio.
+        </p>
+
         <h3>¿A partir de qué semana se sienten las patadas?</h3>
         <p>
-          La mayoría de madres primerizas empiezan a notar movimientos entre las semanas 18 y 22 de gestación, aunque en embarazos previos puede sentirse antes, desde la semana 16. Al principio los movimientos son suaves y pueden confundirse con gases. A medida que avanza el embarazo se vuelven más reconocibles e intensos. El conteo sistemático con el método Cardiff suele comenzar a partir de la semana 28.
+          Entre las semanas 16 y 24, según el NHS. Si es tu primer embarazo, puede que no las notes hasta después de la semana 20. Al principio parecen un aleteo o un remolino suave. Si llegas a la semana 24 sin haber notado nada, díselo a tu matrona.
         </p>
 
-        <h3>¿Es normal que el bebé tenga días más tranquilos?</h3>
+        <h3>¿Se mueve menos al final del embarazo?</h3>
         <p>
-          Es habitual que la actividad varíe de un día a otro. Sin embargo, <strong>nunca debes normalizar una disminución brusca y prolongada</strong> de los movimientos. Si notas que hoy el bebé se mueve claramente menos que ayer o que los últimos días, y no completa los 10 movimientos en 2 horas, llama a tu matrona. Es mejor consultar y que todo esté bien que esperar. El equipo médico nunca considera estas consultas una molestia.
+          No debería. Según el RCOG, los movimientos suelen aumentar hasta la semana 32 y después se mantienen más o menos igual. Tienes que seguir notándolo hasta el parto, y también durante el parto. Si se mueve menos en las últimas semanas, llama: no lo achaques a que «ya no tiene sitio».
         </p>
 
-        <h3>¿Los movimientos disminuyen al final del embarazo?</h3>
+        <h3>¿Y si está dormido?</h3>
         <p>
-          Es un mito muy extendido que el bebé se mueve menos al acercarse la fecha de parto porque «ya no tiene sitio». Lo que puede cambiar es el tipo de movimiento (más estiramientos, menos patadas vigorosas), pero la <strong>frecuencia no debería reducirse significativamente</strong>. Cualquier disminución notable en las últimas semanas merece una consulta inmediata con el ginecólogo o la matrona.
+          El RCOG explica que los bebés duermen a ratos, casi siempre de 20 a 40 minutos y rara vez más de 90, y que suelen moverse más por la tarde y por la noche. Por eso el recuento dura 2 horas. Si se mueve menos de lo habitual, no des por hecho que duerme: llama.
         </p>
 
-        <h3>¿El estrés o el ruido afectan a los movimientos del bebé?</h3>
+        <h3>¿El hipo cuenta como movimiento?</h3>
         <p>
-          Sí. El bebé puede reaccionar a sonidos, a cambios de postura, a la luz intensa o a estados emocionales de la madre. Es normal que tras un susto o un momento de tensión el bebé dé un salto o se mueva más. Algunos bebés también se activan al escuchar la voz de sus padres. Sin embargo, si el bebé habitualmente activo de repente no reacciona a ningún estímulo, consulta con tu equipo médico.
+          No. Un folleto del hospital de Bath (NHS, Reino Unido) aclara que el hipo no se considera un movimiento. Sí cuentan las patadas, los golpes, los giros y las vueltas.
         </p>
       </div>
 
@@ -649,15 +676,19 @@
     <div class="sources-card">
       <h2>📚 Fuentes consultadas</h2>
       <ul class="sources-list">
-        <li>📚 <a href="https://www.rcog.org.uk" target="_blank" rel="noopener">Royal College of Obstetricians and Gynaecologists (RCOG)</a> — guía sobre movimientos fetales reducidos</li>
-        <li>📚 <a href="https://www.sego.es" target="_blank" rel="noopener">Sociedad Española de Ginecología y Obstetricia (SEGO)</a> — protocolos de bienestar fetal</li>
-        <li>📚 <a href="https://www.aeped.es" target="_blank" rel="noopener">Asociación Española de Pediatría (AEP)</a> — seguimiento del embarazo y monitorización fetal</li>
-        <li>📚 <a href="https://www.who.int/es" target="_blank" rel="noopener">Organización Mundial de la Salud (OMS)</a> — recomendaciones para una atención prenatal positiva</li>
+        <li>📚 <a href="https://www.juntadeandalucia.es/export/drupaljda/PDF_Cartilla_embarazada_2020.pdf" target="_blank" rel="noopener">Junta de Andalucía: Documento de Salud de la Embarazada (2020, PDF, p. 9)</a> — 10 movimientos en 2 horas y cuándo ir al hospital</li>
+        <li>📚 <a href="https://sego.es/documentos/progresos/v61-2018/n5/GAP_Control%20prenatal%20del%20embarazo%20normal_6105.pdf" target="_blank" rel="noopener">SEGO: Control prenatal del embarazo normal (2018, PDF)</a> — la disminución de movimientos, motivo para consultar</li>
+        <li>📚 <a href="https://www.nhs.uk/pregnancy/keeping-well/your-babys-movements/" target="_blank" rel="noopener">NHS, Reino Unido: Your baby’s movements (2024, en inglés)</a> — cuándo se notan y cuándo llamar</li>
+        <li>📚 <a href="https://www.rcog.org.uk/for-the-public/browse-our-patient-information/your-babys-movements-in-pregnancy/" target="_blank" rel="noopener">RCOG, Reino Unido: Your baby’s movements in pregnancy (2026, en inglés)</a> — semana 32, ratos de sueño, no contar por rutina y cuándo llamar</li>
+        <li>📚 <a href="https://bigg-rec.bvsalud.org/en/recommendations/33ead605397e1d6ea990c2aed0f3995ed0f52a12" target="_blank" rel="noopener">OMS: recomendaciones sobre atención prenatal (2016, en inglés)</a> — recuento diario y método Cardiff</li>
+        <li>📚 <a href="https://www.cochrane.org/CD004909/PREG_fetal-movement-counting-assessment-fetal-wellbeing" target="_blank" rel="noopener">Cochrane: recuento de movimientos fetales (en inglés)</a> — qué dicen los estudios</li>
+        <li>📚 <a href="https://www.ruh.nhs.uk/patients/services/maternity/documents/Patient_Information_Your_Babys_Movements.pdf" target="_blank" rel="noopener">Royal United Hospitals Bath, NHS: Your baby’s movements (PDF, en inglés)</a> — el hipo no cuenta</li>
       </ul>
     </div>
 
     <p class="disclaimer">
-      Basado en el método Cardiff de monitorización de movimientos fetales (RCOG, SEGO). Esta herramienta es orientativa y no sustituye el seguimiento de tu matrona o ginecólogo. Ante cualquier duda sobre los movimientos de tu bebé, consulta siempre a tu equipo médico sin esperar.
+      Última revisión: 30 de diciembre de 2026<br><a href="/como-verificamos.html" style="color:var(--mid)">Cómo verificamos la información</a><br>
+      Información orientativa basada en la Junta de Andalucía, la SEGO, la OMS, el NHS y el RCOG. No sustituye la valoración de tu matrona o ginecólogo, y llegar a 10 movimientos no descarta un problema. Si algo te preocupa, llama sin esperar.
     </p>
 
   </div><!-- /container -->
@@ -670,6 +701,8 @@
     let startTime = null;
     let elapsedMs = 0;
     let sessionDone = false;
+    const META = 10;                 // movimientos (Junta de Andalucía, 2020)
+    const LIMITE_MS = 2 * 3600000;   // 2 horas (Junta de Andalucía, 2020)
 
     // ── DOM ────────────────────────────────────────────────
     const tapBtn       = document.getElementById('tapBtn');
@@ -681,6 +714,11 @@
     const resultTime   = document.getElementById('resultTime');
     const resultTag    = document.getElementById('resultTag');
     const resultEmoji  = document.getElementById('resultEmoji');
+    const resultTitle  = document.getElementById('resultTitle');
+    const resultLabel  = document.getElementById('resultTimeLabel');
+    const resultText   = document.getElementById('resultText');
+    const startBtn     = document.getElementById('startBtn');
+    const timerLeft    = document.getElementById('timerLeft');
     const historyList  = document.getElementById('historyList');
 
     // ── INIT DOTS ──────────────────────────────────────────
@@ -702,27 +740,55 @@
       return `${m}:${s}`;
     }
 
+    // 65 s → «1m 05s»; 2 h → «120m 00s»
+    function duracion(ms) {
+      const total = Math.floor(ms / 1000);
+      const m = Math.floor(total / 60), s = total % 60;
+      return m > 0 ? `${m}m ${s.toString().padStart(2, '0')}s` : `${s}s`;
+    }
+
+    function pintarRestante() {
+      if (sessionDone) { timerLeft.textContent = ''; return; }
+      if (!timerInterval) { timerLeft.textContent = 'Pulsa al tumbarte, aunque todavía no lo notes.'; return; }
+      const min = Math.ceil((LIMITE_MS - elapsedMs) / 60000);
+      const h = Math.floor(min / 60), m = min % 60;
+      timerLeft.textContent = `Faltan ${h ? `${h} h` : ''}${h && m ? ' ' : ''}${m || !h ? `${m} min` : ''} para completar las 2 horas.`;
+    }
+
+    // Actualiza el tiempo y cierra la sesión si ya han pasado 2 horas sin llegar a 10.
+    function tick() {
+      elapsedMs = Math.min(Date.now() - startTime, LIMITE_MS);
+      timerDisplay.textContent = formatMs(elapsedMs);
+      if (elapsedMs >= LIMITE_MS) finishSession();
+      else pintarRestante();
+    }
+
+    function startSession() {
+      if (sessionDone || timerInterval) return;
+      startTimer();
+      startBtn.hidden = true;
+      pintarRestante();
+    }
+
     function startTimer() {
       if (timerInterval) return;
       startTime = Date.now() - elapsedMs;
-      timerInterval = setInterval(() => {
-        elapsedMs = Date.now() - startTime;
-        timerDisplay.textContent = formatMs(elapsedMs);
-      }, 500);
+      timerInterval = setInterval(tick, 500);
     }
 
     function stopTimer() {
       clearInterval(timerInterval);
       timerInterval = null;
-      elapsedMs = Date.now() - startTime;
+      elapsedMs = Math.min(Date.now() - startTime, LIMITE_MS);
       timerDisplay.textContent = formatMs(elapsedMs);
     }
 
     // ── TAP ────────────────────────────────────────────────
     function registerKick() {
       if (sessionDone) return;
-      if (kicks === 0) startTimer();
-      kicks = Math.min(kicks + 1, 10);
+      if (timerInterval) tick(); else startSession();
+      if (sessionDone) return; // las 2 horas acabaron antes de este toque
+      kicks = Math.min(kicks + 1, META);
 
       tapBtn.classList.add('tapped');
       setTimeout(() => tapBtn.classList.remove('tapped'), 300);
@@ -731,7 +797,7 @@
       kickLabel.innerHTML = `${kicks}<span>/10</span>`;
       undoBtn.disabled = false;
 
-      if (kicks === 10) finishSession();
+      if (kicks === META) finishSession();
     }
 
     tapBtn.addEventListener('click', registerKick);
@@ -743,13 +809,7 @@
       kicks--;
       buildDots();
       kickLabel.innerHTML = `${kicks}<span>/10</span>`;
-      undoBtn.disabled = kicks === 0;
-      if (kicks === 0) {
-        stopTimer();
-        elapsedMs = 0;
-        timerDisplay.textContent = '00:00';
-        startTime = null;
-      }
+      undoBtn.disabled = kicks === 0; // el tiempo sigue: para empezar de cero, «Nueva sesión»
     }
 
     // ── FINISH ─────────────────────────────────────────────
@@ -759,30 +819,34 @@
       tapBtn.disabled = true;
       undoBtn.disabled = true;
 
-      const totalMin = elapsedMs / 60000;
-      let emoji, tag, tagClass;
+      startBtn.hidden = true;
+      pintarRestante();
 
-      if (totalMin <= 30) {
-        emoji = '✨'; tag = 'Muy activo · < 30 min'; tagClass = 'good';
-      } else if (totalMin <= 120) {
-        emoji = '💚'; tag = 'Normal · < 2 horas'; tagClass = 'good';
+      const llega = kicks >= META;
+      const tagClass = llega ? 'good' : 'alert';
+      const cuantos = `${kicks} ${kicks === 1 ? 'movimiento' : 'movimientos'}`;
+      if (llega) {
+        resultEmoji.textContent = '👣';
+        resultTitle.textContent = '10 movimientos registrados';
+        resultTime.textContent = duracion(elapsedMs);
+        resultLabel.textContent = 'tiempo en completar 10 movimientos';
+        resultTag.textContent = 'Llega a 10 en 2 horas';
+        resultText.textContent = 'Alcanza la referencia de la Junta de Andalucía. Pero manda lo que tú notas: si se mueve menos que otros días, o distinto, llama igualmente a tu matrona o a la maternidad.';
       } else {
-        emoji = '⚠️'; tag = 'Llama a tu matrona · > 2 horas'; tagClass = 'alert';
+        resultEmoji.textContent = '📞';
+        resultTitle.textContent = 'Han pasado 2 horas';
+        resultTime.textContent = cuantos;
+        resultLabel.textContent = 'menos de los 10 de referencia';
+        resultTag.textContent = 'Llama ahora a tu matrona o a la maternidad';
+        resultText.textContent = kicks === 0
+          ? 'No has registrado ningún movimiento: ve al hospital. No esperes a mañana ni repitas la cuenta.'
+          : 'La Junta de Andalucía pide consultar con profesionales si son menos de 10 en 2 horas. No esperes a mañana ni repitas la cuenta. Si no te contestan, ve al hospital.';
       }
-
-      const m = Math.floor(totalMin);
-      const s = Math.round((totalMin - m) * 60);
-      const displayStr = m > 0
-        ? `${m}m ${s.toString().padStart(2,'0')}s`
-        : `${Math.round(elapsedMs / 1000)}s`;
-
-      resultEmoji.textContent = emoji;
-      resultTime.textContent = displayStr;
-      resultTag.textContent = tag;
       resultTag.className = `result-tag ${tagClass}`;
       resultCard.classList.add('visible');
+      resultCard.scrollIntoView({ block: 'nearest' });
 
-      saveSession(elapsedMs, tagClass);
+      saveSession(elapsedMs, tagClass, kicks);
       renderHistory();
     }
 
@@ -800,6 +864,8 @@
       timerDisplay.textContent = '00:00';
       tapBtn.disabled = false;
       undoBtn.disabled = true;
+      startBtn.hidden = false;
+      pintarRestante();
       resultCard.classList.remove('visible');
     }
 
@@ -809,9 +875,9 @@
       catch { return []; }
     }
 
-    function saveSession(ms, tagClass) {
+    function saveSession(ms, tagClass, n) {
       const sessions = loadSessions();
-      sessions.unshift({ ms, tagClass, ts: Date.now() });
+      sessions.unshift({ ms, tagClass, n, ts: Date.now() });
       if (sessions.length > 10) sessions.pop();
       try { localStorage.setItem(STORAGE_KEY, JSON.stringify(sessions)); } catch {}
     }
@@ -824,26 +890,21 @@
       }
       historyList.innerHTML = '';
       sessions.slice(0, 5).forEach(s => {
-        const totalMin = s.ms / 60000;
-        const m = Math.floor(totalMin);
-        const sec = Math.round((totalMin - m) * 60);
-        const timeStr = m > 0
-          ? `${m}m ${sec.toString().padStart(2,'0')}s`
-          : `${Math.round(s.ms/1000)}s`;
+        const timeStr = duracion(s.ms);
+        const n = s.n ?? 10; // las sesiones antiguas siempre llegaban a 10
 
         const date = new Date(s.ts);
         const dateStr = date.toLocaleDateString('es-ES', { weekday: 'short', day: 'numeric', month: 'short' });
         const timeOfDay = date.toLocaleTimeString('es-ES', { hour: '2-digit', minute: '2-digit' });
 
-        const dotClass = s.tagClass === 'good' && totalMin <= 30 ? 'fast'
-                       : s.tagClass === 'alert' ? 'slow' : '';
+        const dotClass = s.tagClass === 'alert' ? 'slow' : '';
 
         const item = document.createElement('div');
         item.className = 'history-item';
         item.innerHTML = `
           <div class="history-dot ${dotClass}"></div>
           <div class="history-info">
-            <div class="history-kicks">10 movimientos · ${dateStr}, ${timeOfDay}</div>
+            <div class="history-kicks">${n} ${n === 1 ? 'movimiento' : 'movimientos'} · ${dateStr}, ${timeOfDay}</div>
           </div>
           <div class="history-time">${timeStr}</div>
         `;
@@ -852,6 +913,7 @@
     }
 
     renderHistory();
+    pintarRestante();
 
     // ── EXPAND ─────────────────────────────────────────────
     function toggleExpand(btn) {
