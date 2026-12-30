@@ -4,10 +4,11 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Hitos del desarrollo del bebé por meses · ¿Qué debe hacer ya? · babyFAQ</title>
-  <meta name="description" content="¿Qué debe hacer tu bebé según su edad? Hitos del desarrollo motor, lenguaje, social y cognitivo mes a mes. Basado en las guías de la AAP y la AEP.">
+  <meta name="description" content="Elige la edad de tu bebé, de 1 a 36 meses, y mira qué suele hacer ya, qué viene después y qué señales conviene comentar con su pediatra. Con fuentes.">
   <meta property="og:title" content="Hitos del desarrollo del bebé por meses · ¿Qué debe hacer ya? · babyFAQ">
-  <meta property="og:description" content="Selecciona la edad de tu bebé y descubre los hitos del desarrollo esperados: motor grueso, motor fino, lenguaje, habilidades sociales y cognitivas. Guías AAP y AEP.">
+  <meta property="og:description" content="Elige la edad y mira qué suele hacer ya tu bebé, qué viene después y cuándo consultar. Según la AEPap, la AEP y los CDC.">
   <meta property="og:type" content="website">
+  <meta property="og:url" content="https://babyfaq.es/desarrollo.html">
   <meta name="theme-color" content="#fdf6ee">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="canonical" href="https://babyfaq.es/desarrollo.html">
@@ -29,7 +30,7 @@
     "@context": "https://schema.org",
     "@type": "WebApplication",
     "name": "Hitos del desarrollo del bebé por meses",
-    "description": "Consulta los hitos del desarrollo motor, lenguaje, social y cognitivo de tu bebé mes a mes, basado en las guías de la AAP y la AEP.",
+    "description": "Consulta los hitos del desarrollo motor, lenguaje, social y cognitivo de tu bebé mes a mes, según la AEPap, la AEP y los CDC de Estados Unidos.",
     "url": "https://babyfaq.es/desarrollo.html",
     "applicationCategory": "HealthApplication",
     "operatingSystem": "Web",
@@ -253,6 +254,15 @@
     .mi-tag { font-size: 9px; font-weight: 500; letter-spacing: 0.07em; text-transform: uppercase; padding: 2px 7px; border-radius: 20px; margin-top: 4px; display: inline-block; }
     .tag-achieved { background: rgba(58,122,74,0.12); color: var(--motor-g); }
     .tag-emerging { background: rgba(176,112,32,0.12); color: var(--lang); }
+    .mi-src  { font-size: 10px; color: var(--mid); margin-left: 6px; }
+    .next-row { font-size: 12px; color: var(--mid); line-height: 1.6; border: 1.5px dashed rgba(196,152,122,0.5); border-radius: 12px; padding: 10px 12px; }
+    .next-row .mi-tag { margin: 0 0 4px; }
+    .next-row ul { padding-left: 16px; }
+    .leyenda { font-size: 11px; color: var(--mid); line-height: 1.6; margin: 12px 4px 14px; }
+    .info-section a, .context-note a, .leyenda a { color: var(--terracota); }
+    .ventanas { width: 100%; border-collapse: collapse; font-size: 12px; color: var(--mid); margin: 4px 0 12px; }
+    .ventanas th, .ventanas td { text-align: left; padding: 7px 4px; border-bottom: 1px solid rgba(196,152,122,0.25); }
+    .ventanas th { color: var(--deep); font-weight: 500; }
 
     /* ── Red flags ── */
     .red-flag-card {
@@ -365,7 +375,7 @@
   <header>
     <span class="badge">👶 Desarrollo</span>
     <h1>¿Qué debería hacer <em>ya</em>?</h1>
-    <p class="subtitle">Hitos del desarrollo motor, del lenguaje, social y cognitivo para cada edad. Basado en las guías de la AAP y la AEP.</p>
+    <p class="subtitle">Elige su edad y mira qué suele hacer ya, qué viene después y qué señales conviene comentar con su pediatra.</p>
   </header>
 
   <!-- Controls: age selector + filter side by side on desktop -->
@@ -399,10 +409,12 @@
   <!-- Milestones (2-col grid on desktop) -->
   <div id="milestones-wrap"></div>
 
+  <p class="leyenda" id="leyenda"><strong>CDC</strong>: lo hacen 3 de cada 4 niños o más a esa edad, según los Centros para el Control y la Prevención de Enfermedades de Estados Unidos. <strong>AEPap</strong> y <strong>AEP</strong>: lo habitual a esa edad según las asociaciones españolas de pediatría de atención primaria y de pediatría.</p>
+
   <!-- Red flags -->
   <div class="red-flag-card" id="red-flag-card" aria-live="polite">
-    <span class="rf-label">🚩 Consulta con tu pediatra si…</span>
-    <p class="rf-intro">Estas señales no significan necesariamente un problema, pero merecen una valoración profesional. El pediatra es quien mejor puede evaluar el desarrollo de tu hijo.</p>
+    <span class="rf-label">🚩 Coméntalo con su pediatra si…</span>
+    <p class="rf-intro">Son los signos de alerta de la AEPap para su edad, salvo los marcados. Uno solo dice poco y no es un diagnóstico, pero sí un motivo para que lo miren con calma.</p>
     <div class="rf-list" id="rf-list"></div>
   </div>
 
@@ -417,39 +429,52 @@
 
     <div class="info-section">
       <h2>¿Qué son los <em>hitos del desarrollo</em>?</h2>
-      <p>Los hitos del desarrollo son capacidades o comportamientos que la mayoría de los bebés y niños adquieren dentro de un rango de edad determinado. No representan un punto de llegada exacto, sino una ventana — un intervalo dentro del cual es esperable que aparezca una habilidad concreta. Que un bebé tarde dos meses más que otro en dar sus primeros pasos no significa que tenga un problema: la variación individual es la norma, no la excepción.</p>
-      <p>Los hitos se organizan en varias áreas: desarrollo motor grueso (grandes movimientos del cuerpo, como gatear o caminar), motor fino (habilidades manuales y de precisión), lenguaje (comprensión y expresión), desarrollo social y emocional, y desarrollo cognitivo. Cada área madura a su propio ritmo y no siempre de forma sincronizada.</p>
+      <p>Son las cosas que la mayoría de los niños hace a una edad determinada: sonreír, sentarse, señalar, juntar dos palabras. Los CDC ponen en su lista lo que ya hacen 3 de cada 4 niños o más.</p>
+      <p>Aquí están en cinco áreas: motor grueso (moverse), motor fino (usar las manos), lenguaje, social y cognitivo (entender y resolver). La AEPap recuerda que hay grandes variaciones de un niño a otro.</p>
     </div>
 
     <div class="info-section">
-      <h2>Hitos «esperados» vs. <em>«emergentes»</em></h2>
-      <p>Esta herramienta distingue entre hitos que la mayoría de bebés de esa edad ya han consolidado — marcados como «Esperado a esta edad» — y habilidades que están apareciendo o que la mayoría alcanzará en las semanas o meses siguientes — marcadas como «Emergente».</p>
-      <p>Los hitos emergentes son igual de importantes que los consolidados. Observarlos te da una pista de hacia dónde va el desarrollo de tu bebé y qué puedes esperar próximamente. Si no ves señales emergentes de una habilidad que debería aparecer pronto, puede ser un buen motivo para comentárselo al pediatra en la próxima revisión, sin alarmarse.</p>
+      <h2>¿Por qué unas fuentes dicen <em>una edad y otras, otra</em>?</h2>
+      <p>Porque no miden lo mismo. La AEPap describe lo habitual y los CDC, lo que ya hace la gran mayoría. A los 18 meses, por ejemplo, la AEPap habla de unas 10 palabras y los CDC, de tres o más aparte de «mamá» y «papá».</p>
+      <p>Un hito tampoco es lo mismo que una señal de alerta. Que tu bebé no haga todavía algo de la lista es para observarlo y comentarlo en la revisión. Las señales del recuadro rojo son las que conviene consultar sin esperar.</p>
     </div>
 
     <div class="info-section info-wide">
-      <h2>Cómo usar esta guía <em>sin generar ansiedad</em></h2>
-      <p>El desarrollo infantil no es una carrera. Que un bebé adquiera una habilidad antes no lo hace más inteligente ni más capaz en el futuro — simplemente refleja su ritmo individual, su experiencia, su contextura física y mil factores más. Los hitos son herramientas clínicas de cribado, no baremos de rendimiento.</p>
-      <p>Algunas cosas importantes que tener en cuenta al usar esta guía:</p>
+      <h2>¿Cuándo empieza a <em>andar</em> un bebé?</h2>
+      <p>La Organización Mundial de la Salud (OMS) siguió a niños sanos de varios países. La mitad andaba solo a los 12 meses, y casi todos, entre los 8,2 y los 17,6. La AEPap pone el límite en el mismo sitio: no andar solo pasa a ser un signo de alerta <strong>a los 18 meses</strong>.</p>
+      <table class="ventanas">
+        <thead><tr><th scope="col">Lo hace solo</th><th scope="col">La mitad, a los</th><th scope="col">Casi todos, entre</th></tr></thead>
+        <tbody>
+          <tr><td>Sentarse sin apoyo</td><td>5,9 meses</td><td>3,8 y 9,2 meses</td></tr>
+          <tr><td>Gatear</td><td>8,3 meses</td><td>5,2 y 13,5 meses</td></tr>
+          <tr><td>Estar de pie</td><td>10,8 meses</td><td>6,9 y 16,9 meses</td></tr>
+          <tr><td>Andar</td><td>12 meses</td><td>8,2 y 17,6 meses</td></tr>
+        </tbody>
+      </table>
+      <p>«Casi todos» va del percentil 1 al 99. En ese estudio, el 4,3 % no llegó a gatear con manos y rodillas, y Familia y Salud, la web para familias de la AEPap, también dice que algunos niños caminan directamente.</p>
+      <p><strong>Andadores o tacatás:</strong> la AEP recoge que la Alianza Europea para la Seguridad Infantil no los recomienda, por el alto riesgo de lesiones.</p>
+    </div>
+
+    <div class="info-section info-wide">
+      <h2>Antes de <em>sacar conclusiones</em></h2>
       <ul class="info-tips">
-        <li><span>✅</span><span><strong>El rango normal es amplio:</strong> la mayoría de hitos tienen una ventana de 2 a 4 meses. Que tu bebé esté al final del rango es completamente normal.</span></li>
-        <li><span>✅</span><span><strong>Los bebés prematuros:</strong> usa siempre la edad corregida (edad cronológica menos las semanas de prematuridad) para evaluar el desarrollo, especialmente durante el primer año y medio.</span></li>
-        <li><span>✅</span><span><strong>La regresión temporal es normal:</strong> en momentos de cambio (enfermedad, dentición, cambio de rutina), un bebé puede dejar de mostrar temporalmente habilidades que ya tenía. Casi siempre vuelven solas.</span></li>
-        <li><span>⚠️</span><span><strong>Las señales de alerta sí importan:</strong> los hitos marcados como señales de alerta en la sección roja son los que la evidencia clínica asocia con mayor probabilidad de necesitar valoración. Si observas alguno, coméntalo con el pediatra — cuanto antes, mejor.</span></li>
-        <li><span>⚠️</span><span><strong>La pérdida de habilidades previas es siempre motivo de consulta:</strong> si un bebé que hacía algo consistentemente deja de hacerlo, independientemente de la edad y sin una causa obvia (enfermedad o cambio de contexto), merece valoración.</span></li>
+        <li><span>📅</span><span><strong>Si nació antes de la semana 37,</strong> usa su edad corregida. Según la AEP, en la mayoría de los niños se usa hasta los 2 años. Calcúlala en <a href="/edad-corregida.html">edad corregida</a> y pon aquí esos meses.</span></li>
+        <li><span>👀</span><span><strong>Una señal suelta dice poco.</strong> La AEPap explica que un signo de alerta no supone que haya un problema, pero obliga a mirarlo con detalle y seguirlo de cerca.</span></li>
+        <li><span>⚠️</span><span><strong>Si pierde algo que ya hacía, consulta.</strong> La AEP lo pone como motivo de consulta en cualquier momento.</span></li>
+        <li><span>💬</span><span><strong>Tu preocupación cuenta.</strong> La AEPap pide a los pediatras que la tengan muy en cuenta: los padres suelen ser los primeros en notar que algo no va bien.</span></li>
       </ul>
     </div>
 
     <div class="info-section">
-      <h2>El papel del <em>tummy time</em> en el desarrollo</h2>
-      <p>El tummy time — tiempo boca abajo mientras el bebé está despierto y supervisado — es una de las actividades con más impacto en el desarrollo motor del primer año. Fortalece los músculos del cuello, los hombros y el tronco, y es el punto de partida para el gateo y, posteriormente, para la marcha.</p>
-      <p>Muchos bebés protestan al principio porque los músculos del cuello aún están débiles y la posición es incómoda. La clave es empezar desde el primer mes, en sesiones muy cortas de 2 a 3 minutos varias veces al día, e ir aumentando progresivamente. Colocarse a la altura del bebé, hablarle y mostrarle objetos de colores hace que la experiencia sea más llevadera para ambos.</p>
+      <h2>¿Para qué sirve ponerlo <em>boca abajo</em>?</h2>
+      <p>Según la Academia Americana de Pediatría (AAP), le ayuda a fortalecer los músculos para levantar la cabeza y puede empezar desde los primeros días, por ejemplo tumbado sobre tu pecho.</p>
+      <p>Hazlo solo cuando esté despierto y sin dejar de vigilarlo. Para dormir, siempre boca arriba. Familia y Salud aconseja ponerlo boca abajo varias veces al día ya en el primer mes.</p>
     </div>
 
     <div class="info-section">
-      <h2>Lenguaje: <em>lo que los padres pueden hacer</em></h2>
-      <p>El desarrollo del lenguaje comienza mucho antes de que el bebé diga su primera palabra. Desde los primeros días de vida, el cerebro está procesando activamente los sonidos del entorno, diferenciando los de su lengua materna de los de otras lenguas, e identificando patrones de entonación y ritmo. Esta etapa prelingüística es fundamental y depende casi exclusivamente de la cantidad y calidad de la interacción verbal que reciba.</p>
-      <p>Las actividades con mayor evidencia científica para el desarrollo del lenguaje son: hablarle al bebé durante las rutinas cotidianas nombrando lo que ves y haces, leer juntos desde el primer mes, seguir su dirección de atención y nombrar aquello en lo que se fija, y responder a sus vocalizaciones como si fueran una conversación real. Las pantallas no estimulan el lenguaje en menores de 18–24 meses; la interacción cara a cara sí.</p>
+      <h2>¿Cómo ayudarle a <em>hablar</em>?</h2>
+      <p>La AEP aconseja contarle lo que vais viendo, señalar objetos, darle tiempo para que se exprese y leerle cuentos desde que es un bebé.</p>
+      <p>Hasta los 6 años, la AEP no recomienda ninguna pantalla. Como excepción, admite una videollamada, un cuento o una canción, siempre con un adulto al lado.</p>
     </div>
 
   </div><!-- /info-grid -->
@@ -459,15 +484,31 @@
   <div class="fuentes-card">
     <h3>📚 Fuentes consultadas</h3>
     <ul class="fuentes-list">
-      <li>📖 <a href="https://www.aap.org/en/patient-care/developmental-surveillance-and-screening/" target="_blank" rel="noopener">American Academy of Pediatrics (AAP)</a> — Developmental milestones guidelines 2022</li>
-      <li>📖 <a href="https://www.aeped.es/comite-psiquiatria-infantil-y-juvenil" target="_blank" rel="noopener">Asociación Española de Pediatría (AEP)</a> — Vigilancia del desarrollo psicomotor</li>
-      <li>📖 <a href="https://www.who.int/es/news-room/fact-sheets/detail/child-development" target="_blank" rel="noopener">Organización Mundial de la Salud (OMS)</a> — Desarrollo en la primera infancia</li>
-      <li>📖 <a href="https://www.cdc.gov/ncbddd/actearly/milestones/index.html" target="_blank" rel="noopener">Centers for Disease Control and Prevention (CDC)</a> — Learn the Signs, Act Early: developmental milestones</li>
+      <li>👶 <a href="https://aepap.org/wp-content/uploads/2024/02/PSI-Supervision-del-desarrollo-psicomotor.pdf" target="_blank" rel="noopener">AEPap — Supervisión del desarrollo psicomotor (2009, PDF)</a>: etapas por edad y signos de alerta</li>
+      <li>📋 <a href="https://aepap.org/wp-content/uploads/2024/02/PSI-2_meses_a_2_anos.pdf" target="_blank" rel="noopener">AEPap — Programa de Salud Infantil, de 2 meses a 2 años (2009, PDF)</a>: signos de alerta en cada revisión</li>
+      <li>📋 <a href="https://aepap.org/wp-content/uploads/2024/02/PSI-prenatal-primer_mes.pdf" target="_blank" rel="noopener">AEPap — Programa de Salud Infantil, primer mes (2009, PDF)</a>: signos de alerta al mes</li>
+      <li>📋 <a href="https://aepap.org/wp-content/uploads/2024/02/PSI-3_-_14_anos.pdf" target="_blank" rel="noopener">AEPap — Programa de Salud Infantil, de 3 a 14 años (2009, PDF)</a>: signos de alerta a los 3 años</li>
+      <li>🌱 <a href="https://www.aeped.es/enfamilia/salud-en-familia/bebe-prematuro-desarrollo-neurologico" target="_blank" rel="noopener">AEP, En Familia — Bebé prematuro: desarrollo neurológico</a>: cuándo consultar y edad corregida</li>
+      <li>🍼 <a href="https://www.aeped.es/enfamilia/salud-en-familia/bebe-un-mes" target="_blank" rel="noopener">AEP, En Familia — El bebé de un mes</a></li>
+      <li>🍼 <a href="https://www.aeped.es/enfamilia/salud-en-familia/bebe-2-4-meses" target="_blank" rel="noopener">AEP, En Familia — El bebé de 2 a 4 meses</a></li>
+      <li>💬 <a href="https://www.aeped.es/enfamilia/salud-en-familia/lenguaje-en-nino" target="_blank" rel="noopener">AEP, En Familia — El lenguaje en el niño</a>: palabras a los 2 años y cómo ayudarle</li>
+      <li>📵 <a href="https://www.aeped.es/enfamilia/actualidad/nuevas-recomendaciones-sobre-pantallas-en-infancia-adolescencia" target="_blank" rel="noopener">AEP, En Familia — Recomendaciones sobre pantallas</a></li>
+      <li>🛑 <a href="https://www.aeped.es/enfamilia/salud-en-familia/andadores" target="_blank" rel="noopener">AEP, En Familia — Andadores</a></li>
+      <li>🏠 <a href="https://www.familiaysalud.es/el-desarrollo-psicomotor-normal-en-la-primera-infancia" target="_blank" rel="noopener">Familia y Salud (AEPap) — El desarrollo psicomotor en la primera infancia</a>: gateo</li>
+      <li>🏠 <a href="https://www.familiaysalud.es/crecemos/del-mes-los-seis-meses/favoreciendo-un-desarrollo-psicomotor-optimo-de-nuestros-hijos-etapa" target="_blank" rel="noopener">Familia y Salud (AEPap) — Cómo favorecer su desarrollo, 0 a 6 meses</a></li>
+      <li>🏠 <a href="https://www.familiaysalud.es/crecemos/de-los-seis-los-doce-meses/conociendo-el-mundo-de-los-6-los-12-meses-como-podemos-ayudarle" target="_blank" rel="noopener">Familia y Salud (AEPap) — Conociendo el mundo, 6 a 12 meses</a></li>
+      <li>🏠 <a href="https://www.familiaysalud.es/crecemos/el-segundo-ano/ayudando-aprender-como-hacerlo-en-el-segundo-ano-de-vida" target="_blank" rel="noopener">Familia y Salud (AEPap) — Ayudando a aprender, segundo año</a></li>
+      <li>🏠 <a href="https://www.familiaysalud.es/crecemos/el-preescolar-2-5-anos/desarrollo-psicomotor-en-el-preescolar-2-5-anos" target="_blank" rel="noopener">Familia y Salud (AEPap) — Desarrollo de 2 a 5 años</a></li>
+      <li>🌍 <a href="https://www.who.int/tools/child-growth-standards/standards/motor-development-milestones" target="_blank" rel="noopener">OMS — Hitos motores (en inglés; las cifras están en sus tablas en PDF)</a>: edades de sentarse, gatear y andar</li>
+      <li>🌍 <a href="https://www.rti.org/publication/motor-development-study-windows-achievement-six-gross-motor-development-milestones" target="_blank" rel="noopener">Estudio de la OMS sobre seis hitos motores (2006, resumen en inglés)</a>: cuántos no gatearon</li>
+      <li>🩺 <a href="https://www.healthychildren.org/Spanish/ages-stages/baby/sleep/Paginas/The-Importance-of-Tummy-Time.aspx" target="_blank" rel="noopener">AAP (EE. UU.) — La importancia del tiempo boca abajo</a></li>
+      <li>🩺 CDC (EE. UU.) — Indicadores del desarrollo, por meses: <a href="https://www.cdc.gov/act-early/es/milestones/2-months.html" target="_blank" rel="noopener" aria-label="CDC, indicadores a los 2 meses">2</a> · <a href="https://www.cdc.gov/act-early/es/milestones/4-months.html" target="_blank" rel="noopener" aria-label="CDC, indicadores a los 4 meses">4</a> · <a href="https://www.cdc.gov/act-early/es/milestones/6-months.html" target="_blank" rel="noopener" aria-label="CDC, indicadores a los 6 meses">6</a> · <a href="https://www.cdc.gov/act-early/es/milestones/9-months.html" target="_blank" rel="noopener" aria-label="CDC, indicadores a los 9 meses">9</a> · <a href="https://www.cdc.gov/act-early/es/milestones/1-year.html" target="_blank" rel="noopener" aria-label="CDC, indicadores a los 12 meses">12</a> · <a href="https://www.cdc.gov/act-early/es/milestones/15-months.html" target="_blank" rel="noopener" aria-label="CDC, indicadores a los 15 meses">15</a> · <a href="https://www.cdc.gov/act-early/es/milestones/18-months.html" target="_blank" rel="noopener" aria-label="CDC, indicadores a los 18 meses">18</a> · <a href="https://www.cdc.gov/act-early/es/milestones/2-years.html" target="_blank" rel="noopener" aria-label="CDC, indicadores a los 24 meses">24</a> · <a href="https://www.cdc.gov/act-early/es/milestones/30-months.html" target="_blank" rel="noopener" aria-label="CDC, indicadores a los 30 meses">30</a> · <a href="https://www.cdc.gov/act-early/es/milestones/3-years.html" target="_blank" rel="noopener" aria-label="CDC, indicadores a los 36 meses">36</a></li>
     </ul>
   </div>
 
   <p class="disclaimer">
-    Basado en las guías de hitos del desarrollo de la AAP (2022) y la AEP. Existe una variación normal de 2–3 meses entre bebés. Un hito no alcanzado no siempre indica un problema — consulta con tu pediatra ante cualquier duda. Esta herramienta es orientativa y no sustituye la valoración del desarrollo en las revisiones pediátricas. babyFAQ no proporciona consejo médico.
+    Última revisión: 30 de diciembre de 2026<br><a href="/como-verificamos.html" style="color:var(--mid)">Cómo verificamos la información</a><br>
+    Información orientativa basada en la AEPap, la AEP, los CDC, la OMS y la AAP. No sustituye la valoración de un profesional sanitario ni las revisiones del pediatra. Cada bebé es diferente: ante cualquier duda, consulta con su pediatra.
   </p>
 
 </div><!-- /container -->
@@ -483,306 +524,221 @@ const CATS = [
   { id: 'cog',     label: 'Cognitivo',    icon: '🧠' },
 ];
 
-// ── Milestone data ────────────────────────────────────────────────
-const DATA = {
-  1: {
-    title: '1 mes de vida',
-    desc: 'El bebé está adaptándose al mundo exterior. La mayoría de su tiempo lo dedica a dormir, comer y procesar los estímulos básicos. Reconoce las voces familiares.',
-    milestones: [
-      { cat:'motor-g', icon:'🤸', text:'Levanta la cabeza brevemente boca abajo',       sub:'Puede sostenerla 1–2 segundos en tummy time.', type:'achieved' },
-      { cat:'motor-g', icon:'💪', text:'Mueve brazos y piernas simétricamente',          sub:'Los movimientos son reflejos y un poco bruscos.', type:'achieved' },
-      { cat:'motor-f', icon:'✊', text:'Agarra el dedo si se lo pones en la palma',      sub:'Es el reflejo de prensión, no un agarre voluntario aún.', type:'achieved' },
-      { cat:'lang',    icon:'👂', text:'Se sobresalta con los ruidos fuertes',            sub:'El sobresalto asimétrico indica que oye correctamente.', type:'achieved' },
-      { cat:'lang',    icon:'😮', text:'Hace pequeños sonidos guturales',                sub:'Primeros intentos de vocalización.', type:'emerging' },
-      { cat:'social',  icon:'👀', text:'Fija la mirada en caras a 20–30 cm',             sub:'Ve mejor a esa distancia — la misma que al amamantar.', type:'achieved' },
-      { cat:'social',  icon:'😊', text:'Empieza a reconocer la voz de sus cuidadores',   sub:'Se calma más fácilmente al oír a mamá o papá.', type:'achieved' },
-      { cat:'cog',     icon:'🌟', text:'Reacciona a la luz y al movimiento',             sub:'Sigue objetos en movimiento con los ojos brevemente.', type:'achieved' },
-    ],
-    flags: [
-      'No reacciona a ruidos fuertes cerca de él',
-      'No fija la mirada en ningún momento',
-      'Los brazos y piernas están muy rígidos o muy blandos (hipotonía marcada)',
-      'Se alimenta con mucha dificultad y no recupera el peso al nacer en 2 semanas',
-    ],
-    tip: 'El tummy time (boca abajo) desde el primer día es clave para el desarrollo motor. Empieza con 2–3 minutos varias veces al día sobre tu pecho. Hablarle y cantarle estimula el lenguaje desde el principio.',
-  },
-  2: {
-    title: '2 meses',
-    desc: 'El bebé empieza a sonreír de verdad y a interactuar. Hay más momentos de vigilia alerta y el contacto visual es más sostenido. Una etapa muy bonita.',
-    milestones: [
-      { cat:'motor-g', icon:'🤸', text:'Levanta la cabeza 45° boca abajo',              sub:'El tummy time ya dura más. Puede sostenerla unos segundos.', type:'achieved' },
-      { cat:'motor-g', icon:'🦵', text:'Empuja con las piernas cuando se apoya en una superficie', sub:'Reflejo que anticipa el futuro apoyo de pie.', type:'achieved' },
-      { cat:'motor-f', icon:'👀', text:'Sigue objetos en movimiento de lado a lado',    sub:'El seguimiento visual ya abarca casi 180°.', type:'achieved' },
-      { cat:'lang',    icon:'🗣️', text:'Vocaliza: hace sonidos de "uh" y "ah"',        sub:'Responde a tu voz con vocalizaciones propias.', type:'achieved' },
-      { cat:'lang',    icon:'🔇', text:'Vuelve la cabeza hacia los sonidos',             sub:'Localiza de dónde viene el ruido.', type:'emerging' },
-      { cat:'social',  icon:'😄', text:'Sonrisa social real',                           sub:'Sonríe en respuesta a tu cara y tu voz — no solo gases.', type:'achieved' },
-      { cat:'social',  icon:'👶', text:'Reconoce a las personas familiares',            sub:'Se calma con más facilidad con sus cuidadores habituales.', type:'achieved' },
-      { cat:'cog',     icon:'👁️', text:'Muestra interés por los objetos brillantes y de colores', sub:'Le llaman especialmente la atención los contrastes fuertes.', type:'achieved' },
-    ],
-    flags: [
-      'No sonríe ante caras conocidas',
-      'No sigue objetos en movimiento con los ojos',
-      'No vocaliza nada en ningún momento',
-      'No reacciona a los sonidos cercanos',
-    ],
-    tip: 'Habla con él mirándole a los ojos y espera su respuesta — ya "contesta". Pon un espejo irrompible en la zona de tummy time. Los móviles en blanco y negro estimulan mucho la visión en estas primeras semanas.',
-  },
-  3: {
-    title: '3 meses',
-    desc: 'El bebé es mucho más "despierto" y social. Los periodos de atención se alargan, reconoce rutinas y empieza a coordinar mejor manos y ojos.',
-    milestones: [
-      { cat:'motor-g', icon:'🤸', text:'Levanta la cabeza 90° boca abajo',              sub:'Puede mantenerla estable varios segundos en tummy time.', type:'achieved' },
-      { cat:'motor-g', icon:'🧸', text:'Se apoya en los antebrazos boca abajo',         sub:'Empieza a explorar el entorno desde esa posición.', type:'emerging' },
-      { cat:'motor-f', icon:'✋', text:'Abre y cierra las manos voluntariamente',        sub:'El reflejo de prensión empieza a hacerse voluntario.', type:'achieved' },
-      { cat:'motor-f', icon:'👋', text:'Manotea los objetos que cuelgan',                sub:'Todavía no los agarra, pero los toca con intención.', type:'emerging' },
-      { cat:'lang',    icon:'😂', text:'Se ríe en voz alta',                            sub:'Las primeras risas carcajada — uno de los hitos más bonitos.', type:'achieved' },
-      { cat:'lang',    icon:'🗣️', text:'Balbucea con variedad de sonidos',              sub:'Encadena sílabas y responde en "conversación" con el adulto.', type:'achieved' },
-      { cat:'social',  icon:'😃', text:'Sonríe espontáneamente al ver caras conocidas', sub:'Ya no necesita estimulación directa para sonreír.', type:'achieved' },
-      { cat:'social',  icon:'🥱', text:'Se aburre si no hay estimulación',              sub:'Llora o se pone inquieto si el entorno es muy monótono.', type:'achieved' },
-      { cat:'cog',     icon:'🔍', text:'Examina sus propias manos con gran atención',   sub:'El "descubrimiento" de las manos es un hito cognitivo importante.', type:'achieved' },
-    ],
-    flags: [
-      'No sostiene la cabeza en ningún momento en tummy time',
-      'No sonríe en respuesta a estímulos sociales',
-      'No vocaliza ni balbucea nada',
-      'No sigue con los ojos a las personas que se mueven por la habitación',
-    ],
-    tip: 'Juega a imitar sus sonidos — es la base del aprendizaje del lenguaje. Ponle boca abajo varios minutos a lo largo del día. Muéstrale objetos de colores vivos a 30 cm de distancia y deja que los manotee.',
-  },
-  4: {
-    title: '4 meses',
-    desc: 'Gran salto en el desarrollo social y motor. El bebé ya coordina la vista y las manos, disfruta de la interacción cara a cara y empieza a mostrar sus preferencias.',
-    milestones: [
-      { cat:'motor-g', icon:'🤸', text:'Se mantiene firme en tummy time apoyado en antebrazos', sub:'La cabeza y el pecho ya se levantan bien.', type:'achieved' },
-      { cat:'motor-g', icon:'🔄', text:'Empieza a intentar darse la vuelta',            sub:'Puede girar de lado; la vuelta completa viene pronto.', type:'emerging' },
-      { cat:'motor-g', icon:'🦵', text:'Soporta peso en las piernas si se le sostiene de pie', sub:'Le encanta "rebotar" cuando lo aguantas.', type:'achieved' },
-      { cat:'motor-f', icon:'🤲', text:'Agarra objetos que se le ponen en la mano',     sub:'El agarre ya es intencionado y lo lleva a la boca.', type:'achieved' },
-      { cat:'motor-f', icon:'👀', text:'Sigue objetos a 180° con los ojos y la cabeza', sub:'El seguimiento visual es ahora fluido.', type:'achieved' },
-      { cat:'lang',    icon:'😂', text:'Ríe, chilla y hace sonidos de placer',          sub:'Gran variedad de vocalizaciones con entonación emocional.', type:'achieved' },
-      { cat:'lang',    icon:'👂', text:'Vuelve la cabeza hacia la voz familiar',        sub:'Busca activamente de dónde viene el sonido.', type:'achieved' },
-      { cat:'social',  icon:'🥳', text:'Responde con toda la cara y el cuerpo al ver a sus cuidadores', sub:'Patalea, agita los brazos y sonríe ampliamente.', type:'achieved' },
-      { cat:'social',  icon:'🙁', text:'Puede mostrar disgusto si el juego se interrumpe', sub:'Empieza a entender la causalidad social.', type:'emerging' },
-      { cat:'cog',     icon:'🎯', text:'Muestra interés activo por los juguetes',       sub:'Los mira, los alcanza, los chupa y los explora.', type:'achieved' },
-    ],
-    flags: [
-      'No vocaliza nada ni responde a los sonidos',
-      'No sonríe ante estímulos sociales',
-      'No agarra nada cuando se le pone en la mano',
-      'No sostiene la cabeza cuando está en tummy time',
-      'No sigue objetos en movimiento con los ojos',
-    ],
-    tip: 'Ofrécele objetos seguros de diferentes texturas para que los explore con las manos y la boca. El tiempo boca abajo sigue siendo fundamental. Léele cuentos de colores vivos aunque no lo "entienda" — está procesando el lenguaje.',
-  },
-  5: {
-    title: '5 meses',
-    desc: 'El bebé se vuelve más activo físicamente y cada vez más curioso. Empieza a transferir objetos entre manos y a mostrar los primeros signos de ansiedad con extraños.',
-    milestones: [
-      { cat:'motor-g', icon:'🔄', text:'Se da la vuelta de boca abajo a boca arriba',   sub:'La vuelta en la dirección contraria viene después.', type:'achieved' },
-      { cat:'motor-g', icon:'🤸', text:'Se apoya en las manos estiradas en tummy time', sub:'El pecho se eleva completamente. Excelente control del tronco.', type:'emerging' },
-      { cat:'motor-f', icon:'🔀', text:'Transfiere objetos de una mano a la otra',      sub:'Un gran hito de coordinación bimanual.', type:'emerging' },
-      { cat:'motor-f', icon:'🤏', text:'Intenta agarrar todo lo que está a su alcance', sub:'Incluye tu pelo, gafas y pendientes — ¡cuidado!', type:'achieved' },
-      { cat:'lang',    icon:'🗣️', text:'Balbucea con consonantes: "ba", "ma", "da"',   sub:'Aún no las asocia a personas, pero las repite con gusto.', type:'emerging' },
-      { cat:'social',  icon:'🙈', text:'Puede ponerse tenso o llorar con extraños',      sub:'Inicio de la ansiedad de separación. Es un hito sano.', type:'emerging' },
-      { cat:'social',  icon:'🪞', text:'Se mira en el espejo con gran interés',         sub:'Todavía no sabe que es él, pero le fascina "ese bebé".', type:'achieved' },
-      { cat:'cog',     icon:'🔍', text:'Explora los objetos con todos los sentidos',    sub:'Los lleva a la boca, los golpea, los sacude para ver qué hacen.', type:'achieved' },
-    ],
-    flags: [
-      'No intenta alcanzar objetos cercanos',
-      'No hace ningún sonido de balbuceo',
-      'No reacciona cuando alguien se acerca a él',
-      'No se ha dado la vuelta en ninguna dirección',
-    ],
-    tip: 'Ofrécele juguetes de diferentes formas y pesos para que practique el traspaso entre manos. Juega al "cucú" — le encanta y estimula la permanencia del objeto. Ponle delante de un espejo irrompible.',
-  },
-  6: {
-    title: '6 meses',
-    desc: 'Mitad del primer año: gran momento del desarrollo. El bebé ya se sienta con apoyo, balbucea con claridad y empieza la alimentación complementaria.',
-    milestones: [
-      { cat:'motor-g', icon:'🪑', text:'Se sienta con apoyo o apoyando las manos',      sub:'En unos meses se sentará solo. Por ahora necesita soporte.', type:'achieved' },
-      { cat:'motor-g', icon:'🔄', text:'Se da la vuelta en ambas direcciones',          sub:'Boca arriba a boca abajo y viceversa.', type:'achieved' },
-      { cat:'motor-g', icon:'🦵', text:'Rebota activamente al sostenerle de pie',       sub:'Las piernas ya soportan bien el peso corporal.', type:'achieved' },
-      { cat:'motor-f', icon:'🤲', text:'Agarra con toda la mano (agarre palmar)',       sub:'Todavía no usa el índice y el pulgar, eso viene más tarde.', type:'achieved' },
-      { cat:'motor-f', icon:'🔀', text:'Transfiere objetos entre manos con soltura',    sub:'La coordinación bimanual está bien establecida.', type:'achieved' },
-      { cat:'lang',    icon:'🗣️', text:'Balbucea cadenas de sílabas: "bababa", "dadada"', sub:'Aún no las asocia a significados, pero las encadena.', type:'achieved' },
-      { cat:'lang',    icon:'👂', text:'Responde a su propio nombre',                   sub:'Se gira o reacciona cuando le llamas por su nombre.', type:'emerging' },
-      { cat:'social',  icon:'😢', text:'Ansiedad ante extraños bien establecida',       sub:'Llora o se pone serio con personas desconocidas. Es normal.', type:'achieved' },
-      { cat:'social',  icon:'😋', text:'Muestra entusiasmo visible ante la comida',     sub:'Abre la boca y se agita cuando ve el biberón o el pecho.', type:'achieved' },
-      { cat:'cog',     icon:'🔍', text:'Busca objetos que caen o se esconden parcialmente', sub:'Empieza a entender que los objetos siguen existiendo.', type:'emerging' },
-    ],
-    flags: [
-      'No intenta alcanzar objetos que están a su alcance',
-      'No se ríe ni muestra ninguna expresión de placer',
-      'No vocaliza ni balbucea con ningún sonido',
-      'No muestra interés por las personas de su entorno',
-      'Le cuesta mucho llevarse objetos a la boca',
-    ],
-    tip: 'Es el momento de empezar con sólidos si hay signos de preparación (interés por la comida, sostiene la cabeza, desaparece el reflejo de extrusión). El tummy time debe ser ahora muy frecuente para preparar el gateo.',
-  },
-  9: {
-    title: '9 meses',
-    desc: 'El bebé es muy activo y explorador. Entiende mucho más de lo que expresa. El gateo (o su variante) le da una nueva perspectiva del mundo.',
-    milestones: [
-      { cat:'motor-g', icon:'🪑', text:'Se sienta solo sin apoyo',                      sub:'Puede sentarse estable y con las manos libres para jugar.', type:'achieved' },
-      { cat:'motor-g', icon:'🐾', text:'Gatea o se desplaza de alguna forma',           sub:'Puede ser gateo clásico, arrastre, o "tricotricote" — todos válidos.', type:'achieved' },
-      { cat:'motor-g', icon:'🧍', text:'Se pone de pie agarrándose a los muebles',      sub:'Empieza a "navegar" agarrado a superficies.', type:'emerging' },
-      { cat:'motor-f', icon:'🤏', text:'Agarre de pinza en desarrollo (índice + pulgar)', sub:'Empieza a recoger objetos pequeños con precisión.', type:'emerging' },
-      { cat:'motor-f', icon:'👆', text:'Señala con el dedo índice',                     sub:'La señalización es un hito clave del desarrollo comunicativo.', type:'emerging' },
-      { cat:'lang',    icon:'👂', text:'Entiende "no" y su propio nombre con claridad',  sub:'Para y mira cuando le llamas o le dices no.', type:'achieved' },
-      { cat:'lang',    icon:'🗣️', text:'Balbucea con variedad: "mama", "papa", "baba"', sub:'Aún sin significado consistente, pero muy expresivo.', type:'achieved' },
-      { cat:'social',  icon:'👋', text:'Hace gestos: adiós, palmas',                    sub:'Los gestos son la base de la comunicación antes que las palabras.', type:'emerging' },
-      { cat:'social',  icon:'😰', text:'Ansiedad de separación intensa',                sub:'Llora cuando el cuidador principal se va. Totalmente normal.', type:'achieved' },
-      { cat:'cog',     icon:'🔎', text:'Busca objetos escondidos bajo un paño',         sub:'La permanencia del objeto está casi consolidada.', type:'achieved' },
-      { cat:'cog',     icon:'🥄', text:'Explora objetos de forma variada: sacude, golpea, tira', sub:'Está aprendiendo las propiedades físicas del mundo.', type:'achieved' },
-    ],
-    flags: [
-      'No se sienta sin apoyo',
-      'No muestra interés por los objetos de su alrededor',
-      'No balbucea con consonantes (ba, ma, da, pa)',
-      'No responde a su nombre',
-      'No hace ningún gesto (adiós, palmas)',
-      'No muestra ansiedad ante extraños (puede indicar déficit de vinculación)',
-    ],
-    tip: 'El gateo es fundamental para el desarrollo neurológico — no lo saltes con andadores o tacatás. Crea un espacio seguro en el suelo para que explore libremente. Léele libros señalando las imágenes y nombrándolas.',
-  },
-  12: {
-    title: '12 meses · 1 año',
-    desc: 'El primer cumpleaños es un hito enorme. El bebé ya tiene identidad propia, puede dar sus primeros pasos y está a punto de decir sus primeras palabras con significado.',
-    milestones: [
-      { cat:'motor-g', icon:'🚶', text:'Da pasos con apoyo o solo (o está a punto)',    sub:'El rango normal es de 9 a 15 meses — no hay prisa.', type:'achieved' },
-      { cat:'motor-g', icon:'🧍', text:'Se pone de pie y se sienta sin ayuda',          sub:'Controla la transición entre posiciones con soltura.', type:'achieved' },
-      { cat:'motor-f', icon:'🤏', text:'Agarre de pinza preciso (índice + pulgar)',     sub:'Puede recoger migas o piezas pequeñas del suelo.', type:'achieved' },
-      { cat:'motor-f', icon:'🥄', text:'Intenta usar la cuchara solo',                  sub:'Con mucho desastre, pero con gran entusiasmo.', type:'emerging' },
-      { cat:'lang',    icon:'🗣️', text:'Dice 1–3 palabras con significado',             sub:'"Mamá", "papá", "agua", "más" — palabras reales, no balbuceo.', type:'achieved' },
-      { cat:'lang',    icon:'👆', text:'Señala lo que quiere o lo que le llama la atención', sub:'La señalización es uno de los predictores más fiables del lenguaje.', type:'achieved' },
-      { cat:'lang',    icon:'👂', text:'Entiende instrucciones simples',                sub:'"Dame eso", "ven aquí", "no" — comprende sin que le ayudes con gestos.', type:'achieved' },
-      { cat:'social',  icon:'👫', text:'Juega a imitar acciones de adultos',            sub:'Habla por el teléfono de juguete, "lee" un libro, barre.', type:'achieved' },
-      { cat:'social',  icon:'😭', text:'Ansiedad de separación en su punto álgido',    sub:'Es duro, pero es señal de un apego seguro y sano.', type:'achieved' },
-      { cat:'cog',     icon:'📦', text:'Saca e introduce objetos en recipientes',       sub:'Le fascina vaciar cestas y volver a llenarlas.', type:'achieved' },
-      { cat:'cog',     icon:'🔎', text:'Busca objetos que ha visto esconder',           sub:'La permanencia del objeto está totalmente consolidada.', type:'achieved' },
-    ],
-    flags: [
-      'No da pasos ni se pone de pie con apoyo',
-      'No dice ninguna palabra con significado',
-      'No señala nada con el dedo',
-      'No responde a su nombre',
-      'No hace gestos (adiós, palmas, señalar)',
-      'Ha perdido habilidades que antes tenía (regresión)',
-    ],
-    tip: 'No fuerces el caminar — cada bebé tiene su ritmo. Los zapatos blandos o ir descalzo en casa es lo mejor para aprender a caminar. Habla mucho, nombra todo lo que ves y haces, y lee juntos a diario.',
-  },
-  15: {
-    title: '15 meses',
-    desc: 'El bebé ya camina con soltura y su curiosidad no tiene límites. El vocabulario empieza a crecer y la imitación es su principal herramienta de aprendizaje.',
-    milestones: [
-      { cat:'motor-g', icon:'🚶', text:'Camina solo de forma estable',                  sub:'Cae a menudo, pero se levanta y sigue. Completamente normal.', type:'achieved' },
-      { cat:'motor-g', icon:'⬆️', text:'Sube escaleras gateando',                      sub:'Bajarlas le cuesta más — necesita supervisión siempre.', type:'achieved' },
-      { cat:'motor-f', icon:'🏗️', text:'Apila 2 o más bloques',                        sub:'La construcción requiere precisión y planificación.', type:'achieved' },
-      { cat:'motor-f', icon:'🖍️', text:'Hace trazos con ceras o pinturas',             sub:'Todavía sin control, pero con mucho entusiasmo.', type:'emerging' },
-      { cat:'lang',    icon:'🗣️', text:'Dice entre 3 y 10 palabras con significado',   sub:'La explosión del vocabulario puede tardar — la comprensión va por delante.', type:'achieved' },
-      { cat:'lang',    icon:'👆', text:'Señala para mostrar e indicar',                 sub:'Señala cosas interesantes para compartirlas contigo (señalar declarativo).', type:'achieved' },
-      { cat:'social',  icon:'🎭', text:'Juego de imitación elaborado',                  sub:'Imita acciones domésticas: barrer, cocinar, hablar por teléfono.', type:'achieved' },
-      { cat:'social',  icon:'🤲', text:'Pide ayuda extendiendo objetos o guiando tu mano', sub:'Usa el adulto como herramienta para conseguir lo que quiere.', type:'achieved' },
-      { cat:'cog',     icon:'🔦', text:'Señala partes del cuerpo cuando se le pregunta', sub:'Nariz, boca, ojos, orejas — aunque no todos.', type:'emerging' },
-      { cat:'cog',     icon:'🧩', text:'Encaja piezas simples o hace puzzles de 2–3 piezas', sub:'La resolución de problemas está bien desarrollada.', type:'emerging' },
-    ],
-    flags: [
-      'No camina solo a los 15–16 meses',
-      'No dice ninguna palabra con significado',
-      'No señala para mostrar cosas o indicar lo que quiere',
-      'No imita acciones sencillas',
-      'Ha perdido habilidades previas',
-    ],
-    tip: 'Nombra constantemente lo que haces: "ahora lavamos las manos", "vamos a comer". Esto es mucho más eficaz que cualquier aplicación. Los libros con imágenes grandes y simples son perfectos para señalar y nombrar.',
-  },
-  18: {
-    title: '18 meses',
-    desc: 'Etapa de gran autonomía y también de grandes rabietas. El lenguaje se acelera, el juego simbólico empieza y el "no" se convierte en su palabra favorita.',
-    milestones: [
-      { cat:'motor-g', icon:'🏃', text:'Corre (aunque cae con frecuencia)',             sub:'La coordinación mejora semana a semana.', type:'achieved' },
-      { cat:'motor-g', icon:'⚽', text:'Da patadas a una pelota',                       sub:'Todavía con poca precisión, pero con mucho entusiasmo.', type:'achieved' },
-      { cat:'motor-g', icon:'🧗', text:'Sube y baja escaleras con apoyo',              sub:'Alternando los pies no lo dominará hasta los 3 años.', type:'achieved' },
-      { cat:'motor-f', icon:'🏗️', text:'Apila 3–4 bloques',                           sub:'Mayor precisión y planificación en la construcción.', type:'achieved' },
-      { cat:'motor-f', icon:'🥄', text:'Usa la cuchara con cierta precisión',           sub:'Todavía hay derrames, pero llega bastante a la boca.', type:'achieved' },
-      { cat:'lang',    icon:'🗣️', text:'Vocabulario de al menos 10–20 palabras',       sub:'Si no llega a 10 palabras, consulta con el pediatra.', type:'achieved' },
-      { cat:'lang',    icon:'👂', text:'Entiende frases de dos pasos',                  sub:'"Coge el osito y tráemelo" — sin gestos de apoyo.', type:'achieved' },
-      { cat:'social',  icon:'🎭', text:'Juego simbólico: da de comer a un muñeco, habla por teléfono', sub:'El juego "de mentira" es un gran indicador del desarrollo cognitivo.', type:'achieved' },
-      { cat:'social',  icon:'😤', text:'Rabietas frecuentes',                           sub:'No es mala conducta — es desarrollo neurológico normal. El cerebro aún no regula las emociones.', type:'achieved' },
-      { cat:'cog',     icon:'🔦', text:'Identifica 3–5 partes del cuerpo',             sub:'Señala con precisión cuando le preguntas.', type:'achieved' },
-      { cat:'cog',     icon:'🖼️', text:'Reconoce objetos y personas en fotos',         sub:'Puede señalar a mamá o papá en una foto.', type:'achieved' },
-    ],
-    flags: [
-      'No dice al menos 10 palabras con significado',
-      'No señala para mostrar o indicar',
-      'No camina con soltura',
-      'No entiende instrucciones simples',
-      'No juega de ninguna forma con otros ni imita',
-      'Ha perdido habilidades que antes tenía',
-    ],
-    tip: 'Las rabietas son normales y necesarias. Ponle nombre a las emociones: "estás enfadado porque no puedes tener eso". No le pidas que se "calme" — aún no puede. Dale tiempo y presencia.',
-  },
-  24: {
-    title: '24 meses · 2 años',
-    desc: 'Los dos años marcan un hito enorme en el lenguaje y la autonomía. El niño ya une palabras, corre bien, sube escaleras y empieza a mostrar empatía.',
-    milestones: [
-      { cat:'motor-g', icon:'🏃', text:'Corre con soltura y cambia de dirección',       sub:'La coordinación y el equilibrio son ya muy buenos.', type:'achieved' },
-      { cat:'motor-g', icon:'🧗', text:'Sube y baja escaleras alternando los pies (con apoyo)', sub:'Sin apoyo llegará hacia los 3 años.', type:'achieved' },
-      { cat:'motor-g', icon:'⚽', text:'Da patadas con dirección, lanza una pelota',    sub:'Las habilidades con la pelota se refinan mucho este año.', type:'achieved' },
-      { cat:'motor-f', icon:'🖍️', text:'Dibuja líneas y círculos rudimentarios',       sub:'Las figuras reconocibles vienen más adelante.', type:'achieved' },
-      { cat:'motor-f', icon:'🏗️', text:'Apila 6 o más bloques',                        sub:'La precisión motora fina es ya bastante buena.', type:'achieved' },
-      { cat:'lang',    icon:'🗣️', text:'Une 2–3 palabras en frases: "más leche", "papá no"', sub:'Si aún no une palabras a los 24 meses, consulta con el pediatra.', type:'achieved' },
-      { cat:'lang',    icon:'📚', text:'Vocabulario de 50 o más palabras',              sub:'La explosión del vocabulario suele ocurrir entre los 18 y 24 meses.', type:'achieved' },
-      { cat:'social',  icon:'🤗', text:'Muestra afecto espontáneamente',               sub:'Abraza, besa y consuela a sus seres queridos.', type:'achieved' },
-      { cat:'social',  icon:'🥹', text:'Empieza a mostrar empatía',                    sub:'Se preocupa cuando alguien llora. Es un gran hito emocional.', type:'emerging' },
-      { cat:'cog',     icon:'🧩', text:'Completa puzzles de 3–4 piezas',               sub:'La resolución de problemas espaciales está muy desarrollada.', type:'achieved' },
-      { cat:'cog',     icon:'🗂️', text:'Clasifica por forma y color',                 sub:'Agrupa objetos similares, entiende categorías básicas.', type:'achieved' },
-      { cat:'cog',     icon:'🎭', text:'Juego simbólico elaborado con varios pasos',   sub:'Prepara una comida de juguete, pone la mesa, da de comer.', type:'achieved' },
-    ],
-    flags: [
-      'No une dos palabras en frases ("más agua", "mamá ven")',
-      'Vocabulario de menos de 50 palabras',
-      'No sigue instrucciones de dos pasos',
-      'No muestra interés en jugar con otros niños',
-      'No usa objetos de forma funcional (cuchara, teléfono)',
-      'Ha perdido habilidades previas',
-    ],
-    tip: 'Lee juntos a diario — es la actividad con más evidencia científica para el desarrollo del lenguaje. Pregúntale qué ves en el libro en lugar de solo nombrar. A los 2 años es recomendable la primera revisión del lenguaje con el pediatra.',
-  },
-  36: {
-    title: '3 años',
-    desc: 'El niño ya es muy independiente, habla en frases completas, pregunta constantemente y disfruta del juego con otros niños. El "por qué" se convierte en su pregunta favorita.',
-    milestones: [
-      { cat:'motor-g', icon:'🚲', text:'Pedalea en triciclo o bicicleta con ruedines', sub:'La coordinación para el pedaleo está lista.', type:'achieved' },
-      { cat:'motor-g', icon:'🧗', text:'Sube y baja escaleras alternando pies sin apoyo', sub:'Ya domina las escaleras con soltura.', type:'achieved' },
-      { cat:'motor-g', icon:'🤸', text:'Se mantiene en equilibrio sobre un pie unos segundos', sub:'El equilibrio unipodal es un indicador de madurez neuromotora.', type:'achieved' },
-      { cat:'motor-f', icon:'✂️', text:'Corta con tijeras (sin precisión)',             sub:'Las tijeras de punta redonda son perfectas para empezar.', type:'achieved' },
-      { cat:'motor-f', icon:'🖊️', text:'Dibuja figuras y puede copiar un círculo',    sub:'La figura humana básica ("monigote") aparece hacia los 3–4 años.', type:'achieved' },
-      { cat:'lang',    icon:'💬', text:'Habla en frases de 3–4 palabras o más',        sub:'Las frases son comprensibles para extraños al menos el 75 % del tiempo.', type:'achieved' },
-      { cat:'lang',    icon:'❓', text:'Hace preguntas constantes: "¿por qué?", "¿qué es?"', sub:'La curiosidad lingüística está en su máximo esplendor.', type:'achieved' },
-      { cat:'lang',    icon:'📖', text:'Entiende y cuenta historias sencillas',         sub:'Puede recontar un cuento familiar con sus palabras.', type:'achieved' },
-      { cat:'social',  icon:'👫', text:'Juega con otros niños (juego cooperativo)',     sub:'Ya no solo juega "al lado de" — juega "con".', type:'achieved' },
-      { cat:'social',  icon:'😊', text:'Muestra empatía y consuela a otros',           sub:'Ofrece ayuda cuando alguien está triste o se ha hecho daño.', type:'achieved' },
-      { cat:'cog',     icon:'🔢', text:'Cuenta hasta 3 o 4 objetos',                   sub:'El conteo con correspondencia uno a uno empieza a establecerse.', type:'achieved' },
-      { cat:'cog',     icon:'🎨', text:'Entiende conceptos: grande/pequeño, encima/debajo', sub:'Los conceptos relacionales están bien asentados.', type:'achieved' },
-    ],
-    flags: [
-      'No habla en frases de al menos 2 palabras',
-      'Extraños no le entienden nada',
-      'No juega con otros niños ni muestra interés',
-      'No sigue instrucciones de dos pasos',
-      'Pierde el control vesical o intestinal que antes tenía',
-    ],
-    tip: 'El juego libre no estructurado es más valioso que cualquier actividad extraescolar a esta edad. Los cuentos, las canciones y las conversaciones en familia son las mejores herramientas para el desarrollo.',
-  },
+// ── Hitos por edad ────────────────────────────────────────────────
+// s = fuente: CDC (3 de cada 4 niños o más), AEPap (Programa de Salud Infantil, 2009) o AEP (En Familia).
+const HITOS = {
+  1: [
+    { cat:'motor-g', icon:'🤸', text:'Boca abajo, levanta un momento la cabeza', s:'AEPap' },
+    { cat:'motor-f', icon:'✊', text:'Cierra la mano si le pones un dedo en la palma', sub:'Es un reflejo, todavía no lo decide.', s:'AEP' },
+    { cat:'lang',    icon:'👂', text:'Distingue la voz de su madre', s:'AEPap' },
+    { cat:'lang',    icon:'🎶', text:'Mueve el cuerpo cuando oye una voz', s:'AEP' },
+    { cat:'social',  icon:'👀', text:'Mira la cara de su madre', s:'AEPap' },
+    { cat:'social',  icon:'😊', text:'Empieza a sonreír', s:'AEPap' },
+    { cat:'cog',     icon:'🌟', text:'Puede fijar la vista en una luz o en objetos cercanos', s:'AEP' },
+  ],
+  2: [
+    { cat:'motor-g', icon:'🤸', text:'Mantiene la cabeza levantada boca abajo', s:'CDC y AEPap' },
+    { cat:'motor-g', icon:'💪', text:'Mueve los dos brazos y las dos piernas', s:'CDC' },
+    { cat:'motor-f', icon:'✋', text:'Abre las manos un momento', s:'CDC' },
+    { cat:'lang',    icon:'🗣️', text:'Hace sonidos además de llorar', s:'CDC y AEPap' },
+    { cat:'lang',    icon:'👂', text:'Reacciona a los sonidos fuertes', s:'CDC' },
+    { cat:'social',  icon:'😄', text:'Sonríe cuando le hablas o le sonríes', s:'CDC y AEPap' },
+    { cat:'social',  icon:'🤱', text:'Se calma cuando le hablas o lo coges', s:'CDC' },
+    { cat:'cog',     icon:'👁️', text:'Sigue con la mirada lo que se mueve', s:'CDC y AEPap' },
+    { cat:'cog',     icon:'🧸', text:'Mira un juguete durante varios segundos', s:'CDC' },
+  ],
+  3: [
+    { cat:'motor-g', icon:'🤸', text:'Boca abajo, levanta la cabeza y el tronco', s:'AEPap' },
+    { cat:'motor-g', icon:'🪑', text:'Al sentarlo, mantiene la cabeza derecha', s:'AEPap' },
+    { cat:'motor-f', icon:'👋', text:'Dirige los brazos hacia los objetos', s:'AEPap' },
+    { cat:'motor-f', icon:'✋', text:'Abre las manos', s:'AEPap' },
+    { cat:'lang',    icon:'🗣️', text:'Dice «aaa» o «ajo»', s:'AEPap' },
+    { cat:'lang',    icon:'👂', text:'Reacciona a los ruidos, la voz y la música', s:'AEPap' },
+    { cat:'social',  icon:'😃', text:'Sonríe cada vez más cuando le haces caso', s:'AEP' },
+    { cat:'cog',     icon:'🔍', text:'Se mira las manos', s:'AEPap' },
+  ],
+  4: [
+    { cat:'motor-g', icon:'🤸', text:'Mantiene la cabeza firme cuando lo tienes en brazos', s:'CDC' },
+    { cat:'motor-g', icon:'💪', text:'Boca abajo, se apoya en los codos y los antebrazos', s:'CDC' },
+    { cat:'motor-f', icon:'🤲', text:'Coge objetos y se los lleva a la boca', s:'AEPap' },
+    { cat:'motor-f', icon:'👋', text:'Mueve el brazo hacia los juguetes para darles', s:'CDC' },
+    { cat:'lang',    icon:'🗣️', text:'Responde con sonidos cuando le hablas', s:'CDC' },
+    { cat:'lang',    icon:'👂', text:'Gira la cabeza hacia tu voz', s:'CDC y AEPap' },
+    { cat:'social',  icon:'😄', text:'Sonríe para llamar tu atención', s:'CDC' },
+    { cat:'social',  icon:'😂', text:'Ríe a carcajadas', s:'AEPap y AEP' },
+    { cat:'cog',     icon:'🔍', text:'Se mira las manos con interés', s:'CDC' },
+    { cat:'cog',     icon:'🍼', text:'Si tiene hambre, abre la boca al ver el pecho o el biberón', s:'CDC' },
+  ],
+  6: [
+    { cat:'motor-g', icon:'🔄', text:'Se da la vuelta de boca abajo a boca arriba', sub:'La AEPap sitúa entre los 6 y los 7 meses que lo haga en los dos sentidos.', s:'CDC y AEPap' },
+    { cat:'motor-g', icon:'🪑', text:'Se sienta apoyándose en las manos', s:'CDC y AEPap' },
+    { cat:'motor-f', icon:'🔀', text:'Se pasa los objetos de una mano a otra', s:'AEPap' },
+    { cat:'lang',    icon:'🗣️', text:'Se turna contigo para hacer sonidos', s:'CDC' },
+    { cat:'lang',    icon:'🎵', text:'Hace sonidos con varias vocales', s:'AEPap' },
+    { cat:'social',  icon:'👨‍👩‍👧', text:'Reconoce a las personas que conoce', s:'CDC' },
+    { cat:'social',  icon:'🪞', text:'Le gusta mirarse en el espejo', s:'CDC y AEPap' },
+    { cat:'cog',     icon:'🎯', text:'Estira el brazo para coger el juguete que quiere', s:'CDC' },
+    { cat:'cog',     icon:'👄', text:'Se lleva cosas a la boca para explorarlas', s:'CDC' },
+  ],
+  9: [
+    { cat:'motor-g', icon:'🪑', text:'Se sienta sin ayuda', s:'CDC y AEPap' },
+    { cat:'motor-g', icon:'🐾', text:'Gatea y se pone de pie', sub:'Entre los 9 y los 10 meses. Algunos niños no gatean: caminan directamente.', s:'AEPap' },
+    { cat:'motor-f', icon:'🥕', text:'Se acerca la comida con los dedos', s:'CDC' },
+    { cat:'motor-f', icon:'👆', text:'Toca las cosas con el dedo índice', s:'AEPap' },
+    { cat:'lang',    icon:'🗣️', text:'Hace sonidos como «mamamama» y «babababa»', s:'CDC y AEPap' },
+    { cat:'lang',    icon:'🙌', text:'Levanta los brazos para que lo cojas', s:'CDC' },
+    { cat:'social',  icon:'👂', text:'Te mira cuando lo llamas por su nombre', s:'CDC' },
+    { cat:'social',  icon:'😰', text:'Se muestra tímido o asustado con los desconocidos', s:'CDC' },
+    { cat:'cog',     icon:'🔎', text:'Busca lo que se le ha caído y ya no ve', s:'CDC' },
+    { cat:'cog',     icon:'🥁', text:'Golpea una cosa contra otra', s:'CDC' },
+  ],
+  12: [
+    { cat:'motor-g', icon:'🧍', text:'Se agarra a algo para ponerse de pie', s:'CDC' },
+    { cat:'motor-g', icon:'🚶', text:'Camina apoyándose en los muebles', sub:'La mitad de los niños ya anda solo a esta edad, según la OMS.', s:'CDC y AEPap' },
+    { cat:'motor-f', icon:'🤏', text:'Coge cosas pequeñas con el pulgar y el índice', s:'CDC y AEPap' },
+    { cat:'motor-f', icon:'🥤', text:'Bebe de un vaso sin tapa si se lo sujetas', s:'CDC' },
+    { cat:'lang',    icon:'🗣️', text:'Te llama «mamá», «papá» o con otro nombre especial', s:'CDC' },
+    { cat:'lang',    icon:'✋', text:'Entiende «no»: se para un momento al oírlo', s:'CDC' },
+    { cat:'social',  icon:'👋', text:'Dice adiós con la mano', s:'CDC' },
+    { cat:'social',  icon:'👏', text:'Juega contigo a dar palmas', s:'CDC' },
+    { cat:'cog',     icon:'📦', text:'Mete una cosa dentro de un recipiente', s:'CDC' },
+    { cat:'cog',     icon:'🔎', text:'Busca lo que te ha visto esconder', s:'CDC' },
+  ],
+  15: [
+    { cat:'motor-g', icon:'🚶', text:'Da unos pasos solo', sub:'La AEPap considera dentro de lo habitual andar solo hasta los 18 meses.', s:'CDC y AEPap' },
+    { cat:'motor-f', icon:'🏗️', text:'Pone un cubo encima de otro', s:'CDC y AEPap' },
+    { cat:'motor-f', icon:'🥕', text:'Come con los dedos', s:'CDC' },
+    { cat:'lang',    icon:'🗣️', text:'Intenta decir una o dos palabras, además de «mamá» y «papá»', s:'CDC' },
+    { cat:'lang',    icon:'👆', text:'Señala para pedir algo', s:'CDC y AEPap' },
+    { cat:'social',  icon:'🎁', text:'Te enseña un objeto que le gusta', s:'CDC' },
+    { cat:'social',  icon:'🤗', text:'Da abrazos, besos u otras muestras de cariño', s:'CDC' },
+    { cat:'cog',     icon:'📞', text:'Intenta usar las cosas para lo que son: un teléfono, un vaso, un libro', s:'CDC' },
+  ],
+  18: [
+    { cat:'motor-g', icon:'🚶', text:'Camina sin agarrarse', sub:'Según la AEPap, también empieza a correr.', s:'CDC y AEPap' },
+    { cat:'motor-g', icon:'🛋️', text:'Se sube y se baja solo del sofá o de una silla', s:'CDC' },
+    { cat:'motor-f', icon:'🖍️', text:'Hace garabatos', s:'CDC y AEPap' },
+    { cat:'motor-f', icon:'🥄', text:'Intenta usar la cuchara', s:'CDC' },
+    { cat:'lang',    icon:'🗣️', text:'Intenta decir tres palabras o más, además de «mamá» y «papá»', sub:'La AEPap habla de unas 10 palabras a esta edad.', s:'CDC' },
+    { cat:'lang',    icon:'👂', text:'Sigue una instrucción sencilla sin que hagas gestos', s:'CDC' },
+    { cat:'social',  icon:'👆', text:'Señala para enseñarte algo interesante', s:'CDC' },
+    { cat:'social',  icon:'👀', text:'Se aleja, pero comprueba que sigues cerca', s:'CDC' },
+    { cat:'cog',     icon:'🧹', text:'Te imita en las tareas de casa', s:'CDC' },
+    { cat:'cog',     icon:'🚗', text:'Juega de forma sencilla, como empujar un cochecito', s:'CDC' },
+  ],
+  24: [
+    { cat:'motor-g', icon:'🏃', text:'Corre', s:'CDC y AEPap' },
+    { cat:'motor-g', icon:'⚽', text:'Da patadas a una pelota', s:'CDC y AEPap' },
+    { cat:'motor-g', icon:'🧗', text:'Sube algunos escalones andando, con o sin ayuda', s:'CDC' },
+    { cat:'motor-f', icon:'🥄', text:'Come con cuchara', s:'CDC y AEPap' },
+    { cat:'motor-f', icon:'🏗️', text:'Hace torres de 6 cubos', s:'AEPap' },
+    { cat:'lang',    icon:'🗣️', text:'Junta al menos dos palabras, como «más leche»', sub:'La AEP habla de un vocabulario de entre 20 y 50 palabras hacia los 2 años.', s:'CDC y AEP' },
+    { cat:'lang',    icon:'👃', text:'Señala al menos dos partes del cuerpo si se lo pides', s:'CDC' },
+    { cat:'social',  icon:'🥹', text:'Se da cuenta de que alguien está triste o se ha hecho daño', s:'CDC' },
+    { cat:'social',  icon:'👀', text:'Te mira a la cara para saber cómo reaccionar ante algo nuevo', s:'CDC' },
+    { cat:'cog',     icon:'🧸', text:'Juega con más de un juguete a la vez', s:'CDC' },
+    { cat:'cog',     icon:'🫙', text:'Sujeta algo con una mano mientras usa la otra', s:'CDC' },
+  ],
+  30: [
+    { cat:'motor-g', icon:'🦘', text:'Salta con los dos pies', s:'CDC y AEPap' },
+    { cat:'motor-f', icon:'📖', text:'Pasa las páginas de un libro de una en una', s:'CDC' },
+    { cat:'motor-f', icon:'🏗️', text:'Hace torres de 8 cubos', s:'AEPap' },
+    { cat:'lang',    icon:'🗣️', text:'Dice unas 50 palabras', s:'CDC' },
+    { cat:'lang',    icon:'💬', text:'Junta palabras con una acción, como «perrito corre»', s:'CDC' },
+    { cat:'lang',    icon:'🙋', text:'Usa «yo»', s:'CDC y AEPap' },
+    { cat:'social',  icon:'👫', text:'Juega al lado de otros niños y a veces con ellos', s:'CDC' },
+    { cat:'social',  icon:'🧺', text:'Sigue rutinas sencillas, como recoger los juguetes', s:'CDC' },
+    { cat:'cog',     icon:'🎭', text:'Juega a imaginar, como dar de comer a un muñeco', s:'CDC' },
+    { cat:'cog',     icon:'🔢', text:'Sigue instrucciones de dos pasos', s:'CDC' },
+    { cat:'cog',     icon:'🎨', text:'Reconoce al menos un color', s:'CDC' },
+  ],
+  36: [
+    { cat:'motor-g', icon:'🚲', text:'Monta en triciclo', s:'AEPap' },
+    { cat:'motor-g', icon:'🧗', text:'Sube y baja las escaleras sin ayuda', s:'AEPap' },
+    { cat:'motor-f', icon:'🖊️', text:'Dibuja un círculo si le enseñas cómo', s:'CDC y AEPap' },
+    { cat:'motor-f', icon:'🍴', text:'Usa el tenedor', s:'CDC' },
+    { cat:'motor-f', icon:'👕', text:'Se pone solo alguna prenda', s:'CDC' },
+    { cat:'lang',    icon:'💬', text:'Conversa contigo, con al menos dos intercambios', s:'CDC' },
+    { cat:'lang',    icon:'❓', text:'Pregunta «quién», «qué», «dónde» o «por qué»', s:'CDC' },
+    { cat:'lang',    icon:'👂', text:'Se le entiende la mayor parte del tiempo', s:'CDC' },
+    { cat:'social',  icon:'👫', text:'Se acerca a otros niños para jugar con ellos', s:'CDC' },
+    { cat:'social',  icon:'👋', text:'Se calma en unos 10 minutos cuando lo dejas, por ejemplo en la guardería', s:'CDC' },
+    { cat:'cog',     icon:'🔥', text:'No toca algo que quema si se lo adviertes', s:'CDC' },
+  ],
 };
+const EDADES = Object.keys(HITOS).map(Number).sort((a, b) => a - b);
+const tramo     = age => EDADES.filter(e => e <= age).pop();
+const siguiente = age => EDADES.find(e => e > age);
+const edadTxt   = m => m === 1 ? '1 mes' : m === 24 ? '2 años' : m === 36 ? '3 años' : `${m} meses`;
 
-// Fill gaps pointing to nearest defined age
-const DEFINED_AGES = Object.keys(DATA).map(Number).sort((a,b)=>a-b);
-function getDataForAge(age) {
-  if (DATA[age]) return DATA[age];
-  let best = DEFINED_AGES[0];
-  for (const da of DEFINED_AGES) { if (da <= age) best = da; }
-  return DATA[best];
-}
+// ── Signos de alerta: desde el mes «de» y antes del mes «a» (AEPap, 2009, salvo los marcados) ──
+const ALERTAS = [
+  { de:1,  a:3,  text:'Está irritable casi siempre' },
+  { de:1,  a:3,  text:'Tiene problemas para succionar' },
+  { de:1,  a:3,  text:'No fija la mirada ni un momento' },
+  { de:1,  a:3,  text:'No reacciona a los ruidos' },
+  { de:3,  a:6,  text:'No sonríe a las personas' },
+  { de:3,  a:6,  text:'No sostiene la cabeza' },
+  { de:3,  a:6,  text:'Boca abajo, no se apoya en los antebrazos' },
+  { de:3,  a:6,  text:'Tiene las manos siempre cerradas' },
+  { de:3,  a:6,  text:'No sigue las cosas con los ojos o evita mirarte' },
+  { de:3,  a:6,  text:'No responde a la voz o a los sonidos, o solo a veces' },
+  { de:3,  a:6,  text:'Al cogerlo, está muy rígido o muy flojo' },
+  { de:6,  a:9,  text:'No se mantiene sentado ni con apoyo' },
+  { de:6,  a:9,  text:'No coge objetos' },
+  { de:6,  a:9,  text:'No balbucea ni hace sonidos para comunicarse contigo' },
+  { de:6,  a:9,  text:'Se gira poco hacia los sonidos' },
+  { de:6,  a:9,  text:'No muestra interés por lo que le rodea' },
+  { de:9,  a:12, text:'No se sienta sin apoyo' },
+  { de:9,  a:12, text:'No coge cosas pequeñas con el pulgar y el índice' },
+  { de:9,  a:12, text:'No hace sonidos de una o dos sílabas' },
+  { de:9,  a:12, text:'No responde a su nombre' },
+  { de:9,  a:12, text:'No reconoce a quienes lo cuidan' },
+  { de:9,  a:12, text:'No extraña a los desconocidos' },
+  { de:9,  a:12, text:'No imita sonidos, gestos ni expresiones' },
+  { de:12, a:18, text:'No se pone de pie' },
+  { de:12, a:18, text:'No hace gestos para comunicarse' },
+  { de:12, a:18, text:'No señala para pedir o compartir cosas (AEP)' },
+  { de:12, a:18, text:'No entiende órdenes sencillas' },
+  { de:12, a:18, text:'No balbucea ni repite los sonidos que oye' },
+  { de:15, a:18, text:'No responde a «no» ni a «adiós»' },
+  { de:16, a:18, text:'No dice ninguna palabra' },
+  { de:18, a:24, text:'No anda solo' },
+  { de:18, a:24, text:'No dice nada o solo dice «mamá» y «papá»' },
+  { de:18, a:24, text:'No entiende órdenes sencillas' },
+  { de:18, a:24, text:'No conoce partes de su cuerpo ni el nombre de objetos corrientes' },
+  { de:18, a:24, text:'No hace torres de dos cubos' },
+  { de:18, a:24, text:'No responde cuando lo saludan' },
+  { de:18, a:24, text:'No juega a imaginar, como hacer que habla por teléfono' },
+  { de:24, a:36, text:'No corre' },
+  { de:24, a:36, text:'No da patadas a una pelota ni hace torres de dos cubos' },
+  { de:24, a:36, text:'No junta dos palabras' },
+  { de:24, a:36, text:'Dice 10 palabras o menos: la AEPap recomienda comprobar cómo oye' },
+  { de:24, a:36, text:'No entiende instrucciones sencillas si no haces gestos' },
+  { de:24, a:36, text:'No pide de comer ni de beber' },
+  { de:24, a:36, text:'Usa los objetos de forma repetitiva, sin jugar con ellos' },
+  { de:36, a:99, text:'No dice frases sencillas de dos palabras' },
+  { de:36, a:99, text:'Su familia no entiende lo que dice' },
+  { de:36, a:99, text:'No sujeta un lápiz entre los dedos' },
+  { de:36, a:99, text:'No sube ni baja escaleras sin ayuda' },
+  { de:36, a:99, text:'No juega a imaginar' },
+];
+const alertas = age => [
+  ...ALERTAS.filter(x => age >= x.de && age < x.a).map(x => x.text),
+  ...(age >= 3 ? ['Todavía le pasa algo de la lista de una edad anterior'] : []),
+  'Ha perdido habilidades que ya tenía (AEP)',
+];
+
+// ── Ideas para jugar, hasta el mes indicado ───────────────────────
+const F = { a:'/crecemos/del-mes-los-seis-meses/favoreciendo-un-desarrollo-psicomotor-optimo-de-nuestros-hijos-etapa', b:'/crecemos/de-los-seis-los-doce-meses/conociendo-el-mundo-de-los-6-los-12-meses-como-podemos-ayudarle', c:'/crecemos/el-segundo-ano/ayudando-aprender-como-hacerlo-en-el-segundo-ano-de-vida', d:'/crecemos/el-preescolar-2-5-anos/desarrollo-psicomotor-en-el-preescolar-2-5-anos' };
+const IDEAS = [
+  { hasta:3,  f:F.a, text:'háblale, cántale y acércale tu cara para que la siga. Ponlo boca abajo varias veces al día, despierto y vigilado. Para dormir, siempre boca arriba.' },
+  { hasta:5,  f:F.a, text:'juega con él boca abajo, siempre vigilado, y ofrécele juguetes con sonidos y texturas distintas. Siéntalo con cuidado, sin forzar.' },
+  { hasta:8,  f:F.b, text:'siéntalo en el suelo, rodeado de cojines y contigo al lado. Ponle un juguete un poco lejos para que intente llegar, juega al cucú-tras y repítele sonidos simples: «ta-ta», «pa-pa-pa».' },
+  { hasta:11, f:F.b, text:'deja que se ponga de pie agarrándose a los muebles y sujétalo si quiere andar. Háblale con frases cortas y une las palabras a lo que hacéis. Revisa la casa para evitar accidentes.' },
+  { hasta:23, f:F.c, text:'torres, piezas grandes para encajar, coches que ruedan. Mejor en el suelo y contigo. Repítele las palabras muchas veces y no lo fuerces.' },
+  { hasta:36, f:F.d, text:'cuentos, canciones y juego compartido.' },
+];
 
 // ── State ─────────────────────────────────────────────────────────
 let currentAge   = 6;
@@ -813,57 +769,33 @@ function buildCatPills() {
 
 // ── Render milestones ─────────────────────────────────────────────
 function renderMilestones() {
-  const d    = getDataForAge(currentAge);
   const wrap = document.getElementById('milestones-wrap');
   wrap.innerHTML = '';
-
-  const filtered = activeFilter === 'all'
-    ? d.milestones
-    : d.milestones.filter(m => m.cat === activeFilter);
-
-  if (filtered.length === 0) {
-    wrap.innerHTML = `<div style="font-size:13px;color:var(--soft);text-align:center;padding:20px 0;grid-column:1/-1">No hay hitos en esta categoría para esta edad.</div>`;
-    return;
-  }
-
-  if (activeFilter === 'all') {
-    const catOrder = ['motor-g','motor-f','lang','social','cog'];
-    const catMeta  = {
-      'motor-g': { label:'Motor grueso',  color:'var(--motor-g)', dot:'#3a7a4a' },
-      'motor-f': { label:'Motor fino',    color:'var(--motor-f)', dot:'#3a5aaa' },
-      'lang':    { label:'Lenguaje',      color:'var(--lang)',    dot:'#b07020' },
-      'social':  { label:'Social',        color:'var(--social)',  dot:'#c0537a' },
-      'cog':     { label:'Cognitivo',     color:'var(--cog)',     dot:'#7048a8' },
-    };
-    catOrder.forEach(catId => {
-      const catMilestones = filtered.filter(m => m.cat === catId);
-      if (catMilestones.length === 0) return;
-      const meta = catMeta[catId];
-      const sec  = document.createElement('div');
-      sec.className = 'card';
-      sec.style.marginBottom = '0';
-      const headerRow = document.createElement('div');
-      headerRow.className = 'cat-header-row';
-      headerRow.innerHTML = `
-        <span class="cat-dot" style="background:${meta.dot}" aria-hidden="true"></span>
-        <span class="cat-title-text" style="color:${meta.color}">${meta.label}</span>`;
-      sec.appendChild(headerRow);
-      const list = document.createElement('div');
-      list.className = 'milestone-list';
-      catMilestones.forEach(m => list.appendChild(makeMilestoneEl(m, catId)));
-      sec.appendChild(list);
-      wrap.appendChild(sec);
-    });
-  } else {
-    const sec  = document.createElement('div');
+  const ya = HITOS[tramo(currentAge)], sig = siguiente(currentAge);
+  CATS.filter(c => c.id !== 'all' && (activeFilter === 'all' || activeFilter === c.id)).forEach(c => {
+    const sec = document.createElement('div');
     sec.className = 'card';
-    sec.style.gridColumn = '1 / -1';
+    if (activeFilter === 'all') sec.style.marginBottom = '0';
+    else sec.style.gridColumn = '1 / -1';
+    const headerRow = document.createElement('div');
+    headerRow.className = 'cat-header-row';
+    headerRow.innerHTML = `
+      <span class="cat-dot" style="background:var(--${c.id})" aria-hidden="true"></span>
+      <span class="cat-title-text" style="color:var(--${c.id})">${c.label}</span>`;
+    sec.appendChild(headerRow);
     const list = document.createElement('div');
     list.className = 'milestone-list';
-    filtered.forEach(m => list.appendChild(makeMilestoneEl(m, m.cat)));
+    ya.filter(m => m.cat === c.id).forEach(m => list.appendChild(makeMilestoneEl(m, c.id)));
+    if (sig) {
+      const next = document.createElement('div');
+      next.className = 'next-row';
+      next.innerHTML = `<span class="mi-tag tag-emerging">Lo siguiente · hacia los ${edadTxt(sig)}</span>
+        <ul>${HITOS[sig].filter(m => m.cat === c.id).map(m => `<li>${m.text}</li>`).join('')}</ul>`;
+      list.appendChild(next);
+    }
     sec.appendChild(list);
     wrap.appendChild(sec);
-  }
+  });
 }
 
 function makeMilestoneEl(m, catId) {
@@ -873,16 +805,15 @@ function makeMilestoneEl(m, catId) {
     <span class="mi-icon" aria-hidden="true">${m.icon}</span>
     <div class="mi-body">
       <div class="mi-text">${m.text}</div>
-      <div class="mi-sub">${m.sub}</div>
-      <span class="mi-tag ${m.type === 'achieved' ? 'tag-achieved' : 'tag-emerging'}">${m.type === 'achieved' ? 'Esperado a esta edad' : 'Emergente'}</span>
+      ${m.sub ? `<div class="mi-sub">${m.sub}</div>` : ''}
+      <span class="mi-tag tag-achieved">Esperado a esta edad</span><span class="mi-src">${m.s}</span>
     </div>`;
   return div;
 }
 
 // ── Render all ────────────────────────────────────────────────────
 function render() {
-  const age = currentAge;
-  const d   = getDataForAge(age);
+  const age = currentAge, t = tramo(age), sig = siguiente(age);
 
   document.getElementById('age-val').textContent  = age;
   document.getElementById('age-unit').textContent = age === 1 ? 'mes' : 'meses';
@@ -890,22 +821,26 @@ function render() {
     age >= 24 ? (age % 12 === 0 ? `(${age/12} años)` : `(${Math.floor(age/12)}a ${age%12}m)`) : '';
 
   document.getElementById('ah-label').textContent = `📅 ${age} ${age === 1 ? 'mes' : 'meses'}`;
-  document.getElementById('ah-title').textContent = d.title;
-  document.getElementById('ah-desc').textContent  = d.desc;
+  document.getElementById('ah-title').textContent = `Lo habitual ${t === 1 ? 'al mes' : `a los ${edadTxt(t)}`}`;
+  document.getElementById('ah-desc').textContent  =
+    (t !== age ? `Son los hitos ${t === 1 ? 'del mes' : `de los ${edadTxt(t)}`}, los últimos que ya tocan con ${age} meses. ` : '')
+    + (sig ? `En cada área verás también lo siguiente, hacia los ${edadTxt(sig)}.` : 'Es la última edad de esta guía.')
+    + (age >= 12 && age < 18 ? ' ¿Todavía no anda solo? A esta edad no es un signo de alerta para la AEPap; pasa a serlo a los 18 meses.' : '');
 
   renderMilestones();
 
   const rfList = document.getElementById('rf-list');
   rfList.innerHTML = '';
-  d.flags.forEach(f => {
+  alertas(age).forEach(f => {
     const div = document.createElement('div');
     div.className = 'rf-item';
     div.textContent = f;
     rfList.appendChild(div);
   });
 
+  const idea = IDEAS.find(i => age <= i.hasta);
   document.getElementById('context-note').innerHTML =
-    `<strong>Cómo estimular el desarrollo:</strong> ${d.tip}`;
+    `<strong>Ideas para jugar:</strong> ${idea.text} <a href="https://www.familiaysalud.es${idea.f}" target="_blank" rel="noopener">Familia y Salud (AEPap)</a>`;
 }
 
 // ── Hold-repeat engine ────────────────────────────────────────────
