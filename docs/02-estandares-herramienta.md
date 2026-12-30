@@ -19,6 +19,13 @@
 - Sección "Fuentes consultadas" antes del disclaimer médico final. Nivel 1 y 2: documentos concretos de organismos oficiales (ver `04-fuentes-autorizadas.md`), 2–4 si los hay; se admite uno solo si no hay otro con el dato (D55e). Nivel 3: opcional; si existe, solo enlaza documentos que respalden una afirmación concreta (nunca portadas) y las tablas se rotulan como orientativas de babyFAQ (D26b).
 - Mostrar "Última revisión: fecha".
 
+## Útil de entrada (D70a)
+La gracia de la web es interpretar los datos: metes tu caso y sales con algo que puedes hacer. Referencia: `calculadora-lactancia`.
+- Lo primero es el control (edad, peso, temperatura…) y justo debajo la respuesta para ese caso. Avisos de urgencia aparte, normas, fuentes y matices van después.
+- La respuesta dice qué hacer o qué significa, no solo qué dice cada organismo.
+- Al auditar, la parte interactiva no se quita por no tener fuente. Por este orden: (1) buscar una fuente que permita mantenerla; (2) mantenerla rotulada «Orientación de babyFAQ, no oficial», separada de los datos con fuente, con excepción en `05` y test (precedentes: togs de `temperatura-habitacion` y ventana de `sueno-bebe`); (3) retirarla solo si el autor lo elige en un botón que diga qué se pierde.
+- El paso 2 no vale para dosis, umbrales de fiebre o urgencia, ni para decir que algo «es seguro» (líneas rojas de `05`).
+
 ## Interactividad
 - Hold-to-repeat en todos los selectores numéricos (touchstart + mousedown, aceleración progresiva).
 - Resultados siempre dinámicos y contextuales, nunca un número sin explicación; al cambiar de unidad (p. ej. kg ↔ lb) todo el resultado y el texto se recalculan.

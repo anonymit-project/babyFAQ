@@ -29,6 +29,10 @@ El sitio es anónimo y sin revisor médico: la fiabilidad se garantiza **por pro
 - Fuentes no oficiales (blogs, foros, tiendas) como base de un dato de salud.
 - Recomendaciones de producto de afiliados dentro del bloque de resultados de una herramienta de salud.
 
+## Partes interactivas sin fuente (D70a)
+
+No se retiran sin preguntar al autor: se sigue el orden de «Útil de entrada» en `02-estandares-herramienta.md`. No permite inventar cifras: cada excepción se decide y se documenta en esta página, y las líneas rojas siguen valiendo.
+
 ## Qué comprueba el humano (sin criterio médico)
 
 La revisión del Nivel 1 y 2 es **administrativa**: abrir el enlace de la fuente y confirmar que el número, la edad o la frase de la tabla coincide con el de la herramienta. Si el agente no puede aportar el enlace y la cita, el PR no se revisa: se devuelve.

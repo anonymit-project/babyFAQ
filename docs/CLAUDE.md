@@ -14,6 +14,7 @@ Ubicación en el repo: `docs/CLAUDE.md` y `docs/ESTADO.md` (el resto de rutas so
 8. Sin nombre ni datos personales del autor en ficheros del repo (es público).
 9. Nunca asumir el contenido de un fichero: abrirlo en el repo. Al autor solo se le pide lo que no está ahí (p. ej. los CSV de visitas).
 10. Despliegue: solo se publica lo que lista `.github/workflows/pages.yml`. Si una herramienta nueva necesita un fichero que no sea `.html` (CSS, JS, imágenes), añadirlo allí.
+11. Útil de entrada: la web interpreta los datos para que los padres hagan algo sin leerse las normas. Una auditoría no quita la parte interactiva sin preguntar antes al autor (ver «Útil de entrada» en `docs/02-estandares-herramienta.md`).
 
 ## Qué es cada fichero y cuándo se usa
 | Fichero | Para qué sirve | Cuándo |
