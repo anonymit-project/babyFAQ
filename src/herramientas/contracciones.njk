@@ -246,6 +246,35 @@
       animation: fadeUp 0.5s 0.12s ease both;
     }
 
+    .hint-card p + p { margin-top: 8px; }
+    .hint-card strong { color: var(--deep); }
+    .hint-card a { color: var(--plum); }
+
+    .aviso-card {
+      background: var(--alert-bg);
+      border: 2px solid var(--alert);
+      border-radius: 20px;
+      padding: 18px 20px;
+      margin-bottom: 16px;
+    }
+    .aviso-card h2 {
+      font-family: 'Fraunces', serif; font-weight: 400;
+      font-size: 19px; color: var(--alert); margin-bottom: 8px; line-height: 1.3;
+    }
+    .aviso-card p { font-size: 14px; color: var(--deep); line-height: 1.6; }
+    .aviso-card p + p { margin-top: 8px; }
+
+    .parto-card { text-align: center; margin-bottom: 16px; }
+    .parto-label { font-size: 14px; font-weight: 600; color: var(--deep); margin-bottom: 8px; }
+    .parto-btns { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .parto-btn {
+      min-height: 44px; padding: 8px 10px;
+      font-family: 'DM Sans', sans-serif; font-size: 13px; font-weight: 500;
+      color: var(--plum); background: var(--warm-white);
+      border: 1px solid rgba(124, 77, 158, 0.35); border-radius: 12px; cursor: pointer;
+    }
+    .parto-btn[aria-pressed="true"] { background: var(--plum); border-color: var(--plum); color: white; }
+
     .history-card {
       background: var(--warm-white);
       border-radius: 20px;
@@ -380,7 +409,7 @@
     <header>
       <div class="badge">🏥 Parto · Contracciones</div>
       <h1>Cronometra tus <em>contracciones</em></h1>
-      <p class="subtitle">Pulsa al inicio y al fin de cada contracción para ver su duración y el intervalo entre ellas. Cuándo ir al hospital lo decide tu matrona: aquí tienes qué dicen las fuentes oficiales.</p>
+      <p class="subtitle">Pulsa al inicio y al fin de cada contracción. Si tu registro alcanza la referencia de la Junta de Andalucía para ir al hospital, te avisamos aquí.</p>
     </header>
 
     <div class="desktop-grid">
@@ -394,6 +423,16 @@
             <span class="btn-label" id="btnLabel">Empieza aquí</span>
             <span class="btn-sub" id="btnSub">Toca al inicio de cada contracción</span>
           </button>
+        </div>
+
+        <div id="aviso" role="alert"></div>
+
+        <div class="parto-card" role="group" aria-labelledby="partoLabel">
+          <p class="parto-label" id="partoLabel">¿Es tu primer parto?</p>
+          <div class="parto-btns">
+            <button class="parto-btn" id="partoSi" onclick="setParto('si')" aria-pressed="false" aria-label="Sí, es el primero">Sí, es el primero</button>
+            <button class="parto-btn" id="partoNo" onclick="setParto('no')" aria-pressed="false" aria-label="No, ya he tenido otro">No, ya he tenido otro</button>
+          </div>
         </div>
 
         <div class="stats-row">
@@ -411,7 +450,11 @@
           </div>
         </div>
 
-        <p class="hint-card">Este contador solo muestra tus datos: no decide cuándo ir al hospital. Compáralos con la lista de más abajo y enséñaselos a tu matrona. El intervalo se mide desde el inicio de una contracción hasta el inicio de la siguiente.</p>
+        <div class="hint-card">
+          <p><strong>Si no sale ningún aviso, no significa que puedas esperar.</strong> El contador solo mira cada cuánto tienes contracciones. Si tienes dudas o algo te preocupa, llama a tu hospital o a tu matrona.</p>
+          <p><strong>Ve al hospital sin esperar al aviso</strong> si rompes aguas, sangras como en una regla o más, no notas moverse al bebé, tienes 38 °C o más o te duele muchísimo la cabeza. <a href="#alert-title">Ver la lista completa</a>.</p>
+          <p>Si estás de menos de 37 semanas, esperas gemelos, tienes algún problema de salud en el embarazo o te han dado otra pauta, no te guíes por este aviso: llama a tu hospital o a tu matrona.</p>
+        </div>
 
       </div>
 
@@ -462,7 +505,7 @@
         <p>La guía del Ministerio de Sanidad para mujeres embarazadas explica que el parto empieza con contracciones que se vuelven progresivamente más frecuentes e intensas, rítmicas y dolorosas. En un determinado momento será conveniente acudir al hospital. El momento adecuado depende de los partos previos y de la distancia a la maternidad, y la guía recomienda hablar con la matrona en las últimas semanas del embarazo sobre cómo identificarlo en cada caso.</p>
         <p>La guía añade que ingresar en la maternidad durante la fase latente puede ser perjudicial y aconseja regresar al domicilio hasta que el parto esté claramente instaurado, siguiendo las recomendaciones de confort acordadas con la matrona. Al llegar al hospital, la matrona hace una exploración para saber si el parto ha comenzado y en qué fase está.</p>
         <h3>Junta de Andalucía</h3>
-        <p>El Documento de Salud de la Embarazada de la Consejería de Salud y Familias de la Junta de Andalucía da pautas concretas, que son las de la lista de arriba. Es una fuente autonómica: sirve como referencia, pero cada comunidad y cada hospital pueden marcar otra pauta. Por eso el contador no te dice «ve» o «espera»: calcula tus datos y tú los comentas con tu matrona.</p>
+        <p>El Documento de Salud de la Embarazada de la Consejería de Salud y Familias de la Junta de Andalucía da pautas concretas, que son las de la lista de arriba. Es una fuente autonómica: sirve como referencia, pero cada comunidad y cada hospital pueden marcar otra pauta. Por eso el contador te avisa cuando tu registro alcanza esa referencia, pero nunca te dice que esperes: si no hay aviso, la decisión sigue siendo tuya y de tu matrona.</p>
       </div>
 
       <div class="info-section">
@@ -475,7 +518,8 @@
       <div class="info-section">
         <h2>Cómo <em>usar</em> este contador</h2>
         <p>El contador funciona con dos toques: uno al empezar la contracción y otro cuando termina. Calcula la duración de cada una y el intervalo desde el inicio de la anterior hasta el inicio de la siguiente. Ese modo de medir el intervalo es un criterio de babyFAQ: los documentos oficiales no lo detallan, así que pregunta a tu matrona cómo prefiere que se lo cuentes.</p>
-        <p>El registro se guarda en tu dispositivo, con un máximo de 20 contracciones, y puedes cerrar el navegador y retomarlo. Puedes borrarlo con el botón «Borrar todo». Los datos no salen de tu móvil.</p>
+        <p>El aviso sale cuando, durante al menos 1 hora, la media entre contracciones es de 5 minutos o menos si es tu primer parto, o de 10 minutos o menos si no lo es. La Junta habla de «1 o 2 horas»: avisamos con la primera para no quedarnos cortos. La media se redondea al minuto, y si se te olvida apuntar una contracción suelta, la cuenta sigue. También son criterios de babyFAQ. El aviso se queda en pantalla hasta que borres el registro, aunque luego las contracciones se espacien.</p>
+        <p>El registro se guarda en tu dispositivo, con un máximo de 100 contracciones, y puedes cerrar el navegador y retomarlo. La tabla y las medias usan las 20 últimas. Puedes borrarlo con el botón «Borrar todo». Los datos no salen de tu móvil.</p>
         <p>Si tu matrona te ha dado otra indicación sobre cuándo avisar o acudir, esa es la que vale.</p>
       </div>
 
@@ -521,6 +565,13 @@
 {% block script %}{% raw %}
   <script>
     const STORAGE_KEY = 'babyfaq_contracciones_v1';
+    const PARTO_KEY = 'babyfaq_contracciones_parto_v1';
+    const MAX_REGISTRO = 100; // con 20 y contracciones cada 3 min no se llegaría a cubrir 1 hora
+    const MAX_VISTA = 20;
+    // Referencia de la Junta de Andalucía (2020): cada 5 min (primer parto) o cada 10 min (los demás) durante 1 o 2 horas.
+    const REF_MIN = { si: 5, no: 10 };
+    const REF_DURACION = 60 * 60 * 1000;
+    let parto = null; // 'si' = primer parto, 'no' = ya ha tenido alguno, null = sin contestar
     let isContracting = false;
     let contractionStart = null;
     let liveTimer = null;
@@ -542,6 +593,10 @@
         const v = JSON.parse(localStorage.getItem(STORAGE_KEY));
         contractions = Array.isArray(v) ? v : [];
       } catch { contractions = []; }
+      try {
+        const p = localStorage.getItem(PARTO_KEY);
+        parto = p === 'si' || p === 'no' ? p : null;
+      } catch { parto = null; }
       renderAll();
     }
 
@@ -576,7 +631,7 @@
         }
 
         contractions.push({ start: contractionStart, end, duration, interval });
-        if (contractions.length > 20) contractions.shift();
+        if (contractions.length > MAX_REGISTRO) contractions.shift();
         save();
 
         mainBtn.classList.remove('active-contraction');
@@ -603,6 +658,64 @@
     function renderAll() {
       renderStats();
       renderTable();
+      renderParto();
+      renderAviso();
+    }
+
+    function setParto(v) {
+      parto = v;
+      try { localStorage.setItem(PARTO_KEY, v); } catch {}
+      renderParto();
+      renderAviso();
+    }
+
+    function renderParto() {
+      document.getElementById('partoSi').setAttribute('aria-pressed', String(parto === 'si'));
+      document.getElementById('partoNo').setAttribute('aria-pressed', String(parto === 'no'));
+    }
+
+    // Tramo más reciente del registro que alcanza la referencia, o null. Un tramo vale si dura 1 hora o más,
+    // su intervalo medio (redondeado al minuto) no pasa de `min` y no tiene huecos de más del doble (un olvido).
+    function buscarTramo(min) {
+      for (let j = contractions.length - 1; j > 0; j--) {
+        let tramo = null;
+        for (let i = j - 1; i >= 0; i--) {
+          if (contractions[i + 1].start - contractions[i].start > 2 * min * 60000) break;
+          const dura = contractions[j].start - contractions[i].start;
+          const media = Math.round(dura / (j - i) / 60000);
+          if (dura >= REF_DURACION && media <= min) tramo = { desde: contractions[i].start, hasta: contractions[j].start, dura, media: Math.max(1, media) };
+        }
+        if (tramo) return tramo;
+      }
+      return null;
+    }
+
+    function renderAviso() {
+      const caja = document.getElementById('aviso');
+      const t5 = buscarTramo(REF_MIN.si);
+      const t = parto === 'si' ? t5 : parto === 'no' ? buscarTramo(REF_MIN.no) : t5 || buscarTramo(REF_MIN.no);
+      if (!t) { caja.innerHTML = ''; return; }
+
+      const hora = ms => new Date(ms).toLocaleTimeString('es-ES', { hour: '2-digit', minute: '2-digit' });
+      const mins = Math.floor(t.dura / 60000);
+      const dura = `${Math.floor(mins / 60)} h${mins % 60 ? ` ${mins % 60} min` : ''}`;
+      const cada = t.media === 1 ? 'cada minuto' : `cada ${t.media} minutos`;
+      const antiguo = Date.now() - t.hasta > 12 * 3600000;
+      const dia = antiguo ? ` del ${new Date(t.hasta).toLocaleDateString('es-ES', { day: 'numeric', month: 'long' })}` : '';
+      const refs = {
+        si: 'cada 5 minutos durante 1 o 2 horas si es tu primer parto',
+        no: 'cada 10 minutos durante 1 o 2 horas si no es tu primer parto'
+      };
+      const ref = parto ? refs[parto] : `${refs.si}, o ${refs.no}`;
+      const titulo = parto || t5 ? 'Tu registro alcanza la referencia para ir al hospital' : 'Si ya has tenido algún parto, tu registro alcanza la referencia para ir al hospital';
+
+      caja.innerHTML = `
+        <div class="aviso-card">
+          <h2>${titulo}</h2>
+          <p><strong>Llama ahora a tu hospital o a tu matrona</strong>, dales estos datos y sigue su indicación. Si no consigues hablar con ellos, ve al hospital.</p>
+          <p>Has registrado contracciones ${cada} de media durante ${dura} (de ${hora(t.desde)} a ${hora(t.hasta)}${dia}). La Junta de Andalucía indica acudir al hospital con contracciones ${ref}.</p>
+          ${antiguo ? '<p>Estos datos son de hace más de 12 horas. Si vas a empezar un registro nuevo, pulsa «Borrar todo».</p>' : ''}
+        </div>`;
     }
 
     function renderStats() {
@@ -610,13 +723,14 @@
       statCount.textContent = n > 0 ? n : '—';
 
       if (n > 0) {
-        const avgDur = Math.round(contractions.reduce((a, c) => a + c.duration, 0) / n);
+        const ultimas = contractions.slice(-MAX_VISTA);
+        const avgDur = Math.round(ultimas.reduce((a, c) => a + c.duration, 0) / ultimas.length);
         statAvgDur.textContent = fmtMin(avgDur);
       } else {
         statAvgDur.textContent = '—';
       }
 
-      const withInt = contractions.filter(c => c.interval !== null);
+      const withInt = contractions.slice(-MAX_VISTA).filter(c => c.interval !== null);
       if (withInt.length > 0) {
         const avgInt = Math.round(withInt.reduce((a, c) => a + c.interval, 0) / withInt.length);
         statAvgInt.textContent = fmtMin(avgInt);
@@ -635,7 +749,7 @@
       histTable.style.display = 'table';
 
       histBody.innerHTML = '';
-      const rev = [...contractions].reverse();
+      const rev = contractions.slice(-MAX_VISTA).reverse();
       rev.forEach((c, i) => {
         const num = contractions.length - i;
         const time = new Date(c.start).toLocaleTimeString('es-ES', { hour: '2-digit', minute: '2-digit', second: '2-digit' });
