@@ -2,10 +2,11 @@
 <html lang="es">
 <head>
 <title>Regresiones del sueño del bebé · Guía por edad · babyFAQ</title>
-<meta name="description" content="¿Tu bebé ha dejado de dormir bien de repente? Identifica la regresión del sueño por edad, conoce las causas y descubre qué hacer en cada etapa.">
+<meta name="description" content="¿Tu bebé dormía mejor y ahora se despierta más? Elige su edad y mira qué puede estar pasando, qué ayuda, qué evitar y cuándo hablar con el pediatra.">
 <meta property="og:title" content="Regresiones del sueño del bebé · Guía por edad · babyFAQ">
-<meta property="og:description" content="Todo sobre las regresiones del sueño: 4 meses, 8 meses, 12 meses, 18 meses y 2 años. Señales, duración, causas y qué hacer en cada momento.">
+<meta property="og:description" content="Regresiones del sueño a los 4, 8, 12, 15 y 18 meses y a los 2 años: qué se sabe de verdad, qué ayuda y cuándo consultar.">
 <meta property="og:type" content="website">
+<meta property="og:url" content="https://babyfaq.es/regresiones-sueno.html">
 <meta name="theme-color" content="#fdf6ee">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="canonical" href="https://babyfaq.es/regresiones-sueno.html">
@@ -19,7 +20,7 @@
   "@context": "https://schema.org",
   "@type": "WebApplication",
   "name": "Guía de regresiones del sueño del bebé",
-  "description": "Guía interactiva para identificar la regresión del sueño por edad, conocer sus causas y duración, y saber qué hacer en cada etapa.",
+  "description": "Guía interactiva por edad: por qué el bebé se despierta más, qué ayuda, qué evitar y cuándo consultar.",
   "url": "https://babyfaq.es/regresiones-sueno.html",
   "applicationCategory": "HealthApplication",
   "inLanguage": "es",
@@ -67,6 +68,11 @@ body { background: var(--cream); font-family: 'DM Sans', sans-serif; color: var(
 .blob-2 { width: 260px; height: 260px; background: #f0d8c0; bottom: -80px; left: -60px; opacity: 0.28; }
 
 .container { position: relative; z-index: 1; max-width: 440px; margin: 0 auto; padding: 40px 20px 64px; }
+
+/* ── Rótulo de lo que no tiene fuente médica ── */
+.no-oficial { display: inline-block; font-size: 11px; font-weight: 500; color: var(--mid); background: var(--cream); border: 1px dashed var(--soft); border-radius: 20px; padding: 4px 10px; margin-bottom: 12px; }
+.aviso-fiebre { background: var(--red-bg); border: 1.5px solid var(--red-border); border-radius: 16px; padding: 12px 14px; margin-bottom: 14px; font-size: 13px; color: var(--deep); line-height: 1.5; }
+.aviso-fiebre a, .info-card a, .tip-text a, .not-reg-item a { color: inherit; text-decoration: underline; }
 
 /* ── Back link ── */
 .back-link { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; color: var(--soft); text-decoration: none; margin-bottom: 28px; transition: color 0.2s; }
@@ -129,21 +135,14 @@ h1 em { font-style: italic; color: var(--terracota); }
 .sh-title { font-family: 'Fraunces', serif; font-size: 20px; font-weight: 400; color: var(--deep); }
 .sh-desc  { font-size: 12px; color: var(--mid); line-height: 1.6; text-align: justify; }
 
+.sh-nota { font-size: 11px; color: var(--mid); margin-top: 8px; font-style: italic; }
+
 /* ── Regression detail card ── */
 .reg-detail { background: var(--warm-white); border-radius: 20px; padding: 22px 18px; margin-bottom: 14px; box-shadow: 0 2px 16px rgba(45,30,20,0.07); border: 1px solid rgba(184,152,130,0.22); animation: fadeUp 0.3s ease; }
-.reg-header { display: flex; align-items: center; gap: 14px; margin-bottom: 16px; padding-bottom: 14px; border-bottom: 1px solid rgba(184,152,130,0.15); }
-.reg-num { font-family: 'Fraunces', serif; font-size: 52px; font-weight: 300; color: var(--terracota); line-height: 1; flex-shrink: 0; }
-.reg-meta { flex: 1; }
-.reg-name  { font-family: 'Fraunces', serif; font-size: 20px; font-weight: 400; color: var(--deep); margin-bottom: 3px; }
-.reg-stats { display: flex; gap: 8px; flex-wrap: wrap; }
-.reg-stat  { font-size: 10px; font-weight: 500; background: var(--terra-bg); color: var(--terracota); border-radius: 20px; padding: 3px 9px; }
 
 .reg-section { margin-bottom: 14px; }
 .reg-section-title { font-size: 10px; font-weight: 500; letter-spacing: 0.09em; text-transform: uppercase; color: var(--soft); margin-bottom: 8px; display: block; }
 
-.signs-list { display: flex; flex-direction: column; gap: 5px; }
-.sign-item  { display: flex; gap: 8px; align-items: flex-start; font-size: 12px; color: var(--mid); line-height: 1.5; text-align: justify; }
-.sign-item::before { content: '•'; color: var(--terracota); flex-shrink: 0; font-size: 16px; line-height: 1.2; }
 
 .cause-block { background: var(--cream); border-radius: 12px; padding: 12px 14px; font-size: 12px; color: var(--mid); line-height: 1.6; text-align: justify; }
 .cause-block strong { color: var(--deep); font-weight: 500; }
@@ -223,7 +222,7 @@ h1 em { font-style: italic; color: var(--terracota); }
   <header>
     <span class="badge">Sueño</span>
     <h1>¿Es una <em>regresión</em> del sueño?</h1>
-    <p class="subtitle">Tu bebé dormía bien y de repente ya no. Guía completa de cada regresión: qué la causa, cuánto dura y qué hacer en cada etapa.</p>
+    <p class="subtitle">Dormía mejor y de repente ya no. Elige su edad y mira qué puede estar pasando, qué ayuda y qué evitar.</p>
   </header>
 
   <!-- Age -->
@@ -240,6 +239,9 @@ h1 em { font-style: italic; color: var(--terracota); }
     </div>
   </div>
 
+  <!-- Fiebre en menores de 3 meses -->
+  <div class="aviso-fiebre" id="aviso-fiebre" hidden><strong>Si tiene menos de 3 meses y 38 °C o más, ve a urgencias.</strong> No lo achaques al sueño. <a href="/fiebre.html">Qué hacer con la fiebre</a></div>
+
   <!-- Status hero -->
   <div class="status-hero" id="status-hero">
     <div class="sh-top">
@@ -250,73 +252,69 @@ h1 em { font-style: italic; color: var(--terracota); }
       </div>
     </div>
     <div class="sh-desc" id="sh-desc">—</div>
+    <div class="sh-nota">El nombre y la edad de la «regresión» son orientación de babyFAQ, no oficial.</div>
   </div>
+
+  <!-- Qué pasa a esta edad -->
+  <div id="reg-detail-wrap"></div>
 
   <!-- Quick jump to regressions -->
   <div class="card">
-    <div class="section-label">Ir a una regresión concreta</div>
+    <div class="section-label">Ir a una edad de «regresión»</div>
+    <span class="no-oficial">Orientación de babyFAQ, no oficial</span>
     <div class="reg-pills" id="reg-pills" role="group" aria-label="Seleccionar regresión por edad"></div>
   </div>
 
-  <!-- Current regression detail -->
-  <div id="reg-detail-wrap"></div>
-
   <!-- Not a regression? -->
   <div class="not-reg">
-    <div class="not-reg-title">🔎 ¿Y si no es una regresión?</div>
+    <div class="not-reg-title">🔎 Antes de pensar en una regresión, descarta esto</div>
     <div class="not-reg-list">
-      <div class="not-reg-item">Dentición — mucho babeo, encías hinchadas, quiere morder todo</div>
-      <div class="not-reg-item">Enfermedad — fiebre, mocos, tos, congestión nasal</div>
-      <div class="not-reg-item">Cambio de rutina — viaje, inicio de guardería, visitas prolongadas</div>
-      <div class="not-reg-item">Hambre — acelerón de crecimiento que requiere más tomas</div>
-      <div class="not-reg-item">Calor o frío — temperatura inadecuada en la habitación</div>
-      <div class="not-reg-item">Cambio de etapa de sueño — transición de siestas que genera deuda de sueño</div>
+      <div class="not-reg-item">Está malo: mocos, otitis, molestias de tripa o picor por dermatitis. La AEPap recuerda que pueden alterar el sueño un tiempo.</div>
+      <div class="not-reg-item">Le salen los dientes: pueden dar molestias puntuales, según la AEPap.</div>
+      <div class="not-reg-item">Ha habido cambios en casa, un viaje o empieza la guardería.</div>
+      <div class="not-reg-item">Pide más pecho de noche: la AEPap dice que es probable entre los 7 y los 9 meses.</div>
+      <div class="not-reg-item"><span>Tiene calor o frío. <a href="/temperatura-habitacion.html">Mira qué ropa ponerle</a>.</span></div>
     </div>
   </div>
 
   <!-- Full timeline -->
   <div class="card">
-    <div class="section-label">Todas las regresiones de un vistazo</div>
+    <div class="section-label">Todas las «regresiones» de un vistazo</div>
+    <span class="no-oficial">Orientación de babyFAQ, no oficial</span>
     <div class="reg-timeline" id="reg-timeline"></div>
   </div>
 
   <!-- Survival tips -->
   <div class="card">
-    <div class="section-label">Consejos para sobrevivir cualquier regresión</div>
+    <div class="section-label">Ideas para llevarlo mejor</div>
+    <span class="no-oficial">Orientación de babyFAQ, no oficial</span>
     <div class="tips-list">
       <div class="tip-item">
-        <span class="tip-icon">⏳</span>
+        <span class="tip-icon">🛌</span>
         <div class="tip-body">
-          <div class="tip-title">Esto también pasa</div>
-          <div class="tip-text">Todas las regresiones tienen fin. Saber que hay una causa neurológica real —no es capricho ni mala costumbre— ayuda mucho a mantener la calma durante los momentos más duros.</div>
+          <div class="tip-title">Turnaos si podéis</div>
+          <div class="tip-text">Repartíos las noches o las horas, para que cada uno tenga un rato seguido de sueño.</div>
         </div>
       </div>
       <div class="tip-item">
         <span class="tip-icon">🔁</span>
         <div class="tip-body">
-          <div class="tip-title">Mantén la rutina aunque sea difícil</div>
-          <div class="tip-text">La rutina previa al sueño es el ancla. Aunque el bebé tarde más en dormirse, mantener el mismo orden (baño, canción, oscuridad) reduce la duración total de la regresión.</div>
+          <div class="tip-title">Mantened la rutina</div>
+          <div class="tip-text">El mismo orden cada noche, por ejemplo baño, cuento y a dormir, aunque tarde más en dormirse.</div>
         </div>
       </div>
       <div class="tip-item">
-        <span class="tip-icon">🛌</span>
+        <span class="tip-icon">🧩</span>
         <div class="tip-body">
-          <div class="tip-title">Turnaros si podéis</div>
-          <div class="tip-text">El agotamiento de los padres es el principal riesgo de una regresión. Alternarse por noches o por bloques de horas permite descansar aunque el bebé no duerma bien.</div>
-        </div>
-      </div>
-      <div class="tip-item">
-        <span class="tip-icon">📵</span>
-        <div class="tip-body">
-          <div class="tip-title">No es el momento de hacer grandes cambios</div>
-          <div class="tip-text">Evita cambiar de cuna, quitar el chupete o empezar guardería justo durante una regresión. El cerebro del bebé ya está procesando mucho: añadir más cambios alarga el proceso.</div>
+          <div class="tip-title">Los cambios, de uno en uno</div>
+          <div class="tip-text">Si puede esperar, deja para otro momento el cambio de cuna a cama o la retirada del chupete.</div>
         </div>
       </div>
       <div class="tip-item">
         <span class="tip-icon">🤍</span>
         <div class="tip-body">
-          <div class="tip-title">Lo que hagas no crea hábito para siempre</div>
-          <div class="tip-text">Si necesitas dar más tomas, coger más en brazos o colchear temporalmente para sobrevivir, hazlo. Una vez pasada la regresión puedes retomar los hábitos anteriores sin problema.</div>
+          <div class="tip-title">Cógelo si lo necesita, y luego a su cuna</div>
+          <div class="tip-text">Si notas que te duermes, déjalo en su cuna. Hasta el año, la AAP pide que duerma boca arriba, en una cuna despejada y no en la cama de los padres.</div>
         </div>
       </div>
     </div>
@@ -326,24 +324,24 @@ h1 em { font-style: italic; color: var(--terracota); }
   <div class="info-sections">
 
     <div class="info-card">
-      <h2>¿Qué es exactamente una regresión del sueño?</h2>
-      <p>Una regresión del sueño es un período en el que un bebé que dormía razonablemente bien empieza de repente a tener más despertares nocturnos, a resistirse a dormir o a hacer siestas más cortas. No es un retroceso permanente ni una señal de que algo va mal: es, paradójicamente, una señal de que el cerebro del bebé está madurando a toda velocidad.</p>
-      <p>Durante estas etapas, el sistema nervioso central experimenta cambios profundos —en la arquitectura del sueño, en el desarrollo motor, en el lenguaje o en la comprensión del entorno— que requieren tanta energía cognitiva que alteran los patrones establecidos. El bebé no lo hace a propósito: su cerebro está, literalmente, reorganizándose.</p>
-      <p>La regresión de los 4 meses es la única verdaderamente permanente, porque implica un cambio definitivo en la estructura del sueño. Las demás son temporales y desaparecen cuando el salto de desarrollo concluye.</p>
+      <h2>¿Existen de verdad las regresiones del sueño?</h2>
+      <p>«Regresión» es un nombre popular, no un diagnóstico. Ninguna de las fuentes médicas consultadas para esta página da una lista de regresiones con edades. La Raising Children Network, una web australiana para familias, dice incluso que la palabra no es buena, porque esos cambios forman parte del desarrollo.</p>
+      <p>Lo que sí está descrito es que el sueño no mejora en línea recta. En un estudio con 118 bebés, los que se despertaban de noche de forma habitual eran el 46 % a los 3 meses, el 39 % a los 6, el 58 % a los 9 y el 55 % a los 12. Es decir: mejora hacia los 6 meses y empeora hacia los 9.</p>
+      <p>Las edades de esta página (4, 8–10, 12, 15 y 18 meses, y 2 años) son una orientación de babyFAQ para que encuentres tu caso. La Sleep Foundation, una web estadounidense de divulgación, habla de 4, 6, 8, 12 y 18 meses.</p>
     </div>
 
     <div class="info-card">
-      <h2>¿Cuánto dura y cuándo termina?</h2>
-      <p>La mayoría de las regresiones duran entre dos y seis semanas, aunque hay factores que influyen notablemente en su duración. Cuanto más constante sea la rutina de sueño y cuanto menos cambios externos coincidan con la regresión, antes termina.</p>
-      <p>La regresión de los 4 meses suele ser la más larga e intensa porque no se "supera" en el sentido estricto: el bebé simplemente aprende a gestionar sus nuevos ciclos. Las de 12, 15 y 18 meses tienden a ser más cortas si la rutina se mantiene firme. La de los 2 años puede alargarse si los miedos nocturnos no se abordan con consistencia y calma.</p>
-      <p>Una señal de que la regresión ha terminado es que el bebé vuelve a dormirse entre ciclos o que los despertares nocturnos vuelven a los niveles habituales para su edad. Si el sueño no mejora tras seis u ocho semanas, consulta con el pediatra para descartar otras causas.</p>
+      <h2>¿Cuánto dura una regresión del sueño?</h2>
+      <p>No hay un plazo oficial. La pista más concreta es un estudio de la Universidad de Haifa con 28 bebés: cuando empezaron a gatear, pasaron de 1,55 a 1,98 despertares por noche de media, y volvieron a dormir como antes en unos 3 meses.</p>
+      <p>La ansiedad de separación puede durar varios meses. Según la AAP, suele desaparecer cerca de los 2 años. La Sleep Foundation habla de entre unos días y unas semanas en la mayoría de los casos, pero no es un organismo oficial.</p>
+      <p>Por eso no te damos una fecha de final. Si ves que no mejora o te preocupa, no hace falta esperar a que pase un plazo para consultarlo.</p>
     </div>
 
     <div class="info-card info-card-full">
       <h2>¿Cuándo hablar con el pediatra?</h2>
-      <p>Las regresiones del sueño son completamente normales y en la gran mayoría de casos no requieren intervención médica. Sin embargo, hay situaciones en las que sí conviene consultar: si el bebé lleva más de ocho semanas con el sueño muy alterado sin mejora progresiva, si la alteración viene acompañada de fiebre, llanto inconsolable, rechazo a comer o cambios de comportamiento marcados durante el día, o si un bebé menor de tres meses tiene despertares muy frecuentes con dificultad notable para volver a dormirse.</p>
-      <p>También es útil pedir consejo cuando los padres sienten que el agotamiento está afectando de forma importante a su bienestar o al del bebé. El pediatra puede descartar causas médicas como reflujo gastroesofágico, alergias alimentarias, otitis o apnea obstructiva del sueño, que a veces se confunden con regresiones evolutivas pero requieren un abordaje completamente diferente.</p>
-      <p>Recuerda que ninguna herramienta en línea puede sustituir la valoración individualizada de un profesional de la salud que conozca a tu bebé, su historial y su contexto familiar. Si algo te preocupa, el mejor paso es siempre consultar con tu pediatra o con un especialista en sueño infantil.</p>
+      <p>La AEPap aconseja consultar si el bebé ronca de forma habitual o hace pausas al respirar, si duerme muy poco para su edad, si parece tener dolor a menudo o si cuesta mucho calmarlo incluso de día. Para saber cuánto suele dormir a su edad, mira <a href="/sueno-bebe.html">Sueño del bebé por meses</a>.</p>
+      <p>Si le cuesta respirar o su piel tiene un color anormal, llama al 112. Si tiene menos de 3 meses y 38 °C o más, ve a urgencias. Tienes más señales en <a href="/cuando-urgencias.html">¿Cuándo ir a urgencias?</a></p>
+      <p>Pide ayuda también si el cansancio te está superando. No hace falta que al bebé le pase nada para contárselo al pediatra, a la matrona o a tu médico.</p>
     </div>
 
   </div>
@@ -352,201 +350,108 @@ h1 em { font-style: italic; color: var(--terracota); }
   <div class="sources">
     <div class="sources-title">📚 Fuentes consultadas</div>
     <div class="sources-list">
-      <div class="source-item"><a href="https://www.aeped.es" target="_blank" rel="noopener">Asociación Española de Pediatría (AEP) — Grupo de trabajo sobre sueño infantil</a></div>
-      <div class="source-item"><a href="https://www.healthychildren.org/English/healthy-living/sleep/Pages/default.aspx" target="_blank" rel="noopener">American Academy of Pediatrics (AAP) — Sueño en bebés y niños</a></div>
-      <div class="source-item"><a href="https://www.thensf.org" target="_blank" rel="noopener">National Sleep Foundation (NSF) — Recomendaciones de sueño por edad</a></div>
-      <div class="source-item"><a href="https://www.mscbs.gob.es" target="_blank" rel="noopener">Ministerio de Sanidad — Guía de práctica clínica sobre trastornos del sueño en la infancia</a></div>
+      <div class="source-item"><span><a href="https://www.aepap.org/sites/default/files/documento/archivos-adjuntos/familia_y_salud_-_el_sueno_en_los_primeros_6_meses_de_vida_-_2017-01-09.pdf" target="_blank" rel="noopener">AEPap, Familia y Salud (primeros 6 meses, PDF)</a>: despertares del recién nacido y tomas de noche.</span></div>
+      <div class="source-item"><span><a href="https://aepap.org/wp-content/uploads/2024/02/PSI-Consejos-preventivos-sobre-el-sueno.pdf" target="_blank" rel="noopener">AEPap, Programa de Salud Infantil (consejos sobre el sueño, PDF de 2009)</a>: tomas de noche, cambios en casa y dejar llorar.</span></div>
+      <div class="source-item"><span><a href="https://www.familiaysalud.es/crecemos/de-los-seis-los-doce-meses/el-sueno-del-nino-los-6-12-meses" target="_blank" rel="noopener">AEPap, Familia y Salud (de 6 a 12 meses)</a>: cambios del desarrollo, siestas y rutinas.</span></div>
+      <div class="source-item"><span><a href="https://www.familiaysalud.es/crecemos/el-segundo-ano/el-sueno-del-nino-de-1-2-anos" target="_blank" rel="noopener">AEPap, Familia y Salud (de 1 a 2 años)</a>: rutina y cómo responder de noche.</span></div>
+      <div class="source-item"><span><a href="https://www.familiaysalud.es/vivimos-sanos/sueno/higiene-del-sueno/y-ahora-dormir-la-siesta-es-necesario-hasta-cuando" target="_blank" rel="noopener">AEPap, Familia y Salud (la siesta)</a>: de dos siestas a una.</span></div>
+      <div class="source-item"><span><a href="https://www.familiaysalud.es/vivimos-sanos/sueno/trastornos-del-sueno/trastornos-del-sueno-en-el-nino-de-6-12-meses" target="_blank" rel="noopener">AEPap, Familia y Salud (trastornos del sueño de 6 a 12 meses)</a>: enfermedades, dientes y cuándo consultar.</span></div>
+      <div class="source-item"><span><a href="https://www.familiaysalud.es/vivimos-sanos/sueno/trastornos-del-sueno/trastornos-del-sueno-de-los-2-los-5-anos" target="_blank" rel="noopener">AEPap, Familia y Salud (trastornos del sueño de 2 a 5 años)</a>: miedos y pesadillas.</span></div>
+      <div class="source-item"><span><a href="https://www.familiaysalud.es/vivimos-sanos/sueno/trastornos-del-sueno/los-terrores-nocturnos" target="_blank" rel="noopener">AEPap, Familia y Salud (terrores nocturnos)</a>: qué hacer durante un episodio.</span></div>
+      <div class="source-item"><span><a href="https://www.healthychildren.org/Spanish/ages-stages/baby/sleep/Paginas/getting-your-baby-to-sleep.aspx" target="_blank" rel="noopener">AAP, HealthyChildren (consejos para dormir al bebé)</a>: ciclos de sueño, noche y postura. Fuente estadounidense.</span></div>
+      <div class="source-item"><span><a href="https://www.healthychildren.org/Spanish/healthy-living/sleep/Paginas/Separation-Anxiety-and-Sleeping.aspx" target="_blank" rel="noopener">AAP, HealthyChildren (ansiedad de separación y sueño)</a>: por qué se despierta y qué ayuda. Fuente estadounidense.</span></div>
+      <div class="source-item"><span><a href="https://www.healthychildren.org/Spanish/healthy-living/sleep/Paginas/Bedtime-Trouble.aspx" target="_blank" rel="noopener">AAP, HealthyChildren (problemas para dormir)</a>: hora de acostarse. Fuente estadounidense.</span></div>
+      <div class="source-item"><span><a href="https://www.healthychildren.org/Spanish/ages-stages/preschool/Paginas/nightmares-and-night-terrors.aspx" target="_blank" rel="noopener">AAP, HealthyChildren (pesadillas y terrores nocturnos)</a>: cómo reconfortarlo. Fuente estadounidense.</span></div>
+      <div class="source-item"><span><a href="https://www.aap.org/en/patient-care/safe-sleep/" target="_blank" rel="noopener">AAP, Safe Sleep</a>: cuna y sueño seguro. Fuente estadounidense, en inglés.</span></div>
+      <div class="source-item"><span><a href="https://pubmed.ncbi.nlm.nih.gov/1934318/" target="_blank" rel="noopener">Estudio sobre despertares en el primer año (Child: Care, Health and Development, 1991)</a>: 118 bebés, según sus madres. En inglés.</span></div>
+      <div class="source-item"><span><a href="https://www.eurekalert.org/news-releases/702701" target="_blank" rel="noopener">Universidad de Haifa, nota sobre su estudio del gateo y el sueño (2013)</a>: 28 bebés. En inglés.</span></div>
+      <div class="source-item"><span><a href="https://raisingchildren.net.au/babies/sleep/understanding-sleep/baby-sleep-2-12-months" target="_blank" rel="noopener">Raising Children Network (Australia)</a>: sobre la palabra «regresión». En inglés.</span></div>
+      <div class="source-item"><span><a href="https://www.sleepfoundation.org/baby-sleep/4-month-sleep-regression" target="_blank" rel="noopener">Sleep Foundation</a>: solo para comparar edades y duración. No es un organismo oficial. En inglés.</span></div>
     </div>
   </div>
 
   <p class="disclaimer">
-    Basado en investigación sobre sueño infantil de la NSF, AAP, AEP y estudios de neurología del desarrollo. La existencia de algunas regresiones (especialmente las de 8 y 12 meses) no está universalmente reconocida por toda la comunidad científica, aunque sí por la mayoría de especialistas en sueño infantil. Esta herramienta es orientativa y no sustituye la valoración de un profesional de la salud.
+    Última revisión: 30 de diciembre de 2026<br><a href="/como-verificamos.html" style="color:var(--mid)">Cómo verificamos la información</a><br>
+    Información orientativa basada en la AEPap, la AAP y dos estudios. Los nombres y las edades de las regresiones y las ideas para llevarlo mejor son orientación de babyFAQ. No sustituye la valoración de un profesional sanitario.<br>
+    Cada bebé es diferente: consulta siempre con tu pediatra.
   </p>
 
 </div>
 
 <script>
-// ── Regression data ────────────────────────────────────────────────
+// ── «Regresiones»: nombres y edades populares, sin fuente médica (orientación de babyFAQ, no oficial) ──
 const REGRESSIONS = [
+  { id: 'r4m',  months: 4,  range: [4, 5],   name: 'Regresión de los 4 meses',      icon: '🧠' },
+  { id: 'r8m',  months: 8,  range: [7, 10],  name: 'Regresión de los 8–10 meses',   icon: '🚀' },
+  { id: 'r12m', months: 12, range: [11, 13], name: 'Regresión del primer año',      icon: '🎂' },
+  { id: 'r15m', months: 15, range: [14, 16], name: 'Regresión de los 15 meses',     icon: '🗣️' },
+  { id: 'r18m', months: 18, range: [17, 20], name: 'Regresión de los 18 meses',     icon: '😤' },
+  { id: 'r2a',  months: 24, range: [23, 27], name: 'Regresión de los 2 años',       icon: '🌙' },
+];
+
+// ── Qué pasa a cada edad, con fuente (data/inventario.json) ────────
+const ETAPAS = [
   {
-    id: 'r4m',
-    months: 4,
-    range: [3.5, 5],
-    name: 'Regresión de los 4 meses',
-    duration: '2–6 semanas',
-    intensity: 'Muy intensa',
-    icon: '🧠',
-    cause: '<strong>Es la única regresión permanente.</strong> A los 4 meses el cerebro del bebé madura y cambia para siempre su arquitectura del sueño: pasa del ciclo sencillo de recién nacido a ciclos de sueño ligero y profundo parecidos al adulto. Ahora se despierta entre ciclos (cada 45 min aprox.) como hacemos todos, pero aún no sabe volver a dormirse solo.',
-    signs: [
-      'Siestas que duran exactamente 30–45 minutos (un ciclo) y el bebé se despierta llorando',
-      'Despertares nocturnos muy frecuentes aunque antes dormía tramos largos',
-      'Más irritabilidad y necesidad de contacto durante el día',
-      'Come más frecuentemente (acelerón de crecimiento suele coincidir)',
-      'Parece que "ha olvidado" dormir — aunque llevabas semanas con buen sueño',
-    ],
-    dos: [
-      'Aumenta la oscuridad de la habitación',
-      'Usa ruido blanco al volumen más bajo posible y lejos de la cuna. <a href="/ruido-blanco.html" style="color:inherit;text-decoration:underline">Cómo usarlo</a>',
-      'Mantén la rutina y los horarios aunque cueste',
-      'Acepta más contacto durante el día — tiene más necesidad',
-      'Turnarte con tu pareja si puedes',
-    ],
-    donts: [
-      'No intentes "aguantar" al bebé despierto para que duerma más — empeora',
-      'No elimines las siestas para que por la noche duerma más',
-      'No hagas cambios grandes en la rutina justo ahora',
-    ],
+    hasta: 3, icon: '🍼', title: 'Aún no distingue el día de la noche',
+    resumen: 'A esta edad es habitual que se despierte muchas veces. Todavía está organizando su sueño.',
+    cause: 'La AEPap explica que el recién nacido suele despertarse <strong>cada 1 a 3 horas</strong>, y que hasta los 4 meses su reloj interno no se organiza por completo.',
+    dura: 'Hacia los 4 meses el sueño empieza a ser más regular, según la AAP.',
+    dos: ['De noche, tomas con poca luz y sin estimularle demasiado (AEPap)', 'De día, juega y háblale (AAP)', 'Siempre boca arriba y en una cuna despejada (AAP)'],
+    donts: ['Jugar o encender la luz de noche', 'Mantas sueltas, almohadas o peluches en la cuna'],
   },
   {
-    id: 'r8m',
-    months: 8,
-    range: [7, 10],
-    name: 'Regresión de los 8–10 meses',
-    duration: '2–6 semanas',
-    intensity: 'Moderada-intensa',
-    icon: '🚀',
-    cause: 'Coincide con una explosión de desarrollo motor y cognitivo: el bebé está aprendiendo a gatear, ponerse de pie, entender la permanencia del objeto... y el cerebro trabaja tanto que el sueño se resiente. Además aparece la <strong>ansiedad de separación</strong> — el bebé entiende que mamá o papá pueden irse y eso le genera angustia real al dormirse.',
-    signs: [
-      'Llora intensamente cuando el cuidador sale de la habitación',
-      'Se despierta de noche buscando presencia y contacto',
-      'Practica habilidades motoras en la cuna (se pone de pie, gatea) y no puede parar',
-      'Rechazo repentino de la cuna o resistencia a dormirse',
-      'Más clingy durante el día, quiere estar siempre en brazos',
-    ],
-    dos: [
-      'Más ritual de despedida: "ahora me voy pero vuelvo" — y vuelve',
-      'Practica el peekaboo y otros juegos de permanencia durante el día',
-      'Dale tiempo para practicar las habilidades motoras durante el día',
-      'Mantén una rutina de sueño predecible y tranquilizadora',
-    ],
-    donts: [
-      'No "desaparezcas" al dormirle — crea más ansiedad a largo plazo',
-      'No reduzcas las siestas pensando que así dormirá más de noche',
-      'No cambies la cuna a cama en este momento',
-    ],
+    hasta: 5, icon: '🧠', title: 'Su sueño está cambiando',
+    resumen: 'Hacia los 4 meses el sueño empieza a tener ciclos más regulares. Puede despertarse más, pero no les pasa a todos.',
+    cause: 'La AAP explica que los bebés no tienen <strong>ciclos regulares de sueño hasta aproximadamente los 4 meses</strong>. En un estudio con 118 bebés, los que se despertaban de forma habitual bajaron del 46 % a los 3 meses al 39 % a los 6: de media, en esos meses no empeoraron.',
+    dura: 'Ninguna fuente médica consultada da un plazo.',
+    dos: ['Acuéstalo cuando esté somnoliento, sin esperar a que se duerma (AAP)', 'De noche, calma y silencio (AAP)', 'Si usas ruido blanco, al volumen más bajo posible y lejos de la cuna. <a href="/ruido-blanco.html" style="color:inherit;text-decoration:underline">Cómo usarlo</a>', 'Siempre boca arriba y en su cuna (AAP)'],
+    donts: ['Correr a cogerlo al primer ruido: puede volver a dormirse solo en unos minutos (AAP)', 'Mantas sueltas, almohadas o peluches en la cuna'],
   },
   {
-    id: 'r12m',
-    months: 12,
-    range: [11, 14],
-    name: 'Regresión del primer año',
-    duration: '2–4 semanas',
-    intensity: 'Variable',
-    icon: '🎂',
-    cause: 'El primer año es un hito enorme: primeros pasos, primeras palabras, nueva comprensión del mundo. El cerebro está procesando todo ese aprendizaje. Además suele coincidir con la <strong>transición de 2 a 1 siesta</strong> — que en sí misma ya genera una deuda de sueño temporal mientras el bebé se adapta.',
-    signs: [
-      'Resistencia a dormirse aunque esté claramente cansado',
-      'Despertares nocturnos tras semanas de buen sueño',
-      'La segunda siesta se vuelve muy difícil o la rechaza',
-      'Más demandante durante el día',
-      'Puede coincidir con los primeros molares de leche',
-    ],
-    dos: [
-      'Adelanta la hora de acostarse 20–30 min durante la regresión',
-      'Considera si es el momento de pasar a 1 siesta (si rechaza consistentemente la 2ª)',
-      'Más tiempo de juego al aire libre — ayuda a regular el ritmo circadiano',
-      'Paciencia: suele ser más corta que la de 4 meses',
-    ],
-    donts: [
-      'No fuerces la 2.ª siesta si hay rechazo total más de 1 semana',
-      'No retrases la hora de acostarse creyendo que así dormirá mejor',
-      'No cambies la cuna ni quites el chupete ahora',
-    ],
+    hasta: 11, icon: '🚀', title: 'Te echa de menos y aprende a moverse',
+    resumen: 'En estos meses es frecuente que vuelva a despertarse más: aparece la ansiedad de separación y muchos bebés empiezan a gatear.',
+    cause: 'Según la AAP, la <strong>ansiedad de separación</strong> puede causar muchas noches de sueño interrumpido desde la segunda mitad del primer año. En un estudio con 118 bebés, los que se despertaban de forma habitual subieron del 39 % a los 6 meses al 58 % a los 9.',
+    dura: 'En otro estudio, con 28 bebés, se despertaban más al empezar a gatear y volvieron a dormir como antes en unos 3 meses. La ansiedad de separación puede durar más.',
+    dos: ['Dile cuándo te vas, aunque sea un momento (AAP)', 'Rutinas predecibles antes de dormir (AEPap)', 'Luz natural por la mañana (AEPap)', 'Si se despierta, prueba primero a consolarlo sin encender la luz (AEPap)'],
+    donts: ['Quitarle siestas: no suele ayudar a dormir mejor por la noche (AEPap)', 'Pasar a fórmula o adelantar sólidos: rara vez mejora el sueño (AEPap)', 'Dejarle llorar como método antes del año (AEPap)'],
   },
   {
-    id: 'r15m',
-    months: 15,
-    range: [14, 17],
-    name: 'Regresión de los 15 meses',
-    duration: '2–4 semanas',
-    intensity: 'Moderada',
-    icon: '🗣️',
-    cause: 'Una de las más relacionadas con el <strong>desarrollo del lenguaje</strong>. El cerebro del niño está procesando palabras, asociaciones y conceptos a una velocidad enorme. Suele coincidir también con la consolidación de la siesta única, que puede causar deuda de sueño temporal.',
-    signs: [
-      'Despertares nocturnos inusuales, a veces con llanto intenso',
-      'La siesta se acorta o cuesta más iniciarla',
-      'Mayor irritabilidad y rabietas durante el día',
-      'Babbling intenso antes de dormirse (el cerebro procesa lenguaje)',
-    ],
-    dos: [
-      'Habla mucho con él durante el día: el lenguaje en activo reduce el procesamiento nocturno',
-      'Refuerza la rutina de sueño con elementos predecibles',
-      'Si la siesta única es nueva, dale 2–3 semanas para adaptarse',
-    ],
-    donts: [
-      'No elimines la siesta si hay signos claros de cansancio durante el día',
-      'No interpretes los despertares como "manipulación" — es desarrollo real',
-    ],
+    hasta: 17, icon: '🎂', title: 'Sigue la ansiedad de separación',
+    resumen: 'Puede despertarse y llamarte. Lo que más ayuda es una rutina tranquila y responder siempre igual.',
+    cause: 'La <strong>ansiedad de separación</strong> puede seguir hasta cerca de los 2 años, según la AAP. En un estudio con 118 bebés, el 55 % se despertaba de forma habitual a los 12 meses. Si rechaza una siesta, no tiene por qué sobrarle: la AEPap ve normales dos siestas hasta los 18 meses, aunque algunos niños cambian antes.',
+    dura: 'No hay un plazo oficial. La ansiedad de separación suele desaparecer cerca de los 2 años (AAP).',
+    dos: ['Rutina tranquila y casi siempre a la misma hora (AEPap)', 'Si llama, espera unos segundos antes de responder (AEPap)', 'Un peluche o una mantita especial puede ayudarle, desde el año (AEPap)'],
+    donts: ['Encender la luz, jugar o quedarte mucho rato (AEPap)', 'Juegos activos justo antes de dormir (AEPap)'],
   },
   {
-    id: 'r18m',
-    months: 18,
-    range: [17, 20],
-    name: 'Regresión de los 18 meses',
-    duration: '2–6 semanas',
-    intensity: 'Intensa',
-    icon: '😤',
-    cause: 'Una de las más intensas del segundo año. Coincide con el <strong>desarrollo de la autonomía</strong> ("yo solo", "no"), la explosión del lenguaje, y en muchos casos con la salida de los molares de leche. El niño quiere independencia pero también necesita seguridad — esa contradicción se manifiesta en el sueño.',
-    signs: [
-      'Resistencia activa a acostarse: llora, pide agua, "otra vez el baño"',
-      'Despertares nocturnos con llanto o llamadas prolongadas',
-      'Las rabietas del día se trasladan a la hora de dormir',
-      'Puede pedir el pecho o el biberón que ya había abandonado',
-      'Miedo a la oscuridad o a estar solo que antes no mostraba',
-    ],
-    dos: [
-      'Dale opciones durante la rutina (¿qué pijama?, ¿qué cuento?) — reduce la lucha de poder',
-      'Una luz tenue nocturna puede ayudar si hay miedo a la oscuridad',
-      'Sé muy consistente: la inconsistencia alarga esta regresión más que ninguna',
-      'Anticipa: "en 5 minutos nos vamos a dormir" — los avisos previos ayudan',
-    ],
-    donts: [
-      'No cedas a demandas que luego no podrás mantener indefinidamente',
-      'No reacciones con enfado — empeora la ansiedad y alarga el proceso',
-      'No hagas la transición de cuna a cama justo ahora',
-    ],
+    hasta: 23, icon: '😤', title: 'Pasa a una sola siesta y no quiere separarse',
+    resumen: 'Hacia los 18 meses muchos niños pasan de dos siestas a una, y todavía puede costarle separarse de ti.',
+    cause: 'Según la AEPap, hasta los 18 meses es normal dormir dos siestas y después suelen hacer <strong>solo una, tras la comida</strong>. La <strong>ansiedad de separación</strong> puede seguir hasta cerca de los 2 años (AAP).',
+    dura: 'No hay un plazo oficial. La ansiedad de separación suele desaparecer cerca de los 2 años (AAP).',
+    dos: ['Rutina tranquila y casi siempre a la misma hora (AEPap)', 'Deja que se lleve algo favorito a la cama (AAP)', 'Agua, luz o puerta entreabierta: resuélvelo antes de acostarlo (AAP)'],
+    donts: ['Volver a la habitación cada vez que se queja, si está bien (AAP)', 'Encender la luz o jugar de noche (AEPap)', 'Juegos activos justo antes de dormir (AEPap)'],
   },
   {
-    id: 'r2a',
-    months: 24,
-    range: [23, 27],
-    name: 'Regresión de los 2 años',
-    duration: '2–6 semanas',
-    intensity: 'Variable',
-    icon: '🌙',
-    cause: 'El "terrible two" no se limita al día. El desarrollo de la imaginación trae consigo los primeros <strong>miedos nocturnos reales</strong> (monstruos, oscuridad, pesadillas). Además el niño ya entiende perfectamente que puede negociar — y lo intenta.',
-    signs: [
-      'Miedos nocturnos nuevos: monstruos, oscuridad, ruidos',
-      'Pesadillas o terrores nocturnos (primeros episodios)',
-      'Estrategias de dilación: pide agua, abrazo, "otro cuento" repetidamente',
-      'Puede salir de la cama si ya está en cama o empezar a escalar la cuna',
-      'Más dependencia de la presencia parental para dormirse',
-    ],
-    dos: [
-      'Valida el miedo: "entiendo que tienes miedo, estoy aquí"',
-      'Una luz nocturna y un objeto de apego ayudan mucho',
-      'Establece un límite claro y amable: 1 cuento, 1 vaso de agua, luego a dormir',
-      'Si hay pesadillas, consuela brevemente y vuelve a su cama',
-    ],
-    donts: [
-      'No ridiculices ni minimices el miedo — es real para él',
-      'No cedas indefinidamente a las estrategias de dilación — la consistencia gana',
-      'No uses el "coco" ni los monstruos como amenaza — alimenta los miedos',
-    ],
+    hasta: 36, icon: '🌙', title: 'Miedos, pesadillas y «otro cuento más»',
+    resumen: 'Desde los 2 años es muy frecuente que se resista a acostarse, y aparecen los miedos y las pesadillas.',
+    cause: 'La AEPap explica que los problemas al acostarse son <strong>muy frecuentes entre los 2 y los 5 años</strong>, que hacia los 2–3 puede darle miedo irse a la cama y pedir la luz encendida, y que hasta un 30 % tiene pesadillas desde los 2 años.',
+    dura: 'No hay un plazo oficial. La AEPap describe las pesadillas como transitorias.',
+    dos: ['Si tiene una pesadilla, ve pronto y reconfórtalo (AAP)', 'Deja una luz encendida si le ayuda (AAP)', 'Rutina tranquila y a la misma hora todas las noches (AAP)', 'Agua, cuento y luz, antes de acostarlo (AAP)'],
+    donts: ['Enfadarte o amenazar: solo lo asusta (AEPap)', 'Despertarlo en un terror nocturno (grita y no responde): quédate a su lado y evita que se haga daño (AEPap)'],
   },
 ];
+const etapaDe = m => ETAPAS.find(e => m <= e.hasta);
 
 // ── State ──────────────────────────────────────────────────────────
 let ageMonths = 4;
-let selectedRegId = 'r4m';
 
 // ── Find closest regression ────────────────────────────────────────
 function findClosestReg(age) {
   const inRange = REGRESSIONS.find(r => age >= r.range[0] && age <= r.range[1]);
   if (inRange) return { reg: inRange, state: 'in-regression' };
 
-  const upcoming = REGRESSIONS.filter(r => r.months > age).sort((a,b) => a.months - b.months)[0];
-  if (upcoming && (upcoming.months - age) <= 3) return { reg: upcoming, state: 'near' };
+  const upcoming = REGRESSIONS.find(r => r.range[0] > age);
+  if (upcoming && (upcoming.range[0] - age) <= 2) return { reg: upcoming, state: 'near' };
 
   return { reg: null, state: 'clear' };
 }
@@ -554,99 +459,62 @@ function findClosestReg(age) {
 // ── Status hero ────────────────────────────────────────────────────
 function renderStatusHero(age) {
   const { reg, state } = findClosestReg(age);
-  const hero = document.getElementById('status-hero');
-  hero.className = `status-hero ${state}`;
-
-  if (state === 'in-regression') {
-    document.getElementById('sh-icon').textContent  = reg.icon;
-    document.getElementById('sh-label').textContent = '⚠️ Posible regresión ahora';
-    document.getElementById('sh-title').textContent = reg.name;
-    document.getElementById('sh-desc').textContent  =
-      `A los ${age} meses es muy probable que estés en la ${reg.name.toLowerCase()}. Dura habitualmente ${reg.duration}. Más abajo encontrarás todo lo que necesitas saber.`;
-    selectedRegId = reg.id;
-  } else if (state === 'near') {
-    document.getElementById('sh-icon').textContent  = '👀';
-    document.getElementById('sh-label').textContent = 'Próxima regresión en breve';
-    document.getElementById('sh-title').textContent = `${reg.name} se acerca`;
-    document.getElementById('sh-desc').textContent  =
-      `Alrededor de los ${reg.months} meses (en unas semanas) puede aparecer la ${reg.name.toLowerCase()}. Si el sueño empeora de repente, recuerda que probablemente es esto.`;
-    selectedRegId = reg.id;
-  } else {
-    document.getElementById('sh-icon').textContent  = '✅';
-    document.getElementById('sh-label').textContent = 'Sin regresión típica ahora';
-    document.getElementById('sh-title').textContent = 'No hay una regresión clásica a esta edad';
-    document.getElementById('sh-desc').textContent  =
-      `No hay una regresión del sueño especialmente documentada alrededor de los ${age} meses. Si el sueño ha empeorado, revisa las otras causas posibles más abajo o consulta con tu pediatra.`;
-  }
+  const etapa = etapaDe(age);
+  document.getElementById('status-hero').className = `status-hero ${state}`;
+  document.getElementById('sh-icon').textContent  = etapa.icon;
+  document.getElementById('sh-label').textContent =
+    state === 'in-regression' ? `La llaman «${reg.name.toLowerCase()}»`
+    : state === 'near' ? `Se acerca la «${reg.name.toLowerCase()}»`
+    : 'Sin «regresión» conocida a esta edad';
+  document.getElementById('sh-title').textContent = etapa.title;
+  document.getElementById('sh-desc').textContent  = etapa.resumen;
+  document.getElementById('aviso-fiebre').hidden  = age >= 3;
 }
 
-// ── Regression detail ─────────────────────────────────────────────
-function renderRegDetail(regId) {
-  const reg = REGRESSIONS.find(r => r.id === regId);
-  const wrap = document.getElementById('reg-detail-wrap');
-  if (!reg) { wrap.innerHTML = ''; return; }
-
-  selectedRegId = regId;
-  document.querySelectorAll('.reg-pill').forEach(p => p.classList.toggle('active', p.dataset.id === regId));
-
-  wrap.innerHTML = '';
-  const card = document.createElement('div');
-  card.className = 'reg-detail';
-
-  card.innerHTML = `
-    <div class="reg-header">
-      <div class="reg-num">${reg.icon}</div>
-      <div class="reg-meta">
-        <div class="reg-name">${reg.name}</div>
-        <div class="reg-stats">
-          <span class="reg-stat">⏱ ${reg.duration}</span>
-          <span class="reg-stat">⚡ ${reg.intensity}</span>
-          <span class="reg-stat">📅 ${String(reg.range[0]).replace('.', ',')}–${reg.range[1]} meses</span>
-        </div>
-      </div>
-    </div>
-
-    <div class="reg-section">
-      <span class="reg-section-title">🧬 Por qué ocurre</span>
-      <div class="cause-block">${reg.cause}</div>
-    </div>
-
-    <div class="reg-section">
-      <span class="reg-section-title">🔍 Señales de que es esta regresión</span>
-      <div class="signs-list">
-        ${reg.signs.map(s => `<div class="sign-item">${s}</div>`).join('')}
-      </div>
-    </div>
-
+// ── Detalle de la edad ────────────────────────────────────────────
+function renderDetail(age) {
+  const etapa = etapaDe(age);
+  document.getElementById('reg-detail-wrap').innerHTML = `
+  <div class="reg-detail">
     <div class="reg-section">
       <span class="reg-section-title">✅ Qué hacer / ✗ qué evitar</span>
       <div class="dos-donts">
         <div class="dos-block">
           <span class="dd-title">Sí ayuda</span>
-          ${reg.dos.map(d => `<div class="dd-item do">${d}</div>`).join('')}
+          ${etapa.dos.map(d => `<div class="dd-item do"><span>${d}</span></div>`).join('')}
         </div>
         <div class="donts-block">
           <span class="dd-title">Evitar</span>
-          ${reg.donts.map(d => `<div class="dd-item dont">${d}</div>`).join('')}
+          ${etapa.donts.map(d => `<div class="dd-item dont"><span>${d}</span></div>`).join('')}
         </div>
       </div>
-    </div>`;
+    </div>
 
-  wrap.appendChild(card);
-  updateTimeline();
+    <div class="reg-section">
+      <span class="reg-section-title">🧬 Por qué puede pasar</span>
+      <div class="cause-block">${etapa.cause}</div>
+    </div>
+
+    <div class="reg-section">
+      <span class="reg-section-title">⏱ Cuánto dura</span>
+      <div class="cause-block">${etapa.dura}</div>
+    </div>
+  </div>`;
 }
 
 // ── Build pills ────────────────────────────────────────────────────
+function irA(months) { ageMonths = months; renderAge(); }
+
 function buildPills() {
   const wrap = document.getElementById('reg-pills');
   wrap.innerHTML = '';
   REGRESSIONS.forEach(r => {
     const btn = document.createElement('button');
-    btn.className = 'reg-pill' + (r.id === selectedRegId ? ' active' : '');
+    btn.className = 'reg-pill' + (ageMonths >= r.range[0] && ageMonths <= r.range[1] ? ' active' : '');
     btn.dataset.id = r.id;
     btn.textContent = `${r.icon} ${r.months}m`;
-    btn.setAttribute('aria-label', `Ver detalles de la ${r.name}`);
-    btn.addEventListener('click', () => renderRegDetail(r.id));
+    btn.setAttribute('aria-label', `Ver la ${r.name}`);
+    btn.addEventListener('click', () => irA(r.months));
     wrap.appendChild(btn);
   });
 }
@@ -662,20 +530,18 @@ function buildTimeline() {
     const div = document.createElement('div');
     div.className = `rtl-item${inRange ? ' current-age' : ''}`;
     div.setAttribute('role', 'button');
-    div.setAttribute('aria-label', `Ver ${r.name}`);
+    div.setAttribute('aria-label', `Ver la ${r.name}`);
     div.innerHTML = `
       <div class="rtl-dot ${state}">${past ? '✓' : r.icon}</div>
       <div class="rtl-body">
-        <span class="rtl-age">${String(r.range[0]).replace('.', ',')}–${r.range[1]} meses</span>
+        <span class="rtl-age">${r.range[0]}–${r.range[1]} meses</span>
         <div class="rtl-title">${r.name}</div>
-        <div class="rtl-dur">${r.duration} · ${r.intensity}</div>
+        <div class="rtl-dur">${etapaDe(r.months).title}</div>
       </div>`;
-    div.addEventListener('click', () => renderRegDetail(r.id));
+    div.addEventListener('click', () => irA(r.months));
     wrap.appendChild(div);
   });
 }
-
-function updateTimeline() { buildTimeline(); }
 
 // ── Render age ─────────────────────────────────────────────────────
 function renderAge() {
@@ -685,15 +551,9 @@ function renderAge() {
   document.getElementById('age-sub').textContent  =
     a >= 24 ? (a % 12 === 0 ? `(${a/12} años)` : `(${Math.floor(a/12)}a ${a%12}m)`) : '';
   renderStatusHero(a);
-  const { reg } = findClosestReg(a);
-  if (reg) {
-    selectedRegId = reg.id;
-    renderRegDetail(reg.id);
-  } else {
-    document.getElementById('reg-detail-wrap').innerHTML = '';
-    updateTimeline();
-  }
+  renderDetail(a);
   buildPills();
+  buildTimeline();
 }
 
 // ── Hold-repeat ────────────────────────────────────────────────────

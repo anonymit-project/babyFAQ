@@ -984,12 +984,296 @@
         "periodo": "2026-08-06 a 2026-11-03"
       },
       "organismos_candidatos": [
-        "AEP"
+        "AEP",
+        "AAP"
       ],
-      "fuentes": [],
-      "estado_verificacion": "pendiente",
-      "notas_verificacion": "2026-12-28 (D57b): solo se han corregido las frases sobre ruido blanco para que coincidan con la AAP (ver `ruido-blanco`). El resto sigue sin auditar.",
-      "ultima_revision": null,
+      "fuentes": [
+        {
+          "fuente_organismo": "AEPap, Familia y Salud (primeros 6 meses, PDF)",
+          "fuente_url": "https://www.aepap.org/sites/default/files/documento/archivos-adjuntos/familia_y_salud_-_el_sueno_en_los_primeros_6_meses_de_vida_-_2017-01-09.pdf",
+          "fecha_consulta": "2026-12-30",
+          "cita_literal_breve": "El recién nacido suele despertarse cada 1 a 3 horas."
+        },
+        {
+          "fuente_organismo": "AEPap, Familia y Salud (primeros 6 meses, PDF)",
+          "fuente_url": "https://www.aepap.org/sites/default/files/documento/archivos-adjuntos/familia_y_salud_-_el_sueno_en_los_primeros_6_meses_de_vida_-_2017-01-09.pdf",
+          "fecha_consulta": "2026-12-30",
+          "cita_literal_breve": "el reloj interno del bebé no se organiza completamente"
+        },
+        {
+          "fuente_organismo": "AEPap, Familia y Salud (primeros 6 meses, PDF)",
+          "fuente_url": "https://www.aepap.org/sites/default/files/documento/archivos-adjuntos/familia_y_salud_-_el_sueno_en_los_primeros_6_meses_de_vida_-_2017-01-09.pdf",
+          "fecha_consulta": "2026-12-30",
+          "cita_literal_breve": "La toma se hará con menos luz, sin estimular al bebé en exceso."
+        },
+        {
+          "fuente_organismo": "AEPap, Programa de Salud Infantil (consejos sobre el sueño, PDF de 2009)",
+          "fuente_url": "https://aepap.org/wp-content/uploads/2024/02/PSI-Consejos-preventivos-sobre-el-sueno.pdf",
+          "fecha_consulta": "2026-12-30",
+          "cita_literal_breve": "Es probable que entre los 7 y 9 meses haga más tomas nocturnas"
+        },
+        {
+          "fuente_organismo": "AEPap, Programa de Salud Infantil (consejos sobre el sueño, PDF de 2009)",
+          "fuente_url": "https://aepap.org/wp-content/uploads/2024/02/PSI-Consejos-preventivos-sobre-el-sueno.pdf",
+          "fecha_consulta": "2026-12-30",
+          "cita_literal_breve": "hay circunstancias en que el sueño se trastorna (enfermedades, cambios o crisis familiares"
+        },
+        {
+          "fuente_organismo": "AEPap, Programa de Salud Infantil (consejos sobre el sueño, PDF de 2009)",
+          "fuente_url": "https://aepap.org/wp-content/uploads/2024/02/PSI-Consejos-preventivos-sobre-el-sueno.pdf",
+          "fecha_consulta": "2026-12-30",
+          "cita_literal_breve": "No se recomiendan intervenciones conductuales del tipo “extinción”"
+        },
+        {
+          "fuente_organismo": "AEPap, Programa de Salud Infantil (consejos sobre el sueño, PDF de 2009)",
+          "fuente_url": "https://aepap.org/wp-content/uploads/2024/02/PSI-Consejos-preventivos-sobre-el-sueno.pdf",
+          "fecha_consulta": "2026-12-30",
+          "cita_literal_breve": "Se recomienda no encender la luz, ni jugar con él"
+        },
+        {
+          "fuente_organismo": "AEPap, Programa de Salud Infantil (consejos sobre el sueño, PDF de 2009)",
+          "fuente_url": "https://aepap.org/wp-content/uploads/2024/02/PSI-Consejos-preventivos-sobre-el-sueno.pdf",
+          "fecha_consulta": "2026-12-30",
+          "cita_literal_breve": "Enfadarse, amenazar solo sirve para asustar al niño"
+        },
+        {
+          "fuente_organismo": "AEPap, Familia y Salud (de 6 a 12 meses)",
+          "fuente_url": "https://www.familiaysalud.es/crecemos/de-los-seis-los-doce-meses/el-sueno-del-nino-los-6-12-meses",
+          "fecha_consulta": "2026-12-30",
+          "cita_literal_breve": "grandes cambios del desarrollo"
+        },
+        {
+          "fuente_organismo": "AEPap, Familia y Salud (de 6 a 12 meses)",
+          "fuente_url": "https://www.familiaysalud.es/crecemos/de-los-seis-los-doce-meses/el-sueno-del-nino-los-6-12-meses",
+          "fecha_consulta": "2026-12-30",
+          "cita_literal_breve": "angustia de separación"
+        },
+        {
+          "fuente_organismo": "AEPap, Familia y Salud (de 6 a 12 meses)",
+          "fuente_url": "https://www.familiaysalud.es/crecemos/de-los-seis-los-doce-meses/el-sueno-del-nino-los-6-12-meses",
+          "fecha_consulta": "2026-12-30",
+          "cita_literal_breve": "Quitar siestas no suele ayudar a dormir mejor por la noche"
+        },
+        {
+          "fuente_organismo": "AEPap, Familia y Salud (de 6 a 12 meses)",
+          "fuente_url": "https://www.familiaysalud.es/crecemos/de-los-seis-los-doce-meses/el-sueno-del-nino-los-6-12-meses",
+          "fecha_consulta": "2026-12-30",
+          "cita_literal_breve": "Cambiar a fórmula o adelantar sólidos rara vez mejora el sueño"
+        },
+        {
+          "fuente_organismo": "AEPap, Familia y Salud (de 6 a 12 meses)",
+          "fuente_url": "https://www.familiaysalud.es/crecemos/de-los-seis-los-doce-meses/el-sueno-del-nino-los-6-12-meses",
+          "fecha_consulta": "2026-12-30",
+          "cita_literal_breve": "la luz natural por la mañana ayuda a ajustar nuestro reloj biológico"
+        },
+        {
+          "fuente_organismo": "AEPap, Familia y Salud (de 1 a 2 años)",
+          "fuente_url": "https://www.familiaysalud.es/crecemos/el-segundo-ano/el-sueno-del-nino-de-1-2-anos",
+          "fecha_consulta": "2026-12-30",
+          "cita_literal_breve": "Hay que crear una rutina tranquila antes de la hora de dormir"
+        },
+        {
+          "fuente_organismo": "AEPap, Familia y Salud (de 1 a 2 años)",
+          "fuente_url": "https://www.familiaysalud.es/crecemos/el-segundo-ano/el-sueno-del-nino-de-1-2-anos",
+          "fecha_consulta": "2026-12-30",
+          "cita_literal_breve": "acostarlo casi siempre a la misma hora"
+        },
+        {
+          "fuente_organismo": "AEPap, Familia y Salud (de 1 a 2 años)",
+          "fuente_url": "https://www.familiaysalud.es/crecemos/el-segundo-ano/el-sueno-del-nino-de-1-2-anos",
+          "fecha_consulta": "2026-12-30",
+          "cita_literal_breve": "Permitir que el niño duerma con un peluche o una manta especial"
+        },
+        {
+          "fuente_organismo": "AEPap, Familia y Salud (de 1 a 2 años)",
+          "fuente_url": "https://www.familiaysalud.es/crecemos/el-segundo-ano/el-sueno-del-nino-de-1-2-anos",
+          "fecha_consulta": "2026-12-30",
+          "cita_literal_breve": "Esperar unos segundos antes de responder"
+        },
+        {
+          "fuente_organismo": "AEPap, Familia y Salud (la siesta)",
+          "fuente_url": "https://www.familiaysalud.es/vivimos-sanos/sueno/higiene-del-sueno/y-ahora-dormir-la-siesta-es-necesario-hasta-cuando",
+          "fecha_consulta": "2026-12-30",
+          "cita_literal_breve": "Hasta los 18 meses es normal que duerman dos siestas al día"
+        },
+        {
+          "fuente_organismo": "AEPap, Familia y Salud (la siesta)",
+          "fuente_url": "https://www.familiaysalud.es/vivimos-sanos/sueno/higiene-del-sueno/y-ahora-dormir-la-siesta-es-necesario-hasta-cuando",
+          "fecha_consulta": "2026-12-30",
+          "cita_literal_breve": "suelen dormir solo una siesta después del almuerzo"
+        },
+        {
+          "fuente_organismo": "AEPap, Familia y Salud (trastornos del sueño de 6 a 12 meses)",
+          "fuente_url": "https://www.familiaysalud.es/vivimos-sanos/sueno/trastornos-del-sueno/trastornos-del-sueno-en-el-nino-de-6-12-meses",
+          "fecha_consulta": "2026-12-30",
+          "cita_literal_breve": "Algunos problemas pueden alterar por un tiempo el descanso"
+        },
+        {
+          "fuente_organismo": "AEPap, Familia y Salud (trastornos del sueño de 6 a 12 meses)",
+          "fuente_url": "https://www.familiaysalud.es/vivimos-sanos/sueno/trastornos-del-sueno/trastornos-del-sueno-en-el-nino-de-6-12-meses",
+          "fecha_consulta": "2026-12-30",
+          "cita_literal_breve": "La salida de los dientes también puede producir molestias puntuales"
+        },
+        {
+          "fuente_organismo": "AEPap, Familia y Salud (trastornos del sueño de 6 a 12 meses)",
+          "fuente_url": "https://www.familiaysalud.es/vivimos-sanos/sueno/trastornos-del-sueno/trastornos-del-sueno-en-el-nino-de-6-12-meses",
+          "fecha_consulta": "2026-12-30",
+          "cita_literal_breve": "Ronca de forma habitual o hace pausas respiratorias"
+        },
+        {
+          "fuente_organismo": "AEPap, Familia y Salud (trastornos del sueño de 6 a 12 meses)",
+          "fuente_url": "https://www.familiaysalud.es/vivimos-sanos/sueno/trastornos-del-sueno/trastornos-del-sueno-en-el-nino-de-6-12-meses",
+          "fecha_consulta": "2026-12-30",
+          "cita_literal_breve": "Duerme muy poco para su edad"
+        },
+        {
+          "fuente_organismo": "AEPap, Familia y Salud (trastornos del sueño de 6 a 12 meses)",
+          "fuente_url": "https://www.familiaysalud.es/vivimos-sanos/sueno/trastornos-del-sueno/trastornos-del-sueno-en-el-nino-de-6-12-meses",
+          "fecha_consulta": "2026-12-30",
+          "cita_literal_breve": "Resulta muy difícil de calmar incluso durante el día"
+        },
+        {
+          "fuente_organismo": "AEPap, Familia y Salud (trastornos del sueño de 2 a 5 años)",
+          "fuente_url": "https://www.familiaysalud.es/vivimos-sanos/sueno/trastornos-del-sueno/trastornos-del-sueno-de-los-2-los-5-anos",
+          "fecha_consulta": "2026-12-30",
+          "cita_literal_breve": "son muy frecuentes entre los 2 y los 5 años"
+        },
+        {
+          "fuente_organismo": "AEPap, Familia y Salud (trastornos del sueño de 2 a 5 años)",
+          "fuente_url": "https://www.familiaysalud.es/vivimos-sanos/sueno/trastornos-del-sueno/trastornos-del-sueno-de-los-2-los-5-anos",
+          "fecha_consulta": "2026-12-30",
+          "cita_literal_breve": "exige la luz encendida"
+        },
+        {
+          "fuente_organismo": "AEPap, Familia y Salud (trastornos del sueño de 2 a 5 años)",
+          "fuente_url": "https://www.familiaysalud.es/vivimos-sanos/sueno/trastornos-del-sueno/trastornos-del-sueno-de-los-2-los-5-anos",
+          "fecha_consulta": "2026-12-30",
+          "cita_literal_breve": "30% de los niños desde los 2 años"
+        },
+        {
+          "fuente_organismo": "AEPap, Familia y Salud (terrores nocturnos)",
+          "fuente_url": "https://www.familiaysalud.es/vivimos-sanos/sueno/trastornos-del-sueno/los-terrores-nocturnos",
+          "fecha_consulta": "2026-12-30",
+          "cita_literal_breve": "Debemos estar a su lado y comprobar que no se hace daño"
+        },
+        {
+          "fuente_organismo": "AEPap, Familia y Salud (terrores nocturnos)",
+          "fuente_url": "https://www.familiaysalud.es/vivimos-sanos/sueno/trastornos-del-sueno/los-terrores-nocturnos",
+          "fecha_consulta": "2026-12-30",
+          "cita_literal_breve": "Tampoco es recomendable intentar despertarlos"
+        },
+        {
+          "fuente_organismo": "AAP, HealthyChildren (consejos para dormir al bebé)",
+          "fuente_url": "https://www.healthychildren.org/Spanish/ages-stages/baby/sleep/Paginas/getting-your-baby-to-sleep.aspx",
+          "fecha_consulta": "2026-12-30",
+          "cita_literal_breve": "ciclos regulares de sueño hasta aproximadamente los 4 meses"
+        },
+        {
+          "fuente_organismo": "AAP, HealthyChildren (consejos para dormir al bebé)",
+          "fuente_url": "https://www.healthychildren.org/Spanish/ages-stages/baby/sleep/Paginas/getting-your-baby-to-sleep.aspx",
+          "fecha_consulta": "2026-12-30",
+          "cita_literal_breve": "Acueste a los bebés cuando estén somnolientos"
+        },
+        {
+          "fuente_organismo": "AAP, HealthyChildren (consejos para dormir al bebé)",
+          "fuente_url": "https://www.healthychildren.org/Spanish/ages-stages/baby/sleep/Paginas/getting-your-baby-to-sleep.aspx",
+          "fecha_consulta": "2026-12-30",
+          "cita_literal_breve": "No se apresure a calmar a un bebé que llora"
+        },
+        {
+          "fuente_organismo": "AAP, HealthyChildren (consejos para dormir al bebé)",
+          "fuente_url": "https://www.healthychildren.org/Spanish/ages-stages/baby/sleep/Paginas/getting-your-baby-to-sleep.aspx",
+          "fecha_consulta": "2026-12-30",
+          "cita_literal_breve": "colocar a los bebés boca arriba para dormir"
+        },
+        {
+          "fuente_organismo": "AAP, HealthyChildren (ansiedad de separación y sueño)",
+          "fuente_url": "https://www.healthychildren.org/Spanish/healthy-living/sleep/Paginas/Separation-Anxiety-and-Sleeping.aspx",
+          "fecha_consulta": "2026-12-30",
+          "cita_literal_breve": "la ansiedad de separación puede provocar muchas noches de sueño interrumpido"
+        },
+        {
+          "fuente_organismo": "AAP, HealthyChildren (ansiedad de separación y sueño)",
+          "fuente_url": "https://www.healthychildren.org/Spanish/healthy-living/sleep/Paginas/Separation-Anxiety-and-Sleeping.aspx",
+          "fecha_consulta": "2026-12-30",
+          "cita_literal_breve": "cerca del segundo cumpleaños"
+        },
+        {
+          "fuente_organismo": "AAP, HealthyChildren (ansiedad de separación y sueño)",
+          "fuente_url": "https://www.healthychildren.org/Spanish/healthy-living/sleep/Paginas/Separation-Anxiety-and-Sleeping.aspx",
+          "fecha_consulta": "2026-12-30",
+          "cita_literal_breve": "que puede durar varios meses"
+        },
+        {
+          "fuente_organismo": "AAP, HealthyChildren (ansiedad de separación y sueño)",
+          "fuente_url": "https://www.healthychildren.org/Spanish/healthy-living/sleep/Paginas/Separation-Anxiety-and-Sleeping.aspx",
+          "fecha_consulta": "2026-12-30",
+          "cita_literal_breve": "dígale directamente cuando tienen que dejarlo"
+        },
+        {
+          "fuente_organismo": "AAP, HealthyChildren (problemas para dormir)",
+          "fuente_url": "https://www.healthychildren.org/Spanish/healthy-living/sleep/Paginas/Bedtime-Trouble.aspx",
+          "fecha_consulta": "2026-12-30",
+          "cita_literal_breve": "Haga que la hora de dormir sea la misma todas las noches"
+        },
+        {
+          "fuente_organismo": "AAP, HealthyChildren (problemas para dormir)",
+          "fuente_url": "https://www.healthychildren.org/Spanish/healthy-living/sleep/Paginas/Bedtime-Trouble.aspx",
+          "fecha_consulta": "2026-12-30",
+          "cita_literal_breve": "Permita que su hijo se lleve algo favorito a la cama todas las noches"
+        },
+        {
+          "fuente_organismo": "AAP, HealthyChildren (problemas para dormir)",
+          "fuente_url": "https://www.healthychildren.org/Spanish/healthy-living/sleep/Paginas/Bedtime-Trouble.aspx",
+          "fecha_consulta": "2026-12-30",
+          "cita_literal_breve": "No vuelva a la habitación de su hijo cada vez que se queje"
+        },
+        {
+          "fuente_organismo": "AAP, HealthyChildren (pesadillas y terrores nocturnos)",
+          "fuente_url": "https://www.healthychildren.org/Spanish/ages-stages/preschool/Paginas/nightmares-and-night-terrors.aspx",
+          "fecha_consulta": "2026-12-30",
+          "cita_literal_breve": "la mejor respuesta es reconfortarlo"
+        },
+        {
+          "fuente_organismo": "AAP, Safe Sleep",
+          "fuente_url": "https://www.aap.org/en/patient-care/safe-sleep/",
+          "fecha_consulta": "2026-12-30",
+          "cita_literal_breve": "Keep loose blankets, pillows, stuffed toys, bumpers and other soft items"
+        },
+        {
+          "fuente_organismo": "Estudio sobre despertares en el primer año (Child: Care, Health and Development, 1991)",
+          "fuente_url": "https://pubmed.ncbi.nlm.nih.gov/1934318/",
+          "fecha_consulta": "2026-12-30",
+          "cita_literal_breve": "Regular night waking was a common characteristic throughout the first year"
+        },
+        {
+          "fuente_organismo": "Estudio sobre despertares en el primer año (Child: Care, Health and Development, 1991)",
+          "fuente_url": "https://pubmed.ncbi.nlm.nih.gov/1934318/",
+          "fecha_consulta": "2026-12-30",
+          "cita_literal_breve": "58% at 9 months"
+        },
+        {
+          "fuente_organismo": "Universidad de Haifa, nota sobre su estudio del gateo y el sueño (2013)",
+          "fuente_url": "https://www.eurekalert.org/news-releases/702701",
+          "fecha_consulta": "2026-12-30",
+          "cita_literal_breve": "Within three months from the day crawling begins"
+        },
+        {
+          "fuente_organismo": "Raising Children Network (Australia)",
+          "fuente_url": "https://raisingchildren.net.au/babies/sleep/understanding-sleep/baby-sleep-2-12-months",
+          "fecha_consulta": "2026-12-30",
+          "cita_literal_breve": "isn't a good word to describe what's happening"
+        },
+        {
+          "fuente_organismo": "Sleep Foundation",
+          "fuente_url": "https://www.sleepfoundation.org/baby-sleep/4-month-sleep-regression",
+          "fecha_consulta": "2026-12-30",
+          "cita_literal_breve": "sleep problems only last for a few days to a few weeks"
+        }
+      ],
+      "estado_verificacion": "verificado",
+      "notas_verificacion": "2026-12-30 (D76a–D76c): fuentes leídas a través de resúmenes con citas, salvo el Programa de Salud Infantil de la AEPap (PDF leído entero). Los nombres y edades de las «regresiones» son orientación de babyFAQ sin fuente médica, rotulada en pantalla. El estudio de 1991 se basa en lo que contaron las madres; el del gateo tiene 28 bebés.",
+      "ultima_revision": "2026-12-30",
       "relacionadas": [
         "sueno-bebe",
         "hora-acostarse",
