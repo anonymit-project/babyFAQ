@@ -64,7 +64,11 @@ const datosJs = h => {
   }
   return null;
 };
-const inline = h => scripts(h).filter(s => !/src=|ld\+json/.test(s.attrs)).map(s => recortar(/dataLayer/.test(s.code) ? s.code.replace(/\s+/g, '').replace(/'/g, '"') : norm(s.code)));
+// Bloques <script> que solo existen en el generado, declarados por el texto con el que empiezan (D74b).
+const jsNuevos = cfg.jsBloquesNuevos || [];
+const esNuevo = s => jsNuevos.some(m => s.code.trim().startsWith(m));
+for (const m of jsNuevos) if (!scripts(B).some(s => s.code.trim().startsWith(m))) fail(`no está en el generado el bloque de JS declarado: "${m}"`);
+const inline = h => scripts(h).filter(s => !/src=|ld\+json/.test(s.attrs) && !esNuevo(s)).map(s => recortar(/dataLayer/.test(s.code) ? s.code.replace(/\s+/g, '').replace(/'/g, '"') : norm(s.code)));
 const ldSust = cfg.jsonLdSustituciones || [];
 for (const [de] of ldSust) if (!ld(A).some(s => s.includes(de))) fail(`el JSON-LD del original ya no contiene el texto sustituido: "${de.slice(0, 60)}…"`);
 const ldA = ld(A).map(s => ldSust.reduce((r, [de, a]) => r.split(de).join(a), s));

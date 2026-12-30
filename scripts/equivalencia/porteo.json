@@ -9,7 +9,8 @@
     [
       "Tipos de portabebés, reglas de seguridad TICKS, posición correcta y desde cuándo puedes empezar a portear a tu bebé.",
       "Tipos de portabebés, reglas TICKS, posición en M y orientaciones sobre cuándo empezar a portear a tu bebé."
-    ]
+    ],
+    ["a portear a tu bebé.", "a portear a tu bebé. ¿Cuál te puede encajar? Orientación de babyFAQ, no oficial. Responde tres preguntas y te sugerimos un tipo para empezar a mirar. ¿Qué edad tiene tu bebé? Recién nacido Primeros meses Más adelante ¿Para qué lo quieres sobre todo? Ratos cortos Ratos largos o a diario ¿Quieres tener que atarlo? No, sin nudos Solo unas tiras Sí, una tela larga Elige una respuesta en cada pregunta y aquí saldrá la sugerencia."]
   ],
   "metaSustituciones": [
     [
@@ -36,6 +37,10 @@
     ]
   ],
   "jsSustituciones": [],
+  "jsBloquesNuevos": ["/* elegir-portabebes"],
+  "cssSustituciones": [[".ticks-grid { display: flex; flex-direction: column; gap: 8px; }", ".ticks-grid { display: flex; flex-direction: column; gap: 8px; } .elige-nota { font-size: 12px; color: var(--mid); line-height: 1.6; margin-bottom: 14px; } .elige-q { margin-bottom: 14px; } .elige-titulo { font-size: 13px; font-weight: 600; color: var(--deep); margin-bottom: 7px; } .elige-opciones { display: flex; flex-wrap: wrap; gap: 6px; } .elige-btn { font-family: inherit; font-size: 13px; color: var(--mid); background: var(--cream); border: 1.5px solid rgba(196,160,144,0.45); border-radius: 20px; padding: 10px 14px; cursor: pointer; touch-action: manipulation; } .elige-btn[aria-pressed=\"true\"] { background: var(--peach-bg); border-color: var(--terracota); color: var(--deep); font-weight: 500; } .elige-resultado { background: var(--peach-bg); border: 1px solid var(--peach-border); border-radius: 14px; padding: 14px; font-size: 13px; color: var(--mid); line-height: 1.65; } .elige-tipo { font-family: 'Fraunces', serif; font-size: 21px; font-weight: 400; color: var(--deep); margin-bottom: 6px; } .elige-resultado p + p { margin-top: 8px; } .elige-ver { margin-top: 10px; background: var(--warm-white); }"]],
+  "idsSoloEnGenerado": ["elige", "elige-atar", "elige-edad", "elige-resultado", "elige-uso"],
+  "ariaSoloEnGenerado": ["Atado: No, sin nudos", "Atado: Solo unas tiras", "Atado: Sí, una tela larga", "Edad: Más adelante", "Edad: Primeros meses", "Edad: Recién nacido", "Uso: Ratos cortos", "Uso: Ratos largos o a diario", "Ver cómo es: ${TYPES[s.i].name}"],
   "jsSinDatos": ["const TYPES = [", "function buildTypes"],
   "jsConteos": ["emoji:", "name:", "tag:", "detail:", "chips:", "tip:"],
   "textosObligatorios": [
