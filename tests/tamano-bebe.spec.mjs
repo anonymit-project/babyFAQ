@@ -24,9 +24,9 @@ test('cada peso y cada longitud coinciden con su cita de la OMS o del NHS en el 
   const datos = await page.evaluate(() => WEEKS);
   expect(Object.keys(datos).map(Number)).toEqual(Array.from({ length: 37 }, (_, i) => i + 4));
   for (const [w, d] of Object.entries(datos)) {
-    const fila = inv.fuentes.map(f => f.cita_literal_breve.split(' ').map(Number)).find(c => c.length === 8 && c[0] === +w);
+    const fila = inv.fuentes.map(f => f.cita_literal_breve.replace(/,/g, '').split(' ').map(Number)).find(c => c.length === 10 && c[0] === +w); // semana, 2,5, 5, 10, 25, 50, 75, 90, 95 y 97,5
     if (+w < 14) expect(d.peso, `semana ${w}`).toBeUndefined();
-    else expect(d.peso, `semana ${w}`).toEqual([fila[1], fila[4], fila[7]]);
+    else expect(d.peso, `semana ${w}`).toEqual([fila[2], fila[5], fila[8]]);
     const cita = inv.fuentes.find(f => f.fuente_url.endsWith(`/week-${w}/`) && /^[\d.]+(mm|cm) long$/.test(f.cita_literal_breve)).cita_literal_breve;
     const mm = cita.includes('mm') ? parseFloat(cita) : Math.round(parseFloat(cita) * 10);
     expect(d.mm, `semana ${w}`).toBe(mm);
