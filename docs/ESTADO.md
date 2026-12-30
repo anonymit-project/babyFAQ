@@ -1,6 +1,6 @@
 # Estado actual — babyFAQ
 
-Actualizar al terminar cada sesión. Última actualización: 2026-12-29.
+Actualizar al terminar cada sesión. Última actualización: 2026-12-30.
 
 ## Línea base real (periodo 2026-08-06 a 2026-11-03, GA4 + Search Console)
 
@@ -104,9 +104,10 @@ Actualizar al terminar cada sesión. Última actualización: 2026-12-29.
 - Auditoría de `masaje-bebe` (2026-12-29, D66a–D66d), la quinta de Nivel 2: el aceite de almendras deja de recomendarse, sin aceite el primer mes, avisos de sueño seguro y caídas, beneficios según la OMS y Cochrane, y movimientos corregidos. Citas en el inventario; test nuevo `tests/masaje-bebe.spec.mjs`; alta en `DEFAULT_FILES` y `validate:sources`.
 - Auditoría de `bano-bebe` (2026-12-29, D67a–D67d), la sexta de Nivel 2: costra láctea sin aceite de oliva ni de almendras, temperatura de 36–38 °C corregida, asientos de baño desaconsejados, cordón según la AEP y textos sin fuente retirados. Citas en el inventario; test nuevo `tests/bano-bebe.spec.mjs`; alta en `DEFAULT_FILES` y `validate:sources`.
 - Auditoría de `fecha-parto` (2026-12-29, D68a–D68d), la séptima de Nivel 2: semanas y días exactos, ciclo aplicado también a las semanas, trimestres del Ministerio, fechas de las ecografías según la SEGO, avisos desde la semana 41 y textos sin fuente retirados. Citas en el inventario; test nuevo `tests/fecha-parto.spec.mjs`; alta en `DEFAULT_FILES` y `validate:sources`.
+- Auditoría de `sueno-bebe` (2026-12-30, D69a–D69c), la octava de Nivel 2: horas de la OMS, siestas de la AEPap y la guía del Ministerio, sueño seguro añadido, regresiones por edad retiradas, y ventana de sueño, hora de acostarse y día de ejemplo rotulados como orientación de babyFAQ, no oficial. Citas en el inventario; test nuevo `tests/sueno-bebe.spec.mjs`; alta en `DEFAULT_FILES` y `validate:sources`.
 
 ## Siguiente
-1. Nivel 2: el resto de herramientas con tráfico, una por hilo. Al auditar `edad-corregida` y `sueno-bebe`, comprobar sus PDF de la AEP con dirección antigua (`prematuros.pdf` y `guia_trastornos_sueno.pdf`). Al auditar `semanas-a-meses` y `tamano-bebe`, usar los trimestres de `fecha-parto` (D68b).
+1. Nivel 2: el resto de herramientas con tráfico, una por hilo. Al auditar `hora-acostarse`, usar las ventanas de `sueno-bebe` y su rótulo «no oficial» (D69b), porque hoy no coinciden en todas las edades; `regresiones-sueno` da edades y duraciones sin fuente que `sueno-bebe` ya no da. Al auditar `edad-corregida`, comprobar su PDF de la AEP con dirección antigua (`prematuros.pdf`). Al auditar `semanas-a-meses` y `tamano-bebe`, usar los trimestres de `fecha-parto` (D68b).
 2. Migrar a Eleventy las 9 de Nivel 1 ya auditadas (las de `DEFAULT_FILES`), una por hilo.
 3. Fase 4 (backlinks) en paralelo: 4 correos enviados por el autor el 2026-12-28 (textos en el proyecto de Claude). Revisar respuestas y enlaces hacia el 2027-01-25.
 4. Repaso de documentación (D21c): último completo el 2026-12-27; el siguiente, antes del 2027-01-27. Al cerrar cada tarea, repaso corto de lo tocado.
@@ -157,6 +158,7 @@ Tras cada lote se actualizan `09` (quitar «pendiente de confirmación») y las 
 - **masaje-bebe (7 avisos: 6 de la ponencia del Gobierno Vasco y 1 de la AEP):** Claude las leyó a través de resúmenes con citas. Falta buscarlas con Ctrl+F en los dos PDF.
 - **bano-bebe (1 aviso: «Lactante febril»):** es la misma cita que en `fiebre`; se comprueba en la misma pasada.
 - **fecha-parto (20 avisos: 14 de la SEGO y 6 del Ministerio):** Claude leyó en el original todos menos la guía de ecografía de la SEGO (2021, 3 citas), leída a través de resúmenes. Falta buscar con Ctrl+F esas 3.
+- **sueno-bebe (7 avisos: 3 de la guía del Ministerio y 4 de la AEPap):** leídas a través de resúmenes con citas. Falta buscarlas con Ctrl+F en los dos PDF.
 - **calculadora-lactancia:** no hay PDF. La Tabla 1 de Koren es una imagen y la comprueba el test.
 - **introduccion-solidos (18 citas del mismo PDF de la AEP 2018, avisos «!»):** busca con Ctrl+F cada cita del inventario (enlace en `04`). Comprueba además, sin cita individual: «alrededor de los 6 meses» para prematuros («debe individualizarse»), las fuentes de hierro (carne roja, yema, cereales enriquecidos), 4–5 tomas de pecho sin otros lácteos, al menos 2 raciones de lácteos (unos 500 ml), sal menos de 1 g hasta 12 meses y 2 g de 1 a 3 años, y la ventaja del BLW sobre la lactancia.
 - **solidos-agua (14 citas) y alimentos-edad (9 citas):** son del mismo PDF de la AEP 2018 y se comprueban en la misma pasada. La AESAN y R7 de `alimentos-edad` ya están resueltas (D44a, D44c).
