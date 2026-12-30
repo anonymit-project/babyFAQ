@@ -1860,13 +1860,274 @@
         "periodo": "2026-08-06 a 2026-11-03"
       },
       "organismos_candidatos": [
+        "AEPap",
         "AEP",
         "OMS",
         "CDC"
       ],
-      "fuentes": [],
-      "estado_verificacion": "pendiente",
-      "ultima_revision": null,
+      "fuentes": [
+        {
+          "fuente_organismo": "AEPap (Programa de Salud Infantil: supervisión del desarrollo psicomotor, 2009, PDF)",
+          "fuente_url": "https://aepap.org/wp-content/uploads/2024/02/PSI-Supervision-del-desarrollo-psicomotor.pdf",
+          "fecha_consulta": "2026-12-30",
+          "cita_literal_breve": "15 meses: anda solo (normal hasta los 18 meses)"
+        },
+        {
+          "fuente_organismo": "AEPap (Programa de Salud Infantil: supervisión del desarrollo psicomotor, 2009, PDF)",
+          "fuente_url": "https://aepap.org/wp-content/uploads/2024/02/PSI-Supervision-del-desarrollo-psicomotor.pdf",
+          "fecha_consulta": "2026-12-30",
+          "cita_literal_breve": "No inicio de la marcha autónoma a los 16-18 meses"
+        },
+        {
+          "fuente_organismo": "AEPap (Programa de Salud Infantil: supervisión del desarrollo psicomotor, 2009, PDF)",
+          "fuente_url": "https://aepap.org/wp-content/uploads/2024/02/PSI-Supervision-del-desarrollo-psicomotor.pdf",
+          "fecha_consulta": "2026-12-30",
+          "cita_literal_breve": "No dice ninguna palabra a los 16 meses"
+        },
+        {
+          "fuente_organismo": "AEPap (Programa de Salud Infantil: supervisión del desarrollo psicomotor, 2009, PDF)",
+          "fuente_url": "https://aepap.org/wp-content/uploads/2024/02/PSI-Supervision-del-desarrollo-psicomotor.pdf",
+          "fecha_consulta": "2026-12-30",
+          "cita_literal_breve": "No sedestación sin apoyo a los 9 meses"
+        },
+        {
+          "fuente_organismo": "AEPap (Programa de Salud Infantil: supervisión del desarrollo psicomotor, 2009, PDF)",
+          "fuente_url": "https://aepap.org/wp-content/uploads/2024/02/PSI-Supervision-del-desarrollo-psicomotor.pdf",
+          "fecha_consulta": "2026-12-30",
+          "cita_literal_breve": "La existencia de un signo aislado es poco valorable"
+        },
+        {
+          "fuente_organismo": "AEPap (Programa de Salud Infantil: supervisión del desarrollo psicomotor, 2009, PDF)",
+          "fuente_url": "https://aepap.org/wp-content/uploads/2024/02/PSI-Supervision-del-desarrollo-psicomotor.pdf",
+          "fecha_consulta": "2026-12-30",
+          "cita_literal_breve": "existen grandes variaciones individuales"
+        },
+        {
+          "fuente_organismo": "AEPap (Programa de Salud Infantil: supervisión del desarrollo psicomotor, 2009, PDF)",
+          "fuente_url": "https://aepap.org/wp-content/uploads/2024/02/PSI-Supervision-del-desarrollo-psicomotor.pdf",
+          "fecha_consulta": "2026-12-30",
+          "cita_literal_breve": "No responde a “no” ni a “adiós” a los 15 meses"
+        },
+        {
+          "fuente_organismo": "AEPap (Programa de Salud Infantil: supervisión del desarrollo psicomotor, 2009, PDF)",
+          "fuente_url": "https://aepap.org/wp-content/uploads/2024/02/PSI-Supervision-del-desarrollo-psicomotor.pdf",
+          "fecha_consulta": "2026-12-30",
+          "cita_literal_breve": "Gira de prono a supino"
+        },
+        {
+          "fuente_organismo": "AEPap (Programa de Salud Infantil, de 2 meses a 2 años, 2009, PDF)",
+          "fuente_url": "https://aepap.org/wp-content/uploads/2024/02/PSI-2_meses_a_2_anos.pdf",
+          "fecha_consulta": "2026-12-30",
+          "cita_literal_breve": "Ausencia de marcha autónoma."
+        },
+        {
+          "fuente_organismo": "AEPap (Programa de Salud Infantil, de 2 meses a 2 años, 2009, PDF)",
+          "fuente_url": "https://aepap.org/wp-content/uploads/2024/02/PSI-2_meses_a_2_anos.pdf",
+          "fecha_consulta": "2026-12-30",
+          "cita_literal_breve": "Solo dice mamá y papá"
+        },
+        {
+          "fuente_organismo": "AEPap (Programa de Salud Infantil, de 2 meses a 2 años, 2009, PDF)",
+          "fuente_url": "https://aepap.org/wp-content/uploads/2024/02/PSI-2_meses_a_2_anos.pdf",
+          "fecha_consulta": "2026-12-30",
+          "cita_literal_breve": "Si tiene un vocabulario con 10 o menos palabras"
+        },
+        {
+          "fuente_organismo": "AEPap (Programa de Salud Infantil, de 2 meses a 2 años, 2009, PDF)",
+          "fuente_url": "https://aepap.org/wp-content/uploads/2024/02/PSI-2_meses_a_2_anos.pdf",
+          "fecha_consulta": "2026-12-30",
+          "cita_literal_breve": "Ausencia de bipedestación."
+        },
+        {
+          "fuente_organismo": "AEPap (Programa de Salud Infantil, primer mes, 2009, PDF)",
+          "fuente_url": "https://aepap.org/wp-content/uploads/2024/02/PSI-prenatal-primer_mes.pdf",
+          "fecha_consulta": "2026-12-30",
+          "cita_literal_breve": "No fija la mirada momentáneamente"
+        },
+        {
+          "fuente_organismo": "AEPap (Programa de Salud Infantil, de 3 a 14 años, 2009, PDF)",
+          "fuente_url": "https://aepap.org/wp-content/uploads/2024/02/PSI-3_-_14_anos.pdf",
+          "fecha_consulta": "2026-12-30",
+          "cita_literal_breve": "Ausencia de frases sencillas de dos palabras a los 3 años"
+        },
+        {
+          "fuente_organismo": "AEP, En Familia (bebé prematuro: desarrollo neurológico)",
+          "fuente_url": "https://www.aeped.es/enfamilia/salud-en-familia/bebe-prematuro-desarrollo-neurologico",
+          "fecha_consulta": "2026-12-30",
+          "cita_literal_breve": "No señala para pedir o compartir cosas alrededor del año"
+        },
+        {
+          "fuente_organismo": "AEP, En Familia (bebé prematuro: desarrollo neurológico)",
+          "fuente_url": "https://www.aeped.es/enfamilia/salud-en-familia/bebe-prematuro-desarrollo-neurologico",
+          "fecha_consulta": "2026-12-30",
+          "cita_literal_breve": "No camina de forma independiente alrededor de los 18 meses"
+        },
+        {
+          "fuente_organismo": "AEP, En Familia (bebé prematuro: desarrollo neurológico)",
+          "fuente_url": "https://www.aeped.es/enfamilia/salud-en-familia/bebe-prematuro-desarrollo-neurologico",
+          "fecha_consulta": "2026-12-30",
+          "cita_literal_breve": "Pierde habilidades que ya había adquirido en cualquier momento"
+        },
+        {
+          "fuente_organismo": "AEP, En Familia (bebé prematuro: desarrollo neurológico)",
+          "fuente_url": "https://www.aeped.es/enfamilia/salud-en-familia/bebe-prematuro-desarrollo-neurologico",
+          "fecha_consulta": "2026-12-30",
+          "cita_literal_breve": "la edad corregida se utiliza hasta los"
+        },
+        {
+          "fuente_organismo": "AEP, En Familia (el bebé de un mes)",
+          "fuente_url": "https://www.aeped.es/enfamilia/salud-en-familia/bebe-un-mes",
+          "fecha_consulta": "2026-12-30",
+          "cita_literal_breve": "ya reacciona con movimientos de su cuerpo en respuesta a la voz humana"
+        },
+        {
+          "fuente_organismo": "AEP, En Familia (el bebé de 2 a 4 meses)",
+          "fuente_url": "https://www.aeped.es/enfamilia/salud-en-familia/bebe-2-4-meses",
+          "fecha_consulta": "2026-12-30",
+          "cita_literal_breve": "A esta edad ríe a carcajadas"
+        },
+        {
+          "fuente_organismo": "AEP, En Familia (el lenguaje en el niño)",
+          "fuente_url": "https://www.aeped.es/enfamilia/salud-en-familia/lenguaje-en-nino",
+          "fecha_consulta": "2026-12-30",
+          "cita_literal_breve": "tiene un vocabulario de entre 20 y 50 palabras"
+        },
+        {
+          "fuente_organismo": "AEP, En Familia (recomendaciones sobre pantallas)",
+          "fuente_url": "https://www.aeped.es/enfamilia/actualidad/nuevas-recomendaciones-sobre-pantallas-en-infancia-adolescencia",
+          "fecha_consulta": "2026-12-30",
+          "cita_literal_breve": "De 0 a 6 años: no se recomienda el uso de ninguna pantalla"
+        },
+        {
+          "fuente_organismo": "AEP, En Familia (andadores)",
+          "fuente_url": "https://www.aeped.es/enfamilia/salud-en-familia/andadores",
+          "fecha_consulta": "2026-12-30",
+          "cita_literal_breve": "no recomienda el uso de andadores debido al alto riesgo de lesiones"
+        },
+        {
+          "fuente_organismo": "CDC, EE. UU. (indicadores del desarrollo, 2 meses)",
+          "fuente_url": "https://www.cdc.gov/act-early/es/milestones/2-months.html",
+          "fecha_consulta": "2026-12-30",
+          "cita_literal_breve": "Mantiene la cabeza alzada cuando está boca abajo"
+        },
+        {
+          "fuente_organismo": "CDC, EE. UU. (indicadores del desarrollo, 4 meses)",
+          "fuente_url": "https://www.cdc.gov/act-early/es/milestones/4-months.html",
+          "fecha_consulta": "2026-12-30",
+          "cita_literal_breve": "Responde con sonidos cuando usted le habla"
+        },
+        {
+          "fuente_organismo": "CDC, EE. UU. (indicadores del desarrollo, 6 meses)",
+          "fuente_url": "https://www.cdc.gov/act-early/es/milestones/6-months.html",
+          "fecha_consulta": "2026-12-30",
+          "cita_literal_breve": "Cuando está boca abajo, puede voltearse y quedar boca arriba"
+        },
+        {
+          "fuente_organismo": "CDC, EE. UU. (indicadores del desarrollo, 9 meses)",
+          "fuente_url": "https://www.cdc.gov/act-early/es/milestones/9-months.html",
+          "fecha_consulta": "2026-12-30",
+          "cita_literal_breve": "Se sienta sin ayuda de nadie"
+        },
+        {
+          "fuente_organismo": "CDC, EE. UU. (indicadores del desarrollo, 12 meses)",
+          "fuente_url": "https://www.cdc.gov/act-early/es/milestones/1-year.html",
+          "fecha_consulta": "2026-12-30",
+          "cita_literal_breve": "Camina apoyándose en los muebles"
+        },
+        {
+          "fuente_organismo": "CDC, EE. UU. (indicadores del desarrollo, 15 meses)",
+          "fuente_url": "https://www.cdc.gov/act-early/es/milestones/15-months.html",
+          "fecha_consulta": "2026-12-30",
+          "cita_literal_breve": "la mayoría de los niños (75 % o más)"
+        },
+        {
+          "fuente_organismo": "CDC, EE. UU. (indicadores del desarrollo, 15 meses)",
+          "fuente_url": "https://www.cdc.gov/act-early/es/milestones/15-months.html",
+          "fecha_consulta": "2026-12-30",
+          "cita_literal_breve": "Trata de decir una o dos palabras, además de “mamá” o “papá”"
+        },
+        {
+          "fuente_organismo": "CDC, EE. UU. (indicadores del desarrollo, 18 meses)",
+          "fuente_url": "https://www.cdc.gov/act-early/es/milestones/18-months.html",
+          "fecha_consulta": "2026-12-30",
+          "cita_literal_breve": "Camina sin agarrarse de alguien o a algo"
+        },
+        {
+          "fuente_organismo": "CDC, EE. UU. (indicadores del desarrollo, 18 meses)",
+          "fuente_url": "https://www.cdc.gov/act-early/es/milestones/18-months.html",
+          "fecha_consulta": "2026-12-30",
+          "cita_literal_breve": "Intenta decir tres palabras o más, además de mamá o papá"
+        },
+        {
+          "fuente_organismo": "CDC, EE. UU. (indicadores del desarrollo, 2 años)",
+          "fuente_url": "https://www.cdc.gov/act-early/es/milestones/2-years.html",
+          "fecha_consulta": "2026-12-30",
+          "cita_literal_breve": "Dice al menos dos palabras juntas"
+        },
+        {
+          "fuente_organismo": "CDC, EE. UU. (indicadores del desarrollo, 30 meses)",
+          "fuente_url": "https://www.cdc.gov/act-early/es/milestones/30-months.html",
+          "fecha_consulta": "2026-12-30",
+          "cita_literal_breve": "Dice aproximadamente 50 palabras"
+        },
+        {
+          "fuente_organismo": "CDC, EE. UU. (indicadores del desarrollo, 3 años)",
+          "fuente_url": "https://www.cdc.gov/act-early/es/milestones/3-years.html",
+          "fecha_consulta": "2026-12-30",
+          "cita_literal_breve": "Dibuja un círculo cuando le muestra cómo hacerlo"
+        },
+        {
+          "fuente_organismo": "OMS (hitos motores; cifras en sus tablas PDF)",
+          "fuente_url": "https://www.who.int/tools/child-growth-standards/standards/motor-development-milestones",
+          "fecha_consulta": "2026-12-30",
+          "cita_literal_breve": "Windows of achievement for six gross motor milestones"
+        },
+        {
+          "fuente_organismo": "Estudio de la OMS sobre seis hitos motores (2006, resumen)",
+          "fuente_url": "https://www.rti.org/publication/motor-development-study-windows-achievement-six-gross-motor-development-milestones",
+          "fecha_consulta": "2026-12-30",
+          "cita_literal_breve": "4.3%"
+        },
+        {
+          "fuente_organismo": "AEPap, Familia y Salud (desarrollo psicomotor en la primera infancia, 2025)",
+          "fuente_url": "https://www.familiaysalud.es/el-desarrollo-psicomotor-normal-en-la-primera-infancia",
+          "fecha_consulta": "2026-12-30",
+          "cita_literal_breve": "Algunos niños no gatean, caminan directamente"
+        },
+        {
+          "fuente_organismo": "AEPap, Familia y Salud (favorecer el desarrollo, 0 a 6 meses)",
+          "fuente_url": "https://www.familiaysalud.es/crecemos/del-mes-los-seis-meses/favoreciendo-un-desarrollo-psicomotor-optimo-de-nuestros-hijos-etapa",
+          "fecha_consulta": "2026-12-30",
+          "cita_literal_breve": "No se recomiendan las pantallas"
+        },
+        {
+          "fuente_organismo": "AEPap, Familia y Salud (conociendo el mundo, 6 a 12 meses)",
+          "fuente_url": "https://www.familiaysalud.es/crecemos/de-los-seis-los-doce-meses/conociendo-el-mundo-de-los-6-los-12-meses-como-podemos-ayudarle",
+          "fecha_consulta": "2026-12-30",
+          "cita_literal_breve": "Jugar a esconderse (cucú-tras) y volver a aparecer"
+        },
+        {
+          "fuente_organismo": "AEPap, Familia y Salud (ayudando a aprender, segundo año)",
+          "fuente_url": "https://www.familiaysalud.es/crecemos/el-segundo-ano/ayudando-aprender-como-hacerlo-en-el-segundo-ano-de-vida",
+          "fecha_consulta": "2026-12-30",
+          "cita_literal_breve": "Hay que repetirles muchas veces las palabras"
+        },
+        {
+          "fuente_organismo": "AEPap, Familia y Salud (desarrollo de 2 a 5 años)",
+          "fuente_url": "https://www.familiaysalud.es/crecemos/el-preescolar-2-5-anos/desarrollo-psicomotor-en-el-preescolar-2-5-anos",
+          "fecha_consulta": "2026-12-30",
+          "cita_literal_breve": "Un niño de 2 años dice frases de dos palabras"
+        },
+        {
+          "fuente_organismo": "AAP, HealthyChildren (tiempo boca abajo; fuente estadounidense)",
+          "fuente_url": "https://www.healthychildren.org/Spanish/ages-stages/baby/sleep/Paginas/The-Importance-of-Tummy-Time.aspx",
+          "fecha_consulta": "2026-12-30",
+          "cita_literal_breve": "importante para el desarrollo físico de un bebé"
+        }
+      ],
+      "estado_verificacion": "verificado",
+      "notas_verificacion": "2026-12-30 (D79a–D79c): los 4 PDF de la AEPap y las 6 fichas de la AEP los leyó Claude en el original; los CDC, la OMS, Familia y Salud y la AAP, a través de resúmenes con citas. Las citas de los PDF, pendientes de pasada a mano.",
+      "ultima_revision": "2026-12-30",
       "relacionadas": [
         "percentil",
         "juguetes-edad",
