@@ -67,6 +67,8 @@ async function checkPdf(url) {
   }
 }
 
+const paginas = new Map(); // cada página web se abre una sola vez aunque tenga varias citas (D78d)
+
 for (const slug of slugs) {
   const tool = inventario.herramientas.find(h => h.slug === slug);
   if (!tool) { console.error(`✗ ${slug}: no está en el inventario`); errors++; continue; }
@@ -91,14 +93,22 @@ for (const slug of slugs) {
       if (gh) console.log(`::warning::Fuente en PDF, verificar la cita a mano: ${f.fuente_url}`);
       continue;
     }
-    const res = await get(f.fuente_url);
+    if (!paginas.has(f.fuente_url)) paginas.set(f.fuente_url, await get(f.fuente_url));
+    let res = paginas.get(f.fuente_url);
+    const contiene = r => norm(r.html).includes(norm(f.cita_literal_breve));
     if (res.error) {
       warnings++;
       console.warn(`  ! no se pudo comprobar (${res.error}): ${f.fuente_url}`);
       if (gh) console.log(`::warning::Fuente sin comprobar (${res.error}): ${f.fuente_url}`);
       continue;
     }
-    if (norm(res.html).includes(norm(f.cita_literal_breve))) console.log(`  ✓ cita encontrada en ${f.fuente_organismo}: ${f.fuente_url}`);
+    // Una web puede devolver una vez una página incompleta: antes de dar error se vuelve a leer una sola vez.
+    if (!contiene(res)) {
+      await new Promise(r => setTimeout(r, 3000));
+      const otra = await get(f.fuente_url);
+      if (!otra.error) paginas.set(f.fuente_url, res = otra);
+    }
+    if (contiene(res)) console.log(`  ✓ cita encontrada en ${f.fuente_organismo}: ${f.fuente_url}`);
     else {
       errors++;
       console.error(`  ✗ cita NO encontrada en ${f.fuente_url}: "${f.cita_literal_breve}"`);
