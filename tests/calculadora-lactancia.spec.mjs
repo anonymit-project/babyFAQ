@@ -142,3 +142,37 @@ test('sin cálculo: peso fuera de rango, 13 bebidas y casilla vacía; no se mues
     expect(await txt(page, '#result-time')).toBe('');
   }
 });
+
+test('en móvil las bebidas caben en su tarjeta y los valores no se solapan con los botones', async ({ page }) => {
+  await open(page);
+  // Con los valores más anchos (1000 ml, 70 %)
+  await page.evaluate(() => DRINKS.forEach(d => { for (let i = 0; i < 100; i++) { stepMl(d, 1); stepGrad(d, 1); } }));
+  for (const width of [320, 360, 390, 412, 430]) {
+    await page.setViewportSize({ width, height: 800 });
+    const fallos = await page.evaluate(() => {
+      const out = [];
+      if (document.documentElement.scrollWidth > innerWidth) out.push('scroll horizontal');
+      const card = document.querySelector('.drinks-grid').closest('.card').getBoundingClientRect();
+      document.querySelectorAll('.drink-row').forEach(r => { if (r.getBoundingClientRect().right > card.right) out.push(`${r.id} se sale`); });
+      document.querySelectorAll('.hold-sel').forEach(s => {
+        const [menos, mas] = [...s.querySelectorAll('.hold-btn')].map(b => b.getBoundingClientRect());
+        const rango = document.createRange();
+        rango.selectNodeContents(s.querySelector('.hold-val'));
+        const v = rango.getBoundingClientRect();
+        if (v.left < menos.right || v.right > mas.left) out.push(`${s.querySelector('.hold-val').id} se solapa`);
+      });
+      return out;
+    });
+    expect(fallos, `${width} px`).toEqual([]);
+  }
+});
+
+test('el peso se ve vacío y, si falta, el aviso lleva al campo', async ({ page }) => {
+  await open(page);
+  await expect(page.locator('#weight')).toHaveValue('');
+  await expect(page.locator('#weight')).toHaveAttribute('placeholder', 'Escribe tu peso');
+  await page.locator('.qty-btn[aria-label^="Aumentar"]').first().click();
+  page.once('dialog', d => d.accept());
+  await page.click('.cta-btn');
+  await expect(page.locator('#weight')).toBeFocused();
+});
