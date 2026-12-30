@@ -268,11 +268,137 @@
         "periodo": "2026-08-06 a 2026-11-03"
       },
       "organismos_candidatos": [
-        "SEGO"
+        "SEGO",
+        "Junta de Andalucía",
+        "OMS",
+        "NHS",
+        "RCOG"
       ],
-      "fuentes": [],
-      "estado_verificacion": "pendiente",
-      "ultima_revision": null,
+      "fuentes": [
+        {
+          "fuente_organismo": "Junta de Andalucía (Documento de Salud de la Embarazada, 2020, PDF)",
+          "fuente_url": "https://www.juntadeandalucia.es/export/drupaljda/PDF_Cartilla_embarazada_2020.pdf",
+          "fecha_consulta": "2026-12-30",
+          "cita_literal_breve": "Si se cuentan menos de 10 movimientos durante estas dos horas"
+        },
+        {
+          "fuente_organismo": "Junta de Andalucía (Documento de Salud de la Embarazada, 2020, PDF)",
+          "fuente_url": "https://www.juntadeandalucia.es/export/drupaljda/PDF_Cartilla_embarazada_2020.pdf",
+          "fecha_consulta": "2026-12-30",
+          "cita_literal_breve": "Cuando no se produzcan movimientos fetales"
+        },
+        {
+          "fuente_organismo": "Junta de Andalucía (Documento de Salud de la Embarazada, 2020, PDF)",
+          "fuente_url": "https://www.juntadeandalucia.es/export/drupaljda/PDF_Cartilla_embarazada_2020.pdf",
+          "fecha_consulta": "2026-12-30",
+          "cita_literal_breve": "es aconsejable contar los movimientos tumbada sobre el costado izquierdo"
+        },
+        {
+          "fuente_organismo": "SEGO (Control prenatal del embarazo normal, 2018, PDF)",
+          "fuente_url": "https://sego.es/documentos/progresos/v61-2018/n5/GAP_Control%20prenatal%20del%20embarazo%20normal_6105.pdf",
+          "fecha_consulta": "2026-12-30",
+          "cita_literal_breve": "Disminución de movimientos fetales."
+        },
+        {
+          "fuente_organismo": "NHS, Reino Unido (movimientos del bebé, 2024)",
+          "fuente_url": "https://www.nhs.uk/pregnancy/keeping-well/your-babys-movements/",
+          "fecha_consulta": "2026-12-30",
+          "cita_literal_breve": "There's no set number of movements you should feel each day"
+        },
+        {
+          "fuente_organismo": "NHS, Reino Unido (movimientos del bebé, 2024)",
+          "fuente_url": "https://www.nhs.uk/pregnancy/keeping-well/your-babys-movements/",
+          "fecha_consulta": "2026-12-30",
+          "cita_literal_breve": "Do not wait until the next day – call immediately"
+        },
+        {
+          "fuente_organismo": "NHS, Reino Unido (movimientos del bebé, 2024)",
+          "fuente_url": "https://www.nhs.uk/pregnancy/keeping-well/your-babys-movements/",
+          "fecha_consulta": "2026-12-30",
+          "cita_literal_breve": "If you have not felt your baby move by 24 weeks, tell your midwife"
+        },
+        {
+          "fuente_organismo": "NHS, Reino Unido (movimientos del bebé, 2024)",
+          "fuente_url": "https://www.nhs.uk/pregnancy/keeping-well/your-babys-movements/",
+          "fecha_consulta": "2026-12-30",
+          "cita_literal_breve": "you might not feel movements until after 20 weeks"
+        },
+        {
+          "fuente_organismo": "NHS, Reino Unido (movimientos del bebé, 2024)",
+          "fuente_url": "https://www.nhs.uk/pregnancy/keeping-well/your-babys-movements/",
+          "fecha_consulta": "2026-12-30",
+          "cita_literal_breve": "You should feel your baby move right up to and during labour"
+        },
+        {
+          "fuente_organismo": "NHS, Reino Unido (movimientos del bebé, 2024)",
+          "fuente_url": "https://www.nhs.uk/pregnancy/keeping-well/your-babys-movements/",
+          "fecha_consulta": "2026-12-30",
+          "cita_literal_breve": "This is not a reliable way to check your baby's health"
+        },
+        {
+          "fuente_organismo": "RCOG, Reino Unido (movimientos del bebé en el embarazo)",
+          "fuente_url": "https://www.rcog.org.uk/for-the-public/browse-our-patient-information/your-babys-movements-in-pregnancy/",
+          "fecha_consulta": "2026-12-30",
+          "cita_literal_breve": "There is no specific number of movements that is considered normal"
+        },
+        {
+          "fuente_organismo": "RCOG, Reino Unido (movimientos del bebé en el embarazo)",
+          "fuente_url": "https://www.rcog.org.uk/for-the-public/browse-our-patient-information/your-babys-movements-in-pregnancy/",
+          "fecha_consulta": "2026-12-30",
+          "cita_literal_breve": "tends to increase until 32 weeks of pregnancy"
+        },
+        {
+          "fuente_organismo": "RCOG, Reino Unido (movimientos del bebé en el embarazo)",
+          "fuente_url": "https://www.rcog.org.uk/for-the-public/browse-our-patient-information/your-babys-movements-in-pregnancy/",
+          "fecha_consulta": "2026-12-30",
+          "cita_literal_breve": "sleep periods that mostly last between 20 and 40 minutes"
+        },
+        {
+          "fuente_organismo": "RCOG, Reino Unido (movimientos del bebé en el embarazo)",
+          "fuente_url": "https://www.rcog.org.uk/for-the-public/browse-our-patient-information/your-babys-movements-in-pregnancy/",
+          "fecha_consulta": "2026-12-30",
+          "cita_literal_breve": "afternoon and evening periods are times of peak activity"
+        },
+        {
+          "fuente_organismo": "RCOG, Reino Unido (movimientos del bebé en el embarazo)",
+          "fuente_url": "https://www.rcog.org.uk/for-the-public/browse-our-patient-information/your-babys-movements-in-pregnancy/",
+          "fecha_consulta": "2026-12-30",
+          "cita_literal_breve": "You must not wait until the next day to seek help"
+        },
+        {
+          "fuente_organismo": "OMS (atención prenatal, 2016; ficha en BIGG-REC, OPS)",
+          "fuente_url": "https://bigg-rec.bvsalud.org/en/recommendations/33ead605397e1d6ea990c2aed0f3995ed0f52a12",
+          "fecha_consulta": "2026-12-30",
+          "cita_literal_breve": "only recommended in the context of rigorous research"
+        },
+        {
+          "fuente_organismo": "OMS (atención prenatal, 2016; ficha en BIGG-REC, OPS)",
+          "fuente_url": "https://bigg-rec.bvsalud.org/en/recommendations/33ead605397e1d6ea990c2aed0f3995ed0f52a12",
+          "fecha_consulta": "2026-12-30",
+          "cita_literal_breve": "fewer than 10 distinct movements are felt within 12 hours"
+        },
+        {
+          "fuente_organismo": "OMS (atención prenatal, 2016; ficha en BIGG-REC, OPS)",
+          "fuente_url": "https://bigg-rec.bvsalud.org/en/recommendations/33ead605397e1d6ea990c2aed0f3995ed0f52a12",
+          "fecha_consulta": "2026-12-30",
+          "cita_literal_breve": "Healthy pregnant women should be made aware of the importance of fetal movements"
+        },
+        {
+          "fuente_organismo": "Cochrane (recuento de movimientos fetales)",
+          "fuente_url": "https://www.cochrane.org/CD004909/PREG_fetal-movement-counting-assessment-fetal-wellbeing",
+          "fecha_consulta": "2026-12-30",
+          "cita_literal_breve": "This review does not provide sufficient evidence to influence practice"
+        },
+        {
+          "fuente_organismo": "Royal United Hospitals Bath, NHS (movimientos del bebé, PDF)",
+          "fuente_url": "https://www.ruh.nhs.uk/patients/services/maternity/documents/Patient_Information_Your_Babys_Movements.pdf",
+          "fecha_consulta": "2026-12-30",
+          "cita_literal_breve": "Hiccups are not classified as movements"
+        }
+      ],
+      "estado_verificacion": "verificado",
+      "notas_verificacion": "2026-12-30 (D80a–D80c): el PDF de la SEGO lo leyó Claude en el original; el resto, a través de resúmenes con citas. Las 5 citas en PDF, pendientes de pasada a mano.",
+      "ultima_revision": "2026-12-30",
       "relacionadas": [
         "contracciones",
         "tamano-bebe",
