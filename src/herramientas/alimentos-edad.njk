@@ -203,6 +203,7 @@
           <tr><td>R8 Gluten</td><td>Entre los 4 y los 11 meses, idealmente hacia el sexto y en poca cantidad.</td><td>AEP, 2018</td></tr>
           <tr><td>R9 Zumos y azúcares libres</td><td>La AEP recomienda la fruta entera mejor que el zumo y aconseja evitar los azúcares libres en menores de 2 años.</td><td>AEP, 2018</td></tr>
           <tr><td>R10 Mercurio</td><td>Pez espada, tiburón, atún rojo y lucio: evitar hasta los 10 años. El atún en general: limitar.</td><td>AESAN, 2019, y AEP, 2018</td></tr>
+          <tr><td>R11 Agua</td><td>Desde los 6 meses. Cuánta al día, en <a href="/solidos-agua.html">Sólidos y agua</a>.</td><td>AEPap, 2018</td></tr>
           <tr><td>R0 Sin criterio</td><td>Alimentos que no encajan en ninguna regla anterior. La página no da edad: consulta con tu pediatra.</td><td>—</td></tr>
         </tbody>
       </table>
@@ -224,12 +225,13 @@
     <div class="sources-list">
       <div class="source-item">📖 <a href="https://static.aeped.es/recomendaciones_aep_sobre_alimentacio_n_complementaria_nov2018_v3_final_0d83dbbd5a.pdf" target="_blank" rel="noopener">AEP, Comité de Nutrición y Lactancia Materna, «Recomendaciones sobre la alimentación complementaria» (noviembre de 2018)</a>: reglas R1 a R9.</div>
       <div class="source-item">📖 <a href="https://www.aesan.gob.es/dam/jcr:37655af5-1ba6-4a9e-a756-79a51810aac7/RECOMENDACIONES_consumo_pescado_MERCURIO_AESAN_WEB.pdf" target="_blank" rel="noopener">AESAN, «Recomendaciones de consumo de pescado por presencia de mercurio» (2019)</a>: regla R10.</div>
+      <div class="source-item">📖 <a href="https://www.familiaysalud.es/vivimos-sanos/alimentacion/los-alimentos/puede-beber-agua-mi-bebe" target="_blank" rel="noopener">AEPap, Familia y Salud, «¿Puede beber agua mi bebé?» (2018)</a>: regla R11.</div>
     </div>
   </div>
 
   <p class="disclaimer">
     Última revisión: {{ ultimaRevision | fechaLarga }}<br><a href="/como-verificamos.html" style="color:var(--mid)">Cómo verificamos la información</a><br>
-    Información orientativa basada en la AEP y la AESAN. No sustituye la valoración de un profesional sanitario. Cada bebé es diferente: ante alergias, enfermedades o dudas, consulta siempre con tu pediatra.
+    Información orientativa basada en la AEP, la AESAN y la AEPap. No sustituye la valoración de un profesional sanitario. Cada bebé es diferente: ante alergias, enfermedades o dudas, consulta siempre con tu pediatra.
   </p>
 {% endblock %}
 
@@ -268,6 +270,7 @@ const RULES = {
   R9a:  { first: 24, v: a => a < 24 ? mk('no', 'La AEP aconseja evitar los azúcares libres en menores de 2 años.', 24)
                        : mk('info', 'La AEP no da pauta para mayores de 2 años. Consulta con tu pediatra.') },
   R10a: { first: 0,  v: () => mk('no', 'La AESAN recomienda que los niños de 0 a 10 años eviten el pez espada, el tiburón, el atún rojo y el lucio por su contenido en mercurio.') },
+  R11:  { first: 6,  v: a => mk(a >= 6 ? 'ok' : 'no', 'La AEPap indica que se puede ofrecer desde los 6 meses. Cuánta al día: mira nuestra página «Sólidos y agua».', 6) },
   R10l: { first: 6,  v: a => mk(a >= 6 ? 'caution' : 'no', 'La AEP aconseja limitar el atún por su contenido en mercurio.', 6) },
 };
 
@@ -345,7 +348,7 @@ const GROUPS = [
     'Albahaca|R0', 'Canela|R0', 'Pimienta|R0', 'Pimentón|R0', 'Curry|R0', 'Edulcorantes~stevia~sacarina|R0'
   ]},
   { c: 'Bebidas', ic: '💧', r: 'R0', tip: 'El agua es la bebida de referencia entre comidas.', items: [
-    'Agua|R0', 'Zumo de fruta~zumo~jugo|R9z', 'Batido de frutas~smoothie|R9z',
+    'Agua|R11', 'Zumo de fruta~zumo~jugo|R9z', 'Batido de frutas~smoothie|R9z',
     'Zumo comercial~néctar|R9a', 'Refresco~cola~fanta|R9a', 'Bebida energética|R9a', 'Bebida isotónica|R9a',
     'Infusión~manzanilla~té~café|R0'
   ]},

@@ -37,14 +37,34 @@ test('yogur y queso: no antes de los 9 meses, sí desde los 9 (coherente con ali
   expect(await txt(page, '#new-pills')).toMatch(/Pescado y marisco/);
 });
 
-test('agua: ninguna etapa da cantidades y todas lo dicen', async ({ page }) => {
+// Agua: AEPap (menores de 6 meses) y AAP (4-8 onzas de 6 a 12 meses, 8-32 de 12 a 24; 30 ml por onza). Comidas: OMS (6-8 y 9-23 meses).
+const AL_DIA = [
+  [0, 'No necesita', 'Ninguna'], [3, 'No necesita', 'Ninguna'], [4, 'No necesita', 'Aún no'], [5, 'No necesita', 'Aún no'],
+  [6, '120–240 ml', '2–3 comidas'], [8, '120–240 ml', '2–3 comidas'],
+  [9, '120–240 ml', '3–4 comidas'], [11, '120–240 ml', '3–4 comidas'],
+  [12, '240–960 ml', '3–4 comidas'], [23, '240–960 ml', '3–4 comidas'], [24, '240–960 ml', 'Como la familia'],
+];
+test('agua y comidas al día según la edad', async ({ page }) => {
   await open(page);
-  for (const m of [0, 4, 6, 8, 10, 12, 24]) {
+  for (const [m, agua, comidas] of AL_DIA) {
     await fijar(page, m);
-    const t = await txt(page, '#water-note');
-    expect(t, `${m} meses`).toContain('no da cantidades de agua');
-    expect(t, `${m} meses`).not.toMatch(/\d+\s*(?:-|–)?\s*\d*\s*ml/i);
+    expect(await txt(page, '.dia-agua .dia-valor'), `agua, ${m} meses`).toBe(agua);
+    expect(await txt(page, '.dia-comidas .dia-valor'), `comidas, ${m} meses`).toBe(comidas);
+    if (m < 6) expect(await txt(page, '#stage-card'), `${m} meses`).not.toMatch(/\d\s*ml/);
   }
+  await fijar(page, 9);
+  expect(await txt(page, '.dia-comidas .dia-nota')).toContain('1–2 tentempiés');
+  await fijar(page, 18);
+  expect(await txt(page, '#water-note')).toContain('cuenta de babyFAQ');
+});
+
+test('móvil: agua y comidas se ven sin bajar al abrir la página', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await open(page);
+  const caja = await page.locator('.dia-grid').boundingBox();
+  expect(caja.y + caja.height).toBeLessThan(844);
+  await page.setViewportSize({ width: 320, height: 700 });
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(320);
 });
 
 test('selector de edad: nombre de etapa y bloque de alérgenos', async ({ page }) => {
@@ -63,17 +83,19 @@ test('sin textos ni cifras retiradas, ni en la página ni en los datos', async (
   await open(page);
   const body = (await page.locator('body').innerText()).replace(/\s+/g, ' ');
   const datos = await page.evaluate(() => JSON.stringify(STAGES));
-  const re = /ESPGHAN|\bOMS\b|AESAN|botulismo|hiponatremia|amilasa|contraindicado|3-5 días|3–5 días|20-30 veces|ml\/día|cacahuete|sésamo|doblado el peso|mira el plato/i;
+  const re = /ESPGHAN|AESAN|botulismo|hiponatremia|amilasa|contraindicado|3-5 días|3–5 días|20-30 veces|ml\/día|cacahuete|sésamo|doblado el peso|mira el plato/i;
   expect(body).not.toMatch(re);
   expect(datos).not.toMatch(re);
 });
 
-test('página: fuente AEP enlazada una vez, revisión, FAQ idéntica al JSON-LD y botones con aria-label', async ({ page }) => {
+test('página: fuentes enlazadas una vez, revisión, FAQ idéntica al JSON-LD y botones con aria-label', async ({ page }) => {
   await open(page);
-  expect(await page.locator(`a[href="${AEP}"]`).count()).toBe(1);
+  for (const h of [AEP, 'who.int/es/news-room', 'PSI-Alimentacion-de-6-a-24-meses.pdf', 'puede-beber-agua-mi-bebe', 'Recommended-Drinks-for-Young-Children', 'Choose-Water-for-Healthy-Hydration'])
+    expect(await page.locator(`a[href*="${h}"]`).count(), h).toBe(1);
   const body = (await page.locator('body').innerText()).replace(/\s+/g, ' ');
-  expect(body).toContain('Última revisión: 5 de diciembre de 2026');
+  expect(body).toContain('Última revisión: 30 de diciembre de 2026');
   expect(body).toContain('No sustituye');
+  expect(body).toContain('fuente estadounidense, no normativa española');
   expect(await page.locator('button:not([aria-label])').count()).toBe(0);
   const faq = await page.evaluate(() => {
     const d = [...document.querySelectorAll('script[type="application/ld+json"]')].map(s => JSON.parse(s.textContent)).find(x => x['@type'] === 'FAQPage');

@@ -10,6 +10,7 @@ const norm = s => s
   .replace(/&([aeiou])acute;/gi, (_, l) => `${l}\u0301`.normalize('NFC')).replace(/&ntilde;/gi, 'ñ').replace(/&uuml;/gi, 'ü') // tildes escritas como entidades (vacunasaep.org)
   .replace(/&#x([0-9a-f]+);/gi, (_, h) => String.fromCodePoint(parseInt(h, 16)))
   .replace(/&#(\d+);/g, (_, d) => String.fromCodePoint(+d))
+  .replace(/&[nm]dash;/g, '–').replace(/[‐‑‒–—]/g, '-') // «2–3» y «2-3» son la misma cita (who.int); los números se siguen comprobando
   .replace(/[‘’]/g, "'").replace(/[“”]/g, '"').replace(/\u00a0/g, ' ')
   .replace(/\s+½/g, '½').replace(/\s+/g, ' ').toLowerCase().trim();
 

@@ -49,6 +49,7 @@ const CASOS = [
   ['Atún en lata', 6, 'caution'],
   ['Zumo de fruta', 12, 'caution'],
   ['Refresco', 12, 'no'], ['Refresco', 24, 'info'],
+  ['Agua', 6, 'ok'], ['Agua', 12, 'ok'],
   ['Queso curado', 12, 'info'], ['Kéfir', 12, 'info'],
 ];
 for (const [n, e, esperado] of CASOS) {
@@ -90,7 +91,7 @@ test('página: fuentes enlazadas una sola vez, revisión, FAQ idéntica al JSON-
   expect(await page.locator(`a[href="${AEP}"]`).count()).toBe(1);
   expect(await page.locator(`a[href="${AESAN}"]`).count()).toBe(1);
   const body = (await page.locator('body').innerText()).replace(/\s+/g, ' ');
-  expect(body).toContain('Última revisión: 30 de noviembre de 2026');
+  expect(body).toContain('Última revisión: 30 de diciembre de 2026');
   expect(body).toContain('No sustituye');
   expect(body).not.toMatch(/más de 150|botulismo|celiaqu|120 ml|cada 3 días|por la mañana|ESPGHAN|EFSA|\bOMS\b|Salmonella/i);
   expect(await page.locator('button:not([aria-label])').count()).toBe(0);

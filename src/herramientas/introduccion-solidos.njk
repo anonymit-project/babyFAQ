@@ -148,6 +148,9 @@
 
   .milk-note { background: var(--blue-bg); border: 1px solid var(--blue-border); border-radius: 12px; padding: 12px 13px; margin-bottom: 12px; font-size: 12px; color: #1a3a6a; line-height: 1.65; }
   .milk-note strong { font-weight: 600; }
+  .dia-note { background: var(--peach-bg); border: 1px solid var(--peach-border); border-radius: 12px; padding: 12px 13px; margin-bottom: 12px; font-size: 14px; color: var(--deep); line-height: 1.65; }
+  .dia-note strong { font-weight: 600; }
+  .dia-note a { color: var(--green); font-weight: 500; }
   .texture-note { background: var(--green-bg); border: 1px solid var(--green-border); border-radius: 12px; padding: 12px 13px; margin-bottom: 12px; font-size: 12px; color: #1a4a1a; line-height: 1.65; }
   .texture-note strong { font-weight: 600; }
 
@@ -254,7 +257,7 @@
   </div>
 
   <!-- Por etapa -->
-  <div class="section-label" style="padding-left:2px">Qué ofrecer en cada etapa (según la AEP)</div>
+  <div class="section-label" style="padding-left:2px">Cuántas comidas, cuánta agua y qué ofrecer en cada etapa</div>
   <div class="age-nav" id="age-nav"></div>
   <div id="stage-output"></div>
 
@@ -314,13 +317,15 @@
   <div class="sources-section">
     <h2>📚 Fuentes consultadas</h2>
     <div class="sources-list">
-      <div class="source-item">📖 <a href="https://static.aeped.es/recomendaciones_aep_sobre_alimentacio_n_complementaria_nov2018_v3_final_0d83dbbd5a.pdf" target="_blank" rel="noopener">AEP, Comité de Nutrición y Lactancia Materna, «Recomendaciones sobre la alimentación complementaria» (9 de noviembre de 2018)</a>: fuente de todo el contenido de esta página.</div>
+      <div class="source-item">📖 <a href="https://static.aeped.es/recomendaciones_aep_sobre_alimentacio_n_complementaria_nov2018_v3_final_0d83dbbd5a.pdf" target="_blank" rel="noopener">AEP, Comité de Nutrición y Lactancia Materna, «Recomendaciones sobre la alimentación complementaria» (9 de noviembre de 2018)</a>: fuente de todo el contenido, salvo las comidas y el agua al día.</div>
+      <div class="source-item">📖 <a href="https://www.who.int/es/news-room/fact-sheets/detail/infant-and-young-child-feeding" target="_blank" rel="noopener">OMS, «Alimentación del lactante y del niño pequeño» (4 de agosto de 2026)</a>: número de comidas y tentempiés al día.</div>
+      <div class="source-item">📖 <a href="https://www.healthychildren.org/Spanish/healthy-living/nutrition/Paginas/Recommended-Drinks-for-Young-Children-Ages-0-5.aspx" target="_blank" rel="noopener">AAP, «Bebidas recomendadas para niños de 0 a 5 años» (2023; fuente estadounidense, no normativa española)</a>: cantidad de agua al día.</div>
     </div>
   </div>
 
   <p class="disclaimer">
     Última revisión: {{ ultimaRevision | fechaLarga }}<br><a href="/como-verificamos.html" style="color:var(--mid)">Cómo verificamos la información</a><br>
-    Información orientativa basada en las recomendaciones de la AEP. No sustituye la valoración de un profesional sanitario. Cada bebé es diferente: ante alergias, enfermedades, prematuridad o dudas, consulta siempre con tu pediatra.
+    Información orientativa basada en las recomendaciones de la AEP, la OMS y la AAP. No sustituye la valoración de un profesional sanitario. Cada bebé es diferente: ante alergias, enfermedades, prematuridad o dudas, consulta siempre con tu pediatra.
   </p>
 {% endblock %}
 
@@ -370,6 +375,7 @@ const STAGES = [
     icon: '🌱',
     title: '6 meses',
     sub: 'El primer bocado',
+    dia: '<strong>2–3 comidas al día</strong>, además de la leche, empezando con poca cantidad (OMS).<br><strong>120–240 ml de agua al día</strong>, entre medio vaso y un vaso (AAP, EE. UU.). <a href="/solidos-agua.html">Más sobre el agua, mes a mes</a>.',
     milk: MILK_6_11,
     texture: '<strong>Aumenta la consistencia poco a poco.</strong> La AEP no da una textura concreta para el primer día. Con BLW, comida en palitos blandos; con purés, texturas grumosas y semisólidas lo antes posible, nunca más tarde de los 8–9 meses.',
     foods: [
@@ -400,6 +406,7 @@ const STAGES = [
     icon: '🥕',
     title: '7 a 8 meses',
     sub: 'Más variedad, más textura',
+    dia: '<strong>2–3 comidas al día</strong>, además de la leche (OMS).<br><strong>120–240 ml de agua al día</strong>, entre medio vaso y un vaso (AAP, EE. UU.). <a href="/solidos-agua.html">Más sobre el agua, mes a mes</a>.',
     milk: MILK_6_11,
     texture: '<strong>Sigue aumentando la consistencia.</strong> La AEP aconseja empezar con texturas grumosas y semisólidas lo antes posible, nunca más tarde de los 8–9 meses.',
     foods: [
@@ -417,6 +424,7 @@ const STAGES = [
     icon: '🥑',
     title: '9 a 11 meses',
     sub: 'Trozos y texturas variadas',
+    dia: '<strong>3–4 comidas al día</strong>, además de la leche, y 1–2 tentempiés si los necesita (OMS).<br><strong>120–240 ml de agua al día</strong>, entre medio vaso y un vaso (AAP, EE. UU.). <a href="/solidos-agua.html">Más sobre el agua, mes a mes</a>.',
     milk: MILK_6_11,
     texture: '<strong>Texturas grumosas y trozos blandos.</strong> La AEP describe problemas de alimentación a largo plazo en niños a los que se introdujeron las texturas grumosas más tarde de los 9 meses.',
     foods: [
@@ -435,6 +443,7 @@ const STAGES = [
     icon: '🍽️',
     title: '12 meses',
     sub: 'Comida familiar adaptada',
+    dia: '<strong>3–4 comidas al día</strong>, y 1–2 tentempiés si los necesita (OMS).<br><strong>240–960 ml de agua al día</strong>, de 1 a 4 vasos (AAP, EE. UU.). <a href="/solidos-agua.html">Más sobre el agua, mes a mes</a>.',
     milk: '<strong>Leche:</strong> con la dieta diversificada la cantidad de leche disminuye. La AEP aconseja mantener al menos dos raciones de lácteos al día (unos 500 ml aproximadamente). La lactancia materna puede mantenerse hasta los 2 años o más, mientras madre e hijo lo deseen.',
     texture: '<strong>Casi como la familia.</strong> Según la AEP, a los 12 meses el bebé ya puede tomar el mismo tipo de alimentos que el resto de la familia, con especial cuidado con los sólidos con riesgo de atragantamiento.',
     foods: [
@@ -523,6 +532,7 @@ function renderStage() {
         </div>
       </div>
 
+      <div class="dia-note">${s.dia}</div>
       <div class="milk-note">${s.milk}</div>
       <div class="texture-note">${s.texture}</div>
 

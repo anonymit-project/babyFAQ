@@ -106,6 +106,11 @@
 
   .block-water    { background: #e8f2f8; }
   .block-water .info-block-label { color: #3a6a9a; }
+  .dia-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 10px; }
+  .dia-dato { background: var(--warm-white); border-radius: 12px; padding: 12px; }
+  .dia-label { display: block; font-size: 12px; font-weight: 500; color: var(--mid); margin-bottom: 4px; }
+  .dia-valor { display: block; font-family: 'Fraunces', serif; font-size: 21px; line-height: 1.2; color: var(--deep); margin-bottom: 4px; }
+  .dia-nota { display: block; font-size: 12px; line-height: 1.5; color: var(--mid); }
 
   .block-allergen { background: #f0edf8; }
   .block-allergen .info-block-label { color: #6a4a9a; }
@@ -188,7 +193,7 @@
   <header>
     <span class="badge">Alimentación complementaria</span>
     <h1>¿Cuándo introducir <em>sólidos</em> y agua?</h1>
-    <p class="subtitle">Guía mes a mes sobre qué alimentos introducir según la edad de tu bebé, basada en las recomendaciones de la AEP (2018). Sobre el agua no damos cifras: no hemos verificado una pauta oficial.</p>
+    <p class="subtitle">Elige la edad de tu bebé y mira cuánta agua y cuántas comidas al día le tocan, y qué alimentos introducir en cada etapa.</p>
   </header>
 
   <div class="page-grid"><div class="left-col">
@@ -223,6 +228,24 @@
       </div>
     </div>
 
+    <div class="dia-grid" aria-live="polite">
+      <div class="dia-dato dia-agua">
+        <span class="dia-label">💧 Agua al día</span>
+        <span class="dia-valor"></span>
+        <span class="dia-nota"></span>
+      </div>
+      <div class="dia-dato dia-comidas">
+        <span class="dia-label">🍽️ Comidas al día</span>
+        <span class="dia-valor"></span>
+        <span class="dia-nota"></span>
+      </div>
+    </div>
+
+    <div class="info-block block-water">
+      <span class="info-block-label">💧 Sobre el agua</span>
+      <p class="info-note" id="water-note"></p>
+    </div>
+
     <div class="info-block block-new" id="block-new">
       <span class="info-block-label">✨ Novedades de este período</span>
       <div class="pill-list" id="new-pills"></div>
@@ -231,11 +254,6 @@
     <div class="info-block block-allergen" id="block-allergen" style="display:none">
       <span class="info-block-label">🔵 Alimentos nuevos y alergias</span>
       <p class="info-note" id="allergen-note"></p>
-    </div>
-
-    <div class="info-block block-water">
-      <span class="info-block-label">💧 Agua</span>
-      <p class="info-note" id="water-note"></p>
     </div>
 
     <div class="info-block block-tip">
@@ -276,11 +294,13 @@
 
       <div>
         <h2>El <em>agua</em> en el primer año</h2>
-        <p>Esta página no da cantidades de agua ni indica a partir de qué edad ofrecerla. No hemos verificado una pauta oficial, y preferimos no repetir cifras que no podemos respaldar.</p>
-        <p>Es una pregunta para tu pediatra o tu enfermera pediátrica, que pueden orientarte según la edad y las comidas de tu bebé. Mientras tanto, recuerda lo que sí dice la AEP: entre los 6 y los 12 meses la leche materna sigue siendo el alimento principal y los demás alimentos la complementan.</p>
+        <p>Antes de los 6 meses no necesita agua: la leche materna o de fórmula ya se la aporta, según la Asociación Española de Pediatría de Atención Primaria (AEPap). A partir de los 6 meses, con los primeros alimentos, ya se le puede ofrecer.</p>
+        <p>Las cantidades son de la Academia Americana de Pediatría (AAP): unos 120–240 ml al día hasta el año y 240–960 ml de 1 a 2 años. Es una fuente estadounidense, no normativa española: las guías de la AEP y la AEPap que hemos consultado no dan una cifra. Da el dato en onzas y aquí se redondea a 30 ml por onza.</p>
       </div>
 
       <div>
+        <h2>¿Cuántas <em>comidas al día</em>?</h2>
+        <p>La Organización Mundial de la Salud (OMS) indica 2–3 comidas al día de los 6 a los 8 meses y 3–4 de los 9 a los 23 meses, con 1–2 tentempiés más si los necesita. La AEPap da el mismo número de comidas en su programa de salud infantil. Se cuentan aparte de las tomas de leche.</p>
         <h2>La leche sigue siendo <em>lo principal</em></h2>
         <p>Entre los 6 y los 12 meses la leche materna sigue siendo el alimento principal, según la AEP, que recomienda mantenerla a demanda sin disminuir el número de tomas. La alimentación complementaria no sustituye a la leche: la complementa.</p>
         <p>En bebés que no toman el pecho, la fórmula indicada por encima de los 6 meses es la de continuación. A medida que la dieta se diversifica, la cantidad de leche disminuye; la AEP aconseja mantener al menos dos raciones de lácteos al día, unos 500 ml aproximadamente.</p>
@@ -304,19 +324,25 @@
   <div class="sources-section">
     <h2>📚 Fuentes consultadas</h2>
     <div class="sources-list">
-      <div class="source-item">📖 <a href="https://static.aeped.es/recomendaciones_aep_sobre_alimentacio_n_complementaria_nov2018_v3_final_0d83dbbd5a.pdf" target="_blank" rel="noopener">AEP, Comité de Nutrición y Lactancia Materna, «Recomendaciones sobre la alimentación complementaria» (9 de noviembre de 2018)</a>: fuente de todo el contenido de esta página.</div>
+      <div class="source-item">📖 <a href="https://static.aeped.es/recomendaciones_aep_sobre_alimentacio_n_complementaria_nov2018_v3_final_0d83dbbd5a.pdf" target="_blank" rel="noopener">AEP, Comité de Nutrición y Lactancia Materna, «Recomendaciones sobre la alimentación complementaria» (9 de noviembre de 2018)</a>: qué alimentos ofrecer, cuándo empezar y qué evitar.</div>
+      <div class="source-item">📖 <a href="https://www.who.int/es/news-room/fact-sheets/detail/infant-and-young-child-feeding" target="_blank" rel="noopener">OMS, «Alimentación del lactante y del niño pequeño» (4 de agosto de 2026)</a>: número de comidas y tentempiés al día.</div>
+      <div class="source-item">📖 <a href="https://aepap.org/wp-content/uploads/2024/02/PSI-Alimentacion-de-6-a-24-meses.pdf" target="_blank" rel="noopener">AEPap, Programa de Salud Infantil, «Alimentación de 6 a 24 meses» (2009)</a>: número de comidas al día.</div>
+      <div class="source-item">📖 <a href="https://www.familiaysalud.es/vivimos-sanos/alimentacion/los-alimentos/puede-beber-agua-mi-bebe" target="_blank" rel="noopener">AEPap, Familia y Salud, «¿Puede beber agua mi bebé?» (2018)</a>: agua antes y después de los 6 meses, y en vaso.</div>
+      <div class="source-item">📖 <a href="https://www.healthychildren.org/Spanish/healthy-living/nutrition/Paginas/Recommended-Drinks-for-Young-Children-Ages-0-5.aspx" target="_blank" rel="noopener">AAP, «Bebidas recomendadas para niños de 0 a 5 años» (2023; EE. UU.)</a>: cantidad de agua al día.</div>
+      <div class="source-item">📖 <a href="https://www.healthychildren.org/Spanish/healthy-living/nutrition/Paginas/Choose-Water-for-Healthy-Hydration.aspx" target="_blank" rel="noopener">AAP, «Elija el agua para una hidratación saludable» (2021; EE. UU.)</a>: vasos de bebida al día de 1 a 3 años.</div>
     </div>
   </div>
 
   <p class="disclaimer">
     Última revisión: {{ ultimaRevision | fechaLarga }}<br><a href="/como-verificamos.html" style="color:var(--mid)">Cómo verificamos la información</a><br>
-    Información orientativa basada en las recomendaciones de la AEP. No sustituye la valoración de un profesional sanitario. Cada bebé es diferente: ante alergias, enfermedades, prematuridad o dudas, consulta siempre con tu pediatra.
+    Información orientativa basada en las recomendaciones de la AEP, la AEPap, la OMS y la AAP. No sustituye la valoración de un profesional sanitario. Cada bebé es diferente: ante alergias, enfermedades, prematuridad o dudas, consulta siempre con tu pediatra.
   </p>
 {% endblock %}
 
 {% block script %}{% raw %}
 <script>
-const WATER = 'Esta página no da cantidades de agua ni indica cuándo ofrecerla: no hemos verificado una pauta oficial. Consúltalo con tu pediatra.';
+// Al día: [cifra, aclaración]. Agua: AEPap (menores de 6 meses) y AAP (4-8 y 8-32 onzas; 1 onza ≈ 30 ml; vaso de 240 ml). Comidas: OMS y AEPap.
+const COMIDAS_24M = ['Como la familia', 'La pauta de la OMS llega hasta los 23 meses'];
 
 const STAGES = [
   {
@@ -326,7 +352,9 @@ const STAGES = [
     tlDesc: 'Según la AEP, no se deben introducir otros alimentos antes del cuarto mes.',
     nuevo: ['Leche materna a demanda', 'Fórmula, si no toma el pecho'],
     allergenNote: null,
-    waterNote: WATER,
+    agua: ['No necesita', 'Solo leche hasta los 6 meses'],
+    comidas: ['Ninguna', 'De momento, solo leche'],
+    waterNote: 'Los menores de 6 meses no necesitan agua, según la AEPap: la leche materna o de fórmula ya se la aporta. Si crees que la necesita, consulta antes con su pediatra.',
     tip: 'La AEP recomienda mantener la lactancia materna exclusiva durante los 6 primeros meses.',
     warn: null,
   },
@@ -337,7 +365,9 @@ const STAGES = [
     tlDesc: 'Con lactancia materna la AEP espera a los 6 meses. Si no toma el pecho, puede empezar entre el cuarto y el sexto mes, nunca antes.',
     nuevo: ['Observar las señales de preparación', 'Consultar con el pediatra'],
     allergenNote: null,
-    waterNote: WATER,
+    agua: ['No necesita', 'Solo leche hasta los 6 meses'],
+    comidas: ['Aún no', 'Se cuentan desde los 6 meses. Si no toma el pecho y ya ha empezado, sigue la pauta de su pediatra'],
+    waterNote: 'Los menores de 6 meses no necesitan agua, según la AEPap: la leche materna o de fórmula ya se la aporta. Si crees que la necesita, consulta antes con su pediatra.',
     tip: 'La AEP incluye entre las señales de que el bebé está preparado el interés activo por la comida, la desaparición del reflejo de extrusión, coger comida con la mano y llevársela a la boca, y mantenerse sentado con apoyo. Recuerda que no todos los niños adquieren estas capacidades a la misma edad.',
     warn: 'Entre los 4 y los 6 meses, en niños amamantados, la AEP no ha encontrado beneficios de empezar antes y sí un aumento de las infecciones. En los bebés prematuros el comienzo debe individualizarse: consúltalo con tu pediatra.',
   },
@@ -358,7 +388,9 @@ const STAGES = [
       'Aceite de oliva',
     ],
     allergenNote: 'La AEP recomienda introducir los alimentos de uno en uno, con intervalos de unos días, y señala que retrasar la introducción de alimentos potencialmente alergénicos más allá de los 6 meses no previene la alergia. Si tu bebé tiene una alergia diagnosticada, sigue las indicaciones de su pediatra.',
-    waterNote: WATER,
+    agua: ['120–240 ml', 'Entre medio vaso y un vaso'],
+    comidas: ['2–3 comidas', 'Además de la leche. Al principio, poca cantidad'],
+    waterNote: 'Con medio vaso al día ya está en el margen; la leche sigue aportando el resto de los líquidos. Ofrécesela en vaso: si toma el pecho, así no interfiere con la lactancia (AEPap).',
     tip: 'La leche materna sigue siendo el alimento principal y los alimentos la complementan. La AEP recomienda ofrecer de forma prioritaria los alimentos ricos en hierro y zinc. Si rechaza uno nuevo, sigue ofreciéndolo sin presionar.',
     warn: 'Según la AEP, no se debe añadir sal y se evitan durante el primer año las verduras de hoja verde con alto contenido en nitratos (acelga, espinaca y borraja).',
   },
@@ -372,7 +404,9 @@ const STAGES = [
       'Texturas grumosas y semisólidas',
     ],
     allergenNote: null,
-    waterNote: WATER,
+    agua: ['120–240 ml', 'Entre medio vaso y un vaso'],
+    comidas: ['2–3 comidas', 'Además de la leche'],
+    waterNote: 'Con medio vaso al día ya está en el margen; la leche sigue aportando el resto de los líquidos. Ofrécesela en vaso: si toma el pecho, así no interfiere con la lactancia (AEPap).',
     tip: 'La AEP aconseja aumentar progresivamente la consistencia y empezar con texturas grumosas y semisólidas lo antes posible, nunca más tarde de los 8-9 meses.',
     warn: 'El yogur natural y el queso se sitúan, según la AEP, desde los 9 meses; la leche de vaca entera, desde los 12.',
   },
@@ -386,7 +420,9 @@ const STAGES = [
       'Trozos blandos y texturas variadas',
     ],
     allergenNote: null,
-    waterNote: WATER,
+    agua: ['120–240 ml', 'Entre medio vaso y un vaso'],
+    comidas: ['3–4 comidas', 'Además de la leche, y 1–2 tentempiés si los necesita'],
+    waterNote: 'Con medio vaso al día ya está en el margen; la leche sigue aportando el resto de los líquidos. Ofrécesela en vaso: si toma el pecho, así no interfiere con la lactancia (AEPap).',
     tip: 'La AEP describe problemas de alimentación a largo plazo en niños a los que se introdujeron las texturas grumosas más tarde de los 9 meses.',
     warn: 'Leche de vaca entera como bebida: desde los 12 meses. Azúcares, miel, cacao, bollería y embutidos: a partir de los 12 meses, cuanto más tarde y en menor cantidad, mejor. Para sólidos con riesgo de atragantamiento, consulta Alimentos por edad.',
   },
@@ -400,7 +436,9 @@ const STAGES = [
       'Comida familiar sin sal añadida',
     ],
     allergenNote: null,
-    waterNote: WATER,
+    agua: ['240–960 ml', 'De 1 a 4 vasos'],
+    comidas: ['3–4 comidas', 'Y 1–2 tentempiés si los necesita'],
+    waterNote: 'Para situarte: la AAP habla de unos 4 vasos de bebidas al día de 1 a 3 años, contando el agua y la leche. Si toma 2 vasos de leche, quedan unos 2 de agua (cuenta de babyFAQ).',
     tip: 'La AEP indica que la lactancia materna puede mantenerse hasta los 2 años o más, mientras madre e hijo lo deseen. Con la dieta diversificada la cantidad de leche disminuye, y se aconseja mantener al menos dos raciones de lácteos al día (unos 500 ml aproximadamente).',
     warn: 'Sal: la AEP orienta menos de 1 g al día hasta los 12 meses y 2 g al día de 1 a 3 años. Azúcares, miel y cacao: cuanto más tarde y menos, mejor. La fruta entera mejor que el zumo y sin azúcares libres en menores de 2 años.',
   },
@@ -501,6 +539,11 @@ function render() {
     blockAllergen.style.display = 'none';
   }
 
+  const comidas = month >= 24 ? COMIDAS_24M : stage.comidas;
+  document.querySelector('.dia-agua .dia-valor').textContent    = stage.agua[0];
+  document.querySelector('.dia-agua .dia-nota').textContent     = stage.agua[1];
+  document.querySelector('.dia-comidas .dia-valor').textContent = comidas[0];
+  document.querySelector('.dia-comidas .dia-nota').textContent  = comidas[1];
   document.getElementById('water-note').textContent = stage.waterNote;
   document.getElementById('tip-note').textContent   = stage.tip;
 
