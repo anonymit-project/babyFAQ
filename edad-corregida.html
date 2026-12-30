@@ -2,9 +2,9 @@
 <html lang="es">
 <head>
 <title>Edad corregida bebé prematuro · Calculadora · babyFAQ</title>
-<meta name="description" content="Calcula la edad corregida de tu bebé prematuro: introduce semanas de gestación y edad actual. Hitos de desarrollo ajustados y cuándo dejar de usarla.">
+<meta name="description" content="Calcula la edad corregida de tu bebé prematuro con sus semanas de gestación y su edad. Mira qué suele hacer a esa edad y cuándo consultar al pediatra.">
 <meta property="og:title" content="Edad corregida bebé prematuro · Calculadora · babyFAQ">
-<meta property="og:description" content="Calcula la edad corregida de tu bebé prematuro. Obtén los hitos de desarrollo ajustados y descubre cuándo se pasa a usar la edad cronológica.">
+<meta property="og:description" content="Calcula la edad corregida de tu bebé prematuro. Mira qué suele hacer a esa edad, cuándo consultar y hasta cuándo se usa.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://babyfaq.es/edad-corregida.html">
 <meta name="theme-color" content="#fdf6ee">
@@ -175,7 +175,7 @@
   <header>
     <span class="badge">Prematuros</span>
     <h1>¿Cuál es su <em>edad corregida</em>?</h1>
-    <p class="subtitle">Para bebés prematuros, la edad corregida es la referencia real para valorar el desarrollo, los hitos de crecimiento y cuándo introducir cada etapa.</p>
+    <p class="subtitle">Si nació antes de la semana 37, di en qué semana y qué edad tiene. Verás su edad corregida, qué suele hacer un bebé a esa edad y cuándo consultar.</p>
   </header>
 
   <div class="page-grid">
@@ -234,12 +234,12 @@
 
         <!-- Aviso: aún no ha llegado al término -->
         <div class="notice notice-amber" id="notice-preterm" style="display:none">
-          ⏳ <strong>Tu bebé aún no ha llegado a la semana 40.</strong> Todavía está en el período equivalente al embarazo. Sigue las indicaciones del equipo de neonatología — la edad corregida empieza a contarse desde la semana 40.
+          ⏳ <strong>Tu bebé aún no ha llegado a la semana 40.</strong> Con estos datos, hoy estaría en la <strong>semana <span id="pre-week"></span></strong> del embarazo. La edad corregida se cuenta desde la semana 40, así que todavía no se compara con los hitos de otros bebés. Las vacunas no esperan: según el Ministerio de Sanidad, empiezan a los 2 meses desde que nació. Para lo demás, sigue las indicaciones de su equipo de neonatología.
         </div>
 
         <!-- Aviso: ya superó los 2 años corregidos -->
         <div class="notice notice-green" id="notice-exceeded" style="display:none">
-          ✅ <strong>Tu bebé ya ha superado los 2 años de edad corregida.</strong> A partir de ahora se usa la edad cronológica como referencia para el desarrollo. ¡Un gran hito para toda la familia!
+          ✅ <strong>Ya ha superado los 2 años de edad corregida.</strong> Según la Asociación Española de Pediatría (AEP), en la mayoría de los niños se usa hasta los 2 años: desde ahora, cuenta su edad real. Si nació muy prematuro, algunos profesionales la siguen usando hasta los 3 años para aspectos concretos del desarrollo. Pregunta a su equipo.
         </div>
 
         <!-- Resultados principales -->
@@ -260,12 +260,12 @@
             <div class="stat-block">
               <span class="stat-label">Semanas prematuro</span>
               <span class="stat-value" id="prem-val">—</span>
-              <span class="stat-sub">antes del término</span>
+              <span class="stat-sub">antes de la semana 40</span>
             </div>
             <div class="stat-block">
-              <span class="stat-label">Diferencia real</span>
+              <span class="stat-label">Diferencia</span>
               <span class="stat-value" id="diff-val">—</span>
-              <span class="stat-sub">menos que cronológica</span>
+              <span class="stat-sub">menos que la cronológica</span>
             </div>
             <div class="stat-block">
               <span class="stat-label">Hasta los 2 años</span>
@@ -283,13 +283,15 @@
           </div>
 
           <div class="milestone-block">
-            <span class="milestone-title">🌱 Hitos esperados ahora · edad corregida</span>
+            <span class="milestone-title">🌱 Qué suele hacer · edad corregida</span>
             <p class="milestone-text" id="milestone-text">—</p>
           </div>
 
           <div class="context-note" id="context-note"></div>
 
         </div><!-- /main-results -->
+
+        <div class="notice notice-amber" id="alert-block" style="margin-top:12px;margin-bottom:0"></div>
       </div><!-- /result-card -->
     </div><!-- /right-col -->
 
@@ -299,30 +301,44 @@
   <div class="info-section">
 
     <h2>¿Qué es la <em>edad corregida</em>?</h2>
-    <p>La edad corregida (también llamada edad ajustada o edad postconcepcional) es la edad que tendría tu bebé si hubiera nacido en la semana 40 de gestación. Se calcula restando a la edad real desde el nacimiento las semanas que nació antes de término.</p>
-    <p>Por ejemplo, un bebé nacido en la semana 32 —ocho semanas antes del término— que ahora tiene 5 meses de vida tiene una <strong>edad corregida de 3 meses</strong>. Eso significa que su sistema nervioso central, su desarrollo motor y su madurez cognitiva deben compararse con los de un bebé de 3 meses, no de 5. Usar la edad cronológica como referencia llevaría sistemáticamente a diagnósticos erróneos.</p>
+    <p>La edad corregida es la edad que tendría tu bebé si hubiera nacido en la semana 40 de gestación. Se calcula restando a su edad desde el nacimiento las semanas que se adelantó.</p>
+    <p>Por ejemplo, un bebé que nació en la semana 32 se adelantó 8 semanas. Si ahora tiene 4 meses, su <strong>edad corregida es de unos 2 meses</strong>: según la Academia Americana de Pediatría (AAP, de EE. UU.), se espera que empiece a sostener la cabeza y a sonreír, pero no que se dé la vuelta.</p>
+    <p>Esta calculadora usa meses de calendario. Si tu pediatra cuenta meses de 4 semanas, como hace la AAP, el resultado puede variar en unas semanas.</p>
 
     <div class="info-divider"></div>
 
     <h2>¿Hasta cuándo se <em>utiliza</em>?</h2>
-    <p>La edad corregida se usa como referencia principal <strong>hasta los 2 años de edad corregida</strong>. A partir de ese momento, el cerebro del niño ha tenido tiempo suficiente para compensar el adelanto del nacimiento y el desarrollo tiende a equipararse con el de los nacidos a término.</p>
-    <p>En la práctica, muchos neonatólogos empiezan a introducir progresivamente la edad cronológica a partir del año corregido, especialmente para el lenguaje y las habilidades sociales, donde la brecha se cierra antes. La transición no es brusca: se van usando las dos referencias en paralelo hasta que se unifican.</p>
-    <p>Para bebés muy prematuros (antes de la semana 28) el seguimiento suele extenderse más allá de los 2 años corregidos y lo lleva de forma individualizada el equipo de neonatología del hospital de referencia.</p>
+    <p>Según la AEP, en la mayoría de los niños se usa <strong>hasta los 2 años</strong>. En los muy prematuros, algunos profesionales la mantienen hasta los 3 para valorar aspectos concretos del desarrollo. Esta calculadora cuenta hasta los 2 años corregidos.</p>
+    <p>La AAP explica que a los 2 años la mayoría de los niños ya han alcanzado el rango esperado y no hace falta seguir haciendo la cuenta.</p>
+    <p>Dejar de corregir la edad no significa dejar el seguimiento. Para quienes nacieron antes de la semana 32 o con menos de 1.500 g, la SENeo pone como mínimo los 2 años corregidos y ve deseable seguir hasta los 5–7 años.</p>
 
     <div class="info-divider"></div>
 
     <h2>¿Para qué sirve en el <em>día a día</em>?</h2>
-    <p><strong>Percentiles y crecimiento:</strong> el peso, la talla y el perímetro craneal deben compararse con las curvas de crecimiento usando la edad corregida, no la cronológica. Muchos pediatras lo hacen automáticamente, pero es importante que los padres también lo entiendan para no generar comparaciones que no corresponden.</p>
-    <p><strong>Hitos de desarrollo:</strong> la sonrisa social, el sostén cefálico, el gateo, las primeras palabras o los primeros pasos se esperan según la edad corregida. Un bebé prematuro que «tarda más» que sus amigos nacidos a término puede estar completamente dentro de la normalidad ajustada.</p>
-    <p><strong>Alimentación complementaria:</strong> la introducción de sólidos también se planifica en torno a los <strong>6 meses de edad corregida</strong>, no cronológica, aunque siempre con flexibilidad según las señales del bebé y la orientación del pediatra o neonatólogo.</p>
-    <p><strong>Vacunas:</strong> a diferencia del desarrollo, el calendario vacunal sigue la edad cronológica desde el nacimiento, independientemente de las semanas de gestación. Las vacunas no se retrasan por prematuridad.</p>
+    <p><strong>Peso, talla y cabeza:</strong> la AEP y la SENeo indican valorarlos con la edad corregida. En la <a href="/percentil.html" style="color:var(--terracota)">calculadora de percentiles</a>, pon los meses corregidos. Hasta la semana 44, es decir, hasta las 4 semanas corregidas, la SENeo recomienda otras curvas (las de Fenton), que lleva su equipo sanitario.</p>
+    <p><strong>Desarrollo:</strong> sonreír, sentarse, andar o hablar se comparan con la edad corregida, no con la de otros bebés nacidos el mismo día.</p>
+    <p><strong>Primeros alimentos:</strong> la AEP pide individualizar. En general no recomienda empezar antes de los 4 meses corregidos, y dice que la mayoría de los prematuros estarán preparados entre los 5 y los 7 meses de edad real, si ya tienen madurez suficiente: se mantienen sentados con apoyo, controlan bien la cabeza, muestran interés por la comida y no la empujan con la lengua. El programa de la Asociación Española de Pediatría de Atención Primaria (AEPap) para menores de 1.500 g o de 32 semanas los sitúa más tarde, a los 6 meses corregidos. Decide el momento con su pediatra.</p>
+    <p><strong>Vacunas:</strong> aquí no se corrige la edad. El Ministerio de Sanidad indica vacunar según la edad desde el nacimiento, empezando a los 2 meses, sin importar las semanas de gestación ni el peso al nacer. Mira qué toca en el <a href="/vacunas.html" style="color:var(--terracota)">calendario de vacunas</a>.</p>
 
     <div class="info-divider"></div>
 
-    <h2>La prematuridad <em>no es un límite</em></h2>
-    <p>La gran mayoría de bebés prematuros, con el seguimiento adecuado, alcanzan un desarrollo completamente normal en los primeros años de vida. El cerebro del recién nacido tiene una plasticidad extraordinaria, especialmente cuando el entorno es estable, estimulante y lleno de vínculo afectivo.</p>
-    <p>Las primeras semanas pueden ser emocionalmente muy intensas para las familias, con estancias en UCIN, monitores y procedimientos que generan ansiedad comprensible. Saber que los hitos tardarán más —pero llegarán— ayuda a mantener una perspectiva realista y serena.</p>
-    <p>Si tienes dudas sobre el desarrollo de tu bebé, el neonatólogo o el equipo de seguimiento de prematuros de tu hospital son siempre la mejor fuente de información. Esta herramienta es orientativa y no sustituye la valoración clínica individualizada.</p>
+    <h2>¿Y si va <em>más despacio</em>?</h2>
+    <p>Puede pasar aunque corrijas la edad. La SENeo explica que los prematuros con buena evolución motora pueden sentarse y andar más tarde que los nacidos a término. En un estudio español que recoge su protocolo, con niños de menos de 1.500 g al nacer y desarrollo motor normal a los 2 años:</p>
+    <p>· <strong>Sentarse sin apoyo:</strong> la mitad lo hacía a los 7–8 meses corregidos, y 9 de cada 10, entre los 9 y los 11.<br>· <strong>Andar solo:</strong> la mitad lo hacía entre los 13 y los 15 meses corregidos, y 9 de cada 10, entre los 16 y los 20.</p>
+    <p>Los que menos pesaron al nacer fueron los que más tardaron. Estas cifras no son un plazo para esperar: la AEPap usa como corte los 9 meses corregidos para sentarse y los 18 para andar. Si no lo hace a esa edad, coméntalo con su pediatra.</p>
+    <p>Para la AAP, lo más importante es que tu hijo vaya progresando. Si algo te preocupa, la AEP prefiere que consultes sin esperar a la siguiente revisión.</p>
+
+    <div class="info-divider"></div>
+
+    <h2>¿Cuándo <em>consultar</em>?</h2>
+    <p>La AEP aconseja consultar con el pediatra si, contando siempre la edad corregida, el bebé:</p>
+    <p>· no fija la mirada ni sonríe hacia los 3 meses;<br>· no coge objetos hacia los 5–6 meses;<br>· no se mantiene sentado alrededor de los 9 meses;<br>· no señala para pedir o compartir cosas alrededor del año;<br>· no dice ninguna palabra con significado, o no camina solo, alrededor de los 18 meses.</p>
+    <p>También si no sostiene bien la cabeza, no balbucea o no responde a su nombre (la AEP no pone edad a estas señales), y en cualquier momento si pierde habilidades que ya tenía.</p>
+
+    <div class="info-divider"></div>
+
+    <h2>¿Cuándo se considera <em>prematuro</em>?</h2>
+    <p>Para la Organización Mundial de la Salud (OMS), un bebé es prematuro si nace antes de completar 37 semanas. Distingue tres grupos: prematuro extremo (menos de 28 semanas), muy prematuro (de 28 a 32) y moderado a tardío (de 32 a 37).</p>
 
   </div>
 
@@ -330,17 +346,22 @@
   <div class="sources-section">
     <h2>📚 Fuentes consultadas</h2>
     <ul class="sources-list">
-      <li>👶 <a href="https://www.aeped.es/sites/default/files/documentos/prematuros.pdf" target="_blank" rel="noopener">Asociación Española de Pediatría (AEP) — Seguimiento del prematuro</a></li>
-      <li>🏥 <a href="https://www.se-neonatal.es/" target="_blank" rel="noopener">Sociedad Española de Neonatología (SENeo) — Guías de práctica clínica</a></li>
-      <li>🌍 <a href="https://www.who.int/news-room/fact-sheets/detail/preterm-birth" target="_blank" rel="noopener">Organización Mundial de la Salud (OMS) — Parto prematuro: datos y cifras</a></li>
-      <li>🩺 <a href="https://www.healthychildren.org/English/ages-stages/baby/preemie/Pages/Corrected-Age-For-Preemies.aspx" target="_blank" rel="noopener">Academia Americana de Pediatría (AAP) — Edad corregida para prematuros</a></li>
+      <li>👶 <a href="https://www.aeped.es/enfamilia/salud-en-familia/edad-corregida-bebes-prematuros" target="_blank" rel="noopener">AEP, En Familia — Edad corregida en los bebés prematuros</a>: cálculo, hasta cuándo se usa, crecimiento y primeros alimentos</li>
+      <li>🌱 <a href="https://www.aeped.es/enfamilia/salud-en-familia/bebe-prematuro-desarrollo-neurologico" target="_blank" rel="noopener">AEP, En Familia — Bebé prematuro: desarrollo neurológico</a>: qué suele hacer a cada edad corregida y cuándo consultar</li>
+      <li>📋 <a href="https://www.aeped.es/enfamilia/salud-en-familia/seguimiento-bebe-prematuro-tras-alta-hospitalaria" target="_blank" rel="noopener">AEP, En Familia — Seguimiento del bebé prematuro tras el alta</a>: consultar sin esperar a la revisión</li>
+      <li>🏥 <a href="https://aepap.org/wp-content/uploads/2024/02/Protocolo-Seguimiento_recien_nacido_SENeo-OK-web.pdf" target="_blank" rel="noopener">SENeo, con la AEPap — Seguimiento del recién nacido menor de 1.500 g o de 32 semanas (2017, PDF)</a>: curvas, edades de sentarse y andar, y seguimiento</li>
+      <li>🏥 <a href="https://aepap.org/wp-content/uploads/2024/02/PSI-nacidos-de-menos-de-1.500-gramos.pdf" target="_blank" rel="noopener">AEPap — Programa de Salud Infantil, nacidos de menos de 1.500 g o 32 semanas (2009, PDF)</a>: primeros alimentos y edades de corte para sentarse y andar</li>
+      <li>💉 <a href="https://www.sanidad.gob.es/areas/promocionPrevencion/vacunaciones/enfermedades/docs/Vacunacion_Prematuros.pdf" target="_blank" rel="noopener">Ministerio de Sanidad — Vacunación en prematuros (2019, PDF)</a></li>
+      <li>🩺 <a href="https://www.healthychildren.org/Spanish/ages-stages/baby/preemie/Paginas/Corrected-Age-For-Preemies.aspx" target="_blank" rel="noopener">AAP (EE. UU.) — Edad corregida para bebés prematuros</a>: ejemplo de cálculo</li>
+      <li>🩺 <a href="https://www.healthychildren.org/Spanish/ages-stages/baby/preemie/Paginas/Preemie-Milestones.aspx" target="_blank" rel="noopener">AAP (EE. UU.) — Hitos del desarrollo del bebé prematuro</a>: hitos de los 15 meses y los 2 años</li>
+      <li>🌍 <a href="https://www.who.int/es/news-room/fact-sheets/detail/preterm-birth" target="_blank" rel="noopener">OMS — Nacimientos prematuros</a>: grupos por semanas</li>
     </ul>
   </div>
 
   <p class="disclaimer">
-    Basado en los criterios de la Sociedad Española de Neonatología (SENeo) y la Academia Americana de Pediatría (AAP).
-    Las vacunas siguen el calendario cronológico con independencia de la edad corregida.
-    Consulta siempre con tu equipo de neonatología ante cualquier duda sobre el desarrollo de tu bebé.
+    Última revisión: 30 de diciembre de 2026<br><a href="/como-verificamos.html" style="color:var(--mid)">Cómo verificamos la información</a><br>
+    Información orientativa basada en la AEP, la SENeo, la AEPap, el Ministerio de Sanidad, la OMS y la AAP. No sustituye la valoración de un profesional sanitario.
+    Cada bebé es diferente: ante cualquier duda, consulta con su pediatra o con su equipo de neonatología.
   </p>
 
 </div><!-- /container -->
@@ -355,43 +376,50 @@ const GEST_MIN = 24, GEST_MAX = 36;
 const AGE_M_MIN = 0,  AGE_M_MAX = 30;
 const AGE_W_MIN = 0,  AGE_W_MAX = 3;
 
-// ── Gestational labels ─────────────────────────────────────────────
-const GEST_LABELS = {
-  24: 'Microprematuro extremo — cuidados intensivos neonatales',
-  25: 'Microprematuro extremo',
-  26: 'Gran prematuro',
-  27: 'Gran prematuro',
-  28: 'Gran prematuro',
-  29: 'Prematuro moderado',
-  30: 'Prematuro moderado',
-  31: 'Prematuro moderado',
-  32: 'Prematuro moderado',
-  33: 'Prematuro tardío',
-  34: 'Prematuro tardío',
-  35: 'Prematuro tardío',
-  36: 'Prematuro tardío — cerca del término',
-};
+const SEM_MES = 365.25 / 12 / 7; // semanas por mes de calendario
 
-// ── Milestones by corrected age (months) ───────────────────────────
-const MILESTONES = [
-  { from: 0,  to: 1,  text: 'Reflejos primitivos activos: succión, prensión, moro. Fija la mirada en caras a 20–30 cm. Reacciona a sonidos bruscos. El sueño ocupa la mayor parte del día.' },
-  { from: 1,  to: 2,  text: 'Empieza a seguir objetos en movimiento con la mirada. Primeros arrullos y vocalizaciones suaves. Puede sostener la cabeza brevemente en posición boca abajo.' },
-  { from: 2,  to: 3,  text: 'Aparece la sonrisa social: responde con una sonrisa al ver una cara conocida. El sostén cefálico mejora progresivamente. Balbucea y responde a la voz de sus cuidadores.' },
-  { from: 3,  to: 4,  text: 'Sigue objetos con fluidez. Se lleva las manos a la boca. Levanta el pecho apoyándose en los antebrazos en boca abajo. Coge objetos si se los acercas a la mano.' },
-  { from: 4,  to: 5,  text: 'Ríe a carcajadas. Coge objetos y empieza a pasarlos de una mano a otra. Puede darse la vuelta de boca abajo a boca arriba. Explora todo con la mirada.' },
-  { from: 5,  to: 6,  text: 'Se sienta con apoyo. Transfiere objetos entre manos con más soltura. Balbucea con más variedad de sonidos (ba, ma, da). Muestra interés por lo que comen los adultos.' },
-  { from: 6,  to: 7,  text: 'Momento habitual para introducir la alimentación complementaria (edad corregida). Se sienta con apoyo estable. Reconoce su nombre. El juego cara a cara le fascina.' },
-  { from: 7,  to: 9,  text: 'Gateo emergente (primero reptando, luego a cuatro patas). Pinza digital en desarrollo. Dice "mamá" o "papá" sin significado concreto. Aparece la ansiedad de separación.' },
-  { from: 9,  to: 12, text: 'Gateo consolidado. Se pone de pie agarrándose a muebles. Pinza fina desarrollada. Entiende el "no" y algunas palabras. Busca objetos escondidos (permanencia del objeto).' },
-  { from: 12, to: 15, text: 'Primeros pasos (puede llegar hasta los 15–18 meses corregidos en la normalidad). Primera palabra con significado claro. Señala con el dedo índice para pedir o mostrar.' },
-  { from: 15, to: 18, text: 'Camina con más seguridad, aunque se cae. Vocabulario de 5–15 palabras. Juego simbólico sencillo (da de comer a un muñeco, habla por teléfono de juguete). Sube escaleras con ayuda.' },
-  { from: 18, to: 21, text: 'Vocabulario en expansión rápida. Primeras combinaciones de dos palabras ("mamá agua", "más pan"). Corre aunque con poca estabilidad. Muestra frustración con claridad.' },
-  { from: 21, to: 24, text: 'Frases de dos palabras consolidadas. Nombra objetos y personas conocidas. Corre, salta y trepa. Juego paralelo con otros niños. Interés emergente por el control de esfínteres.' },
+// ── Grupos de la OMS por semanas de gestación ──────────────────────
+function gestLabel(w) {
+  if (w < 28) return 'Prematuro extremo, según la OMS';
+  if (w < 32) return 'Muy prematuro, según la OMS';
+  return 'Prematuro moderado a tardío, según la OMS';
+}
+
+// ── Hitos por edad corregida: AEP, salvo los 15 meses (AAP) ────────
+const HITOS = [
+  { m: 2,  cuando: 'hacia los 2 meses corregidos (AEP)', text: 'sigue objetos o personas con la mirada, sonríe a quien lo cuida, gira la cabeza hacia los sonidos y empieza a sostenerla mejor boca abajo.' },
+  { m: 4,  cuando: 'hacia los 4 meses corregidos (AEP)', text: 'sujeta juguetes, se lleva las manos a la boca, ríe, muestra interés por las personas y puede empezar a girarse.' },
+  { m: 6,  cuando: 'hacia los 6 meses corregidos (AEP)', text: 'se voltea, se mantiene sentado con apoyo, coge objetos con las dos manos y los pasa de una a otra, responde a su nombre y balbucea con sonidos diferentes.' },
+  { m: 9,  cuando: 'hacia los 9 meses corregidos (AEP)', text: 'puede mantenerse sentado sin apoyo, desplazarse gateando o de otra forma, ponerse de pie con ayuda, señalar lo que le interesa e imitar sonidos y gestos sencillos.' },
+  { m: 12, cuando: 'hacia los 12 meses corregidos (AEP)', text: 'muchos dan sus primeros pasos, usan gestos (decir adiós, señalar), dicen alguna palabra sencilla y disfrutan jugando con quien los cuida.' },
+  { m: 15, cuando: 'hacia los 15 meses corregidos (AAP, EE. UU.)', text: 'camina sin ayuda, se sube a sillas y otros muebles, pide comida o bebida con sonidos o palabras y da besos.' },
+  { m: 18, cuando: 'entre los 18 y los 24 meses corregidos (AEP)', text: 'camina y empieza a correr, hace torres pequeñas con bloques, comprende órdenes sencillas, usa frases de dos palabras, juega con más imaginación y se interesa por otros niños.' },
 ];
 
-function getMilestone(corrMonths) {
-  return MILESTONES.find(m => corrMonths >= m.from && corrMonths < m.to)
-    || MILESTONES[MILESTONES.length - 1];
+// ── Cuándo consultar, por edad corregida (AEP) ─────────────────────
+const CONSULTAR = [
+  { m: 3,  text: 'no fija la mirada ni sonríe' },
+  { m: 6,  text: 'no coge objetos' },
+  { m: 9,  text: 'no se mantiene sentado' },
+  { m: 12, text: 'no señala para pedir o compartir cosas' },
+  { m: 18, text: 'no dice ninguna palabra con significado' },
+  { m: 18, text: 'no camina solo' },
+];
+
+const alcanzado = (lista, corrMonths) => lista.filter(h => corrMonths >= h.m).pop();
+const siguiente = (lista, corrMonths) => lista.find(h => corrMonths < h.m);
+
+function hitosHTML(corrMonths) {
+  const a = alcanzado(HITOS, corrMonths), s = siguiente(HITOS, corrMonths);
+  const may = t => t[0].toUpperCase() + t.slice(1);
+  return [a && `<strong>${may(a.cuando)}:</strong> ${a.text}`, s && `<strong>${a ? 'Lo siguiente' : 'Lo primero'}, ${s.cuando}:</strong> ${s.text}`].filter(Boolean).join('<br><br>');
+}
+// Todas las señales de la AEP que ya tocan por edad: lo que debía llegar antes sigue contando.
+function consultarHTML(corrMonths) {
+  const ya = CONSULTAR.filter(c => corrMonths >= c.m).map(c => c.text);
+  return ya.length
+    ? `👩‍⚕️ <strong>Consulta con su pediatra si, a su edad corregida:</strong><br>· ${ya.join('<br>· ')}<br>· no sostiene bien la cabeza, no balbucea o no responde a su nombre (la AEP no les pone edad)<br>· pierde habilidades que ya tenía`
+    : `👩‍⚕️ <strong>Consulta con su pediatra si</strong> hacia los 3 meses corregidos ${CONSULTAR[0].text}, o si en cualquier momento pierde habilidades que ya tenía (AEP). Si algo te preocupa antes, no esperes.`;
 }
 
 // ── Hold-repeat engine ─────────────────────────────────────────────
@@ -428,10 +456,10 @@ makeHoldBtn(document.getElementById('aw-m'),   d => { ageExtraWeeks = Math.max(A
 makeHoldBtn(document.getElementById('aw-p'),   d => { ageExtraWeeks = Math.max(AGE_W_MIN, Math.min(AGE_W_MAX, ageExtraWeeks + d)); render(); });
 
 // ── Helpers ────────────────────────────────────────────────────────
+// Meses y semanas cumplidos, como se cuenta la edad (el margen evita errores de redondeo).
 function fmtMonths(m) {
-  const mo = Math.floor(m);
-  const wk = Math.round((m - mo) * 4.333);
-  if (mo === 0 && wk === 0) return '0 meses';
+  const mo = Math.floor(m + 1e-6);
+  const wk = Math.floor((m - mo) * SEM_MES + 1e-6);
   if (mo === 0) return `${wk} sem.`;
   if (wk === 0) return `${mo} mes${mo !== 1 ? 'es' : ''}`;
   return `${mo}m ${wk}sem.`;
@@ -442,23 +470,28 @@ function render() {
   document.getElementById('gest-v').textContent = gestWeeks;
   document.getElementById('am-v').textContent   = ageMonths;
   document.getElementById('aw-v').textContent   = ageExtraWeeks;
-  document.getElementById('gest-note').textContent = GEST_LABELS[gestWeeks] || '';
+  document.getElementById('gest-note').textContent = gestLabel(gestWeeks);
 
   const premWeeks  = 40 - gestWeeks;
-  const chronWeeks = ageMonths * 4.333 + ageExtraWeeks;
+  const chronWeeks = ageMonths * SEM_MES + ageExtraWeeks;
   const corrWeeks  = chronWeeks - premWeeks;
-  const corrMonths = corrWeeks / 4.333;
+  const corrMonths = corrWeeks / SEM_MES;
 
   const preNot  = document.getElementById('notice-preterm');
   const excNot  = document.getElementById('notice-exceeded');
   const mainRes = document.getElementById('main-results');
+  const alerta  = document.getElementById('alert-block');
 
   if (corrWeeks < 0) {
     preNot.style.display  = 'block';
     excNot.style.display  = 'none';
     mainRes.style.display = 'none';
+    alerta.style.display  = 'none';
+    document.getElementById('pre-week').textContent = Math.floor(40 + corrWeeks + 1e-6);
     return;
   }
+  alerta.style.display = 'block';
+  alerta.innerHTML = consultarHTML(corrMonths);
   preNot.style.display = 'none';
 
   const MAX_CORR = 24;
@@ -471,12 +504,12 @@ function render() {
   mainRes.style.display = 'block';
 
   document.getElementById('corr-val').textContent = fmtMonths(corrMonths);
-  document.getElementById('corr-sub').textContent = `(${Math.round(corrWeeks)} semanas corregidas · nació en sem. ${gestWeeks})`;
+  document.getElementById('corr-sub').textContent = `(${Math.floor(corrWeeks + 1e-6)} semanas corregidas · nació en sem. ${gestWeeks})`;
 
-  const chronStr = fmtMonths(chronWeeks / 4.333);
+  const chronStr = fmtMonths(chronWeeks / SEM_MES);
   document.getElementById('chron-val').textContent = chronStr;
   document.getElementById('prem-val').textContent  = `${premWeeks} sem.`;
-  document.getElementById('diff-val').textContent  = fmtMonths(premWeeks / 4.333);
+  document.getElementById('diff-val').textContent  = `${(premWeeks / SEM_MES).toFixed(1).replace('.', ',')} meses`;
 
   const monthsLeft = Math.max(0, MAX_CORR - corrMonths);
   document.getElementById('until-val').textContent = monthsLeft < 1
@@ -487,22 +520,23 @@ function render() {
   const pct = Math.min(100, (corrMonths / MAX_CORR) * 100);
   document.getElementById('progress-fill').style.width = pct.toFixed(1) + '%';
   document.getElementById('progress-note').textContent =
-    `${Math.round(pct)}% del camino hasta los 2 años corregidos — cuando se pasa a usar la edad real.`;
+    `${Math.round(pct)}% del camino hasta los 2 años corregidos, hasta cuando se suele usar según la AEP.`;
 
-  document.getElementById('milestone-text').textContent = getMilestone(corrMonths).text;
+  document.getElementById('milestone-text').innerHTML = hitosHTML(corrMonths);
 
   const notes = [
-    { range: [0,  3],  text: 'Los prematuros tardíos (sem. 34–36) a menudo parecen «bebés a término» pero su cerebro aún madura. La edad corregida es igual de importante para ellos.' },
-    { range: [3,  6],  text: 'El percentil de peso y talla debe calcularse siempre con la edad corregida. Un bebé prematuro que parece «pequeño» puede estar exactamente donde corresponde.' },
-    { range: [6,  9],  text: 'La introducción de sólidos se planifica según la edad corregida. No es necesario apresurar nada por la edad cronológica — sigue las señales del bebé.' },
-    { range: [9,  14], text: 'El gateo y los primeros pasos pueden llegar más tarde que en bebés a término. Dentro de la normalidad corregida no hay nada de qué preocuparse.' },
-    { range: [14, 20], text: 'El lenguaje es uno de los hitos que más tiempo tarda en equipararse. Si hay dudas, un logopeda especializado en prematuros puede ser de gran ayuda.' },
-    { range: [20, 24], text: 'Estás llegando al final del período de corrección. A partir de los 2 años corregidos el desarrollo se valora con la edad cronológica.' },
+    { hasta: 3,  text: 'las vacunas no se corrigen. El Ministerio de Sanidad indica ponerlas según su edad desde el nacimiento, empezando a los 2 meses.' },
+    { hasta: 4,  text: 'es pronto para otros alimentos. En general, la AEP no recomienda empezar antes de los 4 meses corregidos.' },
+    { hasta: 9,  text: 'para empezar con otros alimentos, la AEP pide individualizar según su edad corregida y su madurez: sentado con apoyo, buen control de la cabeza e interés por la comida. La AEPap lo sitúa a los 6 meses corregidos en los menores de 1.500 g o de 32 semanas. Decide el momento con su pediatra.' },
+    { hasta: 20, text: 'andar puede llegar más tarde aunque corrijas la edad. Entre niños de menos de 1.500 g al nacer con desarrollo motor normal, la mitad andaba solo entre los 13 y los 15 meses corregidos (estudio que recoge la SENeo).' },
+    { hasta: 25, text: 'se acerca el final de la corrección. Según la AEP, en la mayoría de los niños se usa hasta los 2 años, y en algunos muy prematuros hasta los 3 para aspectos concretos.' },
   ];
-  const noteEntry = notes.find(n => corrMonths >= n.range[0] && corrMonths < n.range[1])
-    || notes[notes.length - 1];
+  const mesesCumplidos = Math.floor(corrMonths + 1e-6);
+  const percentil = corrWeeks < 4
+    ? 'hasta las 4 semanas corregidas, la SENeo recomienda unas curvas especiales para prematuros (Fenton). Pide a su equipo que te las explique.'
+    : `en la <a href="/percentil.html" style="color:var(--terracota)">calculadora de percentiles</a>, pon ${mesesCumplidos} ${mesesCumplidos === 1 ? 'mes' : 'meses'}, no su edad real.`;
   document.getElementById('context-note').innerHTML =
-    `<strong>Ten en cuenta:</strong> ${noteEntry.text}`;
+    `<strong>Ten en cuenta:</strong> ${notes.find(n => corrMonths < n.hasta).text}<br><br><strong>Peso y talla:</strong> ${percentil}`;
 }
 
 render();

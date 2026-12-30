@@ -2353,9 +2353,257 @@
         "AEP",
         "AAP"
       ],
-      "fuentes": [],
-      "estado_verificacion": "pendiente",
-      "ultima_revision": null,
+      "fuentes": [
+        {
+          "fuente_organismo": "AEP, En Familia (edad corregida en los bebés prematuros)",
+          "fuente_url": "https://www.aeped.es/enfamilia/salud-en-familia/edad-corregida-bebes-prematuros",
+          "fecha_consulta": "2026-12-30",
+          "cita_literal_breve": "es la edad que tendría el bebé si hubiera nacido en la fecha prevista"
+        },
+        {
+          "fuente_organismo": "AEP, En Familia (edad corregida en los bebés prematuros)",
+          "fuente_url": "https://www.aeped.es/enfamilia/salud-en-familia/edad-corregida-bebes-prematuros",
+          "fecha_consulta": "2026-12-30",
+          "cita_literal_breve": "la edad corregida será aproximadamente 4 meses"
+        },
+        {
+          "fuente_organismo": "AEP, En Familia (edad corregida en los bebés prematuros)",
+          "fuente_url": "https://www.aeped.es/enfamilia/salud-en-familia/edad-corregida-bebes-prematuros",
+          "fecha_consulta": "2026-12-30",
+          "cita_literal_breve": "se utiliza la edad corregida hasta los 2 años de edad"
+        },
+        {
+          "fuente_organismo": "AEP, En Familia (edad corregida en los bebés prematuros)",
+          "fuente_url": "https://www.aeped.es/enfamilia/salud-en-familia/edad-corregida-bebes-prematuros",
+          "fecha_consulta": "2026-12-30",
+          "cita_literal_breve": "el crecimiento (peso, talla y perímetro craneal)"
+        },
+        {
+          "fuente_organismo": "AEP, En Familia (edad corregida en los bebés prematuros)",
+          "fuente_url": "https://www.aeped.es/enfamilia/salud-en-familia/edad-corregida-bebes-prematuros",
+          "fecha_consulta": "2026-12-30",
+          "cita_literal_breve": "no se recomienda iniciar la alimentación complementaria antes de los 4 meses de edad corregida"
+        },
+        {
+          "fuente_organismo": "AEP, En Familia (edad corregida en los bebés prematuros)",
+          "fuente_url": "https://www.aeped.es/enfamilia/salud-en-familia/edad-corregida-bebes-prematuros",
+          "fecha_consulta": "2026-12-30",
+          "cita_literal_breve": "estarán preparados entre los 5 y 7 meses de edad cronológica"
+        },
+        {
+          "fuente_organismo": "AEP, En Familia (edad corregida en los bebés prematuros)",
+          "fuente_url": "https://www.aeped.es/enfamilia/salud-en-familia/edad-corregida-bebes-prematuros",
+          "fecha_consulta": "2026-12-30",
+          "cita_literal_breve": "Las vacunas se administran siempre según la edad cronológica"
+        },
+        {
+          "fuente_organismo": "AEP, En Familia (bebé prematuro: desarrollo neurológico)",
+          "fuente_url": "https://www.aeped.es/enfamilia/salud-en-familia/bebe-prematuro-desarrollo-neurologico",
+          "fecha_consulta": "2026-12-30",
+          "cita_literal_breve": "Alrededor de los 2 meses"
+        },
+        {
+          "fuente_organismo": "AEP, En Familia (bebé prematuro: desarrollo neurológico)",
+          "fuente_url": "https://www.aeped.es/enfamilia/salud-en-familia/bebe-prematuro-desarrollo-neurologico",
+          "fecha_consulta": "2026-12-30",
+          "cita_literal_breve": "sonría en respuesta a quienes le cuidan"
+        },
+        {
+          "fuente_organismo": "AEP, En Familia (bebé prematuro: desarrollo neurológico)",
+          "fuente_url": "https://www.aeped.es/enfamilia/salud-en-familia/bebe-prematuro-desarrollo-neurologico",
+          "fecha_consulta": "2026-12-30",
+          "cita_literal_breve": "llevarse las manos a la boca"
+        },
+        {
+          "fuente_organismo": "AEP, En Familia (bebé prematuro: desarrollo neurológico)",
+          "fuente_url": "https://www.aeped.es/enfamilia/salud-en-familia/bebe-prematuro-desarrollo-neurologico",
+          "fecha_consulta": "2026-12-30",
+          "cita_literal_breve": "mantenerse sentado con apoyo"
+        },
+        {
+          "fuente_organismo": "AEP, En Familia (bebé prematuro: desarrollo neurológico)",
+          "fuente_url": "https://www.aeped.es/enfamilia/salud-en-familia/bebe-prematuro-desarrollo-neurologico",
+          "fecha_consulta": "2026-12-30",
+          "cita_literal_breve": "desplazarse gateando o de otras formas"
+        },
+        {
+          "fuente_organismo": "AEP, En Familia (bebé prematuro: desarrollo neurológico)",
+          "fuente_url": "https://www.aeped.es/enfamilia/salud-en-familia/bebe-prematuro-desarrollo-neurologico",
+          "fecha_consulta": "2026-12-30",
+          "cita_literal_breve": "comienzan a dar sus primeros pasos"
+        },
+        {
+          "fuente_organismo": "AEP, En Familia (bebé prematuro: desarrollo neurológico)",
+          "fuente_url": "https://www.aeped.es/enfamilia/salud-en-familia/bebe-prematuro-desarrollo-neurologico",
+          "fecha_consulta": "2026-12-30",
+          "cita_literal_breve": "Entre los 18 y los 24 meses"
+        },
+        {
+          "fuente_organismo": "AEP, En Familia (bebé prematuro: desarrollo neurológico)",
+          "fuente_url": "https://www.aeped.es/enfamilia/salud-en-familia/bebe-prematuro-desarrollo-neurologico",
+          "fecha_consulta": "2026-12-30",
+          "cita_literal_breve": "utilicen frases de dos palabras"
+        },
+        {
+          "fuente_organismo": "AEP, En Familia (bebé prematuro: desarrollo neurológico)",
+          "fuente_url": "https://www.aeped.es/enfamilia/salud-en-familia/bebe-prematuro-desarrollo-neurologico",
+          "fecha_consulta": "2026-12-30",
+          "cita_literal_breve": "No fija la mirada ni sonríe hacia los 3 meses"
+        },
+        {
+          "fuente_organismo": "AEP, En Familia (bebé prematuro: desarrollo neurológico)",
+          "fuente_url": "https://www.aeped.es/enfamilia/salud-en-familia/bebe-prematuro-desarrollo-neurologico",
+          "fecha_consulta": "2026-12-30",
+          "cita_literal_breve": "No coge objetos hacia los 5-6 meses"
+        },
+        {
+          "fuente_organismo": "AEP, En Familia (bebé prematuro: desarrollo neurológico)",
+          "fuente_url": "https://www.aeped.es/enfamilia/salud-en-familia/bebe-prematuro-desarrollo-neurologico",
+          "fecha_consulta": "2026-12-30",
+          "cita_literal_breve": "No se mantiene sentado alrededor de los 9 meses"
+        },
+        {
+          "fuente_organismo": "AEP, En Familia (bebé prematuro: desarrollo neurológico)",
+          "fuente_url": "https://www.aeped.es/enfamilia/salud-en-familia/bebe-prematuro-desarrollo-neurologico",
+          "fecha_consulta": "2026-12-30",
+          "cita_literal_breve": "No señala para pedir o compartir cosas alrededor del año"
+        },
+        {
+          "fuente_organismo": "AEP, En Familia (bebé prematuro: desarrollo neurológico)",
+          "fuente_url": "https://www.aeped.es/enfamilia/salud-en-familia/bebe-prematuro-desarrollo-neurologico",
+          "fecha_consulta": "2026-12-30",
+          "cita_literal_breve": "No dice ninguna palabra con significado hacia los 18 meses"
+        },
+        {
+          "fuente_organismo": "AEP, En Familia (bebé prematuro: desarrollo neurológico)",
+          "fuente_url": "https://www.aeped.es/enfamilia/salud-en-familia/bebe-prematuro-desarrollo-neurologico",
+          "fecha_consulta": "2026-12-30",
+          "cita_literal_breve": "No camina de forma independiente alrededor de los 18 meses"
+        },
+        {
+          "fuente_organismo": "AEP, En Familia (bebé prematuro: desarrollo neurológico)",
+          "fuente_url": "https://www.aeped.es/enfamilia/salud-en-familia/bebe-prematuro-desarrollo-neurologico",
+          "fecha_consulta": "2026-12-30",
+          "cita_literal_breve": "Pierde habilidades que ya había adquirido en cualquier momento"
+        },
+        {
+          "fuente_organismo": "AEP, En Familia (seguimiento del prematuro tras el alta)",
+          "fuente_url": "https://www.aeped.es/enfamilia/salud-en-familia/seguimiento-bebe-prematuro-tras-alta-hospitalaria",
+          "fecha_consulta": "2026-12-30",
+          "cita_literal_breve": "es preferible consultar sin esperar a la siguiente revisión programada"
+        },
+        {
+          "fuente_organismo": "SENeo, con la AEPap (protocolo de seguimiento, 2017, PDF)",
+          "fuente_url": "https://aepap.org/wp-content/uploads/2024/02/Protocolo-Seguimiento_recien_nacido_SENeo-OK-web.pdf",
+          "fecha_consulta": "2026-12-30",
+          "cita_literal_breve": "la edad mínima de seguimiento son los 2 años de edad corregida"
+        },
+        {
+          "fuente_organismo": "SENeo, con la AEPap (protocolo de seguimiento, 2017, PDF)",
+          "fuente_url": "https://aepap.org/wp-content/uploads/2024/02/Protocolo-Seguimiento_recien_nacido_SENeo-OK-web.pdf",
+          "fecha_consulta": "2026-12-30",
+          "cita_literal_breve": "hasta los 5-7 años de edad"
+        },
+        {
+          "fuente_organismo": "SENeo, con la AEPap (protocolo de seguimiento, 2017, PDF)",
+          "fuente_url": "https://aepap.org/wp-content/uploads/2024/02/Protocolo-Seguimiento_recien_nacido_SENeo-OK-web.pdf",
+          "fecha_consulta": "2026-12-30",
+          "cita_literal_breve": "hasta la 44.ª semana de EC y posteriormente las curvas de la OMS"
+        },
+        {
+          "fuente_organismo": "SENeo, con la AEPap (protocolo de seguimiento, 2017, PDF)",
+          "fuente_url": "https://aepap.org/wp-content/uploads/2024/02/Protocolo-Seguimiento_recien_nacido_SENeo-OK-web.pdf",
+          "fecha_consulta": "2026-12-30",
+          "cita_literal_breve": "pueden alcanzar la sedestación y la marcha más tarde que los niños a término"
+        },
+        {
+          "fuente_organismo": "SENeo, con la AEPap (protocolo de seguimiento, 2017, PDF)",
+          "fuente_url": "https://aepap.org/wp-content/uploads/2024/02/Protocolo-Seguimiento_recien_nacido_SENeo-OK-web.pdf",
+          "fecha_consulta": "2026-12-30",
+          "cita_literal_breve": "Marcha independiente (edad en meses de EC)"
+        },
+        {
+          "fuente_organismo": "SENeo, con la AEPap (protocolo de seguimiento, 2017, PDF)",
+          "fuente_url": "https://aepap.org/wp-content/uploads/2024/02/Protocolo-Seguimiento_recien_nacido_SENeo-OK-web.pdf",
+          "fecha_consulta": "2026-12-30",
+          "cita_literal_breve": "Sedestación sin apoyo (edad corregida en meses)"
+        },
+        {
+          "fuente_organismo": "AEPap (Programa de Salud Infantil, 2009, PDF)",
+          "fuente_url": "https://aepap.org/wp-content/uploads/2024/02/PSI-nacidos-de-menos-de-1.500-gramos.pdf",
+          "fecha_consulta": "2026-12-30",
+          "cita_literal_breve": "comenzando a introducirlos a los 6 meses de “edad corregida” (no la cronológica)"
+        },
+        {
+          "fuente_organismo": "AEPap (Programa de Salud Infantil, 2009, PDF)",
+          "fuente_url": "https://aepap.org/wp-content/uploads/2024/02/PSI-nacidos-de-menos-de-1.500-gramos.pdf",
+          "fecha_consulta": "2026-12-30",
+          "cita_literal_breve": "9 meses para la sedestación y 18 meses para la deambulación"
+        },
+        {
+          "fuente_organismo": "Ministerio de Sanidad (vacunación en prematuros, 2019, PDF)",
+          "fuente_url": "https://www.sanidad.gob.es/areas/promocionPrevencion/vacunaciones/enfermedades/docs/Vacunacion_Prematuros.pdf",
+          "fecha_consulta": "2026-12-30",
+          "cita_literal_breve": "comenzando la vacunación a los 2 meses de edad (posnatal)"
+        },
+        {
+          "fuente_organismo": "Ministerio de Sanidad (vacunación en prematuros, 2019, PDF)",
+          "fuente_url": "https://www.sanidad.gob.es/areas/promocionPrevencion/vacunaciones/enfermedades/docs/Vacunacion_Prematuros.pdf",
+          "fecha_consulta": "2026-12-30",
+          "cita_literal_breve": "independientemente de su edad gestacional o peso al nacer"
+        },
+        {
+          "fuente_organismo": "AAP, HealthyChildren (edad corregida; fuente estadounidense)",
+          "fuente_url": "https://www.healthychildren.org/Spanish/ages-stages/baby/preemie/Paginas/Corrected-Age-For-Preemies.aspx",
+          "fecha_consulta": "2026-12-30",
+          "cita_literal_breve": "Durante los primeros 2 años, use la edad corregida del bebé"
+        },
+        {
+          "fuente_organismo": "AAP, HealthyChildren (hitos del prematuro; fuente estadounidense)",
+          "fuente_url": "https://www.healthychildren.org/Spanish/ages-stages/baby/preemie/Paginas/Preemie-Milestones.aspx",
+          "fecha_consulta": "2026-12-30",
+          "cita_literal_breve": "Camina sin ayuda"
+        },
+        {
+          "fuente_organismo": "AAP, HealthyChildren (hitos del prematuro; fuente estadounidense)",
+          "fuente_url": "https://www.healthychildren.org/Spanish/ages-stages/baby/preemie/Paginas/Preemie-Milestones.aspx",
+          "fecha_consulta": "2026-12-30",
+          "cita_literal_breve": "Escala las sillas y otros muebles"
+        },
+        {
+          "fuente_organismo": "AAP, HealthyChildren (hitos del prematuro; fuente estadounidense)",
+          "fuente_url": "https://www.healthychildren.org/Spanish/ages-stages/baby/preemie/Paginas/Preemie-Milestones.aspx",
+          "fecha_consulta": "2026-12-30",
+          "cita_literal_breve": "la mayoría de los niños han alcanzado el rango normal"
+        },
+        {
+          "fuente_organismo": "AAP, HealthyChildren (hitos del prematuro; fuente estadounidense)",
+          "fuente_url": "https://www.healthychildren.org/Spanish/ages-stages/baby/preemie/Paginas/Preemie-Milestones.aspx",
+          "fecha_consulta": "2026-12-30",
+          "cita_literal_breve": "Lo más importante es asegurarse de que su hijo esté progresando"
+        },
+        {
+          "fuente_organismo": "OMS (nacimientos prematuros)",
+          "fuente_url": "https://www.who.int/es/news-room/fact-sheets/detail/preterm-birth",
+          "fecha_consulta": "2026-12-30",
+          "cita_literal_breve": "prematuro extremo (menos de 28 semanas)"
+        },
+        {
+          "fuente_organismo": "OMS (nacimientos prematuros)",
+          "fuente_url": "https://www.who.int/es/news-room/fact-sheets/detail/preterm-birth",
+          "fecha_consulta": "2026-12-30",
+          "cita_literal_breve": "muy prematuro (de 28 a 32 semanas)"
+        },
+        {
+          "fuente_organismo": "OMS (nacimientos prematuros)",
+          "fuente_url": "https://www.who.int/es/news-room/fact-sheets/detail/preterm-birth",
+          "fecha_consulta": "2026-12-30",
+          "cita_literal_breve": "prematuro entre moderado y tardío (de 32 a 37 semanas)"
+        }
+      ],
+      "estado_verificacion": "verificado",
+      "notas_verificacion": "2026-12-30 (D78a–D78c): las 3 fichas de la AEP (versión vigente, reescrita respecto a la antigua) y los 3 PDF (SENeo, AEPap y Ministerio) los leyó Claude en el original; la AAP y la OMS, a través de resúmenes con citas.",
+      "ultima_revision": "2026-12-30",
       "relacionadas": [
         "percentil",
         "desarrollo",

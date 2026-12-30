@@ -2,7 +2,7 @@
 // Comprueba que las fuentes del inventario responden y que la cita literal aparece en el texto.
 import { readFileSync } from 'node:fs';
 
-const slugs = process.argv.slice(2).length ? process.argv.slice(2) : ['tomas-leche', 'calculadora-lactancia', 'primeros-auxilios', 'dosis-fiebre', 'fiebre', 'cuando-urgencias', 'temperatura-habitacion', 'talla-zapato', 'bolsa-hospital', 'alimentos-edad', 'introduccion-solidos', 'solidos-agua', 'contracciones', 'ruido-bebe', 'ruido-blanco', 'silla-coche', 'vacunas', 'revisiones-pediatra', 'peso-embarazo', 'masaje-bebe', 'bano-bebe', 'fecha-parto', 'sueno-bebe', 'regresiones-sueno', 'hora-acostarse'];
+const slugs = process.argv.slice(2).length ? process.argv.slice(2) : ['tomas-leche', 'calculadora-lactancia', 'primeros-auxilios', 'dosis-fiebre', 'fiebre', 'cuando-urgencias', 'temperatura-habitacion', 'talla-zapato', 'bolsa-hospital', 'alimentos-edad', 'introduccion-solidos', 'solidos-agua', 'contracciones', 'ruido-bebe', 'ruido-blanco', 'silla-coche', 'vacunas', 'revisiones-pediatra', 'peso-embarazo', 'masaje-bebe', 'bano-bebe', 'fecha-parto', 'sueno-bebe', 'regresiones-sueno', 'hora-acostarse', 'edad-corregida'];
 const inventario = JSON.parse(readFileSync('data/inventario.json', 'utf8'));
 const norm = s => s
   .replace(/<script[\s\S]*?<\/script>/gi, ' ').replace(/<style[\s\S]*?<\/style>/gi, ' ').replace(/<[^>]+>/g, ' ')
@@ -23,13 +23,20 @@ let errors = 0, warnings = 0;
 const mantenimiento = html => /<title>[^<]*acceso al portal\s*<\/title>/i.test(html) && /El servicio se restablecer(?:á|&aacute;|&#225;|&#xe1;) progresivamente/i.test(html);
 const sinServicio = (url, html) => new URL(url).hostname === 'www.dgt.es' && (/<title>\s*P(?:á|&aacute;|&#225;|&#xe1;)gina sin servicio/i.test(html) || mantenimiento(html));
 
+// En Familia (AEP) guarda el texto del artículo en los datos de la página (self.__next_f), dentro de <script> (D78d).
+// Se añade ese texto al HTML para buscar la cita; tiene que aparecer literal igualmente.
+const cuerpoNext = html => {
+  const datos = [...html.matchAll(/self\.__next_f\.push\(\[1,("(?:[^"\\]|\\.)*")\]\)/g)].map(m => JSON.parse(m[1])).join('');
+  return [...datos.matchAll(/"text":("(?:[^"\\]|\\.)*")/g)].map(m => JSON.parse(m[1])).join('').replace(/</g, '&lt;');
+};
+
 async function get(url) {
   for (let i = 0; i < 3; i++) {
     try {
       const r = await fetch(url, { headers: { 'User-Agent': 'Mozilla/5.0 (compatible; babyFAQ-validator)' }, signal: AbortSignal.timeout(20000) });
       if (r.ok) {
         const html = await r.text();
-        return sinServicio(url, html) ? { error: 'web sin servicio' } : { html };
+        return sinServicio(url, html) ? { error: 'web sin servicio' } : { html: `${html} ${cuerpoNext(html)}` };
       }
       if (i === 2) return { error: `HTTP ${r.status}` };
     } catch (e) { if (i === 2) return { error: e.message }; }
@@ -60,6 +67,8 @@ async function checkPdf(url) {
   }
 }
 
+const paginas = new Map(); // cada página web se abre una sola vez aunque tenga varias citas (D78d)
+
 for (const slug of slugs) {
   const tool = inventario.herramientas.find(h => h.slug === slug);
   if (!tool) { console.error(`✗ ${slug}: no está en el inventario`); errors++; continue; }
@@ -84,14 +93,22 @@ for (const slug of slugs) {
       if (gh) console.log(`::warning::Fuente en PDF, verificar la cita a mano: ${f.fuente_url}`);
       continue;
     }
-    const res = await get(f.fuente_url);
+    if (!paginas.has(f.fuente_url)) paginas.set(f.fuente_url, await get(f.fuente_url));
+    let res = paginas.get(f.fuente_url);
+    const contiene = r => norm(r.html).includes(norm(f.cita_literal_breve));
     if (res.error) {
       warnings++;
       console.warn(`  ! no se pudo comprobar (${res.error}): ${f.fuente_url}`);
       if (gh) console.log(`::warning::Fuente sin comprobar (${res.error}): ${f.fuente_url}`);
       continue;
     }
-    if (norm(res.html).includes(norm(f.cita_literal_breve))) console.log(`  ✓ cita encontrada en ${f.fuente_organismo}: ${f.fuente_url}`);
+    // Una web puede devolver una vez una página incompleta: antes de dar error se vuelve a leer una sola vez.
+    if (!contiene(res)) {
+      await new Promise(r => setTimeout(r, 3000));
+      const otra = await get(f.fuente_url);
+      if (!otra.error) paginas.set(f.fuente_url, res = otra);
+    }
+    if (contiene(res)) console.log(`  ✓ cita encontrada en ${f.fuente_organismo}: ${f.fuente_url}`);
     else {
       errors++;
       console.error(`  ✗ cita NO encontrada en ${f.fuente_url}: "${f.cita_literal_breve}"`);
