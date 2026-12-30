@@ -1,10 +1,10 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-<title>Sueño bebé por meses · Horas y siestas por edad · babyFAQ</title>
-<meta name="description" content="¿Cuánto debe dormir tu bebé? Horas de sueño al día, siestas y despertares por meses, de 0 a 2 años, según la OMS, el Ministerio de Sanidad y la AAP.">
-<meta property="og:title" content="Sueño bebé por meses · Horas y siestas por edad · babyFAQ">
-<meta property="og:description" content="¿Cuánto debe dormir tu bebé? Horas de sueño al día, siestas y despertares por meses, de 0 a 2 años, según la OMS, el Ministerio de Sanidad y la AAP.">
+<title>Sueño bebé por meses · Horas, siestas y ventana · babyFAQ</title>
+<meta name="description" content="¿Cuánto debe dormir tu bebé? Horas al día y siestas por meses según la OMS y pediatras, con una guía orientativa de ventana de sueño y hora de dormir.">
+<meta property="og:title" content="Sueño bebé por meses · Horas, siestas y ventana · babyFAQ">
+<meta property="og:description" content="¿Cuánto debe dormir tu bebé? Horas al día y siestas por meses según la OMS y pediatras, con una guía orientativa de ventana de sueño y hora de dormir.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://babyfaq.es/sueno-bebe.html">
 <meta name="theme-color" content="#fdf6ee">
@@ -18,7 +18,7 @@
   "@context": "https://schema.org",
   "@type": "WebApplication",
   "name": "Calculadora sueño bebé por meses",
-  "description": "Consulta cuánto debe dormir tu bebé según su edad: horas totales al día, número de siestas y despertares nocturnos. Basado en la OMS, el Ministerio de Sanidad, la AAP y la AEPap.",
+  "description": "Consulta cuánto debe dormir tu bebé según su edad: horas totales al día, número de siestas y despertares nocturnos, con una guía orientativa de ventana de sueño. Horas y siestas basadas en la OMS, el Ministerio de Sanidad, la AAP y la AEPap.",
   "url": "https://babyfaq.es/sueno-bebe.html",
   "applicationCategory": "HealthApplication",
   "inLanguage": "es",
@@ -226,6 +226,39 @@
   .r-value.texto { font-size: 18px; line-height: 1.25; }
   .r-sub { font-size: 11px; color: var(--soft); display: block; margin-top: 3px; }
 
+  /* ── Schedule bar ── */
+  .schedule-wrap { margin-top: 4px; }
+  .schedule-title {
+    font-size: 10px; font-weight: 500; letter-spacing: 0.09em;
+    text-transform: uppercase; color: var(--soft); margin-bottom: 10px; display: block;
+  }
+  .schedule-bar {
+    position: relative; height: 36px; background: var(--cream);
+    border-radius: 10px; overflow: hidden; margin-bottom: 8px;
+    border: 1px solid rgba(168,152,196,0.2);
+  }
+  .bar-segment {
+    position: absolute; top: 0; height: 100%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 9px; font-weight: 500; color: white; overflow: hidden;
+    transition: all 0.3s ease;
+  }
+  .bar-segment.awake { background: #f0e8a0; color: #7a6a10; }
+  .bar-segment.night { background: #5a3a8a; }
+  .bar-segment.nap   { background: #a888d8; }
+  .bar-label { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .schedule-legend { display: flex; gap: 12px; flex-wrap: wrap; }
+  .legend-item { display: flex; align-items: center; gap: 5px; font-size: 11px; color: var(--mid); }
+  .legend-dot { width: 10px; height: 10px; border-radius: 3px; flex-shrink: 0; }
+
+  /* ── Orientación de babyFAQ ── */
+  .orientacion { border-top: 1px solid rgba(168,152,196,0.25); margin-top: 16px; padding-top: 16px; }
+  .orientacion [hidden] { display: none; }
+  .no-oficial {
+    display: inline-block; background: var(--amber-bg); color: var(--amber);
+    font-size: 11px; font-weight: 500; padding: 4px 12px; border-radius: 20px; margin-bottom: 12px;
+  }
+
   /* ── Context note ── */
   .context-note {
     background: var(--cream); border-radius: 12px; padding: 12px 14px;
@@ -321,7 +354,7 @@
   <header class="fade-up">
     <span class="badge">Sueño</span>
     <h1>¿Cuánto debería <em>dormir</em> ahora?</h1>
-    <p class="subtitle">Horas de sueño al día, siestas y despertares según la edad de tu bebé, con la fuente de cada dato.</p>
+    <p class="subtitle">Horas totales, siestas, ventana de sueño y hora de acostarse según la edad de tu bebé.</p>
   </header>
 
   <div class="page-grid">
@@ -357,13 +390,39 @@
             <span class="r-value" id="r-naps">—</span>
             <span class="r-sub" id="r-naps-sub"></span>
           </div>
-          <div class="result-block full">
-            <span class="r-label">Por la noche</span>
-            <span class="r-value texto" id="r-night">—</span>
-            <span class="r-sub" id="r-night-sub"></span>
-          </div>
         </div>
 
+        <div class="orientacion">
+          <span class="no-oficial">Orientación de babyFAQ, no oficial</span>
+          <div class="results-grid">
+            <div class="result-block highlight full">
+              <span class="r-label">Ventana de sueño</span>
+              <span class="r-value" id="r-window">—</span>
+              <span class="r-sub">despierto seguido, aprox.</span>
+            </div>
+            <div class="result-block full">
+              <span class="r-label">Hora de acostarse</span>
+              <span class="r-value" id="r-bedtime">—</span>
+              <span class="r-sub">aprox.</span>
+            </div>
+          </div>
+          <div class="schedule-wrap" id="schedule-wrap">
+            <span class="schedule-title" id="schedule-title"></span>
+            <div class="schedule-bar" id="schedule-bar"></div>
+            <div class="schedule-legend">
+              <div class="legend-item"><div class="legend-dot" style="background:#5a3a8a"></div>Noche</div>
+              <div class="legend-item"><div class="legend-dot" style="background:#a888d8"></div>Siesta</div>
+              <div class="legend-item"><div class="legend-dot" style="background:#f0e8a0"></div>Despierto</div>
+            </div>
+          </div>
+          <p class="r-sub" id="schedule-none">Antes de los 6 meses no dibujamos un día de ejemplo: cada bebé reparte el sueño a su manera.</p>
+        </div>
+
+        <div class="result-block" style="margin-top:16px">
+          <span class="r-label">Por la noche</span>
+          <span class="r-value texto" id="r-night">—</span>
+          <span class="r-sub" id="r-night-sub"></span>
+        </div>
         <div class="context-note" id="context-note"></div>
         <div class="context-note" id="sueno-seguro"></div>
       </div>
@@ -392,6 +451,7 @@
     <p>
       Las horas son de la OMS. Las siestas, de la AEPap y de la guía del Ministerio de Sanidad.
       Ninguna de las fuentes consultadas da un número de siestas antes de los 6 meses.
+      La ventana de sueño es una orientación de babyFAQ, no oficial.
     </p>
 
     <div class="seo-table-wrap">
@@ -401,15 +461,16 @@
             <th>Edad</th>
             <th>Sueño total al día</th>
             <th>Siestas</th>
+            <th>Ventana (orientativa)</th>
           </tr>
         </thead>
         <tbody>
-          <tr><td>0–3 meses</td><td>14–17 h</td><td>Sin número fijo</td></tr>
-          <tr><td>4–5 meses</td><td>12–16 h</td><td>Sin número fijo</td></tr>
-          <tr><td>6–8 meses</td><td>12–16 h</td><td>2–3</td></tr>
-          <tr><td>9–11 meses</td><td>12–16 h</td><td>2</td></tr>
-          <tr><td>12–17 meses</td><td>11–14 h</td><td>1–2</td></tr>
-          <tr><td>18–24 meses</td><td>11–14 h</td><td>1</td></tr>
+          <tr><td>0–3 meses</td><td>14–17 h</td><td>Sin número fijo</td><td>45 min–2 h</td></tr>
+          <tr><td>4–5 meses</td><td>12–16 h</td><td>Sin número fijo</td><td>1,5–2 h</td></tr>
+          <tr><td>6–8 meses</td><td>12–16 h</td><td>2–3</td><td>2–3 h</td></tr>
+          <tr><td>9–11 meses</td><td>12–16 h</td><td>2</td><td>3–3,5 h</td></tr>
+          <tr><td>12–17 meses</td><td>11–14 h</td><td>1–2</td><td>3,5–5 h</td></tr>
+          <tr><td>18–24 meses</td><td>11–14 h</td><td>1</td><td>5–6 h</td></tr>
         </tbody>
       </table>
     </div>
@@ -426,16 +487,23 @@
       <a href="/temperatura-habitacion.html" style="color:var(--purple)">Temperatura de la habitación</a>.
     </p>
 
-    <h2>Ventana de sueño y hora de acostarse: por qué no damos cifras</h2>
+    <h2>La ventana de sueño: cómo usarla</h2>
     <p>
-      La «ventana de sueño» es el tiempo que el bebé aguanta despierto entre un sueño y otro. Circulan
-      muchas tablas con minutos por edad, y esta página tenía una. Las hemos retirado porque
-      <strong>ninguna de las fuentes consultadas da esos minutos</strong>, ni una hora de reloj para acostarle.
+      La ventana de sueño es el tiempo que el bebé suele aguantar despierto entre un sueño y otro.
+      Sirve para calcular a ojo cuándo le tocará dormir: si a los 7 meses se despierta a las 9:00 y su
+      ventana es de 2,5–3 horas, la siguiente siesta caería entre las 11:30 y las 12:00.
     </p>
     <p>
-      Lo que sí dicen: la AAP recomienda acostar al bebé cuando esté somnoliento, sin esperar a que se
-      duerma. La AEPap, crear una rutina tranquila antes de dormir y, entre 1 y 2 años, acostarle casi
-      siempre a la misma hora.
+      Las ventanas, la hora de acostarse y el día de ejemplo son una <strong>orientación de babyFAQ, no oficial</strong>.
+      Ni la OMS, ni el Ministerio de Sanidad, ni la AAP, ni la AEPap dan esas cifras en los documentos consultados.
+      La <a href="https://www.sleepfoundation.org/baby-sleep/newborn-wake-windows" style="color:var(--purple)" target="_blank" rel="noopener">Sleep Foundation</a>,
+      una web estadounidense de divulgación, publica ventanas hasta los 12 meses con márgenes más amplios: por ejemplo, de 1 a 3 horas
+      entre 1 y 4 meses. Tampoco indica de qué estudio salen.
+    </p>
+    <p>
+      Por eso, manda tu bebé y no el reloj. La AAP recomienda acostarlo cuando esté somnoliento, sin
+      esperar a que se duerma. La AEPap, crear una rutina tranquila antes de dormir y, entre 1 y 2 años,
+      acostarle casi siempre a la misma hora.
     </p>
 
     <h2>¿Y las regresiones del sueño?</h2>
@@ -501,12 +569,13 @@
       <li><span>📄 <a href="https://www.familiaysalud.es/crecemos/el-segundo-ano/el-sueno-del-nino-de-1-2-anos" target="_blank" rel="noopener">AEPap, Familia y Salud (de 1 a 2 años)</a>: rutina y despertares.</span></li>
       <li><span>📄 <a href="https://www.familiaysalud.es/vivimos-sanos/sueno/higiene-del-sueno/y-ahora-dormir-la-siesta-es-necesario-hasta-cuando" target="_blank" rel="noopener">AEPap, Familia y Salud (la siesta)</a>: siestas hasta los 18 meses y después.</span></li>
       <li><span>📄 <a href="https://www.familiaysalud.es/vivimos-sanos/sueno/trastornos-del-sueno/trastornos-del-sueno-en-el-nino-de-6-12-meses" target="_blank" rel="noopener">AEPap, Familia y Salud (trastornos del sueño)</a>: cuándo consultar.</span></li>
+      <li><span>📄 <a href="https://www.sleepfoundation.org/baby-sleep/newborn-wake-windows" target="_blank" rel="noopener">Sleep Foundation (ventanas de sueño)</a>: solo para comparar la ventana. No es un organismo oficial y no cita de dónde salen sus cifras. En inglés.</span></li>
     </ul>
   </div>
 
   <p class="disclaimer">
     Última revisión: 30 de diciembre de 2026<br><a href="/como-verificamos.html" style="color:var(--mid)">Cómo verificamos la información</a><br>
-    Información orientativa basada en la OMS, el Ministerio de Sanidad, la AAP y la AEPap. No sustituye la valoración de un profesional sanitario.<br>
+    Información orientativa basada en la OMS, el Ministerio de Sanidad, la AAP y la AEPap. La ventana de sueño, la hora de acostarse y el día de ejemplo son orientación de babyFAQ. No sustituye la valoración de un profesional sanitario.<br>
     Cada bebé es diferente: consulta siempre con tu pediatra.
   </p>
 
@@ -541,6 +610,26 @@ const ETAPAS = [
   { hasta: 24, naps: '1', napsSub: 'después de comer',
     night: 'Todos tienen despertares', nightSub: 'según la AEPap',
     note: 'La siesta sigue siendo habitual a esta edad. La guía del Ministerio de Sanidad la describe hasta los 3–4 años.' },
+];
+// Orientación de babyFAQ, no oficial: ninguna fuente médica da estas cifras (D69b). [desde, hasta] en horas.
+// dia = día de ejemplo: siestas, horas por siesta y horas de noche. Un test comprueba que cuadra con la ventana y con las horas de la OMS.
+const VENTANAS = [
+  { hasta: 1,  texto: '45–60 min', horas: [0.75, 1], cama: '21:00–23:00' },
+  { hasta: 2,  texto: '1–1,5 h', horas: [1, 1.5],  cama: '20:30–22:00' },
+  { hasta: 3,  texto: '1,5–2 h', horas: [1.5, 2],  cama: '20:00–21:30' },
+  { hasta: 4,  texto: '1,5–2 h', horas: [1.5, 2],  cama: '19:30–21:00' },
+  { hasta: 5,  texto: '2 h',     horas: [2, 2],    cama: '19:30–20:30' },
+  { hasta: 6,  texto: '2–2,5 h', horas: [2, 2.5],  cama: '19:00–20:30', dia: { siestas: 3, siesta: 1,    noche: 11 } },
+  { hasta: 7,  texto: '2,5–3 h', horas: [2.5, 3],  cama: '19:00–20:00', dia: { siestas: 3, siesta: 0.75, noche: 11 } },
+  { hasta: 9,  texto: '3 h',     horas: [3, 3],    cama: '18:30–20:00', dia: { siestas: 2, siesta: 1.5,  noche: 11 } },
+  { hasta: 10, texto: '3–3,5 h', horas: [3, 3.5],  cama: '18:30–20:00', dia: { siestas: 2, siesta: 1.5,  noche: 11 } },
+  { hasta: 11, texto: '3,5 h',   horas: [3.5, 3.5], cama: '18:30–19:30', dia: { siestas: 2, siesta: 1.25, noche: 11 } },
+  { hasta: 12, texto: '3,5–4 h', horas: [3.5, 4],  cama: '18:30–19:30', dia: { siestas: 2, siesta: 1.25, noche: 11 } },
+  { hasta: 13, texto: '4 h',     horas: [4, 4],    cama: '18:30–19:30', dia: { siestas: 2, siesta: 1,    noche: 11 } },
+  { hasta: 14, texto: '4–5 h',   horas: [4, 5],    cama: '18:30–19:30', dia: { siestas: 2, siesta: 1,    noche: 11 } },
+  { hasta: 17, texto: '5 h',     horas: [5, 5],    cama: '18:30–19:30', dia: { siestas: 1, siesta: 1.75, noche: 11.5 } },
+  { hasta: 23, texto: '5–6 h',   horas: [5, 6],    cama: '19:00–20:00', dia: { siestas: 1, siesta: 1.5,  noche: 11.5 } },
+  { hasta: 24, texto: '6 h',     horas: [6, 6],    cama: '19:00–20:00', dia: { siestas: 1, siesta: 1.25, noche: 11.5 } },
 ];
 const SEGURO = {
   menor: '<strong>Siempre boca arriba,</strong> también en las siestas, hasta que cumpla 1 año. Colchón firme y cuna sin mantas sueltas, almohadas ni peluches (AAP).',
@@ -579,6 +668,38 @@ function makeHoldBtn(el, onStep) {
 makeHoldBtn(document.getElementById('age-minus'), dir => { ageIdx = Math.max(0, Math.min(MES_MAX, ageIdx+dir)); render(); });
 makeHoldBtn(document.getElementById('age-plus'),  dir => { ageIdx = Math.max(0, Math.min(MES_MAX, ageIdx+dir)); render(); });
 
+const aHoras = t => { const [h, m] = t.split(':').map(Number); return h + m / 60; };
+
+// Día de ejemplo de 6:00 a 6:00: noche, y siestas repartidas con el mismo rato despierto entre ellas.
+function tramosDelDia(v) {
+  const { siestas, siesta, noche } = v.dia;
+  const [a, b] = v.cama.split('–').map(aHoras);
+  const acostarse = (a + b) / 2 - 6, despertar = acostarse + noche - 24;
+  const despierto = (24 - noche - siestas * siesta) / (siestas + 1);
+  const tramos = [];
+  if (despertar > 0) tramos.push({ tipo: 'night', ini: 0, dur: despertar });
+  let t = despertar;
+  for (let n = 1; n <= siestas; n++) {
+    tramos.push({ tipo: 'awake', ini: t, dur: despierto });
+    t += despierto;
+    tramos.push({ tipo: 'nap', ini: t, dur: siesta, texto: siestas > 1 ? String(n) : 'Siesta' });
+    t += siesta;
+  }
+  tramos.push({ tipo: 'awake', ini: t, dur: despierto }, { tipo: 'night', ini: acostarse, dur: 24 - acostarse, texto: 'Noche' });
+  return tramos;
+}
+
+function renderDia(v) {
+  document.getElementById('r-window').textContent = v.texto;
+  document.getElementById('r-bedtime').textContent = v.cama;
+  document.getElementById('schedule-wrap').hidden = !v.dia;
+  document.getElementById('schedule-none').hidden = !!v.dia;
+  if (!v.dia) return;
+  document.getElementById('schedule-title').textContent = `Un día de ejemplo con ${v.dia.siestas} ${v.dia.siestas === 1 ? 'siesta' : 'siestas'} (6:00 → 6:00)`;
+  document.getElementById('schedule-bar').innerHTML = tramosDelDia(v).map(t =>
+    `<div class="bar-segment ${t.tipo}" style="left:${t.ini / 24 * 100}%;width:${t.dur / 24 * 100}%">${t.texto ? `<span class="bar-label">${t.texto}</span>` : ''}</div>`).join('');
+}
+
 function render() {
   const e = tramo(ETAPAS, ageIdx);
   const naps = document.getElementById('r-naps');
@@ -592,6 +713,7 @@ function render() {
   document.getElementById('r-naps-sub').textContent = e.napsSub;
   document.getElementById('r-night').textContent = e.night;
   document.getElementById('r-night-sub').textContent = e.nightSub;
+  renderDia(tramo(VENTANAS, ageIdx));
   document.getElementById('context-note').innerHTML = `<strong>Ten en cuenta:</strong> ${e.note}`;
   document.getElementById('sueno-seguro').innerHTML = ageIdx < 12 ? SEGURO.menor : SEGURO.mayor;
 }

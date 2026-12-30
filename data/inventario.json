@@ -880,10 +880,16 @@
           "fuente_url": "https://www.familiaysalud.es/vivimos-sanos/sueno/trastornos-del-sueno/trastornos-del-sueno-en-el-nino-de-6-12-meses",
           "fecha_consulta": "2026-12-30",
           "cita_literal_breve": "Resulta muy difícil de calmar incluso durante el día"
+        },
+        {
+          "fuente_organismo": "Sleep Foundation (ventanas de sueño; divulgación, EE. UU., no organismo oficial: solo para comparar)",
+          "fuente_url": "https://www.sleepfoundation.org/baby-sleep/newborn-wake-windows",
+          "fecha_consulta": "2026-12-30",
+          "cita_literal_breve": "1 to 3 hours"
         }
       ],
       "estado_verificacion": "verificado",
-      "notas_verificacion": "2026-12-30 (D69a–D69c): fuentes leídas a través de resúmenes con citas (las webs están cerradas al terminal). La guía del Ministerio es de 2011 y está pendiente de actualizar. Antes de los 6 meses ninguna fuente da número de siestas.",
+      "notas_verificacion": "2026-12-30 (D69a–D69c): fuentes leídas a través de resúmenes con citas (las webs están cerradas al terminal). La guía del Ministerio es de 2011 y está pendiente de actualizar. Antes de los 6 meses ninguna fuente da número de siestas. Ventana de sueño, hora de acostarse y día de ejemplo: orientación de babyFAQ sin fuente médica, rotulada en pantalla.",
       "ultima_revision": "2026-12-30",
       "relacionadas": [
         "hora-acostarse",

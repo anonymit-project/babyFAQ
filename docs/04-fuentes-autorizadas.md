@@ -149,6 +149,7 @@ La AAP es estadounidense. Si es la única fuente con cifras, se acepta (preceden
 | AEPap, Familia y Salud (el sueño de 1 a 2 años) | Documento indicado en la primera columna | https://www.familiaysalud.es/crecemos/el-segundo-ano/el-sueno-del-nino-de-1-2-anos | 2026-12-30 (leído a través de un resumen con citas) | Todos tienen despertares naturales a lo largo de la noche | sueno-bebe |
 | AEPap, Familia y Salud (la siesta, 2018) | Documento indicado en la primera columna | https://www.familiaysalud.es/vivimos-sanos/sueno/higiene-del-sueno/y-ahora-dormir-la-siesta-es-necesario-hasta-cuando | 2026-12-30 (leído a través de un resumen con citas) | Hasta los 18 meses es normal que duerman dos siestas al día | sueno-bebe |
 | AEPap, Familia y Salud (trastornos del sueño de 6 a 12 meses) | Documento indicado en la primera columna | https://www.familiaysalud.es/vivimos-sanos/sueno/trastornos-del-sueno/trastornos-del-sueno-en-el-nino-de-6-12-meses | 2026-12-30 (leído a través de un resumen con citas) | Ronca de forma habitual o hace pausas respiratorias | sueno-bebe |
+| Sleep Foundation (ventanas de sueño; divulgación, no oficial) | Solo para comparar | https://www.sleepfoundation.org/baby-sleep/newborn-wake-windows | 2026-12-30 (leído a través de un resumen con citas) | 1 to 3 hours | sueno-bebe |
 
 ## Candidatas pendientes de verificar
 Enlaces que ya aparecen en páginas pero NO están verificados ni en el inventario. No cuentan como respaldo.

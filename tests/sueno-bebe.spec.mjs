@@ -30,7 +30,7 @@ test('cada mes de 0 a 24: horas de la OMS, siestas y aviso de sueño seguro hast
 
 test('la tabla coincide con el selector', async ({ page }) => {
   await open(page);
-  const filas = await page.locator('.seo-table tbody tr').evaluateAll(trs => trs.map(tr => [...tr.cells].map(c => c.textContent)));
+  const filas = await page.locator('.seo-table tbody tr').evaluateAll(trs => trs.map(tr => [...tr.cells].slice(0, 3).map(c => c.textContent)));
   const vistos = [];
   for (const [edad, h, s] of filas) {
     const [a, b] = edad.match(/\d+/g).map(Number);
@@ -51,7 +51,7 @@ test('sueño seguro y cuándo consultar', async ({ page }) => {
 test('no vuelven los datos sin fuente', async ({ page }) => {
   await open(page);
   const html = await page.content();
-  for (const t of ['cortisol', 'sobrecansancio', 'NSF', 'National Sleep Foundation', '45–60 min', '19:00', '20:30', 'arquitectura del sueño', '2–6 semanas', 'guia_trastornos_sueno', 'schedule-bar']) expect(html, t).not.toContain(t);
+  for (const t of ['cortisol', 'sobrecansancio', 'NSF', 'National Sleep Foundation', 'arquitectura del sueño', '2–6 semanas', 'guia_trastornos_sueno']) expect(html, t).not.toContain(t);
 });
 
 test('no desborda a 360 px en ninguna edad', async ({ page }) => {
@@ -61,6 +61,46 @@ test('no desborda a 360 px en ninguna edad', async ({ page }) => {
   for (let m = 0; m <= 24; m++) {
     expect(await page.evaluate(() => document.documentElement.scrollWidth), `${m} meses`).toBeLessThanOrEqual(360);
     expect(await page.locator('.result-block').evaluateAll(b => b.every(x => x.scrollWidth <= x.clientWidth)), `${m} meses`).toBe(true);
+    await page.locator('#age-plus').click();
+  }
+});
+
+test('ventana de sueño y hora de acostarse: rotuladas como no oficiales y con los valores esperados', async ({ page }) => {
+  await open(page);
+  await expect(page.locator('.orientacion .no-oficial')).toHaveText('Orientación de babyFAQ, no oficial');
+  await expect(page.locator('.orientacion #r-window')).toHaveCount(1);
+  await expect(page.locator('.orientacion #r-bedtime')).toHaveCount(1);
+  const esperado = { 0: '45–60 min', 1: '45–60 min', 2: '1–1,5 h', 3: '1,5–2 h', 4: '1,5–2 h', 5: '2 h', 6: '2–2,5 h', 7: '2,5–3 h', 8: '3 h', 9: '3 h', 10: '3–3,5 h', 11: '3,5 h', 12: '3,5–4 h', 13: '4 h', 14: '4–5 h', 17: '5 h', 18: '5–6 h', 23: '5–6 h', 24: '6 h' };
+  await irACero(page);
+  for (let m = 0; m <= 24; m++) {
+    if (esperado[m]) await expect(page.locator('#r-window'), `${m} meses`).toHaveText(esperado[m]);
+    await expect(page.locator('#r-bedtime')).toHaveText(/^\d\d:\d\d–\d\d:\d\d$/);
+    await page.locator('#age-plus').click();
+  }
+});
+
+test('día de ejemplo: desde los 6 meses, llena 24 h y cuadra con la ventana, las siestas y las horas de la OMS', async ({ page }) => {
+  await open(page);
+  await irACero(page);
+  for (let m = 0; m <= 24; m++) {
+    await expect(page.locator('#schedule-wrap'), `${m} meses`).toBeVisible({ visible: m >= 6 });
+    await expect(page.locator('#schedule-none')).toBeVisible({ visible: m < 6 });
+    if (m >= 6) {
+      const t = await page.locator('.bar-segment').evaluateAll(s => s.map(x => ({ tipo: x.classList[1], ini: parseFloat(x.style.left) * 0.24, dur: parseFloat(x.style.width) * 0.24 })));
+      let fin = 0;
+      for (const s of t) { expect(s.ini, `${m} meses, hueco`).toBeCloseTo(fin, 2); fin = s.ini + s.dur; }
+      expect(fin).toBeCloseTo(24, 2);
+      const suma = k => t.filter(s => s.tipo === k).reduce((a, s) => a + s.dur, 0);
+      const [min, max] = horas(m).match(/\d+/g).map(Number);
+      const total = suma('night') + suma('nap');
+      expect(total, `${m} meses, horas`).toBeGreaterThanOrEqual(min);
+      expect(total, `${m} meses, horas`).toBeLessThanOrEqual(max);
+      const n = t.filter(s => s.tipo === 'nap').length, rango = siestas(m).split('–').map(Number);
+      expect(n >= rango[0] && n <= rango[rango.length - 1], `${m} meses, ${n} siestas`).toBe(true);
+      // Hasta media hora de margen: la ventana es aproximada.
+      const [a, b] = await page.evaluate(x => tramo(VENTANAS, x).horas, m);
+      for (const s of t.filter(s => s.tipo === 'awake')) expect(s.dur >= a - 0.5 && s.dur <= b + 0.5, `${m} meses: ${s.dur} h despierto`).toBe(true);
+    }
     await page.locator('#age-plus').click();
   }
 });
