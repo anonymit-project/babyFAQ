@@ -110,13 +110,13 @@ Actualizar al terminar cada sesión. Última actualización: 2026-12-30.
 - Agua y comidas al día (2026-12-30, D71a–D71c): `solidos-agua` responde arriba cuánta agua y cuántas comidas según la edad (AEPap, AAP y OMS); `introduccion-solidos` lo repite por etapa y `alimentos-edad` da el agua desde los 6 meses. Tests nuevos, uno compara las dos primeras.
 - Aviso en `contracciones` (2026-12-30, D72a–D72c): pregunta si es el primer parto y avisa cuando el registro alcanza la referencia de la Junta de Andalucía; sin aviso, advierte de que no significa que se pueda esperar. El registro pasa de 20 a 100 contracciones. Tests nuevos de umbrales, olvidos y textos.
 - `temperatura-habitacion` (2026-12-30, D73a): el tog y la ropa salen justo debajo del selector (en el móvil, a unos 500 px en vez de 1.200). Cifras y textos sin cambios; test nuevo del orden.
+- Preguntas en `porteo` (2026-12-30, D74a–D74b): arriba, tres preguntas (edad, uso, atado) que sugieren un tipo de portabebés, rotuladas «Orientación de babyFAQ, no oficial». Test nuevo `tests/porteo.spec.mjs`.
 
 ## Siguiente
-0. Recuperar utilidad (propuesta del repaso D70a; hechas la 1, `calculadora-lactancia`, la 2, agua y comidas al día, la 3, `contracciones`, y la 4, `temperatura-habitacion`), una por hilo. Al tocar de nuevo `calculadora-lactancia`: el texto para lectores de pantalla de horas y minutos dice «desde la última copa» y el visible, el correcto, «desde que empezaste a beber»:
+0. Recuperar utilidad (propuesta del repaso D70a; hechas la 1, `calculadora-lactancia`, la 2, agua y comidas al día, la 3, `contracciones`, la 4, `temperatura-habitacion`, y la 5, `porteo`), una por hilo. Al tocar de nuevo `calculadora-lactancia`: el texto para lectores de pantalla de horas y minutos dice «desde la última copa» y el visible, el correcto, «desde que empezaste a beber»:
 
 | Orden | Herramienta | Qué falla hoy | Propuesta |
 |---|---|---|---|
-| 5 | porteo (Nivel 3) | Solo se lee: se quitaron los rasgos para elegir (D33d) | Dos o tres preguntas (edad, uso, práctica) que sugieran un tipo, como orientación de babyFAQ |
 | 6 | masaje-bebe y ruido-bebe | El selector y el buscador empiezan a unos 800 px | Subirlos. En `ruido-bebe`, el 112 sigue arriba, más compacto |
 
    Las demás auditadas conservan su parte interactiva. En las que faltan por auditar, conservar: horario de `hora-acostarse`, selector de `regresiones-sueno`, contador de `patadas`, listas con resultado de `cuna-a-cama` y `control-esfinteres`, causas por edad de `llanto-bebe`, frutas de `tamano-bebe`, diagrama de `denticion`, y temporizadores de `colicos-bebe` y `denticion-alivio`.

@@ -120,6 +120,18 @@
     color: var(--soft); margin-bottom: 12px;
   }
 
+  /* ── Preguntas para elegir ── */
+  .elige-nota { font-size: 12px; color: var(--mid); line-height: 1.6; margin-bottom: 14px; }
+  .elige-q { margin-bottom: 14px; }
+  .elige-titulo { font-size: 13px; font-weight: 600; color: var(--deep); margin-bottom: 7px; }
+  .elige-opciones { display: flex; flex-wrap: wrap; gap: 6px; }
+  .elige-btn { font-family: inherit; font-size: 13px; color: var(--mid); background: var(--cream); border: 1.5px solid rgba(196,160,144,0.45); border-radius: 20px; padding: 10px 14px; cursor: pointer; touch-action: manipulation; }
+  .elige-btn[aria-pressed="true"] { background: var(--peach-bg); border-color: var(--terracota); color: var(--deep); font-weight: 500; }
+  .elige-resultado { background: var(--peach-bg); border: 1px solid var(--peach-border); border-radius: 14px; padding: 14px; font-size: 13px; color: var(--mid); line-height: 1.65; }
+  .elige-tipo { font-family: 'Fraunces', serif; font-size: 21px; font-weight: 400; color: var(--deep); margin-bottom: 6px; }
+  .elige-resultado p + p { margin-top: 8px; }
+  .elige-ver { margin-top: 10px; background: var(--warm-white); }
+
   /* ── TICKS ── */
   .ticks-grid { display: flex; flex-direction: column; gap: 8px; }
   .tick-item {
@@ -285,6 +297,36 @@
     <h1>Guía de <em>porteo</em></h1>
     <p class="subtitle">Tipos de portabebés, reglas TICKS, posición en M y orientaciones sobre cuándo empezar a portear a tu bebé.</p>
   </header>
+
+  <!-- Preguntas para elegir -->
+  <div class="card fade-up" id="elige">
+    <div class="section-label">¿Cuál te puede encajar?</div>
+    <p class="elige-nota">Orientación de babyFAQ, no oficial. Responde tres preguntas y te sugerimos un tipo para empezar a mirar.</p>
+    <div class="elige-q" role="group" aria-labelledby="elige-edad">
+      <div class="elige-titulo" id="elige-edad">¿Qué edad tiene tu bebé?</div>
+      <div class="elige-opciones">
+        <button type="button" class="elige-btn" data-q="edad" data-v="nacido" aria-pressed="false" aria-label="Edad: Recién nacido">Recién nacido</button>
+        <button type="button" class="elige-btn" data-q="edad" data-v="meses" aria-pressed="false" aria-label="Edad: Primeros meses">Primeros meses</button>
+        <button type="button" class="elige-btn" data-q="edad" data-v="mayor" aria-pressed="false" aria-label="Edad: Más adelante">Más adelante</button>
+      </div>
+    </div>
+    <div class="elige-q" role="group" aria-labelledby="elige-uso">
+      <div class="elige-titulo" id="elige-uso">¿Para qué lo quieres sobre todo?</div>
+      <div class="elige-opciones">
+        <button type="button" class="elige-btn" data-q="uso" data-v="corto" aria-pressed="false" aria-label="Uso: Ratos cortos">Ratos cortos</button>
+        <button type="button" class="elige-btn" data-q="uso" data-v="largo" aria-pressed="false" aria-label="Uso: Ratos largos o a diario">Ratos largos o a diario</button>
+      </div>
+    </div>
+    <div class="elige-q" role="group" aria-labelledby="elige-atar">
+      <div class="elige-titulo" id="elige-atar">¿Quieres tener que atarlo?</div>
+      <div class="elige-opciones">
+        <button type="button" class="elige-btn" data-q="atar" data-v="nada" aria-pressed="false" aria-label="Atado: No, sin nudos">No, sin nudos</button>
+        <button type="button" class="elige-btn" data-q="atar" data-v="tiras" aria-pressed="false" aria-label="Atado: Solo unas tiras">Solo unas tiras</button>
+        <button type="button" class="elige-btn" data-q="atar" data-v="tela" aria-pressed="false" aria-label="Atado: Sí, una tela larga">Sí, una tela larga</button>
+      </div>
+    </div>
+    <div class="elige-resultado" id="elige-resultado" aria-live="polite">Elige una respuesta en cada pregunta y aquí saldrá la sugerencia.</div>
+  </div>
 
   <!-- TICKS -->
   <div class="card fade-up">
@@ -556,5 +598,50 @@ function toggleType(i) {
 }
 
 buildTypes();
+</script>
+<script>
+/* elegir-portabebes: orientación de babyFAQ, no oficial (D74a) */
+const elegido = {};
+
+function sugerir({ edad, uso, atar }) {
+  if (atar === 'tiras') return { i: 3, por: 'Se sujeta atando unas tiras: es más sencillo que un fular y tiene más ajuste que una mochila de clips.' };
+  if (atar === 'tela') {
+    return edad === 'mayor'
+      ? { i: 1, por: 'Es una tela larga que no se estira y puede acompañar varias etapas. Pide práctica: si es tu primera vez, una asesora de porteo puede ayudarte.' }
+      : { i: 0, por: 'Es una tela larga que se adapta al cuerpo del bebé. Hay que aprender a atarlo.' };
+  }
+  return uso === 'corto'
+    ? { i: 4, por: 'Se pone rápido y sin nudos. La carga va en un solo hombro, así que en ratos largos puede cansar.' }
+    : { i: 2, por: 'Se pone rápido, con clips y sin nudos. Comprueba que permita la posición en M.' };
+}
+
+function pintar() {
+  const caja = document.getElementById('elige-resultado');
+  if (!elegido.edad || !elegido.uso || !elegido.atar) return;
+  const s = sugerir(elegido);
+  const corto = elegido.uso === 'corto' && s.i !== 4
+    ? '<p>Para ratos cortos también puedes mirar el anillo (ring sling).</p>' : '';
+  const nacido = elegido.edad === 'nacido'
+    ? '<p><strong>No todos sirven para un recién nacido:</strong> compruébalo antes de comprarlo.</p>' : '';
+  caja.innerHTML = `
+    <div class="elige-tipo">${TYPES[s.i].emoji} ${TYPES[s.i].name}</div>
+    <p>${s.por}</p>
+    ${corto}
+    ${nacido}
+    <p>Antes de usarlo, mira en las instrucciones del fabricante que sirve para la edad y el peso de tu bebé. Si nació antes de tiempo o tienes dudas sobre su salud o su cadera, pregunta antes a tu pediatra.</p>
+    <button type="button" class="elige-btn elige-ver" onclick="verTipo(${s.i})" aria-label="Ver cómo es: ${TYPES[s.i].name}">Ver cómo es</button>`;
+}
+
+function verTipo(i) {
+  const el = document.getElementById('type-' + i);
+  if (!el.classList.contains('active')) toggleType(i);
+  el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
+document.querySelectorAll('.elige-btn[data-q]').forEach(b => b.addEventListener('click', () => {
+  elegido[b.dataset.q] = b.dataset.v;
+  document.querySelectorAll(`.elige-btn[data-q="${b.dataset.q}"]`).forEach(o => o.setAttribute('aria-pressed', String(o === b)));
+  pintar();
+}));
 </script>
 {% endraw %}{% endblock %}
