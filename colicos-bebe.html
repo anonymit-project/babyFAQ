@@ -4,8 +4,9 @@
 <title>Cólicos del bebé · Técnicas para calmarlos con temporizador · babyFAQ</title>
 <meta name="description" content="Técnicas con temporizador para calmar los cólicos del bebé ahora mismo. Postura en balón, masaje, ruido blanco y más. Qué son y cuándo desaparecen.">
 <meta property="og:title" content="Cólicos del bebé · Técnicas para calmarlos · babyFAQ">
-<meta property="og:description" content="Guía de técnicas para calmar los cólicos del bebé con temporizador. Postura en balón, masaje abdominal, ruido blanco y más. Qué son, cuándo pasan y cómo sobrevivir.">
+<meta property="og:description" content="Guía de técnicas para calmar los cólicos del bebé con temporizador. Postura en balón, masaje abdominal, ruido blanco y más. Qué son, cuándo pasan y cuándo consultar.">
 <meta property="og:type" content="website">
+<meta property="og:url" content="https://babyfaq.es/colicos-bebe.html">
 <meta name="theme-color" content="#fdf6ee">
 <link rel="canonical" href="https://babyfaq.es/colicos-bebe.html">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
@@ -17,7 +18,7 @@
   "@context": "https://schema.org",
   "@type": "WebApplication",
   "name": "Cólicos del bebé — Técnicas para calmarlos con temporizador",
-  "description": "Guía interactiva con temporizador para calmar los cólicos del lactante: postura en balón de rugby, masaje abdominal, ruido blanco, movimiento rítmico y más técnicas basadas en evidencia.",
+  "description": "Guía interactiva con temporizador para calmar los cólicos del lactante: postura en balón de rugby, masaje abdominal, ruido blanco, movimiento rítmico y más, con fuentes de la AEP, la AEPap, la AAP y el NHS.",
   "url": "https://babyfaq.es/colicos-bebe.html",
   "applicationCategory": "HealthApplication",
   "inLanguage": "es",
@@ -135,6 +136,11 @@
   .timer-label { font-size: 10px; color: var(--soft); font-weight: 500; letter-spacing: 0.06em; margin-top: 3px; }
   .timer-circle.done .timer-time { color: var(--green); font-size: 28px; }
 
+  .timer-note { font-size: 10px; color: var(--mid); margin-top: 8px; }
+  .no-oficial { display: inline-block; font-size: 10px; font-weight: 500; color: var(--amber); background: var(--amber-bg); border: 1px solid var(--amber-border); border-radius: 20px; padding: 2px 9px; margin-bottom: 4px; }
+  .tech-note { font-size: 12px; color: var(--mid); line-height: 1.6; margin-top: 12px; }
+  .tech-note strong { color: var(--deep); font-weight: 500; }
+
   .timer-btns { display: flex; gap: 8px; justify-content: center; }
   .timer-btn { padding: 10px 20px; border-radius: 12px; border: none; font-family: 'DM Sans', sans-serif; font-size: 13px; font-weight: 500; cursor: pointer; touch-action: manipulation; transition: background 0.15s, transform 0.1s; }
   .timer-btn:active { transform: scale(0.97); }
@@ -161,6 +167,10 @@
   @media (min-width: 640px) {
     .warn-list { display: grid; grid-template-columns: 1fr 1fr; gap: 6px 20px; }
   }
+
+  .warn-sub { font-size: 12px; font-weight: 600; color: #a83030; margin: 10px 0 6px; }
+  .warn-foot { font-size: 12px; color: #7a2020; line-height: 1.6; margin-top: 12px; }
+  .warn-foot a, .step a, .tip-chip a, .info-section a { color: inherit; text-decoration: underline; }
 
   /* ── Survival card ── */
   .survival-card { background: var(--purple-bg); border-radius: 20px; padding: 20px 18px; margin-bottom: 14px; border: 1px solid var(--purple-border); }
@@ -241,26 +251,43 @@
         <span class="rule-label">semanas seguidas</span>
       </div>
     </div>
-    <p class="rule-note">Si se cumplen los tres criterios, se considera cólico del lactante. Afecta al 10–40% de los bebés y <strong>siempre desaparece solo</strong> hacia las 3–4 meses.</p>
+    <p class="rule-note">Llanto intenso más de 3 horas al día, en un bebé sano que come bien: así se suele definir el cólico. Le pasa a 1 de cada 5 bebés y <strong>casi siempre desaparece solo</strong> hacia los 3–4 meses. Para consultar no hace falta que se cumpla la regla.</p>
   </div>
 
   <!-- Técnicas -->
   <div class="card">
     <div class="section-label">Técnicas para calmarle · toca una para empezar</div>
     <div class="technique-grid" id="techniques"></div>
+    <p class="tech-note"><strong>¿Sigue llorando al acabar?</strong> Prueba otra: ninguna funciona siempre. Si lleva más de 2 horas llorando sin parar, que lo vea un médico.</p>
+    <p class="tech-note"><span class="no-oficial">Orientación de babyFAQ, no oficial</span><br>Los minutos de los temporizadores son solo una ayuda: las guías proponen estas técnicas, pero no dicen cuánto tiempo. Si llora más o está incómodo, para antes.</p>
   </div>
 
   <!-- Cuándo preocuparse -->
   <div class="warn-card">
-    <div class="warn-title">🚨 Esto NO es un cólico — ve al pediatra</div>
-    <div class="warn-list">
-      <div class="warn-item">Fiebre ≥ 38°C en menor de 3 meses.</div>
-      <div class="warn-item">Llanto inconsolable más de 3 horas sin ninguna pausa.</div>
-      <div class="warn-item">Abdomen visiblemente hinchado o muy duro al tacto.</div>
-      <div class="warn-item">Sangre en las heces o vómito con bilis (verde).</div>
-      <div class="warn-item">El bebé no come en absoluto o tiene muy mal color.</div>
-      <div class="warn-item">El llanto es muy diferente al habitual — agudo, de dolor real.</div>
+    <div class="warn-title">🚨 Puede no ser un cólico: cuándo no esperar</div>
+    <div class="warn-sub">Llama al 112 si…</div>
+    <div class="warn-list" id="warn-112">
+      <div class="warn-item">No responde, está flojo o cuesta mucho despertarlo</div>
+      <div class="warn-item">Le cuesta respirar</div>
+      <div class="warn-item">Tiene la piel, los labios o la lengua azulados, grises o muy pálidos</div>
+      <div class="warn-item">Tiene una convulsión</div>
+      <div class="warn-item">Llora sin parar con un llanto débil y muy agudo</div>
     </div>
+    <div class="warn-sub">Que lo vea un médico cuanto antes si…</div>
+    <div class="warn-list" id="warn-list">
+      <div class="warn-item">Tiene menos de 3 meses y 38 °C o más: a urgencias</div>
+      <div class="warn-item">Llora sin parar más de 2 horas, hagas lo que hagas</div>
+      <div class="warn-item">Tiene más de 3 meses, llora a gritos y no hay forma de consolarlo: a urgencias</div>
+      <div class="warn-item">Lleva más de 8 horas sin querer beber o bebiendo muy poco, o sin mojar el pañal</div>
+      <div class="warn-item">Llora cuando lo tocas o lo mueves</div>
+      <div class="warn-item">Llora a crisis encogiendo las piernas y, entre una y otra, está pálido o muy decaído</div>
+      <div class="warn-item">Tiene sangre en la caca o vomita una y otra vez</div>
+      <div class="warn-item">Le duele mucho la barriga todo el rato, o al tocársela</div>
+      <div class="warn-item">Tiene la ingle o el escroto hinchados</div>
+      <div class="warn-item">Tiene manchas rojas o moradas que no desaparecen al apretarlas</div>
+      <div class="warn-item">El llanto suena distinto al de siempre o algo no te encaja</div>
+    </div>
+    <p class="warn-foot"><strong>Pide cita con tu pediatra</strong> si crees que tiene cólicos, para descartar otras causas. Y también si no gana peso como se espera, si sigue igual después de los 4 meses o si no puedes más.</p>
   </div>
 
   <!-- Supervivencia para padres -->
@@ -269,19 +296,19 @@
     <div class="survival-items">
       <div class="survival-item">
         <span class="survival-icon">🔄</span>
-        <span><strong>Túrnate.</strong> Si hay dos cuidadores, cambia cada 20–30 minutos. Nadie puede mantener la calma indefinidamente con un bebé llorando.</span>
+        <span><strong>Túrnate.</strong> Si sois dos, relevaos para que cada uno pueda descansar. El cansancio se acumula, y nadie aguanta sin fin a un bebé llorando.</span>
       </div>
       <div class="survival-item">
         <span class="survival-icon">🛏️</span>
-        <span><strong>Déjalo seguro y sal un momento.</strong> Si estás al límite, pon al bebé boca arriba en su cuna y tómate 2–3 minutos fuera. Es la decisión más sensata.</span>
+        <span><strong>Déjalo seguro y sal un momento.</strong> Si te desborda, ponlo boca arriba en su cuna, sin nada más dentro, y sal unos 10 minutos. Llorar no le hace daño. <strong>Sacudirlo, sí:</strong> no lo hagas nunca.</span>
       </div>
       <div class="survival-item">
         <span class="survival-icon">📅</span>
-        <span><strong>Tiene fecha de caducidad.</strong> Los cólicos casi siempre desaparecen entre las 12 y las 16 semanas. No es para siempre, aunque ahora lo parezca.</span>
+        <span><strong>Tiene fecha de caducidad.</strong> Los cólicos suelen desaparecer hacia los 3–4 meses. No es para siempre, aunque ahora lo parezca.</span>
       </div>
       <div class="survival-item">
         <span class="survival-icon">🤝</span>
-        <span><strong>Pide ayuda.</strong> A la familia, a amigos, a tu matrona. No tienes que aguantar esto solo. El agotamiento severo es un problema de salud real.</span>
+        <span><strong>Pide ayuda.</strong> A la familia o a los amigos. Si estás al límite, o temes que alguien pueda hacerle daño, llama a tu pediatra o a tu médico: también es un motivo para consultar.</span>
       </div>
     </div>
   </div>
@@ -292,28 +319,30 @@
 
       <div>
         <h2>Qué son los <em>cólicos</em> del lactante</h2>
-        <p>El cólico del lactante es uno de los motivos de consulta pediátrica más frecuentes en los primeros meses de vida. Se define clínicamente por la <strong>regla del tres</strong>: llanto intenso de al menos 3 horas al día, al menos 3 días a la semana, durante al menos 3 semanas consecutivas, en un bebé por lo demás sano y bien alimentado.</p>
-        <p>A pesar de lo angustiante que resulta para los padres, los cólicos no tienen consecuencias a largo plazo para el bebé. No indican ninguna enfermedad, no afectan al desarrollo neurológico y no dejan ninguna secuela. Son una fase del desarrollo que el bebé supera.</p>
+        <p>Son ataques de llanto intenso que empiezan de repente, sin una causa clara, y que no consigues calmar. Son más frecuentes por la tarde y la noche. El bebé suele encoger las piernas, cerrar los puños y ponerse rojo. Cuando se le pasa, vuelve a estar como siempre.</p>
+        <p>Para ponerle nombre se usa la <strong>regla del tres</strong>: más de 3 horas al día, al menos 3 días a la semana, durante al menos 3 semanas. No todas las fuentes piden lo mismo: al NHS (Reino Unido) le basta con una semana.</p>
+        <p>Según la Asociación Española de Pediatría (AEP), es un trastorno benigno, que <strong>no deja secuelas</strong>. Tu pediatra lo confirma cuando la exploración es normal.</p>
       </div>
 
       <div>
         <h2>Cuándo <em>desaparecen</em> los cólicos</h2>
-        <p>La buena noticia es que los cólicos del lactante tienen una fecha de caducidad bastante precisa. La gran mayoría desaparecen <strong>entre las 12 y las 16 semanas de vida</strong>, independientemente de lo que hagas o dejes de hacer. Algunos bebés los superan antes, y una pequeña minoría los mantiene hasta el cuarto mes.</p>
-        <p>Este final espontáneo coincide con la maduración del sistema nervioso del bebé, el desarrollo de mejores mecanismos de autorregulación y el establecimiento de una microbiota intestinal más estable. No es que el tratamiento que estés usando haya funcionado — es que el bebé ha madurado.</p>
+        <p>Suelen empezar a partir de los 15 días de vida y son más frecuentes hacia el mes y medio. Lo habitual es que desaparezcan solos <strong>entre los 3 y los 4 meses</strong>.</p>
+        <p>Es raro que duren más (AEP), aunque la Academia Americana de Pediatría (AAP) dice que pueden llegar a los 6 meses. Si tu bebé sigue igual después de los 4 meses, o empieza entonces, consulta con tu pediatra. Mira también <a href="/llanto-bebe.html">por qué llora según su edad</a>.</p>
       </div>
 
       <div class="info-divider info-full"></div>
 
       <div>
         <h2>Por qué <em>nadie sabe</em> exactamente qué los causa</h2>
-        <p>Después de décadas de investigación, la causa exacta del cólico del lactante sigue siendo desconocida. Las hipótesis más estudiadas incluyen la <strong>inmadurez del sistema digestivo</strong> (el intestino aún aprende a moverse de forma coordinada), la <strong>microbiota intestinal</strong> en desarrollo, la <strong>hipersensibilidad a la estimulación</strong> del entorno, y factores relacionados con la <strong>regulación del sistema nervioso autónomo</strong>.</p>
-        <p>Ninguna de estas teorías explica completamente el fenómeno, lo que en la práctica significa que tampoco existe un tratamiento que funcione de forma universal. Lo que sí está claro es que el cólico no está causado por la leche materna, por los gases, ni por la alimentación de la madre salvo en casos muy concretos de alergia a la proteína de leche de vaca.</p>
+        <p>La causa no se conoce bien. La AEP recoge varias explicaciones posibles: un <strong>aparato digestivo inmaduro</strong>, al que le cuesta expulsar los gases; cambios en la <strong>flora intestinal</strong>; un bebé <strong>más sensible a los estímulos</strong>; y el cansancio y los cambios de rutina en casa.</p>
+        <p>En una pequeña parte de los casos influye la <strong>alergia a la leche de vaca</strong>. Pasa con los dos tipos de lactancia, aunque algo menos con leche materna. Si das el pecho, no quites alimentos de tu dieta por tu cuenta: háblalo antes con tu pediatra.</p>
       </div>
 
       <div>
         <h2>Qué <em>no funciona</em> aunque lo veas por todas partes</h2>
-        <p><strong>Las gotas de simeticona</strong> (Aerored, Lefax) son el "remedio" más vendido para los cólicos en España. Sin embargo, los estudios controlados no demuestran que sean más eficaces que el placebo. La AEP no las recomienda específicamente para el cólico del lactante.</p>
-        <p><strong>Cambiar la fórmula</strong> sin indicación médica tampoco suele ayudar en bebés sin alergia confirmada a la proteína de leche de vaca. Lo que sí tiene algo de respaldo son los <strong>probióticos con Lactobacillus reuteri</strong> en bebés con lactancia materna exclusiva: algunos estudios muestran reducción del tiempo de llanto, aunque los resultados no son definitivos. Consúltalo con tu pediatra antes de usarlos.</p>
+        <p><strong>Las gotas de simeticona</strong> no han demostrado ser mejores que un placebo (Cochrane). La AEP dice lo mismo de los demás productos para el cólico, las infusiones y la homeopatía. El <strong>anís estrellado</strong> puede ser peligroso: en exceso causa intoxicaciones graves.</p>
+        <p><strong>Las manipulaciones de la espalda o la cabeza</strong> (quiropráctica, osteopatía craneal): el NHS pide no hacerlas, porque hay pocas pruebas de que funcionen y pueden hacerle daño.</p>
+        <p><strong>Cambiar la leche de fórmula</strong> solo tiene sentido si tu pediatra sospecha una alergia. Con los <strong>probióticos</strong> las fuentes no coinciden: la AEP dice que algunos bebés mejoran, sobre todo los que toman pecho, pero que hay dudas; el NHS no los recomienda. Pregunta a tu pediatra antes de dárselos.</p>
       </div>
 
     </div>
@@ -323,15 +352,34 @@
   <div class="sources-section">
     <h2>📚 Fuentes consultadas</h2>
     <div class="sources-list">
-      <div class="source-item">📖 <a href="https://www.aeped.es/comite-nutricion-y-lactancia-materna/nutricion-infantil/documentos" target="_blank" rel="noopener">AEP — Asociación Española de Pediatría</a>: guía sobre cólico del lactante y tratamientos recomendados</div>
-      <div class="source-item">📖 <a href="https://www.healthychildren.org/English/ages-stages/baby/crying-colic/Pages/Colic.aspx" target="_blank" rel="noopener">AAP — American Academy of Pediatrics</a>: qué es el cólico, cuándo consultar y estrategias de manejo</div>
-      <div class="source-item">📖 <a href="https://www.cochrane.org/CD004392/NEONATAL_interventions-infantile-colic" target="_blank" rel="noopener">Cochrane Library</a>: revisión sistemática de intervenciones para el cólico del lactante</div>
-      <div class="source-item">📖 <a href="https://www.who.int/health-topics/infant-health" target="_blank" rel="noopener">OMS — Organización Mundial de la Salud</a>: salud infantil en los primeros meses de vida</div>
+      <div class="source-item">📖 <span><a href="https://www.aeped.es/enfamilia/salud-en-familia/colicos-lactante" target="_blank" rel="noopener">AEP, En Familia: Cólicos del lactante</a>: qué son, cuándo pasan, causas, brazos, masaje y remedios sin eficacia probada.</span></div>
+      <div class="source-item">📖 <span><a href="https://www.familiaysalud.es/podemos-prevenir/eventos-del-desarrollo/consejo-anticipado/que-es-el-colico-del-lactante" target="_blank" rel="noopener">AEPap, Familia y Salud: ¿Qué es el cólico del lactante?</a>: regla del tres y cuándo consultar.</span></div>
+      <div class="source-item">📖 <span><a href="https://www.familiaysalud.es/podemos-prevenir/eventos-del-desarrollo/consejo-anticipado/hay-alternativas-de-tratamiento-para-el" target="_blank" rel="noopener">AEPap, Familia y Salud: ¿Hay alternativas de tratamiento para el cólico?</a>: boca abajo sobre el antebrazo, masaje, piernas y baño.</span></div>
+      <div class="source-item">📖 <span><a href="https://www.familiaysalud.es/vivimos-sanos/salud-emocional/en-el-lactante-y-nino-pequeno/la-importancia-del-contacto-fisico" target="_blank" rel="noopener">AEPap, Familia y Salud: La importancia del contacto físico</a>: piel con piel.</span></div>
+      <div class="source-item">📖 <span><a href="https://www.aeped.es/enfamilia/salud-en-familia/aseo-en-recien-nacido" target="_blank" rel="noopener">AEP, En Familia: Aseo del recién nacido</a>: temperatura del baño.</span></div>
+      <div class="source-item">📖 <span><a href="https://www.familiaysalud.es/podemos-prevenir/prevencion-de-accidentes/como-prevenir/sindrome-del-nino-zarandeado-lo-que-todos" target="_blank" rel="noopener">AEPap, Familia y Salud: Síndrome del niño zarandeado</a>: qué hacer si te desborda.</span></div>
+      <div class="source-item">📖 <span><a href="https://www.aeped.es/enfamilia/salud-en-familia/sindrome-nino-zarandeado" target="_blank" rel="noopener">AEP, En Familia: Síndrome del niño zarandeado</a>: por qué no hay que sacudirlo nunca.</span></div>
+      <div class="source-item">📖 <span><a href="https://www.aeped.es/enfamilia/salud-en-familia/fiebre-en-la-infancia" target="_blank" rel="noopener">AEP, En Familia: Fiebre en la infancia</a>: fiebre, manchas y vómitos.</span></div>
+      <div class="source-item">📖 <span><a href="https://static.aeped.es/11_lactante_febril_4b1d3aeef7.pdf" target="_blank" rel="noopener">AEP: Lactante febril (2020, PDF)</a>: 38 °C o más.</span></div>
+      <div class="source-item">📖 <span><a href="https://www.aeped.es/enfamilia/salud-en-familia/invaginacion-intestinal" target="_blank" rel="noopener">AEP, En Familia: Invaginación intestinal</a>: dolor de tripa por crisis.</span></div>
+      <div class="source-item">📖 <span><a href="https://static.aeped.es/16_abdomen_agudo_52075d0563.pdf" target="_blank" rel="noopener">AEP/SEUP: Dolor abdominal agudo (PDF)</a>: dolor de tripa fuerte y seguido.</span></div>
+      <div class="source-item">📖 <span><a href="https://www.healthychildren.org/Spanish/ages-stages/baby/crying-colic/Paginas/Colic.aspx" target="_blank" rel="noopener">AAP, EE. UU.: Cólico (en español)</a>: 1 de cada 5 bebés, hasta cuándo dura, mecerlo y consultar.</span></div>
+      <div class="source-item">📖 <span><a href="https://www.healthychildren.org/Spanish/tips-tools/symptom-checker/Paginas/symptomviewer.aspx?symptom=Llanto+de+Ni%C3%B1os+Menores+de+3+Meses+de+Edad" target="_blank" rel="noopener">AAP, EE. UU.: Llanto de niños menores de 3 meses (en español)</a>: más de 2 horas sin parar, ruido blanco bajo y otras señales.</span></div>
+      <div class="source-item">📖 <span><a href="https://www.healthychildren.org/English/tips-tools/symptom-checker/Pages/symptomviewer.aspx?symptom=Crying+Child+-+3+Months+and+Older" target="_blank" rel="noopener">AAP, EE. UU.: Crying Child, 3 Months and Older (en inglés)</a>: cuándo ir al médico desde los 3 meses.</span></div>
+      <div class="source-item">📖 <span><a href="https://www.healthychildren.org/Spanish/ages-stages/baby/diapers-clothing/Paginas/Breaking-Up-Gas.aspx" target="_blank" rel="noopener">AAP, EE. UU.: gases (en español)</a>: bicicleta.</span></div>
+      <div class="source-item">📖 <span><a href="https://www.healthychildren.org/spanish/ages-stages/baby/paginas/the-benefits-of-baby-massage.aspx" target="_blank" rel="noopener">AAP, EE. UU.: Los beneficios del masaje para bebés (en español)</a>: esperar 30 minutos después de comer.</span></div>
+      <div class="source-item">📖 <span><a href="https://www.aap.org/en/patient-care/environmental-health/promoting-healthy-environments-for-children/noise/" target="_blank" rel="noopener">AAP, EE. UU.: Noise Exposure (en inglés)</a>: ruido blanco lejos del bebé.</span></div>
+      <div class="source-item">📖 <span><a href="https://www.healthychildren.org/Spanish/ages-stages/baby/sleep/Paginas/preventing-sids.aspx" target="_blank" rel="noopener">AAP, EE. UU.: sueño seguro (en español)</a>: boca arriba para dormir.</span></div>
+      <div class="source-item">📖 <span><a href="https://www.nhs.uk/conditions/colic/" target="_blank" rel="noopener">NHS, Reino Unido: Colic (en inglés)</a>: mecerlo, baño, ruido de fondo, manipulaciones, probióticos y cuándo consultar.</span></div>
+      <div class="source-item">📖 <span><a href="https://www.nhs.uk/baby/caring-for-a-newborn/soothing-a-crying-baby/" target="_blank" rel="noopener">NHS, Reino Unido: Soothing a crying baby (en inglés)</a>: señales de emergencia.</span></div>
+      <div class="source-item">📖 <span><a href="https://www.hey.nhs.uk/patient-leaflet/prolonged-purple-crying-in-babies-information-for-parents-and-carers/" target="_blank" rel="noopener">NHS, hospital de Hull (Reino Unido): Prolonged crying in babies (en inglés)</a>: llanto débil y agudo.</span></div>
+      <div class="source-item">📖 <span><a href="https://www.cochrane.org/evidence/CD009999_pain-relieving-agents-infantile-colic" target="_blank" rel="noopener">Cochrane: Pain-relieving agents for infantile colic (en inglés)</a>: simeticona.</span></div>
     </div>
   </div>
 
   <p class="disclaimer">
-    Esta herramienta es orientativa y no sustituye el consejo de tu pediatra o matrona.<br>
+    Última revisión: 31 de diciembre de 2026<br><a href="/como-verificamos.html" style="color:var(--mid)">Cómo verificamos la información</a><br>
+    Esta herramienta es orientativa y no sustituye el consejo de tu pediatra.<br>
     Si tienes dudas sobre si tu bebé tiene cólicos o algo más grave, consulta siempre con un profesional de la salud.
   </p>
 
@@ -342,100 +390,100 @@ const TECHNIQUES = [
   {
     emoji: '🏈',
     name: 'Postura en balón de rugby',
-    tagline: 'La más efectiva · presión abdominal suave',
+    tagline: 'Boca abajo sobre tu antebrazo, en brazos',
     duration: 5 * 60,
     durationLabel: '5 min',
     steps: [
       'Pon al bebé boca abajo sobre tu antebrazo, con la cabeza cerca de tu codo y las piernas a ambos lados de tu mano.',
-      'La presión suave sobre el abdomen alivia la sensación de gases y tensión intestinal.',
-      'Puedes caminar suavemente o balancearte mientras lo sostienes en esta postura.',
-      'Asegúrate de que la cabeza quede siempre un poco más alta que el resto del cuerpo.',
+      'Sujétalo bien con la otra mano y comprueba que tiene la cara libre.',
+      'Pasea despacio con él en esta postura.',
+      'Si no le gusta, prueba otra: la buena es aquella en la que esté más tranquilo.',
     ],
-    tip: '<strong>Funciona mejor</strong> si añades un movimiento suave de vaivén mientras caminas. El movimiento + presión es más eficaz que solo la postura.',
+    tip: '<strong>Solo despierto y en tus brazos.</strong> Si se duerme, déjalo en su cuna, siempre boca arriba.',
   },
   {
     emoji: '🔊',
     name: 'Ruido blanco',
-    tagline: 'Imita el sonido del útero · muy efectivo',
+    tagline: 'Sonido suave y constante, de fondo',
     duration: 10 * 60,
     durationLabel: '10 min',
     steps: [
-      'Pon ruido blanco al volumen más bajo posible y lo más lejos posible del bebé. <a href="/ruido-blanco.html" style="color:inherit;text-decoration:underline">Cómo usarlo</a>.',
+      'Pon ruido blanco al volumen más bajo posible y lo más lejos posible del bebé. <a href="/ruido-blanco.html">Cómo usarlo</a>.',
       'Una app o un altavoz también sirven, con las mismas pautas.',
-      'El ruido blanco imita el ambiente sonoro constante del útero, que el bebé reconoce.',
-      'Combínalo con la postura en balón o el movimiento para mayor eficacia.',
+      'Un «shhh» suave, hablarle bajito o cantarle también vale.',
+      'Combínalo con los brazos o con un balanceo suave.',
     ],
-    tip: '<strong>Volumen:</strong> no más alto de lo que hablarías normalmente. Si tienes que subir la voz para hablar, baja el volumen.',
+    tip: '<strong>Apágalo cuando se calme.</strong> El ruido alto puede dañar su oído.',
   },
   {
     emoji: '🤲',
     name: 'Masaje abdominal',
-    tagline: 'Movimiento de las agujas del reloj · alivia gases',
+    tagline: 'En el sentido de las agujas del reloj',
     duration: 5 * 60,
     durationLabel: '5 min',
     steps: [
-      'Pon al bebé boca arriba sobre una superficie cálida y asegúrate de que tus manos estén calientes.',
+      'Espera al menos 30 minutos después de la toma. Ponlo boca arriba, en un sitio cálido y con tus manos calientes.',
       'Con los dedos juntos, traza círculos suaves en el sentido de las agujas del reloj sobre su barriga.',
-      'Empieza en el lado derecho (a tu izquierda), sube hacia el ombligo, cruza hacia la izquierda y baja.',
-      'Presión muy suave — no es un masaje de adulto. Observa si el bebé se relaja o se tensa más.',
+      'Empieza por tu izquierda, sube, cruza hacia tu derecha y baja.',
+      'Presión muy suave. Si se tensa o llora más, para.',
     ],
-    tip: '<strong>Sentido horario siempre:</strong> así sigues la dirección del intestino grueso y ayudas a mover los gases hacia la salida.',
+    tip: '<strong>¿No quiere en la barriga?</strong> Prueba en la espalda, que también puede ayudar (AEP). Más técnicas en <a href="/masaje-bebe.html">Masaje para bebés</a>.',
   },
   {
     emoji: '🚲',
     name: 'Bicicleta con las piernas',
-    tagline: 'Mueve el gas hacia afuera · activo y efectivo',
+    tagline: 'Puede ayudarle a soltar gases',
     duration: 3 * 60,
     durationLabel: '3 min',
     steps: [
       'Pon al bebé boca arriba y sujeta sus piernas por las pantorrillas.',
       'Mueve las piernas como si pedaleara en bicicleta: una hacia el pecho mientras la otra se extiende.',
       'Ritmo suave y constante, sin forzar los movimientos.',
-      'Puedes alternar con momentos en que doblas las dos rodillas hacia el pecho a la vez y mantienes 3–4 segundos.',
+      'Puedes alternar doblándole las dos rodillas hacia la barriga a la vez, sin apretar.',
     ],
-    tip: '<strong>Doblar ambas piernas a la vez</strong> hacia el pecho con una suave presión es especialmente efectivo para liberar gases.',
+    tip: '<strong>Después de cada toma,</strong> tenlo unos minutos en vertical para que eructe. Así acumula menos aire.',
   },
   {
     emoji: '🌊',
     name: 'Movimiento rítmico',
-    tagline: 'Balanceo suave · activa el sistema vestibular',
+    tagline: 'Mecerlo o pasear con él',
     duration: 8 * 60,
     durationLabel: '8 min',
     steps: [
       'Sostén al bebé cerca de tu pecho, bien sujeto, cabeza apoyada en tu hombro.',
       'Balancea suavemente de lado a lado o de adelante a atrás con un ritmo constante.',
-      'El movimiento rítmico activa el sistema vestibular, que tiene un efecto calmante documentado.',
-      'Caminar con el bebé en brazos también funciona: el movimiento de la marcha es muy efectivo.',
+      'Caminar con él en brazos también vale.',
+      'Si te cansas, prueba un paseo en el cochecito o en el <a href="/porteo.html">portabebés</a>.',
     ],
-    tip: '<strong>Constancia sobre intensidad:</strong> un movimiento suave y continuo calma más que sacudidas más fuertes. Nunca sacudas al bebé.',
+    tip: '<strong>Movimientos pequeños y suaves.</strong> Nunca sacudas al bebé: puede causarle una lesión cerebral grave.',
   },
   {
     emoji: '🛁',
     name: 'Baño templado',
-    tagline: 'Calor + agua · relaja la musculatura intestinal',
+    tagline: 'Agua a 36–38 °C',
     duration: 10 * 60,
     durationLabel: '10 min',
     steps: [
-      'Prepara el agua a 37°C (temperatura corporal, que se siente neutra al codo).',
-      'Sumerge al bebé suavemente, sujetando siempre la cabeza y la nuca.',
-      'El calor del agua relaja la musculatura abdominal y puede aliviar la tensión del cólico.',
-      'Habla o canta con voz suave mientras lo bañas para añadir el efecto calmante de tu voz.',
+      'Prepara poca agua, a 36–38 °C, y compruébala con un termómetro o con el codo antes de meterlo.',
+      'Mételo despacio, sujetándole siempre la cabeza y la nuca.',
+      'Puedes acariciarle la barriga con suavidad dentro del agua.',
+      'Háblale o cántale con voz suave.',
     ],
-    tip: '<strong>Funciona mejor</strong> si el cólico ha empezado hace poco. Con llanto muy intenso, puede ser difícil bañarlo de forma segura — espera a que ceda un poco.',
+    tip: '<strong>No lo sueltes ni lo dejes solo ni un segundo,</strong> aunque suene el teléfono. Si llora tanto que no puedes sujetarlo bien, espera a que se calme un poco. Más en <a href="/bano-bebe.html">Baño del bebé</a>.',
   },
   {
     emoji: '🫁',
     name: 'Contacto piel con piel',
-    tagline: 'Calor corporal + latido · el entorno más familiar',
+    tagline: 'Tu calor y tu contacto',
     duration: 15 * 60,
     durationLabel: '15 min',
     steps: [
       'Siéntate cómodamente y pon al bebé sobre tu pecho desnudo, piel con piel.',
-      'Cubre la espalda del bebé con una manta ligera si la habitación no está muy caliente.',
-      'Tu latido, tu calor y tu olor son los estímulos más familiares para el bebé — los conoce desde el útero.',
-      'Respira profundamente y de forma regular: el bebé sincroniza su respiración con la tuya.',
+      'Cubre su espalda con una manta ligera si hace fresco, sin taparle la cara.',
+      'Háblale bajito o acaríciale la espalda.',
+      'Vale igual con la madre que con el padre: los bebés lloran menos en contacto con ellos (AEPap).',
     ],
-    tip: '<strong>Funciona para cuidadores de cualquier sexo:</strong> el contacto piel con piel no es exclusivo de la lactancia. El latido y el calor son igual de efectivos.',
+    tip: '<strong>Si te está entrando sueño,</strong> déjalo en su cuna, boca arriba.',
   },
 ];
 
@@ -476,6 +524,7 @@ function buildTechniques() {
             <button class="timer-btn start" id="startbtn-${i}" onclick="toggleTimer(${i})" aria-label="Iniciar temporizador para ${t.name}">▶ Iniciar</button>
             <button class="timer-btn reset" onclick="resetTimer(${i})" aria-label="Reiniciar temporizador">↩ Reiniciar</button>
           </div>
+          <div class="timer-note">Tiempo orientativo de babyFAQ, no oficial</div>
         </div>
         <div class="steps-list">
           ${t.steps.map((s, n) => `
@@ -523,7 +572,7 @@ function toggleTimer(i) {
     ts.running = false;
     document.getElementById('startbtn-' + i).textContent = '▶ Continuar';
   } else {
-    if (ts.remaining <= 0) return;
+    if (ts.remaining <= 0) resetTimer(i);
     ts.running = true;
     document.getElementById('startbtn-' + i).textContent = '⏸ Pausar';
     document.getElementById('circle-' + i).classList.add('running');

@@ -4217,10 +4217,287 @@
         "AEP",
         "AAP"
       ],
-      "fuentes": [],
-      "estado_verificacion": "pendiente",
-      "notas_verificacion": "2026-12-28 (D57b): solo se han corregido las frases sobre ruido blanco para que coincidan con la AAP (ver `ruido-blanco`). El resto sigue sin auditar.",
-      "ultima_revision": null,
+      "fuentes": [
+        {
+          "fuente_organismo": "AEP, En Familia: Cólicos del lactante",
+          "fuente_url": "https://www.aeped.es/enfamilia/salud-en-familia/colicos-lactante",
+          "fecha_consulta": "2026-12-31",
+          "cita_literal_breve": "en torno a una quinta parte de los niños padecen estos cólicos"
+        },
+        {
+          "fuente_organismo": "AEP, En Familia: Cólicos del lactante",
+          "fuente_url": "https://www.aeped.es/enfamilia/salud-en-familia/colicos-lactante",
+          "fecha_consulta": "2026-12-31",
+          "cita_literal_breve": "Suele aparecer a partir de los 15 días de vida"
+        },
+        {
+          "fuente_organismo": "AEP, En Familia: Cólicos del lactante",
+          "fuente_url": "https://www.aeped.es/enfamilia/salud-en-familia/colicos-lactante",
+          "fecha_consulta": "2026-12-31",
+          "cita_literal_breve": "es raro que dure más allá de los 4 meses de edad"
+        },
+        {
+          "fuente_organismo": "AEP, En Familia: Cólicos del lactante",
+          "fuente_url": "https://www.aeped.es/enfamilia/salud-en-familia/colicos-lactante",
+          "fecha_consulta": "2026-12-31",
+          "cita_literal_breve": "encoger las piernas sobre el abdomen y cerrar los puños"
+        },
+        {
+          "fuente_organismo": "AEP, En Familia: Cólicos del lactante",
+          "fuente_url": "https://www.aeped.es/enfamilia/salud-en-familia/colicos-lactante",
+          "fecha_consulta": "2026-12-31",
+          "cita_literal_breve": "Un suave masaje en la espalda o en el abdomen puede ayudar"
+        },
+        {
+          "fuente_organismo": "AEP, En Familia: Cólicos del lactante",
+          "fuente_url": "https://www.aeped.es/enfamilia/salud-en-familia/colicos-lactante",
+          "fecha_consulta": "2026-12-31",
+          "cita_literal_breve": "similar a la que se consigue usando un placebo"
+        },
+        {
+          "fuente_organismo": "AEP, En Familia: Cólicos del lactante",
+          "fuente_url": "https://www.aeped.es/enfamilia/salud-en-familia/colicos-lactante",
+          "fecha_consulta": "2026-12-31",
+          "cita_literal_breve": "como el anís estrellado, pueden ser peligrosas"
+        },
+        {
+          "fuente_organismo": "AEP, En Familia: Cólicos del lactante",
+          "fuente_url": "https://www.aeped.es/enfamilia/salud-en-familia/colicos-lactante",
+          "fecha_consulta": "2026-12-31",
+          "cita_literal_breve": "sobre todo los que reciben leche materna"
+        },
+        {
+          "fuente_organismo": "AEP, En Familia: Cólicos del lactante",
+          "fuente_url": "https://www.aeped.es/enfamilia/salud-en-familia/colicos-lactante",
+          "fecha_consulta": "2026-12-31",
+          "cita_literal_breve": "que no produce secuelas en el niño"
+        },
+        {
+          "fuente_organismo": "AEPap, Familia y Salud: ¿Qué es el cólico del lactante?",
+          "fuente_url": "https://www.familiaysalud.es/podemos-prevenir/eventos-del-desarrollo/consejo-anticipado/que-es-el-colico-del-lactante",
+          "fecha_consulta": "2026-12-31",
+          "cita_literal_breve": "Al menos 3 días a la semana"
+        },
+        {
+          "fuente_organismo": "AEPap, Familia y Salud: ¿Qué es el cólico del lactante?",
+          "fuente_url": "https://www.familiaysalud.es/podemos-prevenir/eventos-del-desarrollo/consejo-anticipado/que-es-el-colico-del-lactante",
+          "fecha_consulta": "2026-12-31",
+          "cita_literal_breve": "Durante más de 3 horas al día"
+        },
+        {
+          "fuente_organismo": "AEPap, Familia y Salud: ¿Qué es el cólico del lactante?",
+          "fuente_url": "https://www.familiaysalud.es/podemos-prevenir/eventos-del-desarrollo/consejo-anticipado/que-es-el-colico-del-lactante",
+          "fecha_consulta": "2026-12-31",
+          "cita_literal_breve": "Durante al menos 3 semanas"
+        },
+        {
+          "fuente_organismo": "AEPap, Familia y Salud: ¿Hay alternativas de tratamiento para el cólico?",
+          "fuente_url": "https://www.familiaysalud.es/podemos-prevenir/eventos-del-desarrollo/consejo-anticipado/hay-alternativas-de-tratamiento-para-el",
+          "fecha_consulta": "2026-12-31",
+          "cita_literal_breve": "pasear al bebé boca abajo sobre el antebrazo"
+        },
+        {
+          "fuente_organismo": "AEPap, Familia y Salud: ¿Hay alternativas de tratamiento para el cólico?",
+          "fuente_url": "https://www.familiaysalud.es/podemos-prevenir/eventos-del-desarrollo/consejo-anticipado/hay-alternativas-de-tratamiento-para-el",
+          "fecha_consulta": "2026-12-31",
+          "cita_literal_breve": "dirección a las agujas del reloj"
+        },
+        {
+          "fuente_organismo": "AEPap, Familia y Salud: ¿Hay alternativas de tratamiento para el cólico?",
+          "fuente_url": "https://www.familiaysalud.es/podemos-prevenir/eventos-del-desarrollo/consejo-anticipado/hay-alternativas-de-tratamiento-para-el",
+          "fecha_consulta": "2026-12-31",
+          "cita_literal_breve": "estirar y flexionar sus piernas para evacuar gases"
+        },
+        {
+          "fuente_organismo": "AEPap, Familia y Salud: ¿Hay alternativas de tratamiento para el cólico?",
+          "fuente_url": "https://www.familiaysalud.es/podemos-prevenir/eventos-del-desarrollo/consejo-anticipado/hay-alternativas-de-tratamiento-para-el",
+          "fecha_consulta": "2026-12-31",
+          "cita_literal_breve": "los baños de agua"
+        },
+        {
+          "fuente_organismo": "AEPap, Familia y Salud: La importancia del contacto físico",
+          "fuente_url": "https://www.familiaysalud.es/vivimos-sanos/salud-emocional/en-el-lactante-y-nino-pequeno/la-importancia-del-contacto-fisico",
+          "fecha_consulta": "2026-12-31",
+          "cita_literal_breve": "lloran menos si están en contacto permanente con su madre o con su padre"
+        },
+        {
+          "fuente_organismo": "AEP, En Familia: Aseo del recién nacido",
+          "fuente_url": "https://www.aeped.es/enfamilia/salud-en-familia/aseo-en-recien-nacido",
+          "fecha_consulta": "2026-12-31",
+          "cita_literal_breve": "36-38 ºC"
+        },
+        {
+          "fuente_organismo": "AEPap, Familia y Salud: Síndrome del niño zarandeado",
+          "fuente_url": "https://www.familiaysalud.es/podemos-prevenir/prevencion-de-accidentes/como-prevenir/sindrome-del-nino-zarandeado-lo-que-todos",
+          "fecha_consulta": "2026-12-31",
+          "cita_literal_breve": "El llanto no daña a su bebé"
+        },
+        {
+          "fuente_organismo": "AEP, En Familia: Síndrome del niño zarandeado",
+          "fuente_url": "https://www.aeped.es/enfamilia/salud-en-familia/sindrome-nino-zarandeado",
+          "fecha_consulta": "2026-12-31",
+          "cita_literal_breve": "Menos de cinco segundos de zarandeo son suficientes"
+        },
+        {
+          "fuente_organismo": "AEP, En Familia: Fiebre en la infancia",
+          "fuente_url": "https://www.aeped.es/enfamilia/salud-en-familia/fiebre-en-la-infancia",
+          "fecha_consulta": "2026-12-31",
+          "cita_literal_breve": "que no desaparecen al presionarlas"
+        },
+        {
+          "fuente_organismo": "AEP, En Familia: Fiebre en la infancia",
+          "fuente_url": "https://www.aeped.es/enfamilia/salud-en-familia/fiebre-en-la-infancia",
+          "fecha_consulta": "2026-12-31",
+          "cita_literal_breve": "vómitos persistentes o signos de deshidratación"
+        },
+        {
+          "fuente_organismo": "AEP: Lactante febril (2020, PDF)",
+          "fuente_url": "https://static.aeped.es/11_lactante_febril_4b1d3aeef7.pdf",
+          "fecha_consulta": "2026-12-31",
+          "cita_literal_breve": "en general, temperatura ≥38 °C, siendo el registro rectal el más adecuado"
+        },
+        {
+          "fuente_organismo": "AEP, En Familia: Invaginación intestinal",
+          "fuente_url": "https://www.aeped.es/enfamilia/salud-en-familia/invaginacion-intestinal",
+          "fecha_consulta": "2026-12-31",
+          "cita_literal_breve": "cuando el dolor cede, se encuentra muy decaído"
+        },
+        {
+          "fuente_organismo": "AEP/SEUP: Dolor abdominal agudo (PDF)",
+          "fuente_url": "https://static.aeped.es/16_abdomen_agudo_52075d0563.pdf",
+          "fecha_consulta": "2026-12-31",
+          "cita_literal_breve": "diagnosticar los procesos que requieren tratamiento urgente (quirúrgico o no)"
+        },
+        {
+          "fuente_organismo": "AAP, EE. UU.: Cólico (en español)",
+          "fuente_url": "https://www.healthychildren.org/Spanish/ages-stages/baby/crying-colic/Paginas/Colic.aspx",
+          "fecha_consulta": "2026-12-31",
+          "cita_literal_breve": "uno de cada cinco bebés"
+        },
+        {
+          "fuente_organismo": "AAP, EE. UU.: Cólico (en español)",
+          "fuente_url": "https://www.healthychildren.org/Spanish/ages-stages/baby/crying-colic/Paginas/Colic.aspx",
+          "fecha_consulta": "2026-12-31",
+          "cita_literal_breve": "consulte con su pediatra"
+        },
+        {
+          "fuente_organismo": "AAP, EE. UU.: Llanto de niños menores de 3 meses (en español)",
+          "fuente_url": "https://www.healthychildren.org/Spanish/tips-tools/symptom-checker/Paginas/symptomviewer.aspx?symptom=Llanto+de+Ni%C3%B1os+Menores+de+3+Meses+de+Edad",
+          "fecha_consulta": "2026-12-31",
+          "cita_literal_breve": "Llanto continuo durante más de 2 horas"
+        },
+        {
+          "fuente_organismo": "AAP, EE. UU.: Llanto de niños menores de 3 meses (en español)",
+          "fuente_url": "https://www.healthychildren.org/Spanish/tips-tools/symptom-checker/Paginas/symptomviewer.aspx?symptom=Llanto+de+Ni%C3%B1os+Menores+de+3+Meses+de+Edad",
+          "fecha_consulta": "2026-12-31",
+          "cita_literal_breve": "Se niega a beber o bebe muy poco durante más de 8 horas"
+        },
+        {
+          "fuente_organismo": "AAP, EE. UU.: Llanto de niños menores de 3 meses (en español)",
+          "fuente_url": "https://www.healthychildren.org/Spanish/tips-tools/symptom-checker/Paginas/symptomviewer.aspx?symptom=Llanto+de+Ni%C3%B1os+Menores+de+3+Meses+de+Edad",
+          "fecha_consulta": "2026-12-31",
+          "cita_literal_breve": "Inflamación del escroto o de la ingle"
+        },
+        {
+          "fuente_organismo": "AAP, EE. UU.: Llanto de niños menores de 3 meses (en español)",
+          "fuente_url": "https://www.healthychildren.org/Spanish/tips-tools/symptom-checker/Paginas/symptomviewer.aspx?symptom=Llanto+de+Ni%C3%B1os+Menores+de+3+Meses+de+Edad",
+          "fecha_consulta": "2026-12-31",
+          "cita_literal_breve": "movimientos pequeños y rápidos"
+        },
+        {
+          "fuente_organismo": "AAP, EE. UU.: Crying Child, 3 Months and Older (en inglés)",
+          "fuente_url": "https://www.healthychildren.org/English/tips-tools/symptom-checker/Pages/symptomviewer.aspx?symptom=Crying+Child+-+3+Months+and+Older",
+          "fecha_consulta": "2026-12-31",
+          "cita_literal_breve": "Screaming child and can't be consoled"
+        },
+        {
+          "fuente_organismo": "AAP, EE. UU.: gases (en español)",
+          "fuente_url": "https://www.healthychildren.org/Spanish/ages-stages/baby/diapers-clothing/Paginas/Breaking-Up-Gas.aspx",
+          "fecha_consulta": "2026-12-31",
+          "cita_literal_breve": "moviendo las piernas en un movimiento de bicicleta"
+        },
+        {
+          "fuente_organismo": "AAP, EE. UU.: gases (en español)",
+          "fuente_url": "https://www.healthychildren.org/Spanish/ages-stages/baby/diapers-clothing/Paginas/Breaking-Up-Gas.aspx",
+          "fecha_consulta": "2026-12-31",
+          "cita_literal_breve": "los estudios sugieren que la simeticona no ayuda"
+        },
+        {
+          "fuente_organismo": "AAP, EE. UU.: Los beneficios del masaje para bebés (en español)",
+          "fuente_url": "https://www.healthychildren.org/spanish/ages-stages/baby/paginas/the-benefits-of-baby-massage.aspx",
+          "fecha_consulta": "2026-12-31",
+          "cita_literal_breve": "al menos 30 minutos después de que haya comido"
+        },
+        {
+          "fuente_organismo": "AAP, EE. UU.: Noise Exposure (en inglés)",
+          "fuente_url": "https://www.aap.org/en/patient-care/environmental-health/promoting-healthy-environments-for-children/noise/",
+          "fecha_consulta": "2026-12-31",
+          "cita_literal_breve": "locate them as far away as possible from the infant"
+        },
+        {
+          "fuente_organismo": "AAP, EE. UU.: sueño seguro (en español)",
+          "fuente_url": "https://www.healthychildren.org/Spanish/ages-stages/baby/sleep/Paginas/preventing-sids.aspx",
+          "fecha_consulta": "2026-12-31",
+          "cita_literal_breve": "siempre deben colocarse boca arriba para dormir la siesta y por la noche"
+        },
+        {
+          "fuente_organismo": "NHS, Reino Unido: Colic (en inglés)",
+          "fuente_url": "https://www.nhs.uk/conditions/colic/",
+          "fecha_consulta": "2026-12-31",
+          "cita_literal_breve": "3 days a week for at least 1 week"
+        },
+        {
+          "fuente_organismo": "NHS, Reino Unido: Colic (en inglés)",
+          "fuente_url": "https://www.nhs.uk/conditions/colic/",
+          "fecha_consulta": "2026-12-31",
+          "cita_literal_breve": "gently rock your baby over your shoulder"
+        },
+        {
+          "fuente_organismo": "NHS, Reino Unido: Colic (en inglés)",
+          "fuente_url": "https://www.nhs.uk/conditions/colic/",
+          "fecha_consulta": "2026-12-31",
+          "cita_literal_breve": "bath your baby in a warm bath"
+        },
+        {
+          "fuente_organismo": "NHS, Reino Unido: Colic (en inglés)",
+          "fuente_url": "https://www.nhs.uk/conditions/colic/",
+          "fecha_consulta": "2026-12-31",
+          "cita_literal_breve": "have some gentle white noise like the radio or TV"
+        },
+        {
+          "fuente_organismo": "NHS, Reino Unido: Colic (en inglés)",
+          "fuente_url": "https://www.nhs.uk/conditions/colic/",
+          "fecha_consulta": "2026-12-31",
+          "cita_literal_breve": "not growing or putting on weight as expected"
+        },
+        {
+          "fuente_organismo": "NHS, Reino Unido: Colic (en inglés)",
+          "fuente_url": "https://www.nhs.uk/conditions/colic/",
+          "fecha_consulta": "2026-12-31",
+          "cita_literal_breve": "still has symptoms of colic after 4 months of age"
+        },
+        {
+          "fuente_organismo": "NHS, Reino Unido: Soothing a crying baby (en inglés)",
+          "fuente_url": "https://www.nhs.uk/baby/caring-for-a-newborn/soothing-a-crying-baby/",
+          "fecha_consulta": "2026-12-31",
+          "cita_literal_breve": "is unresponsive, floppy or not waking up as easily as usual"
+        },
+        {
+          "fuente_organismo": "NHS, hospital de Hull (Reino Unido): Prolonged crying in babies (en inglés)",
+          "fuente_url": "https://www.hey.nhs.uk/patient-leaflet/prolonged-purple-crying-in-babies-information-for-parents-and-carers/",
+          "fecha_consulta": "2026-12-31",
+          "cita_literal_breve": "weak, high pitched continuous cry"
+        },
+        {
+          "fuente_organismo": "Cochrane: Pain-relieving agents for infantile colic (en inglés)",
+          "fuente_url": "https://www.cochrane.org/evidence/CD009999_pain-relieving-agents-infantile-colic",
+          "fecha_consulta": "2026-12-31",
+          "cita_literal_breve": "reported no benefit from administration of this drug over placebo"
+        }
+      ],
+      "estado_verificacion": "verificado",
+      "notas_verificacion": "2026-12-31 (D87a–D87c): ficha «Cólicos del lactante» de En Familia leída por Claude en el original; el resto, a través de resúmenes con citas. Las de los PDF de la AEP ya se usaban en `llanto-bebe`.",
+      "ultima_revision": "2026-12-31",
       "relacionadas": [
         "llanto-bebe",
         "masaje-bebe",
