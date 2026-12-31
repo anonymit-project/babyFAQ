@@ -389,7 +389,7 @@
         }
       ],
       "estado_verificacion": "verificado",
-      "notas_verificacion": "2026-12-31 (D82a–D82c): PDF del Ministerio y de la SEGO leídos por Claude en el original; los textos del NHS y MedlinePlus son los ya comprobados en tamano-bebe y fecha-parto. La conversión a meses es una cuenta de babyFAQ, con test.",
+      "notas_verificacion": "2026-12-31 (D82a–D82c): PDF del Ministerio y de la SEGO leídos por Claude en el original; los textos del NHS y MedlinePlus son los ya comprobados en tamano-bebe y fecha-parto. La conversión a meses es una cuenta de babyFAQ, con test. D94a: la misma cuenta para la edad del bebé ya nacido, sin datos de salud.",
       "ultima_revision": "2026-12-31",
       "relacionadas": [
         "fecha-parto",

@@ -92,3 +92,49 @@ test('los textos retirados no vuelven', async ({ page }) => {
   const todo = await page.content();
   for (const t of ['rolados', '10.º', 'Solo el 5%', 'muy altas con cuidados', 'casi maduros', 'riesgo de aborto', 'Término precoz', 'término tardío', 'mes obstétrico', 'www.acog.org', 'mscbs.gob.es', 'who.int/es"']) expect(todo, t).not.toContain(t);
 });
+
+test('la edad del bebé se cuenta desde que nació y pasa bien a meses', async ({ page }) => {
+  await open(page);
+  await page.locator('#mode-bebe').click();
+  // Contado a mano: semanas × 7 días, con meses de 30,4375 días.
+  const casos = { 1: '1 semana', 4: 'casi 1 mes', 12: '2 meses y 3 semanas', 48: '11 meses', 50: '11 meses y 2 semanas', 52: 'casi 12 meses (casi 1 año)', 53: '12 meses y 1 semana (algo más de 1 año)', 60: '13 meses y 3 semanas (algo más de 1 año y 1 mes)', 104: 'casi 24 meses (casi 2 años)' };
+  for (const [w, texto] of Object.entries(casos)) {
+    await page.evaluate(n => setBabyWeek(n), +w);
+    await expect(page.locator('#baby-summary strong')).toHaveText(texto);
+    await expect(page.locator(`#baby-body tr[data-week="${w}"] td`).nth(1)).toHaveText(texto);
+  }
+  // Con fechas reales, los meses de calendario no se separan más de 3 días de la cuenta.
+  const cuenta = await page.evaluate(() => Array.from({ length: 24 }, (_, i) => (i + 1) * MONTH_DAYS));
+  for (let mes = 0; mes < 12; mes++) for (let m = 1; m <= 24; m++) {
+    const dias = (Date.UTC(2027, mes + m, 10) - Date.UTC(2027, mes, 10)) / 86400000;
+    expect(Math.abs(dias - cuenta[m - 1])).toBeLessThanOrEqual(3);
+  }
+  // La tabla fija del texto dice lo mismo que la herramienta.
+  const filas = await page.locator('.baby-examples tbody tr').evaluateAll(trs => trs.map(tr => [...tr.cells].map(c => c.textContent)));
+  expect(filas.length).toBeGreaterThan(5);
+  for (const [w, texto] of filas) expect(await page.evaluate(n => babyAge(n), +w)).toBe(texto);
+});
+
+test('embarazo y bebé no se mezclan: solo se ve uno y cada uno guarda sus semanas', async ({ page }) => {
+  await open(page);
+  await expect(page.locator('#panel-embarazo')).toBeVisible();
+  await expect(page.locator('#panel-bebe')).toBeHidden();
+  await page.locator('#mode-bebe').click();
+  await expect(page.locator('#mode-bebe')).toHaveAttribute('aria-pressed', 'true');
+  await expect(page.locator('#mode-embarazo')).toHaveAttribute('aria-pressed', 'false');
+  await expect(page.locator('#panel-embarazo')).toBeHidden();
+  for (const s of await page.locator('.solo-embarazo').all()) await expect(s).toBeHidden();
+  await expect(page.locator('#panel-bebe')).not.toContainText(/trimestre|embarazo/i);
+  await expect(page.locator('#panel-bebe a[href="/edad-corregida.html"]')).toBeVisible();
+  await page.locator('#baby-p').click();
+  await expect(page.locator('#baby-val')).toHaveText('49');
+  await page.locator('#baby-toggle').click();
+  await page.locator('#baby-body tr[data-week="60"]').click();
+  await expect(page.locator('#baby-months')).toHaveText('13');
+  await page.evaluate(() => setBabyWeek(104));
+  await page.locator('#baby-p').click();
+  await expect(page.locator('#baby-val')).toHaveText('104');
+  await page.locator('#mode-embarazo').click();
+  await expect(page.locator('#panel-bebe')).toBeHidden();
+  await expect(page.locator('#week-val')).toHaveText('12');
+});
