@@ -2,10 +2,11 @@
 <html lang="es">
 <head>
 <title>¿Por qué llora mi bebé? · Guía por edad y tipo de llanto · babyFAQ</title>
-<meta name="description" content="Descubre por qué llora tu bebé según su edad. Hambre, sueño, gases, cólico y más. Toca cada causa para ver señales y cómo calmarle. Guía de la AEP y AAP.">
+<meta name="description" content="Por qué llora tu bebé según su edad: hambre, sueño, gases, cólico y más. Toca cada causa para ver sus señales, cómo calmarle y cuándo ir al médico.">
 <meta property="og:title" content="¿Por qué llora mi bebé? · Guía por edad y tipo de llanto · babyFAQ">
 <meta property="og:description" content="Identifica por qué llora tu bebé según su edad y las señales que acompañan al llanto. Causas más frecuentes, cómo calmarle y cuándo llamar al pediatra.">
 <meta property="og:type" content="website">
+<meta property="og:url" content="https://babyfaq.es/llanto-bebe.html">
 <meta name="theme-color" content="#fdf6ee">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="canonical" href="https://babyfaq.es/llanto-bebe.html">
@@ -19,7 +20,7 @@
   "@context": "https://schema.org",
   "@type": "WebApplication",
   "name": "¿Por qué llora mi bebé? · Guía interactiva por edad",
-  "description": "Herramienta interactiva para interpretar el llanto del bebé según la edad. Causas más frecuentes, señales identificativas y técnicas de calma basadas en guías de la AEP y la AAP.",
+  "description": "Herramienta interactiva para interpretar el llanto del bebé según la edad. Causas posibles, señales, qué hacer y cuándo consultar, con fuentes de la AEP, la AEPap y la AAP.",
   "url": "https://babyfaq.es/llanto-bebe.html",
   "applicationCategory": "HealthApplication",
   "inLanguage": "es",
@@ -135,12 +136,17 @@
   .calming-item { font-size: 12px; color: var(--mid); display: flex; gap: 7px; line-height: 1.5; text-align: left; }
   .calming-item::before { content: '✓'; flex-shrink: 0; color: var(--sage); font-weight: 700; }
 
+  .no-oficial { display: inline-block; font-size: 10px; font-weight: 500; color: var(--amber); background: var(--amber-bg); border: 1px solid var(--amber-border); border-radius: 20px; padding: 2px 9px; margin-bottom: 4px; }
+  .causes-note { font-size: 11px; color: var(--mid); line-height: 1.6; margin-top: 12px; }
+  .cause-detail a, .rf-list a, .tb-desc a, .info-card a, .selfcare-note a { color: inherit; text-decoration: underline; }
+
   /* ── Red flags ── */
   .red-flag-card { background: var(--red-bg); border: 1.5px solid var(--red-border); border-radius: 20px; padding: 16px; margin-bottom: 14px; }
   .rf-label { font-size: 10px; font-weight: 500; letter-spacing: 0.09em; text-transform: uppercase; color: var(--red); margin-bottom: 8px; display: flex; align-items: center; gap: 6px; }
   .rf-intro { font-size: 12px; color: var(--mid); margin-bottom: 10px; line-height: 1.6; text-align: justify; }
   .rf-list  { display: flex; flex-direction: column; gap: 5px; }
   .rf-item  { font-size: 12px; color: var(--mid); display: flex; gap: 7px; line-height: 1.5; }
+  .rf-sub { font-size: 12px; font-weight: 500; color: var(--red); margin: 10px 0 5px; }
   .rf-item::before { content: '!'; font-weight: 700; color: var(--red); flex-shrink: 0; font-size: 11px; }
 
   /* ── Calming techniques ── */
@@ -230,48 +236,52 @@
   <div class="card">
     <div class="section-label" id="causes-label">Causas más probables · Toca para ver señales y soluciones</div>
     <div class="causes-wrap" id="causes-wrap"></div>
+    <p class="causes-note"><span class="no-oficial">Orientación de babyFAQ, no oficial</span><br>Qué causas salen a cada edad, su orden y las etiquetas («Muy probable», «Posible»…) los ha elegido babyFAQ. Las señales y los consejos salen de las fuentes del final.</p>
   </div>
 
   <!-- Red flags -->
   <div class="red-flag-card">
-    <div class="rf-label">🚨 Llama al pediatra o ve a urgencias si…</div>
-    <p class="rf-intro">El llanto es la única forma que tiene el bebé de comunicarse. Pero hay señales que requieren atención médica urgente:</p>
+    <div class="rf-label">🚨 Cuándo no esperar</div>
+    <p class="rf-intro">Casi siempre el llanto se explica por algo sencillo. Pero con cualquiera de estas señales, no sigas probando a calmarle:</p>
+    <div class="rf-sub">Llama al 112 si…</div>
+    <div class="rf-list" id="rf-112"></div>
+    <div class="rf-sub">Que lo vea un médico cuanto antes si…</div>
     <div class="rf-list" id="rf-list"></div>
   </div>
 
   <!-- Calming techniques -->
   <div class="card">
-    <div class="section-label">Técnicas de calma que funcionan</div>
+    <div class="section-label">Ideas para calmarle</div>
     <div class="technique-grid">
       <div class="technique-block">
         <span class="tb-icon">🤱</span>
         <div class="tb-title">Piel con piel</div>
-        <div class="tb-desc">El contacto directo regula la temperatura, el ritmo cardíaco y el cortisol del bebé. Siempre eficaz.</div>
+        <div class="tb-desc">Los bebés están más tranquilos en contacto piel con piel (AEPap). Si te está entrando sueño, déjalo en su cuna, boca arriba.</div>
       </div>
       <div class="technique-block">
         <span class="tb-icon">🔊</span>
         <div class="tb-title">Ruido blanco</div>
-        <div class="tb-desc">Imita el sonido del útero. Un «shhh» suave o el ruido blanco, lejos de él y al volumen más bajo posible, pueden ayudar a calmarle. <a href="/ruido-blanco.html" style="color:inherit;text-decoration:underline">Cómo usarlo</a>.</div>
+        <div class="tb-desc">Un «shhh» suave o el ruido blanco, lejos de él y al volumen más bajo posible, pueden ayudar a calmarle. <a href="/ruido-blanco.html">Cómo usarlo</a>.</div>
       </div>
       <div class="technique-block">
         <span class="tb-icon">🌀</span>
-        <div class="tb-title">Movimiento rítmico</div>
-        <div class="tb-desc">Mecerle, caminar con él o una mochila portabebés. El ritmo constante calma el sistema nervioso.</div>
+        <div class="tb-title">Movimiento suave</div>
+        <div class="tb-desc">Mécelo en brazos o sal a pasear con el cochecito o el <a href="/porteo.html">portabebés</a>. Con suavidad, nunca sacudiéndolo.</div>
       </div>
       <div class="technique-block">
         <span class="tb-icon">🌯</span>
-        <div class="tb-title">Envolver (swaddle)</div>
-        <div class="tb-desc">Solo en menores de 2 meses. Envolver firmemente imita la contención del útero y reduce el reflejo de Moro.</div>
+        <div class="tb-title">Envolverlo</div>
+        <div class="tb-desc">Solo hasta los 2 meses, o antes si ya intenta darse la vuelta (AAP). Siempre boca arriba, con una manta fina y las caderas sueltas.</div>
       </div>
       <div class="technique-block">
         <span class="tb-icon">🍼</span>
-        <div class="tb-title">Succión no nutritiva</div>
-        <div class="tb-desc">Chupete, dedo limpio o pecho sin hambre. La succión tiene efecto analgésico y calmante probado.</div>
+        <div class="tb-title">Chupar</div>
+        <div class="tb-desc">El pecho, el chupete o tu dedo limpio. Si toma pecho, la AEP aconseja esperar al primer mes para el chupete.</div>
       </div>
       <div class="technique-block">
-        <span class="tb-icon">🌡️</span>
-        <div class="tb-title">Cambiar el entorno</div>
-        <div class="tb-desc">Salir al exterior o pasar a otra habitación. El cambio de estímulos puede cortar el ciclo de llanto.</div>
+        <span class="tb-icon">🚪</span>
+        <div class="tb-title">Cambiar de ambiente</div>
+        <div class="tb-desc">Salid a dar una vuelta, o busca algo que pueda mirar o escuchar. Si hay mucho ruido o gente, un sitio más tranquilo.</div>
       </div>
     </div>
   </div>
@@ -279,66 +289,95 @@
   <!-- Self-care -->
   <div class="selfcare-note">
     <div class="sn-title">Un recordatorio importante para ti</div>
-    <p class="sn-text">Si en algún momento sientes que pierdes el control o que el llanto te desborda, <strong>deja al bebé en un lugar seguro —su cuna, boca arriba— y sal de la habitación unos minutos.</strong> Respirar y calmarte tú primero es lo mejor que puedes hacer por él. El llanto no hace daño. Sacudir al bebé, sí.</p>
-    <p class="sn-text">Si el agotamiento o la angustia se acumulan durante días, habla con tu médico o matrona. El cólico y el llanto extremo son una de las principales causas de burnout parental, y pedir ayuda es lo más inteligente que puedes hacer.</p>
+    <p class="sn-text">Si el llanto te desborda, <strong>deja al bebé en su cuna, boca arriba y sin nada más dentro, y sal de la habitación unos 10 minutos.</strong> Respira, llama a alguien y vuelve a mirar cómo está. Llorar no le hace daño. <strong>Sacudirlo, sí:</strong> bastan menos de cinco segundos para causarle una lesión cerebral grave (AEP). No lo sacudas nunca.</p>
+    <p class="sn-text">Turnaos y pedid ayuda a la familia o a los amigos. Si estás al límite, o temes que alguien pueda hacerle daño, llama a tu pediatra o a tu médico: también es un motivo para consultar.</p>
   </div>
 
   <!-- ── Informational sections ──────────────────────────────── -->
 
   <div class="info-card">
     <h2>¿Cuánto llanto es normal?</h2>
-    <p>Un recién nacido puede llorar entre una y tres horas al día de media, y eso es completamente normal. El llanto alcanza su pico máximo alrededor de las seis u ocho semanas de vida y, en la mayoría de bebés, disminuye de forma progresiva a partir de los tres meses.</p>
-    <p>Durante los primeros meses, el llanto es el único recurso de comunicación del bebé: no puede regular sus emociones, no entiende el lenguaje verbal y depende por completo del adulto para calmarse. Responder rápido a ese llanto no crea dependencia, sino seguridad. La investigación en apego muestra que los bebés con respuesta consistente lloran menos a partir del cuarto mes.</p>
-    <p>A partir del año, el llanto empieza a incluir componentes emocionales y de frustración. Las rabietas no son manipulación: son la expresión de un cerebro que todavía no tiene herramientas para gestionar las emociones. La calma del cuidador es, en ese momento, la herramienta más eficaz.</p>
+    <p>Más del que solemos imaginar. Según la Academia Americana de Pediatría (AAP), un recién nacido llora entre 1 y 4 horas al día. De ese tiempo, 1 o 2 horas pueden ser sin un motivo claro. El llanto suele aumentar hacia las 2 semanas de vida y va bajando poco a poco hacia los 3 meses (NHS, Reino Unido). La tarde y la noche son los peores momentos.</p>
+    <p><strong>¿Lo malcrías si lo coges?</strong> No. La AAP dice que a un bebé pequeño no se le puede malcriar con atención, y que responder pronto en los primeros meses ayuda a que llore menos en general.</p>
+    <p><strong>¿Y las rabietas?</strong> Son normales, sobre todo entre los 2 y los 4 años, aunque pueden empezar hacia los 18 meses. El niño siente emociones que aún no sabe manejar. En ese momento no sirve razonar: mantén la calma, evita que se haga daño y no cedas a lo que pide. Llegan más si tiene hambre o está cansado.</p>
   </div>
 
   <div class="info-card">
-    <h2>El método de las 5 S (Harvey Karp)</h2>
-    <p>El pediatra Harvey Karp describió cinco técnicas que, usadas juntas, imitan las condiciones del útero y activan el «reflejo calmante» del bebé. Funcionan especialmente bien en los primeros tres meses:</p>
+    <h2>Si es un cólico: las 5 S</h2>
+    <p>Son cinco formas de calmar que hizo populares el pediatra estadounidense Harvey Karp. La AAP propone cosas muy parecidas para un bebé irritable. Prueba una o combina varias:</p>
     <div class="info-steps">
       <div class="info-step">
         <div class="step-num">1</div>
-        <div class="step-content"><strong>Swaddle — Envolver</strong>Envuelve al bebé firmemente en una mantita, con los brazos pegados al cuerpo. Reduce el reflejo de Moro y da sensación de contención.</div>
+        <div class="step-content"><strong>Swaddle · Envolver</strong>En una manta fina, sin apretar las caderas. Solo hasta los 2 meses, o antes si ya intenta darse la vuelta.</div>
       </div>
       <div class="info-step">
         <div class="step-num">2</div>
-        <div class="step-content"><strong>Side/Stomach — De lado o boca abajo</strong>Sobre tu antebrazo, boca abajo o de lado, siempre vigilado. Nunca como postura para dormir. Alivia los gases y la presión abdominal.</div>
+        <div class="step-content"><strong>Side/Stomach · De lado o boca abajo</strong>En tus brazos, mientras le frotas la espalda. Para dormir, siempre boca arriba.</div>
       </div>
       <div class="info-step">
         <div class="step-num">3</div>
-        <div class="step-content"><strong>Shush — Ruido blanco</strong>Un «shhh» suave, o ruido blanco lejos del bebé y al volumen más bajo posible. El sonido del útero no era silencioso: era constante y envolvente.</div>
+        <div class="step-content"><strong>Shush · Sonido suave</strong>Un «shhh» suave, o ruido blanco lejos del bebé y al volumen más bajo posible.</div>
       </div>
       <div class="info-step">
         <div class="step-num">4</div>
-        <div class="step-content"><strong>Swing — Movimiento</strong>Mecerle con movimientos pequeños y rítmicos —nada de sacudir—. El movimiento constante recuerda al que vivió durante nueve meses.</div>
+        <div class="step-content"><strong>Swing · Movimiento</strong>Mécelo con movimientos pequeños y suaves. Nunca lo sacudas.</div>
       </div>
       <div class="info-step">
         <div class="step-num">5</div>
-        <div class="step-content"><strong>Suck — Succión</strong>Ofrecer el pecho, el biberón o un chupete. La succión tiene un efecto calmante y analgésico bien documentado.</div>
+        <div class="step-content"><strong>Suck · Chupar</strong>El pecho, el chupete o tu dedo limpio.</div>
       </div>
     </div>
+    <p style="margin-top:12px">No hay un remedio que funcione siempre, y si nada le calma no es culpa tuya. Los productos y las infusiones para el cólico no han demostrado ser mejores que un placebo, y el anís estrellado puede ser peligroso (AEP).</p>
   </div>
 
   <div class="info-card">
-    <h2>Cuándo el llanto puede ser una señal de algo más</h2>
-    <p>La mayoría de los llantos tienen causas sencillas: hambre, sueño, gases o necesidad de contacto. Sin embargo, hay situaciones en las que conviene llamar al pediatra sin esperar a la próxima cita. Conocer las diferencias te ayuda a actuar con calma cuando no hay urgencia real, y a actuar rápido cuando sí la hay.</p>
-    <p>El llamado «llanto de dolor» suele ser de tono más agudo que el habitual, más agitado y difícil de calmar con las técnicas habituales. Si tu bebé llora de una forma que nunca habías escuchado, confía en ese instinto: conoces a tu bebé mejor que nadie.</p>
-    <p>Presta especial atención si el llanto va acompañado de fiebre en un bebé menor de tres meses, rechazo total del alimento, letargia inusual, abdomen muy tenso o cualquier otro síntoma que no reconozcas. En esos casos, la consulta pediátrica no puede esperar.</p>
+    <h2>Lo que no explica un llanto fuerte</h2>
+    <p><strong>Los dientes.</strong> Pueden molestarle un poco, pero en general no hacen llorar (AAP). Y si tiene fiebre, no es por los dientes: hay que buscar otra causa (AEP). Más en <a href="/denticion-alivio.html">Aliviar el dolor de la dentición</a>.</p>
+    <p><strong>Tocarse la oreja.</strong> Si no hay nada más, no es señal de otitis (AAP): entre los 4 y los 12 meses suele ser costumbre. La otitis duele, muchas veces después de un catarro, con o sin fiebre.</p>
+    <p><strong>Los gases.</strong> Aquí las fuentes no coinciden. La AEP y el NHS los incluyen entre las posibles causas; la AAP dice que los gases normales no causan dolor ni llanto. Puedes probar a que eructe, pero si sigue llorando, busca otro motivo.</p>
+    <p><strong>El cólico, después de los 4 meses.</strong> Es raro que dure más (AEP). Si empieza a llorar sin consuelo a esa edad, consulta con tu pediatra.</p>
   </div>
 
   <!-- Fuentes consultadas -->
   <div class="fuentes-card">
     <div class="fuentes-title">📚 Fuentes consultadas</div>
     <div class="fuentes-list">
-      <div class="fuente-item">📌 <a href="https://www.aeped.es" target="_blank" rel="noopener">Asociación Española de Pediatría (AEP)</a> — Guías de llanto, cólico del lactante y cuidados del recién nacido.</div>
-      <div class="fuente-item">📌 <a href="https://www.healthychildren.org" target="_blank" rel="noopener">American Academy of Pediatrics (AAP)</a> — Recursos sobre llanto, calmado de bebés y signos de alarma.</div>
-      <div class="fuente-item">📌 <a href="https://www.who.int/es" target="_blank" rel="noopener">Organización Mundial de la Salud (OMS)</a> — Recomendaciones sobre desarrollo infantil temprano y apego.</div>
-      <div class="fuente-item">📌 <a href="https://www.mscbs.gob.es" target="_blank" rel="noopener">Ministerio de Sanidad de España</a> — Guía de salud para el primer año de vida.</div>
+      <div class="fuente-item">📌 <span><a href="https://www.aeped.es/enfamilia/salud-en-familia/colicos-lactante" target="_blank" rel="noopener">AEP, En Familia: Cólicos del lactante</a>: por qué llora, cólico, cómo calmarle y remedios sin eficacia probada.</span></div>
+      <div class="fuente-item">📌 <span><a href="https://lactanciamaterna.aeped.es/contenido-app/llanto-colico-del-lactante/" target="_blank" rel="noopener">AEP, Comité de Lactancia Materna: Llanto. Cólico del lactante</a>: horas del cólico y no sacudir.</span></div>
+      <div class="fuente-item">📌 <span><a href="https://www.aeped.es/enfamilia/salud-en-familia/sindrome-nino-zarandeado" target="_blank" rel="noopener">AEP, En Familia: Síndrome del niño zarandeado</a>: por qué no hay que sacudirlo nunca.</span></div>
+      <div class="fuente-item">📌 <span><a href="https://www.aeped.es/enfamilia/salud-en-familia/invaginacion-intestinal" target="_blank" rel="noopener">AEP, En Familia: Invaginación intestinal</a>: dolor de tripa por crisis.</span></div>
+      <div class="fuente-item">📌 <span><a href="https://static.aeped.es/16_abdomen_agudo_52075d0563.pdf" target="_blank" rel="noopener">AEP/SEUP: Dolor abdominal agudo (PDF)</a>: dolor de tripa fuerte y seguido.</span></div>
+      <div class="fuente-item">📌 <span><a href="https://www.aeped.es/enfamilia/salud-en-familia/fiebre-en-la-infancia" target="_blank" rel="noopener">AEP, En Familia: Fiebre en la infancia</a>: fiebre antes de los 3 meses, manchas, decaimiento y vómitos.</span></div>
+      <div class="fuente-item">📌 <span><a href="https://static.aeped.es/11_lactante_febril_4b1d3aeef7.pdf" target="_blank" rel="noopener">AEP: Lactante febril (2020, PDF)</a>: 38 °C o más.</span></div>
+      <div class="fuente-item">📌 <span><a href="https://www.aeped.es/enfamilia/salud-en-familia/le-estan-saliendo-dientes-mi-bebe" target="_blank" rel="noopener">AEP, En Familia: Le están saliendo los dientes a mi bebé</a>: la fiebre no es de los dientes.</span></div>
+      <div class="fuente-item">📌 <span><a href="https://www.aeped.es/enfamilia/salud-en-familia/otitis-media-aguda" target="_blank" rel="noopener">AEP, En Familia: Otitis media aguda</a>: dolor de oído.</span></div>
+      <div class="fuente-item">📌 <span><a href="https://www.aeped.es/enfamilia/salud-en-familia/chupete" target="_blank" rel="noopener">AEP, En Familia: Chupete</a>: desde cuándo ofrecerlo.</span></div>
+      <div class="fuente-item">📌 <span><a href="https://www.aeped.es/enfamilia/salud-en-familia/rabietas-comprender-para-poder-acompanar" target="_blank" rel="noopener">AEP, En Familia: Rabietas, comprender para poder acompañar</a>: edad y qué hacer.</span></div>
+      <div class="fuente-item">📌 <span><a href="https://aepap.org/wp-content/uploads/2024/02/PSI-Consejo-anticipado.pdf" target="_blank" rel="noopener">AEPap: Programa de Salud Infantil, consejo anticipado (2009, PDF)</a>: rabietas desde los 18 meses y no ceder.</span></div>
+      <div class="fuente-item">📌 <span><a href="https://www.familiaysalud.es/vivimos-sanos/lactancia-materna/los-inicios-son-importantes/como-se-que-mi-bebe-tiene-hambre" target="_blank" rel="noopener">AEPap, Familia y Salud: ¿Cómo sé que mi bebé tiene hambre?</a>: señales de hambre.</span></div>
+      <div class="fuente-item">📌 <span><a href="https://www.familiaysalud.es/vivimos-sanos/salud-emocional/en-el-lactante-y-nino-pequeno/la-importancia-del-contacto-fisico" target="_blank" rel="noopener">AEPap, Familia y Salud: La importancia del contacto físico</a>: brazos y piel con piel.</span></div>
+      <div class="fuente-item">📌 <span><a href="https://www.familiaysalud.es/vivimos-sanos/sueno/higiene-del-sueno/y-ahora-dormir-la-siesta-es-necesario-hasta-cuando" target="_blank" rel="noopener">AEPap, Familia y Salud: la siesta</a>: señales de sueño.</span></div>
+      <div class="fuente-item">📌 <span><a href="https://www.familiaysalud.es/podemos-prevenir/prevencion-de-accidentes/como-prevenir/sindrome-del-nino-zarandeado-lo-que-todos" target="_blank" rel="noopener">AEPap, Familia y Salud: Síndrome del niño zarandeado</a>: qué hacer si te desborda.</span></div>
+      <div class="fuente-item">📌 <span><a href="https://www.healthychildren.org/Spanish/ages-stages/baby/crying-colic/Paginas/responding-to-your-babys-cries.aspx" target="_blank" rel="noopener">AAP, EE. UU.: Qué hacer cuando su bebé llora mucho (en español)</a>: horas de llanto, malcriar, pelo enredado y cómo calmarle.</span></div>
+      <div class="fuente-item">📌 <span><a href="https://www.healthychildren.org/Spanish/ages-stages/baby/crying-colic/Paginas/calming-a-fussy-baby.aspx" target="_blank" rel="noopener">AAP, EE. UU.: Cómo calmar a un bebé irascible (en español)</a>: envolver, posturas, sonido, movimiento y chupete.</span></div>
+      <div class="fuente-item">📌 <span><a href="https://www.healthychildren.org/Spanish/tips-tools/symptom-checker/Paginas/symptomviewer.aspx?symptom=Llanto+de+Ni%C3%B1os+Menores+de+3+Meses+de+Edad" target="_blank" rel="noopener">AAP, EE. UU.: Llanto de niños menores de 3 meses (en español)</a>: cuándo ir al médico, gases y hasta cuándo envolver.</span></div>
+      <div class="fuente-item">📌 <span><a href="https://www.healthychildren.org/English/tips-tools/symptom-checker/Pages/symptomviewer.aspx?symptom=Crying+Child+-+3+Months+and+Older" target="_blank" rel="noopener">AAP, EE. UU.: Crying Child, 3 Months and Older (en inglés)</a>: cuándo ir al médico y dientes.</span></div>
+      <div class="fuente-item">📌 <span><a href="https://www.healthychildren.org/English/tips-tools/symptom-checker/Pages/symptomviewer.aspx?symptom=Ear+-+Pulling+At+or+Rubbing" target="_blank" rel="noopener">AAP, EE. UU.: Ear, Pulling At or Rubbing (en inglés)</a>: tocarse la oreja.</span></div>
+      <div class="fuente-item">📌 <span><a href="https://www.healthychildren.org/English/ages-stages/baby/diapers-clothing/Pages/Swaddling-Is-it-Safe.aspx" target="_blank" rel="noopener">AAP, EE. UU.: Swaddling, Is it Safe? (en inglés)</a>: cómo envolverlo.</span></div>
+      <div class="fuente-item">📌 <span><a href="https://www.healthychildren.org/Spanish/ages-stages/baby/diapers-clothing/Paginas/Breaking-Up-Gas.aspx" target="_blank" rel="noopener">AAP, EE. UU.: gases (en español)</a>: eructos y bicicleta.</span></div>
+      <div class="fuente-item">📌 <span><a href="https://www.healthychildren.org/English/ages-stages/baby/pages/Emotional-and-Social-Development-8-12-Months.aspx" target="_blank" rel="noopener">AAP, EE. UU.: Emotional and Social Development, 8 to 12 Months (en inglés)</a>: edades de la ansiedad de separación.</span></div>
+      <div class="fuente-item">📌 <span><a href="https://www.healthychildren.org/English/ages-stages/toddler/Pages/Soothing-Your-Childs-Separation-Anxiety.aspx" target="_blank" rel="noopener">AAP, EE. UU.: How to Ease Your Child’s Separation Anxiety (en inglés)</a>: cómo despedirse.</span></div>
+      <div class="fuente-item">📌 <span><a href="https://www.nhs.uk/baby/caring-for-a-newborn/soothing-a-crying-baby/" target="_blank" rel="noopener">NHS, Reino Unido: Soothing a crying baby (en inglés)</a>: causas, cuándo baja el llanto, ideas para calmarle y señales de emergencia.</span></div>
+      <div class="fuente-item">📌 <span><a href="https://www.hey.nhs.uk/patient-leaflet/prolonged-purple-crying-in-babies-information-for-parents-and-carers/" target="_blank" rel="noopener">NHS, hospital de Hull (Reino Unido): Prolonged crying in babies (en inglés)</a>: llanto débil y agudo, llanto distinto y pelo enredado.</span></div>
+      <div class="fuente-item">📌 <span><a href="https://www.alderhey.nhs.uk/conditions/symptoms-checker/crying-baby/" target="_blank" rel="noopener">NHS, hospital Alder Hey (Reino Unido): Crying baby (en inglés)</a>: dedos hinchados y convulsión.</span></div>
+      <div class="fuente-item">📌 <span><a href="https://raisingchildren.net.au/babies/sleep/understanding-sleep/tired-signs" target="_blank" rel="noopener">Raising Children Network, Australia: tired signs (en inglés)</a>: señales de sueño y bajar los estímulos.</span></div>
+      <div class="fuente-item">📌 <span><a href="https://www.lullabytrust.org.uk/baby-safety/baby-product-information/dress-your-baby-for-sleep/" target="_blank" rel="noopener">The Lullaby Trust, Reino Unido (en inglés)</a>: cómo saber si tiene calor.</span></div>
     </div>
   </div>
 
   <p class="disclaimer">
-    Información orientativa basada en guías de la AAP y la AEP. No sustituye la valoración de un profesional sanitario.<br>
+    Última revisión: 31 de diciembre de 2026<br><a href="/como-verificamos.html" style="color:var(--mid)">Cómo verificamos la información</a><br>
+    Información orientativa basada en la AEP, la AEPap, la AAP y el NHS. No sustituye la valoración de un profesional sanitario.<br>
     Ante cualquier duda sobre el estado de salud de tu bebé, consulta siempre con tu pediatra o acude a urgencias.
   </p>
 
@@ -349,97 +388,96 @@
 function getAgeContext(age) {
   if (age <= 1) return {
     label: '0–1 mes',
-    title: 'El llanto es su único lenguaje',
-    desc: 'Un recién nacido llora entre 1 y 3 horas al día de media. Es absolutamente normal. Aún no puedes «malcriarle» respondiendo siempre — los primeros meses la respuesta rápida construye seguridad.',
+    title: 'Llorar es su forma de pedir las cosas',
+    desc: 'Un recién nacido llora entre 1 y 4 horas al día. Suele ir a más desde las 2 semanas. Cógelo y responde pronto: a esta edad no se le puede malcriar con atención.',
   };
   if (age <= 3) return {
     label: `${age} meses`,
-    title: 'Pico de llanto: las primeras 6–8 semanas son las más intensas',
-    desc: 'El llanto suele alcanzar su máximo entre las semanas 6 y 8 de vida. Los cólicos del lactante son muy frecuentes ahora. Hacia los 3 meses la mayoría de bebés lloran significativamente menos.',
+    title: 'Los días de más llanto, y luego baja',
+    desc: 'El cólico es más frecuente hacia el mes y medio, sobre todo por la tarde y la noche. Hacia los 3 meses los bebés suelen llorar menos.',
   };
   if (age <= 6) return {
     label: `${age} meses`,
-    title: 'El llanto empieza a ser más comunicativo',
-    desc: 'A partir de los 3–4 meses el bebé empieza a diferenciar mejor sus señales. Aprenderás a distinguir el llanto de hambre del de cansancio. El llanto por cólico suele haber desaparecido ya.',
+    title: 'Ya suele llorar menos que al principio',
+    desc: 'Es raro que el cólico dure más allá de los 4 meses. Si ahora empieza a llorar sin consuelo, busca otra causa y consulta con tu pediatra.',
   };
   if (age <= 12) return {
     label: `${age} meses`,
-    title: 'Llanto más intencional y emocional',
-    desc: 'El bebé llora para comunicarse, protestar y también para gestionar emociones que aún no puede regular. La ansiedad de separación aparece en esta etapa — llorar cuando te vas es completamente normal.',
+    title: 'También llora cuando te vas',
+    desc: 'La ansiedad de separación suele empezar hacia los 9 meses, aunque en algunos bebés llega antes. Es normal: muestra el vínculo que tiene contigo.',
+  };
+  if (age < 18) return {
+    label: `${age} meses`,
+    title: 'Separarse de ti le cuesta más que nunca',
+    desc: 'La ansiedad de separación suele ser más fuerte entre los 10 y los 18 meses, y peor si tiene hambre, sueño o está malito. Después se va pasando.',
   };
   return {
     label: `${age} meses`,
-    title: 'Llanto emocional y rabietas',
-    desc: 'A partir del año el llanto incluye cada vez más componente emocional y de frustración. Las rabietas no son manipulación — son el resultado de un cerebro que aún no puede regular las emociones. Tu calma es la herramienta más potente.',
+    title: 'Llegan las rabietas',
+    desc: 'Son normales, sobre todo entre los 2 y los 4 años. Siente emociones que aún no sabe manejar. Mantén la calma, evita que se haga daño y espera a que pase para hablar. Con hambre o sueño hay más.',
   };
 }
 
 // ── Cause database ─────────────────────────────────────────────────
+// Qué causas salen a cada edad (minAge/maxAge), su orden y «prob»: orientación de babyFAQ, no oficial (D86a).
 const ALL_CAUSES = [
   {
     id: 'hunger',
     color: 'col-hunger',
     icon: '🍼',
     name: 'Hambre',
-    hint: 'La causa más frecuente a cualquier edad',
+    hint: 'Lo primero que conviene mirar',
     prob: 'Muy probable',
     minAge: 0,
     signals: [
-      'Se lleva las manos a la boca y chupa',
-      'Gira la cabeza buscando el pecho o el biberón (reflejo de búsqueda)',
-      'Llanto rítmico que empieza suave y se intensifica',
-      'Han pasado más de 2–3 horas desde la última toma',
+      'Se chupa las manos o los labios',
+      'Abre y cierra la boca, saca la lengua o mueve la cabeza hacia los lados',
+      'Se mueve cada vez más y acaba llorando: el llanto es una señal tardía de hambre',
     ],
     calming: [
-      'Ofrece el pecho o el biberón',
-      'En bebés de pecho: ofrece aunque parezca que «acaba de comer» — los lactantes en brotes comen muy seguido',
-      'Si ya come sólidos y rechaza la comida, puede ser otra causa',
+      'Ofrécele el pecho o el biberón, sin mirar el reloj',
+      'Si está muy alterado, cálmalo un poco antes: le costará menos agarrarse',
+      'Con biberón, no insistas para que se lo acabe',
+      'La próxima vez, prueba a ofrecérselo con las primeras señales, antes de que llore',
     ],
   },
   {
     id: 'sleep',
     color: 'col-sleep',
     icon: '😴',
-    name: 'Cansancio o sobreestimulación',
-    hint: 'Los bebés se cansan muy rápido',
+    name: 'Sueño o demasiados estímulos',
+    hint: 'Lleva mucho rato despierto o ha habido mucho jaleo',
     prob: 'Muy probable',
     minAge: 0,
     signals: [
-      'Se frota los ojos o las orejas',
-      'Bostezos repetidos',
-      'Aparta la mirada o se voltea — no quiere más estímulos',
-      'Ha estado activo o con mucha gente alrededor',
-      'Han pasado más de 1–2 horas desde la última siesta (según edad)',
+      'Bosteza, está inquieto o se frota los ojos',
+      'Lleva mucho rato despierto. Mira cuánto suele aguantar a su edad en <a href="/sueno-bebe.html">Sueño del bebé</a>',
+      'Ha estado con mucha gente, ruido o juego',
     ],
     calming: [
-      'Llévale a un entorno tranquilo y oscuro',
-      'Reduce los estímulos: apaga la tele, baja la voz',
-      'Movimiento rítmico suave + ruido blanco',
-      'No intentes distraerle con más juegos — empeora',
+      'Llévalo a un sitio tranquilo, con poca luz y poco ruido',
+      'Mécelo o acarícialo con suavidad y háblale bajito',
+      'Acuéstalo boca arriba en su cuna cuando esté adormilado',
     ],
   },
   {
     id: 'gas',
     color: 'col-gas',
     icon: '💨',
-    name: 'Gases o malestar digestivo',
-    hint: 'Muy frecuente en menores de 4 meses',
-    prob: 'Probable',
+    name: 'Gases',
+    hint: 'Sobre todo si traga aire al comer',
+    prob: 'Posible',
     minAge: 0,
     maxAge: 6,
     signals: [
-      'Dobla las rodillas hacia el pecho o arquea la espalda',
-      'Abdomen visiblemente tenso o hinchado',
-      'Llanto que empeora después de comer',
-      'Se calma momentáneamente al expulsar gas',
-      'Llanto más intenso por la tarde-noche (patrón típico del cólico)',
+      'Ha comido con mucha ansia y puede haber tragado aire',
+      'Se queda más tranquilo después de eructar o soltar gases',
     ],
     calming: [
-      'Ponle boca abajo sobre tu antebrazo (posición del tigre) — alivia la presión',
-      'Masajea el abdomen en el sentido de las agujas del reloj',
-      'Dobla suavemente las rodillas hacia el pecho varias veces',
-      'Si le das biberón, asegúrate de que el flujo de la tetina no sea demasiado rápido',
-      'Prueba a darle el pecho en posición más vertical si le das lactancia materna',
+      'Tenlo unos minutos en vertical después de la toma, para que eructe',
+      'Boca arriba, muévele las piernas como si fuera en bicicleta',
+      'Prueba un masaje suave en la barriga: <a href="/masaje-bebe.html">cómo hacerlo</a>',
+      'Si sigue llorando, busca otra causa: la AAP dice que los gases normales no duelen',
     ],
   },
   {
@@ -447,64 +485,60 @@ const ALL_CAUSES = [
     color: 'col-pain',
     icon: '😖',
     name: 'Cólico del lactante',
-    hint: 'Llanto inconsolable sin causa aparente, tarde-noche',
+    hint: 'Llanto fuerte, sin causa clara y casi siempre por la tarde',
     prob: 'Posible',
     minAge: 0,
-    maxAge: 3,
+    maxAge: 4,
     signals: [
-      'Regla del 3: más de 3 horas diarias, más de 3 días a la semana, más de 3 semanas',
-      'Empieza y termina de forma abrupta, sin causa clara',
-      'Peor entre las 17:00 y las 23:00',
-      'El bebé está sano, come bien y crece bien',
-      'No se calma con ninguna técnica habitual',
+      'Suma unas 3 horas o más, al menos 3 días a la semana, durante 3 semanas o más',
+      'Empieza de repente, sobre todo por la tarde y la noche',
+      'Encoge las piernas, cierra los puños y se pone rojo',
+      'Entre un llanto y otro está bien, come y gana peso',
     ],
     calming: [
-      'Movimiento: mochila portabebés, paseo en cochecito o en coche',
-      'Ruido blanco lejos del bebé, al volumen más bajo posible y durante un rato',
-      'Contacto piel con piel constante',
-      'Turnarse entre los cuidadores — el agotamiento es enorme',
-      'Habla con el pediatra: el cólico no tiene tratamiento eficaz demostrado, pero puede descartar otras causas',
+      'Cógelo y busca la postura en la que esté más tranquilo',
+      'Prueba a mecerlo, un masaje suave o un paseo en el cochecito',
+      'Turnaos para descansar: cansa mucho',
+      'Coméntalo con tu pediatra para descartar otras causas. Se pasa solo, casi siempre antes de los 4 meses',
+      'No le des infusiones ni otros remedios por tu cuenta',
     ],
   },
   {
     id: 'pain',
     color: 'col-pain',
-    icon: '🦷',
-    name: 'Dolor (dentición, golpe, infección)',
-    hint: 'Llanto agudo, diferente al habitual',
+    icon: '🤕',
+    name: 'Dolor (golpe, oído, dientes)',
+    hint: 'Un llanto chillón o distinto al de siempre',
     prob: 'A valorar',
     minAge: 4,
     signals: [
-      'Llanto agudo, de tono más alto que lo habitual',
-      'Entre los 4 y 24 meses: mucho babeo, quiere morder todo, encías hinchadas',
-      'Fiebre leve (dentición) o alta (infección)',
-      'Se toca una zona concreta del cuerpo repetidamente',
-      'Llanto que no responde a ningún intento de calma',
+      'Llanto chillón o de pánico, distinto al habitual',
+      'Oído: suele doler después de un catarro, con o sin fiebre',
+      'Dientes: babea y muerde todo, pero la molestia es leve',
+      'Si tiene fiebre, no es por los dientes',
     ],
     calming: [
-      'Para dentición: mordedor frío (no congelado), masaje en las encías',
-      'Si hay fiebre o el llanto es muy intenso, llama al pediatra',
-      'Descarta otitis: tirando suavemente del lóbulo de la oreja — si llora más, puede ser una señal',
+      'Mira si se ha dado un golpe o si algo le aprieta o le pincha',
+      'Si crees que son los dientes: <a href="/denticion-alivio.html">cómo aliviarlos</a>',
+      'Si le duele algo, tiene fiebre o no sabes por qué llora así, consulta con tu pediatra',
     ],
   },
   {
     id: 'comfort',
     color: 'col-comfort',
     icon: '🤗',
-    name: 'Necesita contacto o consuelo',
-    hint: 'Especialmente frecuente a partir de los 4 meses',
+    name: 'Quiere brazos',
+    hint: 'Normal desde el primer día',
     prob: 'Probable',
-    minAge: 3,
+    minAge: 0,
     signals: [
-      'Se calma inmediatamente al cogerle en brazos',
-      'Vuelve a llorar al depositarle',
-      'No hay señales de hambre, cansancio ni malestar físico',
-      'Ha habido poco contacto o mucha actividad ese día',
+      'Se calma al cogerlo',
+      'Ya ha comido, está limpio y no parece tener sueño',
     ],
     calming: [
-      'Cógele en brazos sin culpa — no le estás «malacostumbrando»',
-      'Mochila portabebés: libera las manos y calma al bebé',
-      'El contacto físico no crea dependencia — crea seguridad',
+      'Cógelo todo lo que quieras: no lo vas a malcriar',
+      'Si necesitas las manos, prueba con un <a href="/porteo.html">portabebés</a>',
+      'Acarícialo, háblale o cántale',
     ],
   },
   {
@@ -512,79 +546,85 @@ const ALL_CAUSES = [
     color: 'col-comfort',
     icon: '😢',
     name: 'Ansiedad de separación',
-    hint: 'Muy frecuente entre los 8 y los 18 meses',
+    hint: 'Más fuerte entre los 10 y los 18 meses',
     prob: 'Probable',
     minAge: 7,
     maxAge: 24,
     signals: [
-      'Llora cuando el cuidador principal se va de la habitación',
-      'Se calma inmediatamente al volver',
-      'Peor con extraños o en entornos poco familiares',
-      'Más intenso si está cansado o con hambre',
+      'Llora cuando te vas',
+      'Le pasa más si tiene hambre, sueño o está enfermo',
     ],
     calming: [
-      'Di siempre adiós aunque llore — desaparecer sin avisar genera más ansiedad',
-      'Vuelve pronto y de forma predecible para que aprenda que vuelves',
-      'Juegos de cucú durante el día refuerzan la permanencia del objeto',
-      'Es normal y pasajero — señal de un apego sano',
+      'Despídete siempre, pero rápido y sin darle importancia',
+      'Haz siempre lo mismo al irte: un beso, su muñeco y adiós',
+      'Vuelve cuando le has dicho. Díselo de forma que lo entienda: «después de la siesta»',
+      'Es normal y se va pasando durante el segundo año',
     ],
   },
   {
     id: 'temp',
     color: 'col-temp',
     icon: '🌡️',
-    name: 'Frío, calor o incomodidad física',
-    hint: 'Ropa ajustada, pañal sucio, postura incómoda',
+    name: 'Pañal, calor, frío o algo que molesta',
+    hint: 'Se comprueba en un minuto',
     prob: 'Descartar',
     minAge: 0,
     signals: [
-      'La nuca está muy caliente y sudada (demasiado calor)',
-      'Las manos y los pies muy fríos (puede indicar frío)',
       'Pañal mojado o sucio',
-      'Ropa con costuras o pliegues que pueden molestar',
-      'Postura incómoda — un pelo o hilo enredado en un dedo puede causar llanto intenso',
+      'Tiene el pecho o la nuca calientes o sudados: lleva demasiada ropa',
+      'Las manos frías no bastan para saber si tiene frío: toca el pecho o la nuca',
+      'Ropa que aprieta, o un pelo enredado en un dedo de la mano o del pie',
     ],
     calming: [
-      'Comprueba el pañal y cámbialo si es necesario',
-      'Toca la nuca para valorar si tiene calor',
-      'Revisa dedos de manos y pies buscando pelos enredados (síndrome del pelo de mamá)',
-      'Ajusta la ropa — sin gomas apretadas, sin costuras internas',
+      'Cambia el pañal y quita o pon una capa: <a href="/temperatura-habitacion.html">qué ropa ponerle</a>',
+      'Quítale los calcetines y mira dedo a dedo si hay un pelo o un hilo enrollado',
+      'Si un dedo está muy rojo, hinchado o le duele al tocarlo, ve a urgencias',
     ],
   },
   {
     id: 'ill',
     color: 'col-ill',
     icon: '🤒',
-    name: 'Enfermedad o dolor intenso',
-    hint: 'Llanto diferente al habitual — confía en tu instinto',
+    name: 'Está enfermo',
+    hint: 'Si llora distinto o lo ves raro, consulta',
     prob: 'Descartar',
     minAge: 0,
     signals: [
-      'Llanto de tono muy agudo o débil, diferente a siempre',
-      'Fiebre (más de 38°C en menores de 3 meses: urgencias)',
-      'Rechazo total del alimento',
-      'Letargia — menos activo o reactivo de lo normal',
-      'Abdomen muy rígido o distendido',
-      'Llanto que no cede con ninguna técnica de calma habitual',
+      'Tiene 38 °C o más',
+      'Está muy decaído o le cuesta despertarse',
+      'No quiere comer',
+      'Vomita una y otra vez',
+      'El llanto suena distinto al de siempre',
     ],
     calming: [
-      'Si el bebé tiene menos de 3 meses y fiebre de 38°C o más: urgencias pediátricas',
-      'Si el llanto es muy diferente al habitual y no cede: llama a tu pediatra',
-      'Confía en tu instinto — conoces a tu bebé mejor que nadie',
+      'Ponle el termómetro',
+      'Con menos de 3 meses y 38 °C o más: a urgencias',
+      'Mira la lista «Cuándo no esperar», aquí debajo, y <a href="/cuando-urgencias.html">¿Voy a urgencias?</a>',
+      'Si tienes dudas, llama a tu pediatra',
     ],
   },
 ];
 
 // ── Red flags (always shown) ───────────────────────────────────────
+const RED_112 = [
+  'No responde, está flojo o cuesta mucho despertarlo',
+  'Le cuesta respirar',
+  'Tiene la piel, los labios o la lengua azulados, grises o muy pálidos',
+  'Tiene una convulsión',
+  'Llora sin parar con un llanto débil y muy agudo',
+];
 const RED_FLAGS = [
-  'Fiebre de 38°C o más en un bebé menor de 3 meses — urgencias pediátricas inmediatamente',
-  'Llanto de tono muy agudo, chirriante o débil (diferente al habitual)',
-  'Llanto inconsolable de más de 2 horas seguidas sin causa aparente',
-  'Abdomen muy rígido, hinchado o doloroso al tocarlo',
-  'Dificultad para respirar, labios azulados o palidez extrema',
-  'Rechazo total del alimento durante más de 6–8 horas',
-  'Letargia — el bebé está inusualmente difícil de despertar o sin energía',
-  'Tu instinto te dice que algo no está bien — confía en él y llama',
+  'Tiene menos de 3 meses y 38 °C o más: a urgencias',
+  'Llora sin parar más de 2 horas, hagas lo que hagas',
+  'Tiene más de 3 meses, llora a gritos y no hay forma de consolarlo: a urgencias',
+  'Lleva más de 8 horas sin querer beber o bebiendo muy poco, o sin mojar el pañal',
+  'Llora cuando lo tocas o lo mueves',
+  'Llora a crisis encogiendo las piernas y, entre una y otra, está pálido o muy decaído',
+  'Tiene sangre en la caca o vomita una y otra vez',
+  'Le duele mucho la barriga todo el rato, o al tocársela',
+  'Tiene la ingle o el escroto hinchados',
+  'Tiene manchas rojas o moradas que no desaparecen al apretarlas',
+  'El llanto suena distinto al de siempre o algo no te encaja',
 ];
 
 // ── State ──────────────────────────────────────────────────────────
@@ -629,11 +669,11 @@ function render() {
       <div class="cause-detail">
         <div class="detail-section">
           <span class="detail-label">🔍 Señales que lo indican</span>
-          <div class="signal-list">${cause.signals.map(s => `<div class="signal-item">${s}</div>`).join('')}</div>
+          <div class="signal-list">${cause.signals.map(s => `<div class="signal-item"><span>${s}</span></div>`).join('')}</div>
         </div>
         <div class="detail-section">
-          <span class="detail-label">✅ Cómo calmarle</span>
-          <div class="calming-list">${cause.calming.map(c => `<div class="calming-item">${c}</div>`).join('')}</div>
+          <span class="detail-label">✅ Qué hacer</span>
+          <div class="calming-list">${cause.calming.map(c => `<div class="calming-item"><span>${c}</span></div>`).join('')}</div>
         </div>
       </div>`;
 
@@ -643,8 +683,8 @@ function render() {
     wrap.appendChild(card);
   });
 
-  const rfList = document.getElementById('rf-list');
-  rfList.innerHTML = RED_FLAGS.map(f => `<div class="rf-item">${f}</div>`).join('');
+  for (const [id, lista] of [['rf-112', RED_112], ['rf-list', RED_FLAGS]])
+    document.getElementById(id).innerHTML = lista.map(f => `<div class="rf-item">${f}</div>`).join('');
 }
 
 // ── Hold-repeat ────────────────────────────────────────────────────

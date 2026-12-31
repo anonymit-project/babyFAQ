@@ -3887,10 +3887,311 @@
       "organismos_candidatos": [
         "AEP"
       ],
-      "fuentes": [],
-      "estado_verificacion": "pendiente",
-      "notas_verificacion": "2026-12-28 (D57b): solo se han corregido las frases sobre ruido blanco para que coincidan con la AAP (ver `ruido-blanco`). El resto sigue sin auditar.",
-      "ultima_revision": null,
+      "fuentes": [
+        {
+          "fuente_organismo": "AEP, En Familia (Cólicos del lactante)",
+          "fuente_url": "https://www.aeped.es/enfamilia/salud-en-familia/colicos-lactante",
+          "fecha_consulta": "2026-12-31",
+          "cita_literal_breve": "porque tenga hambre o sed, incomodidad por calor, frío o el pañal mojado"
+        },
+        {
+          "fuente_organismo": "AEP, En Familia (Cólicos del lactante)",
+          "fuente_url": "https://www.aeped.es/enfamilia/salud-en-familia/colicos-lactante",
+          "fecha_consulta": "2026-12-31",
+          "cita_literal_breve": "especialmente frecuente en torno al mes y medio"
+        },
+        {
+          "fuente_organismo": "AEP, En Familia (Cólicos del lactante)",
+          "fuente_url": "https://www.aeped.es/enfamilia/salud-en-familia/colicos-lactante",
+          "fecha_consulta": "2026-12-31",
+          "cita_literal_breve": "es raro que dure más allá de los 4 meses de edad"
+        },
+        {
+          "fuente_organismo": "AEP, En Familia (Cólicos del lactante)",
+          "fuente_url": "https://www.aeped.es/enfamilia/salud-en-familia/colicos-lactante",
+          "fecha_consulta": "2026-12-31",
+          "cita_literal_breve": "encoger las piernas sobre el abdomen y cerrar los puños"
+        },
+        {
+          "fuente_organismo": "AEP, En Familia (Cólicos del lactante)",
+          "fuente_url": "https://www.aeped.es/enfamilia/salud-en-familia/colicos-lactante",
+          "fecha_consulta": "2026-12-31",
+          "cita_literal_breve": "sujetarlo unos minutos después de la toma en posición vertical"
+        },
+        {
+          "fuente_organismo": "AEP, En Familia (Cólicos del lactante)",
+          "fuente_url": "https://www.aeped.es/enfamilia/salud-en-familia/colicos-lactante",
+          "fecha_consulta": "2026-12-31",
+          "cita_literal_breve": "similar a la que se consigue usando un placebo"
+        },
+        {
+          "fuente_organismo": "AEP, En Familia (Cólicos del lactante)",
+          "fuente_url": "https://www.aeped.es/enfamilia/salud-en-familia/colicos-lactante",
+          "fecha_consulta": "2026-12-31",
+          "cita_literal_breve": "como el anís estrellado, pueden ser peligrosas"
+        },
+        {
+          "fuente_organismo": "AEP, Comité de Lactancia Materna (Llanto. Cólico del lactante)",
+          "fuente_url": "https://lactanciamaterna.aeped.es/contenido-app/llanto-colico-del-lactante/",
+          "fecha_consulta": "2026-12-31",
+          "cita_literal_breve": "No se debe sacudir al bebé, ya que empeora la situación"
+        },
+        {
+          "fuente_organismo": "AEP, En Familia (Síndrome del niño zarandeado)",
+          "fuente_url": "https://www.aeped.es/enfamilia/salud-en-familia/sindrome-nino-zarandeado",
+          "fecha_consulta": "2026-12-31",
+          "cita_literal_breve": "Menos de cinco segundos de zarandeo son suficientes"
+        },
+        {
+          "fuente_organismo": "AEP, En Familia (Invaginación intestinal)",
+          "fuente_url": "https://www.aeped.es/enfamilia/salud-en-familia/invaginacion-intestinal",
+          "fecha_consulta": "2026-12-31",
+          "cita_literal_breve": "el niño llora con fuerza, sin consuelo, y encoge las piernas"
+        },
+        {
+          "fuente_organismo": "AEP, En Familia (Invaginación intestinal)",
+          "fuente_url": "https://www.aeped.es/enfamilia/salud-en-familia/invaginacion-intestinal",
+          "fecha_consulta": "2026-12-31",
+          "cita_literal_breve": "cuando el dolor cede, se encuentra muy decaído"
+        },
+        {
+          "fuente_organismo": "AEP/SEUP (Dolor abdominal agudo en Urgencias, 2020, PDF)",
+          "fuente_url": "https://static.aeped.es/16_abdomen_agudo_52075d0563.pdf",
+          "fecha_consulta": "2026-12-31",
+          "cita_literal_breve": "diagnosticar los procesos que requieren tratamiento urgente (quirúrgico o no)"
+        },
+        {
+          "fuente_organismo": "AEP, En Familia (Fiebre en la infancia)",
+          "fuente_url": "https://www.aeped.es/enfamilia/salud-en-familia/fiebre-en-la-infancia",
+          "fecha_consulta": "2026-12-31",
+          "cita_literal_breve": "que no desaparecen al presionarlas"
+        },
+        {
+          "fuente_organismo": "AEP, En Familia (Fiebre en la infancia)",
+          "fuente_url": "https://www.aeped.es/enfamilia/salud-en-familia/fiebre-en-la-infancia",
+          "fecha_consulta": "2026-12-31",
+          "cita_literal_breve": "vómitos persistentes o signos de deshidratación"
+        },
+        {
+          "fuente_organismo": "AEP (protocolo «Lactante febril», 2020, PDF)",
+          "fuente_url": "https://static.aeped.es/11_lactante_febril_4b1d3aeef7.pdf",
+          "fecha_consulta": "2026-12-31",
+          "cita_literal_breve": "en general, temperatura ≥38 °C, siendo el registro rectal el más adecuado"
+        },
+        {
+          "fuente_organismo": "AEP, En Familia (Le están saliendo los dientes a mi bebé)",
+          "fuente_url": "https://www.aeped.es/enfamilia/salud-en-familia/le-estan-saliendo-dientes-mi-bebe",
+          "fecha_consulta": "2026-12-31",
+          "cita_literal_breve": "estos síntomas no son debidos a la erupción de los dientes"
+        },
+        {
+          "fuente_organismo": "AEP, En Familia (Otitis media aguda)",
+          "fuente_url": "https://www.aeped.es/enfamilia/salud-en-familia/otitis-media-aguda",
+          "fecha_consulta": "2026-12-31",
+          "cita_literal_breve": "aparición de dolor que se acompaña o no de fiebre"
+        },
+        {
+          "fuente_organismo": "AEP, En Familia (Chupete)",
+          "fuente_url": "https://www.aeped.es/enfamilia/salud-en-familia/chupete",
+          "fecha_consulta": "2026-12-31",
+          "cita_literal_breve": "generalmente tras el primer mes de vida"
+        },
+        {
+          "fuente_organismo": "AEP, En Familia (Rabietas, comprender para poder acompañar)",
+          "fuente_url": "https://www.aeped.es/enfamilia/salud-en-familia/rabietas-comprender-para-poder-acompanar",
+          "fecha_consulta": "2026-12-31",
+          "cita_literal_breve": "especialmente entre los 2 y los 4 años"
+        },
+        {
+          "fuente_organismo": "AEP, En Familia (Rabietas, comprender para poder acompañar)",
+          "fuente_url": "https://www.aeped.es/enfamilia/salud-en-familia/rabietas-comprender-para-poder-acompanar",
+          "fecha_consulta": "2026-12-31",
+          "cita_literal_breve": "no es adecuado para razonar con ellos"
+        },
+        {
+          "fuente_organismo": "AEPap (Programa de Salud Infantil, consejo anticipado, 2009, PDF)",
+          "fuente_url": "https://aepap.org/wp-content/uploads/2024/02/PSI-Consejo-anticipado.pdf",
+          "fecha_consulta": "2026-12-31",
+          "cita_literal_breve": "Rabietas: son habituales entre los 18 meses y los 2 años"
+        },
+        {
+          "fuente_organismo": "AEPap (Programa de Salud Infantil, consejo anticipado, 2009, PDF)",
+          "fuente_url": "https://aepap.org/wp-content/uploads/2024/02/PSI-Consejo-anticipado.pdf",
+          "fecha_consulta": "2026-12-31",
+          "cita_literal_breve": "Los padres nunca deben dejarse chantajear"
+        },
+        {
+          "fuente_organismo": "AEPap, Familia y Salud (¿Cómo sé que mi bebé tiene hambre?)",
+          "fuente_url": "https://www.familiaysalud.es/vivimos-sanos/lactancia-materna/los-inicios-son-importantes/como-se-que-mi-bebe-tiene-hambre",
+          "fecha_consulta": "2026-12-31",
+          "cita_literal_breve": "Se chupa sus manos"
+        },
+        {
+          "fuente_organismo": "AEPap, Familia y Salud (¿Cómo sé que mi bebé tiene hambre?)",
+          "fuente_url": "https://www.familiaysalud.es/vivimos-sanos/lactancia-materna/los-inicios-son-importantes/como-se-que-mi-bebe-tiene-hambre",
+          "fecha_consulta": "2026-12-31",
+          "cita_literal_breve": "Saca la lengua y mueve la cabeza hacia los lados"
+        },
+        {
+          "fuente_organismo": "AEPap, Familia y Salud (La importancia del contacto físico)",
+          "fuente_url": "https://www.familiaysalud.es/vivimos-sanos/salud-emocional/en-el-lactante-y-nino-pequeno/la-importancia-del-contacto-fisico",
+          "fecha_consulta": "2026-12-31",
+          "cita_literal_breve": "Los bebés están más tranquilos en contacto piel con piel"
+        },
+        {
+          "fuente_organismo": "AEPap, Familia y Salud (la siesta, 2018)",
+          "fuente_url": "https://www.familiaysalud.es/vivimos-sanos/sueno/higiene-del-sueno/y-ahora-dormir-la-siesta-es-necesario-hasta-cuando",
+          "fecha_consulta": "2026-12-31",
+          "cita_literal_breve": "estar inquieto o frotarse los ojos"
+        },
+        {
+          "fuente_organismo": "AEPap, Familia y Salud (Síndrome del niño zarandeado)",
+          "fuente_url": "https://www.familiaysalud.es/podemos-prevenir/prevencion-de-accidentes/como-prevenir/sindrome-del-nino-zarandeado-lo-que-todos",
+          "fecha_consulta": "2026-12-31",
+          "cita_literal_breve": "El llanto no daña a su bebé"
+        },
+        {
+          "fuente_organismo": "AAP, HealthyChildren (Qué hacer cuando su bebé llora mucho; fuente estadounidense)",
+          "fuente_url": "https://www.healthychildren.org/Spanish/ages-stages/baby/crying-colic/Paginas/responding-to-your-babys-cries.aspx",
+          "fecha_consulta": "2026-12-31",
+          "cita_literal_breve": "lloran habitualmente de 1 a 4 horas al día"
+        },
+        {
+          "fuente_organismo": "AAP, HealthyChildren (Qué hacer cuando su bebé llora mucho; fuente estadounidense)",
+          "fuente_url": "https://www.healthychildren.org/Spanish/ages-stages/baby/crying-colic/Paginas/responding-to-your-babys-cries.aspx",
+          "fecha_consulta": "2026-12-31",
+          "cita_literal_breve": "No puede malcriar a un bebé pequeño con atención"
+        },
+        {
+          "fuente_organismo": "AAP, HealthyChildren (Cómo calmar a un bebé irascible; fuente estadounidense)",
+          "fuente_url": "https://www.healthychildren.org/Spanish/ages-stages/baby/crying-colic/Paginas/calming-a-fussy-baby.aspx",
+          "fecha_consulta": "2026-12-31",
+          "cita_literal_breve": "Respire profundo y cuenta hasta 10"
+        },
+        {
+          "fuente_organismo": "AAP, HealthyChildren (Llanto de niños menores de 3 meses; fuente estadounidense)",
+          "fuente_url": "https://www.healthychildren.org/Spanish/tips-tools/symptom-checker/Paginas/symptomviewer.aspx?symptom=Llanto+de+Ni%C3%B1os+Menores+de+3+Meses+de+Edad",
+          "fecha_consulta": "2026-12-31",
+          "cita_literal_breve": "Llanto continuo durante más de 2 horas"
+        },
+        {
+          "fuente_organismo": "AAP, HealthyChildren (Llanto de niños menores de 3 meses; fuente estadounidense)",
+          "fuente_url": "https://www.healthychildren.org/Spanish/tips-tools/symptom-checker/Paginas/symptomviewer.aspx?symptom=Llanto+de+Ni%C3%B1os+Menores+de+3+Meses+de+Edad",
+          "fecha_consulta": "2026-12-31",
+          "cita_literal_breve": "Se niega a beber o bebe muy poco durante más de 8 horas"
+        },
+        {
+          "fuente_organismo": "AAP, HealthyChildren (Llanto de niños menores de 3 meses; fuente estadounidense)",
+          "fuente_url": "https://www.healthychildren.org/Spanish/tips-tools/symptom-checker/Paginas/symptomviewer.aspx?symptom=Llanto+de+Ni%C3%B1os+Menores+de+3+Meses+de+Edad",
+          "fecha_consulta": "2026-12-31",
+          "cita_literal_breve": "Inflamación del escroto o de la ingle"
+        },
+        {
+          "fuente_organismo": "AAP, HealthyChildren (Llanto de niños menores de 3 meses; fuente estadounidense)",
+          "fuente_url": "https://www.healthychildren.org/Spanish/tips-tools/symptom-checker/Paginas/symptomviewer.aspx?symptom=Llanto+de+Ni%C3%B1os+Menores+de+3+Meses+de+Edad",
+          "fecha_consulta": "2026-12-31",
+          "cita_literal_breve": "Los gases que pasan por los intestinos normales no causan dolor ni llanto"
+        },
+        {
+          "fuente_organismo": "AAP, HealthyChildren (Llanto de niños menores de 3 meses; fuente estadounidense)",
+          "fuente_url": "https://www.healthychildren.org/Spanish/tips-tools/symptom-checker/Paginas/symptomviewer.aspx?symptom=Llanto+de+Ni%C3%B1os+Menores+de+3+Meses+de+Edad",
+          "fecha_consulta": "2026-12-31",
+          "cita_literal_breve": "Límite de edad: 2 meses"
+        },
+        {
+          "fuente_organismo": "AAP, HealthyChildren (Crying Child, 3 Months and Older; fuente estadounidense)",
+          "fuente_url": "https://www.healthychildren.org/English/tips-tools/symptom-checker/Pages/symptomviewer.aspx?symptom=Crying+Child+-+3+Months+and+Older",
+          "fecha_consulta": "2026-12-31",
+          "cita_literal_breve": "Screaming child and can't be consoled"
+        },
+        {
+          "fuente_organismo": "AAP, HealthyChildren (Crying Child, 3 Months and Older; fuente estadounidense)",
+          "fuente_url": "https://www.healthychildren.org/English/tips-tools/symptom-checker/Pages/symptomviewer.aspx?symptom=Crying+Child+-+3+Months+and+Older",
+          "fecha_consulta": "2026-12-31",
+          "cita_literal_breve": "in general, it does not cause crying"
+        },
+        {
+          "fuente_organismo": "AAP, HealthyChildren (Ear, Pulling At or Rubbing; fuente estadounidense)",
+          "fuente_url": "https://www.healthychildren.org/English/tips-tools/symptom-checker/Pages/symptomviewer.aspx?symptom=Ear+-+Pulling+At+or+Rubbing",
+          "fecha_consulta": "2026-12-31",
+          "cita_literal_breve": "Ear pulling without other symptoms is not a sign of an ear infection"
+        },
+        {
+          "fuente_organismo": "AAP, HealthyChildren (Swaddling, Is it Safe?; fuente estadounidense)",
+          "fuente_url": "https://www.healthychildren.org/English/ages-stages/baby/diapers-clothing/Pages/Swaddling-Is-it-Safe.aspx",
+          "fecha_consulta": "2026-12-31",
+          "cita_literal_breve": "any signs of trying to roll over"
+        },
+        {
+          "fuente_organismo": "AAP, HealthyChildren (gases; fuente estadounidense)",
+          "fuente_url": "https://www.healthychildren.org/Spanish/ages-stages/baby/diapers-clothing/Paginas/Breaking-Up-Gas.aspx",
+          "fecha_consulta": "2026-12-31",
+          "cita_literal_breve": "moviendo las piernas en un movimiento de bicicleta"
+        },
+        {
+          "fuente_organismo": "AAP, HealthyChildren (Emotional and Social Development, 8 to 12 Months; fuente estadounidense)",
+          "fuente_url": "https://www.healthychildren.org/English/ages-stages/baby/pages/Emotional-and-Social-Development-8-12-Months.aspx",
+          "fecha_consulta": "2026-12-31",
+          "cita_literal_breve": "usually peaks between 10 and 18 months"
+        },
+        {
+          "fuente_organismo": "AAP, HealthyChildren (How to Ease Your Child’s Separation Anxiety; fuente estadounidense)",
+          "fuente_url": "https://www.healthychildren.org/English/ages-stages/toddler/Pages/Soothing-Your-Childs-Separation-Anxiety.aspx",
+          "fecha_consulta": "2026-12-31",
+          "cita_literal_breve": "a beautiful sign of a meaningful attachment"
+        },
+        {
+          "fuente_organismo": "NHS, Reino Unido (Soothing a crying baby)",
+          "fuente_url": "https://www.nhs.uk/baby/caring-for-a-newborn/soothing-a-crying-baby/",
+          "fecha_consulta": "2026-12-31",
+          "cita_literal_breve": "tends to increase when they're around 2 weeks old"
+        },
+        {
+          "fuente_organismo": "NHS, Reino Unido (Soothing a crying baby)",
+          "fuente_url": "https://www.nhs.uk/baby/caring-for-a-newborn/soothing-a-crying-baby/",
+          "fecha_consulta": "2026-12-31",
+          "cita_literal_breve": "is unresponsive, floppy or not waking up as easily as usual"
+        },
+        {
+          "fuente_organismo": "NHS, Reino Unido (Soothing a crying baby)",
+          "fuente_url": "https://www.nhs.uk/baby/caring-for-a-newborn/soothing-a-crying-baby/",
+          "fecha_consulta": "2026-12-31",
+          "cita_literal_breve": "has not had a wet nappy in the past 8 hours"
+        },
+        {
+          "fuente_organismo": "NHS, hospital de Hull, Reino Unido (Prolonged crying in babies)",
+          "fuente_url": "https://www.hey.nhs.uk/patient-leaflet/prolonged-purple-crying-in-babies-information-for-parents-and-carers/",
+          "fecha_consulta": "2026-12-31",
+          "cita_literal_breve": "weak, high pitched continuous cry"
+        },
+        {
+          "fuente_organismo": "NHS, hospital de Hull, Reino Unido (Prolonged crying in babies)",
+          "fuente_url": "https://www.hey.nhs.uk/patient-leaflet/prolonged-purple-crying-in-babies-information-for-parents-and-carers/",
+          "fecha_consulta": "2026-12-31",
+          "cita_literal_breve": "hair wrapped tightly around a finger or toe"
+        },
+        {
+          "fuente_organismo": "NHS, hospital Alder Hey, Reino Unido (Crying baby)",
+          "fuente_url": "https://www.alderhey.nhs.uk/conditions/symptoms-checker/crying-baby/",
+          "fecha_consulta": "2026-12-31",
+          "cita_literal_breve": "very red, swollen or painful to touch"
+        },
+        {
+          "fuente_organismo": "Raising Children Network (Australia; señales de sueño)",
+          "fuente_url": "https://raisingchildren.net.au/babies/sleep/understanding-sleep/tired-signs",
+          "fecha_consulta": "2026-12-31",
+          "cita_literal_breve": "turn off overhead lights"
+        },
+        {
+          "fuente_organismo": "The Lullaby Trust (How to dress your baby for sleep; organización benéfica británica)",
+          "fuente_url": "https://www.lullabytrust.org.uk/baby-safety/baby-product-information/dress-your-baby-for-sleep/",
+          "fecha_consulta": "2026-12-31",
+          "cita_literal_breve": "The recommended room temperature for babies is 16 – 20°C"
+        }
+      ],
+      "estado_verificacion": "verificado",
+      "notas_verificacion": "2026-12-31 (D86a–D86c): fichas de En Familia y PDF de la AEPap leídos por Claude en el original; el resto, a través de resúmenes con citas. Las de los PDF de la AEP y la de la Lullaby Trust ya se usaban en otras herramientas.",
+      "ultima_revision": "2026-12-31",
       "relacionadas": [
         "colicos-bebe",
         "sueno-bebe",
