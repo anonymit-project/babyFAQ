@@ -176,3 +176,56 @@ test('el peso se ve vacío y, si falta, el aviso lleva al campo', async ({ page 
   await page.click('.cta-btn');
   await expect(page.locator('#weight')).toBeFocused();
 });
+
+// ── Tabla visible (D90a) ──
+test('tabla visible: mismas cifras que la calculadora y nunca menos que Koren (-1/+2 min)', async ({ page }) => {
+  await open(page);
+  const filas = await page.locator('.wait-table tbody tr').evaluateAll(trs => trs.map(tr => {
+    const kg = parseFloat(tr.querySelector('th').textContent.replace(',', '.'));
+    return { kg, celdas: [...tr.querySelectorAll('td')].map((td, i) => {
+      const min = calcularEspera(kg, (i + 1) * KOREN.gramosBebida, 0).totalMin;
+      const t = Math.ceil(min - 1e-9);
+      return { texto: td.textContent, calculadora: `${Math.floor(t / 60)}:${String(t % 60).padStart(2, '0')}`, min: t };
+    }) };
+  }));
+  expect(filas.length).toBe(13);
+  for (const { kg, celdas } of filas) {
+    const koren = TABLA.find(([k]) => k === kg)[1];
+    expect(celdas.length).toBe(5);
+    celdas.forEach((c, i) => {
+      // El asterisco marca las casillas por debajo de las 2 horas de la AAP
+      expect(c.texto, `${kg} kg, ${i + 1} bebidas`).toBe(c.calculadora + (c.min < 120 ? '*' : ''));
+      const d = hm(c.texto.replace('*', '')) - koren[i];
+      expect(d >= -1 && d <= 2, `${kg} kg, ${i + 1} bebidas: ${d} min`).toBe(true);
+    });
+  }
+});
+
+test('la calculadora va antes que la tabla y la tabla cabe en el móvil', async ({ page }) => {
+  await open(page);
+  for (const width of [360, 390, 430]) {
+    await page.setViewportSize({ width, height: 800 });
+    const r = await page.evaluate(() => ({
+      orden: document.querySelector('.cta-btn').getBoundingClientRect().bottom < document.querySelector('#tabla').getBoundingClientRect().top,
+      pagina: document.documentElement.scrollWidth <= innerWidth,
+      tabla: document.querySelector('#tabla .table-wrap').scrollWidth <= document.querySelector('#tabla .table-wrap').clientWidth,
+    }));
+    expect(r, `${width} px`).toEqual({ orden: true, pagina: true, tabla: true });
+  }
+});
+
+test('aviso de la AAP: sale con cada tiempo calculado y no cuando no hay cálculo', async ({ page }) => {
+  await open(page);
+  for (const cfg of [{ kg: 95.3 }, { kg: 95.3, h: 1, m: 55 }]) {
+    await preparar(page, cfg);
+    expect(await txt(page, '#result-aap')).toContain('2 horas desde la última bebida');
+  }
+  await preparar(page, { kg: 40 });
+  expect(await txt(page, '#result-aap')).toBe('');
+});
+
+test('horas y minutos: el texto para lectores de pantalla cuenta desde el inicio', async ({ page }) => {
+  await open(page);
+  await expect(page.locator('#hours')).toHaveAttribute('aria-label', 'Horas transcurridas desde que empezaste a beber');
+  await expect(page.locator('#minutes')).toHaveAttribute('aria-label', 'Minutos transcurridos desde que empezaste a beber');
+});

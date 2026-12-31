@@ -2,18 +2,19 @@
 
 Actualizar al terminar cada sesión. Última actualización: 2026-12-31.
 
-## Línea base real (periodo 2026-08-06 a 2026-11-03, GA4 + Search Console)
+## Línea base real (Search Console, 2026-09-30 a 2026-12-29; GA4, 2026-10-02 a 2026-12-30)
 
-- **Sesiones totales: 27 en 90 días (~9/mes):** 16 Organic Search · 7 Direct · 4 AI Assistant.
-- Google orgánico: **9 clics**, **1.720 impresiones** en 38 páginas. Solo `calculadora-lactancia` tiene tracción real (6 clics, 174 impresiones, posición 11,3; 131 s de interacción media).
-- Impresiones por página (top): tomas-leche 232 (pos. 20), percentil 225 (pos. 57), calculadora-lactancia 174 (pos. 11), talla-panal 168 (pos. 37), primeros-auxilios 120 (pos. 77), vacunas 105 (pos. 75).
-- Sesiones desde asistentes de IA (chatgpt.com): 4, 1 con interacción, 8,5 s de media; la última llegó a `temperatura-habitacion`.
+- **Sesiones totales: 2.168 en 90 días:** 1.250 Direct · 897 Organic Search · 10 AI Assistant · 10 Organic Social · 1 Unassigned.
+- Google orgánico: **582 clics**, **7.757 impresiones**. 544 clics son de diciembre, con un pico de 341 el 15–16; del 21 al 29, unos 7 al día.
+- `calculadora-lactancia`: 892 usuarios y ~71 % de las páginas vistas. Después, `tomas-leche` (75 usuarios) y `sueno-bebe` (41). «calculadora alcohol lactancia»: 209 impresiones, posición 3,5; «tabla alcohol lactancia»: 38 impresiones, posición 9, 0 clics (tabla añadida el 2026-12-31).
+- La portada no llevaba GA4 hasta el 2026-12-31: antes de esa fecha no se cuenta.
+- Periodo anterior (2026-08-06 a 2026-11-03): 27 sesiones, 9 clics y 1.720 impresiones.
 - Existe demanda en inglés para "breastfeeding alcohol calculator" (posiciones ~65–72, sin clics).
-- Cautelas: GA4 puede infravalorar (banner de cookies, bloqueadores) y "Direct" puede incluir visitas del propio autor. Valorar excluir tráfico interno.
+- Cautelas: GA4 puede infravalorar (bloqueadores) y "Direct" puede incluir visitas del propio autor. Valorar excluir tráfico interno.
 - Las estimaciones antiguas de ~150–240 sesiones/mes eran erróneas.
 
 ## Metas orientativas (estimaciones, ajustables)
-- 3 meses: 30–60 sesiones/mes · 6 meses: 100–200 · 12 meses: 500–1.000 (depende sobre todo de backlinks).
+- Fijadas con la base antigua (~9 sesiones/mes): 3 meses, 30–60 sesiones/mes · 6 meses, 100–200 · 12 meses, 500–1.000. Superadas en diciembre por un pico; revisarlas con los datos de enero.
 - Éxito = 0 errores de datos en Nivel 1, herramientas usables y proyecto mantenible con ~1 h/semana.
 
 ## Hecho
@@ -125,10 +126,11 @@ Actualizar al terminar cada sesión. Última actualización: 2026-12-31.
 - Auditoría de `llanto-bebe` (2026-12-31, D86a–D86c), la decimonovena de Nivel 2: causas por edad rotuladas como orientación, señales de alarma con fuente y el 112 aparte, fiebre nunca atribuida a los dientes y 30 fuentes concretas. Citas en el inventario; test nuevo `tests/llanto-bebe.spec.mjs`; alta en `DEFAULT_FILES` y `validate:sources`.
 - Auditoría de `colicos-bebe` (2026-12-31, D87a–D87c), la vigésima de Nivel 2: temporizador conservado y rotulado como orientación, señales de alarma iguales que en `llanto-bebe` (2 horas de llanto sin parar, no 3) y 22 fuentes concretas. Citas en el inventario; test nuevo `tests/colicos-bebe.spec.mjs`; alta en `DEFAULT_FILES` y `validate:sources`.
 - Auditoría de `cuna-a-cama` (2026-12-31, D88a–D88c), la última de Nivel 2: lista y porcentaje conservados y rotulados, señal nueva «Mide 89 cm o más» (AAP), arreglados el aviso que se borraba al cambiar la edad y el deslizamiento sobre la lista en el móvil, y 12 fuentes concretas. Citas en el inventario; test nuevo `tests/cuna-a-cama.spec.mjs`; alta en `DEFAULT_FILES` y `validate:sources`. **Ronda de auditorías de Nivel 1 y 2 terminada.**
+- `calculadora-lactancia` reforzada (2026-12-31, D90a–D90b): tabla visible de 13 pesos × 5 bebidas con las cifras de la calculadora, aviso de la AAP (2 horas desde la última bebida) en la tabla y en el resultado, 4 herramientas relacionadas más y textos para lectores de pantalla corregidos. GA4 en la portada. 4 tests nuevos.
 
 ## Siguiente
-- Web instalable publicada (2026-12-31, D89a). Siguiente: analizar los CSV de visitas; después, migrar a Eleventy las 9 de Nivel 1.
-0. Recuperar utilidad (propuesta del repaso D70a; hechas la 1, `calculadora-lactancia`, la 2, agua y comidas al día, la 3, `contracciones`, la 4, `temperatura-habitacion`, la 5, `porteo`, y la 6, `masaje-bebe` y `ruido-bebe`): lista terminada. Al tocar de nuevo `calculadora-lactancia`: el texto para lectores de pantalla de horas y minutos dice «desde la última copa» y el visible, el correcto, «desde que empezaste a beber».
+- Siguiente a proponer: añadir la edad del bebé a `semanas-a-meses` («48/50/60 semanas cuántos meses son»); después, migrar a Eleventy las 9 de Nivel 1. Medir «tabla alcohol lactancia» del 2027-01-28 al 2027-02-11.
+0. Recuperar utilidad (propuesta del repaso D70a; hechas la 1, `calculadora-lactancia`, la 2, agua y comidas al día, la 3, `contracciones`, la 4, `temperatura-habitacion`, la 5, `porteo`, y la 6, `masaje-bebe` y `ruido-bebe`): lista terminada.
    Las demás auditadas conservan su parte interactiva.
 1. Auditorías de Nivel 1 y 2 terminadas. Al tocar una, mirar cuáles van a la par: `hora-acostarse` y `sueno-bebe` van a la par (D77a): cambiar las dos a la vez. La edad de «no anda solo» (18 meses) va a la par en `desarrollo`, `edad-corregida` y `revisiones-pediatra`. Los trimestres (14 y 28) van a la par en `fecha-parto`, `tamano-bebe` y `semanas-a-meses` (un test las compara). Las edades de los dientes y la consulta a los 15–16 meses van a la par en `denticion` y `denticion-alivio` (un test las compara). Las señales de alarma van a la par en `llanto-bebe` y `colicos-bebe` (un test las compara). Los 89 cm de `cuna-a-cama` se comparan por test con las tablas de `percentil`.
 2. Migrar a Eleventy las 9 de Nivel 1 ya auditadas (las de `DEFAULT_FILES`), una por hilo.
@@ -139,9 +141,8 @@ Actualizar al terminar cada sesión. Última actualización: 2026-12-31.
 Reestructurada el 2026-11-19 (D18b) en 4 bloques.
 
 ### 0. Pendientes del autor (se preguntan con botones en la conversación principal; la más importante primero)
-1. Exportar los CSV de Search Console y GA4 a partir del 31 de diciembre (acordado el 2026-12-27; la última ventana de diciembre acaba el 28). En hilo propio.
-2. Comprobar a mano las citas en PDF (bloque 2). Primero las de más riesgo: `dosis-fiebre`, `cuando-urgencias` y `primeros-auxilios`.
-3. Opcional: buscar «agua» en el PDF de la AEP y, si da pauta, reincorporarla a `solidos-agua` con cita literal (D45b).
+1. Comprobar a mano las citas en PDF (bloque 2). Primero las de más riesgo: `dosis-fiebre`, `cuando-urgencias` y `primeros-auxilios`.
+2. Opcional: buscar «agua» en el PDF de la AEP y, si da pauta, reincorporarla a `solidos-agua` con cita literal (D45b).
 
 No queda ninguna decisión abierta sin tarea, salvo las que dependen de encontrar una fuente (bloque 4).
 
@@ -150,7 +151,7 @@ Un hilo por lote, en este orden (Nivel 1 por tráfico). Cada lote trae una tabla
 
 | Lote | Herramienta | Qué se aprueba | Decisiones de `09` |
 |---|---|---|---|
-| 1 ✓ | calculadora-lactancia | Aprobada el 2026-11-20 | D19a–D19b. Abierto aparte: AAP «al menos 2 horas» y cita de Sanidad |
+| 1 ✓ | calculadora-lactancia | Aprobada el 2026-11-20 | D19a–D19b. AAP «2 horas», resuelto por D90a. Abierto aparte: cita de Sanidad |
 | 2 ✓ | tomas-leche | Aprobada el 2026-11-20 | D20a–D20b. Abierto aparte: comprobar en la AAP los datos del recién nacido, pañales y despertar; etiquetado de «6–8 tomas» del mes 1 hecho el 2026-11-22 y aprobado el 2026-12-02 (D27a) |
 | 3 ✓ | primeros-auxilios | Aprobada el 2026-11-20 | D21a–D21b. Abierto aparte: comprobar a mano las frases sin cita y «No apliques cremas» |
 | 4 ✓ | dosis-fiebre | Aprobada el 2026-11-20 | D22a. Abierto aparte: comprobar a mano las atribuciones de los avisos y las constantes del test (ver bloque 4) |
@@ -218,7 +219,7 @@ Tras cada lote se actualizan `09` (quitar «pendiente de confirmación») y las 
 - **Hosting:** `babyfaq.es/docs/CLAUDE.md` y `babyfaq.es/data/inventario.json` deben dar 404.
 - **Página de la DGT alterada (2026-12-28):** `dgt.es/comunicacion/noticias/20260810-sillitas-suspenso-en-prevencion/` mostraba una web de apuestas en tailandés. No se usa ni se enlaza. Las dos páginas de la DGT que cita `silla-coche` se leían bien ese día; si `validate:sources` da ✗ en ellas, abrirlas antes de tocar nada. Esa tarde toda la web de la DGT estaba caída («Página sin servicio»): sale como aviso «!», no como error (D60b). Cuando vuelva, comprobar que sus 8 citas salen con ✓.
 - **Caducidades y versiones:** política AAP 2022 (5 años); guía Lullaby Trust (próxima revisión 2028); versión posterior en aeped.es/protocolos de «Lactante febril» (2020; base de `fiebre`, `dosis-fiebre` y `cuando-urgencias`), intoxicaciones, deshidratación, abdomen agudo, sepsis, anafilaxia y picaduras (2020), bronquiolitis UCIP (2021), otitis y sinusitis (2022–2023) y convulsiones febriles (2022); si el capítulo de primeros auxilios de la AEP tiene sección de convulsiones, tendría prioridad sobre la AAP.
-- **Reincorporaciones condicionadas a una fuente:** «prueba del vaso» (D12a, antes un documento oficial que la describa); pila de botón (D10b, antes una cita literal del capítulo 26 de la SEUP); valoración médica tras desobstruir a un niño (D9c, cita literal del ERC 2025); AAP «al menos 2 horas» (calculadora, texto completo); frase «recomendable no beber» con cita del Ministerio de Sanidad.
+- **Reincorporaciones condicionadas a una fuente:** «prueba del vaso» (D12a, antes un documento oficial que la describa); pila de botón (D10b, antes una cita literal del capítulo 26 de la SEUP); valoración médica tras desobstruir a un niño (D9c, cita literal del ERC 2025); frase «recomendable no beber» con cita del Ministerio de Sanidad.
 - **Sin decidir (de `04`):** e-lactancia.org para `calculadora-lactancia`.
 - **Atribuciones de `calculadora-lactancia` sin comprobar en el artículo (D19a):** eliminación de 15 mg/dL por hora, altura de 1,62 m y «desde el inicio de la bebida» (la página y la FAQ se las atribuyen a Koren, PMC2213923), y la transcripción de la Tabla 1 del test frente a la imagen (incluida la casilla 74,8 kg / 11 bebidas). Si alguno no figura, la página debe decir que es un ajuste de babyFAQ.
 - **Atribuciones de `tomas-leche` sin comprobar en la AAP (D20a):** recién nacido de fórmula (30–60 ml en la primera semana, 8–12 tomas, cada 2–3 h), «5–6 pañales mojados desde el día 4–5» y «despertarlo si duerme más de 4–5 h». Abre las dos páginas de la AAP enlazadas en la página y busca cada dato con Ctrl+F. Si alguno no figura, la página debe quitarlo o decir que es un ajuste de babyFAQ (ficha aparte, Nivel 1).

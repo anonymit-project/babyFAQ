@@ -213,6 +213,13 @@
   .ube-table tbody td:first-child { font-weight: 500; color: var(--deep); white-space: nowrap; }
   .ube-table tbody tr:last-child td { border-bottom: none; }
 
+  .wait-table { font-variant-numeric: tabular-nums; }
+  .wait-table thead th { white-space: nowrap; }
+  .wait-table tbody th { padding: 8px 10px; font-size: 12px; font-weight: 500; color: var(--deep); text-align: left; white-space: nowrap; border-bottom: 1px solid rgba(196,168,152,0.12); }
+  .wait-table tbody td:first-child { font-weight: 400; color: var(--mid); }
+  .wait-table tbody tr:last-child th { border-bottom: none; }
+  @media (max-width: 430px) { .wait-table thead th { letter-spacing: 0; } .wait-table thead th, .wait-table tbody th, .wait-table tbody td { padding: 8px 5px; } }
+
   /* ── Sources ── */
   .sources-section { background: var(--warm-white); border-radius: 20px; padding: 22px 20px; margin-bottom: 14px; box-shadow: 0 2px 16px rgba(61,43,31,0.06); border: 1px solid rgba(196,168,152,0.2); }
   .sources-section h2 { font-family: 'Fraunces', serif; font-weight: 300; font-size: 16px; color: var(--deep); margin-bottom: 12px; }
@@ -265,14 +272,14 @@
           <div class="time-input-group">
             <label for="hours">Horas transcurridas desde que empezaste a beber</label>
             <div class="weight-input-wrap">
-              <input type="number" id="hours" placeholder="0" min="0" max="48" aria-label="Horas transcurridas desde la última copa">
+              <input type="number" id="hours" placeholder="0" min="0" max="48" aria-label="Horas transcurridas desde que empezaste a beber">
               <span class="unit">h</span>
             </div>
           </div>
           <div class="time-input-group">
             <label for="minutes">Minutos transcurridos desde que empezaste a beber</label>
             <div class="weight-input-wrap">
-              <input type="number" id="minutes" placeholder="0" min="0" max="59" aria-label="Minutos transcurridos desde la última copa">
+              <input type="number" id="minutes" placeholder="0" min="0" max="59" aria-label="Minutos transcurridos desde que empezaste a beber">
               <span class="unit">m</span>
             </div>
           </div>
@@ -293,13 +300,43 @@
         <div class="divider"></div>
         <div class="result-detail" id="result-detail"></div>
         <div class="result-estimate" id="result-estimate"></div>
+        <div class="result-estimate" id="result-aap"></div>
       </div>
     </div><!-- /right-col -->
 
   </div><!-- /page-grid -->
 
+  <!-- Tabla de espera: mismas cifras que calcularEspera (lo comprueba el test) -->
+  <div class="info-section" id="tabla" style="margin-top:14px">
+    <h2>Tabla de alcohol y lactancia: <em>cuántas horas esperar</em></h2>
+    <p>Busca tu peso y cuántas bebidas has tomado. El tiempo va en horas:minutos y se cuenta desde que empezaste a beber: 2:20 son 2 horas y 20 minutos. Si tu peso está entre dos filas, mira la de menos peso, que es la que más espera da.</p>
+    <div class="table-wrap">
+      <table class="ube-table wait-table">
+        <thead><tr><th scope="col">Tu peso</th><th scope="col">1 beb.</th><th scope="col">2 beb.</th><th scope="col">3 beb.</th><th scope="col">4 beb.</th><th scope="col">5 beb.</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">40,8 kg</th><td>2:51</td><td>5:41</td><td>8:31</td><td>11:21</td><td>14:12</td></tr>
+          <tr><th scope="row">45,4 kg</th><td>2:43</td><td>5:26</td><td>8:09</td><td>10:52</td><td>13:35</td></tr>
+          <tr><th scope="row">49,9 kg</th><td>2:37</td><td>5:13</td><td>7:50</td><td>10:26</td><td>13:02</td></tr>
+          <tr><th scope="row">54,4 kg</th><td>2:31</td><td>5:01</td><td>7:31</td><td>10:02</td><td>12:32</td></tr>
+          <tr><th scope="row">59,0 kg</th><td>2:25</td><td>4:50</td><td>7:14</td><td>9:39</td><td>12:03</td></tr>
+          <tr><th scope="row">63,5 kg</th><td>2:20</td><td>4:39</td><td>6:59</td><td>9:18</td><td>11:37</td></tr>
+          <tr><th scope="row">68,0 kg</th><td>2:15</td><td>4:30</td><td>6:44</td><td>8:59</td><td>11:13</td></tr>
+          <tr><th scope="row">72,6 kg</th><td>2:10</td><td>4:20</td><td>6:30</td><td>8:40</td><td>10:50</td></tr>
+          <tr><th scope="row">77,1 kg</th><td>2:06</td><td>4:12</td><td>6:18</td><td>8:23</td><td>10:29</td></tr>
+          <tr><th scope="row">81,6 kg</th><td>2:02</td><td>4:04</td><td>6:06</td><td>8:08</td><td>10:09</td></tr>
+          <tr><th scope="row">86,2 kg</th><td>1:58*</td><td>3:56</td><td>5:54</td><td>7:52</td><td>9:50</td></tr>
+          <tr><th scope="row">90,7 kg</th><td>1:55*</td><td>3:50</td><td>5:44</td><td>7:39</td><td>9:33</td></tr>
+          <tr><th scope="row">95,3 kg</th><td>1:52*</td><td>3:43</td><td>5:34</td><td>7:25</td><td>9:16</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p><strong>1 bebida</strong> equivale, más o menos, a un botellín de cerveza (330 ml) o a una medida de destilado (40 ml). Una copa de vino de 100 ml es algo menos. Para tu caso exacto, usa la calculadora de arriba.</p>
+    <p><strong>Y al menos 2 horas desde la última bebida:</strong> la Academia Americana de Pediatría (AAP), de Estados Unidos, indica esperar 2 horas desde la última bebida. Si esa hora llega más tarde que la de la tabla, espera hasta entonces; en las casillas con * pasa siempre. La AAP recomienda evitar el alcohol durante la lactancia.</p>
+    <p>Son las cifras de la Tabla 1 de Koren (2002) tal como las da la calculadora: por el redondeo pueden salir 1 o 2 minutos más que en el artículo.</p>
+  </div>
+
   <!-- Secciones informativas -->
-  <div class="info-section" style="margin-top:14px">
+  <div class="info-section">
     <div class="info-grid-2">
       <div>
         <h2>Alcohol y lactancia: <em>qué calcula esta herramienta</em></h2>
@@ -343,6 +380,7 @@
     <h2>📚 Fuentes consultadas</h2>
     <div class="sources-list">
       <div class="source-item">📖 <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC2213923" target="_blank" rel="noopener">Koren G. (2002), Canadian Family Physician 48:39-41</a>: tiempo hasta la eliminación del alcohol de la leche materna (fuente canadiense)</div>
+      <div class="source-item">📖 <a href="https://www.healthychildren.org/English/ages-stages/baby/breastfeeding/Pages/Alcohol-Breast-Milk.aspx" target="_blank" rel="noopener">AAP, HealthyChildren.org: alcohol y leche materna</a>: 2 horas desde la última bebida y evitar el alcohol (en inglés, fuente estadounidense)</div>
     </div>
   </div>
 
@@ -360,12 +398,32 @@
       <span style="font-size:13px;font-weight:500;color:var(--deep);display:block;margin-bottom:3px;">Alimentos por edad</span>
       <span style="font-size:12px;color:var(--mid);font-weight:300;">Más de 150 alimentos con veredicto por meses</span>
     </a>
+    <a href="/sueno-bebe.html" style="background:var(--warm-white);border-radius:16px;padding:16px 14px;text-decoration:none;border:1px solid rgba(196,168,152,0.22);display:block;transition:border-color 0.2s;" onmouseover="this.style.borderColor='var(--terracota)'" onmouseout="this.style.borderColor='rgba(196,168,152,0.22)'">
+      <span style="font-size:20px;display:block;margin-bottom:6px;">😴</span>
+      <span style="font-size:13px;font-weight:500;color:var(--deep);display:block;margin-bottom:3px;">Sueño por meses</span>
+      <span style="font-size:12px;color:var(--mid);font-weight:300;">Siestas, ventanas y horas totales</span>
+    </a>
+    <a href="/llanto-bebe.html" style="background:var(--warm-white);border-radius:16px;padding:16px 14px;text-decoration:none;border:1px solid rgba(196,168,152,0.22);display:block;transition:border-color 0.2s;" onmouseover="this.style.borderColor='var(--terracota)'" onmouseout="this.style.borderColor='rgba(196,168,152,0.22)'">
+      <span style="font-size:20px;display:block;margin-bottom:6px;">😢</span>
+      <span style="font-size:13px;font-weight:500;color:var(--deep);display:block;margin-bottom:3px;">¿Por qué llora?</span>
+      <span style="font-size:12px;color:var(--mid);font-weight:300;">Interpreta sus quejas y llantos</span>
+    </a>
+    <a href="/percentil.html" style="background:var(--warm-white);border-radius:16px;padding:16px 14px;text-decoration:none;border:1px solid rgba(196,168,152,0.22);display:block;transition:border-color 0.2s;" onmouseover="this.style.borderColor='var(--terracota)'" onmouseout="this.style.borderColor='rgba(196,168,152,0.22)'">
+      <span style="font-size:20px;display:block;margin-bottom:6px;">⚖️</span>
+      <span style="font-size:13px;font-weight:500;color:var(--deep);display:block;margin-bottom:3px;">Percentil peso y altura</span>
+      <span style="font-size:12px;color:var(--mid);font-weight:300;">Tablas OMS de 0 a 5 años</span>
+    </a>
+    <a href="/primeros-auxilios.html" style="background:var(--warm-white);border-radius:16px;padding:16px 14px;text-decoration:none;border:1px solid rgba(196,168,152,0.22);display:block;transition:border-color 0.2s;" onmouseover="this.style.borderColor='var(--terracota)'" onmouseout="this.style.borderColor='rgba(196,168,152,0.22)'">
+      <span style="font-size:20px;display:block;margin-bottom:6px;">🆘</span>
+      <span style="font-size:13px;font-weight:500;color:var(--deep);display:block;margin-bottom:3px;">Primeros auxilios</span>
+      <span style="font-size:12px;color:var(--mid);font-weight:300;">Atragantamientos y emergencias</span>
+    </a>
   </div>
 </div>
   
     <p class="disclaimer">
-    Última revisión: 10 de noviembre de 2026<br><a href="/como-verificamos.html" style="color:var(--mid)">Cómo verificamos la información</a><br><br>
-    Información orientativa basada en la Tabla 1 de Koren (2002), una fuente canadiense y no normativa española. No sustituye la valoración de un profesional sanitario. Esta herramienta no recomienda beber alcohol durante la lactancia: solo calcula la espera que indica la tabla. Los resultados son estimaciones. Cada madre y cada bebé son diferentes: ante cualquier duda, consulta con tu matrona o pediatra.
+    Última revisión: 31 de diciembre de 2026<br><a href="/como-verificamos.html" style="color:var(--mid)">Cómo verificamos la información</a><br><br>
+    Información orientativa basada en la Tabla 1 de Koren (2002) y en la AAP, fuentes de Canadá y Estados Unidos, no normativa española. No sustituye la valoración de un profesional sanitario. Esta herramienta no recomienda beber alcohol durante la lactancia: solo calcula la espera que indica la tabla. Los resultados son estimaciones. Cada madre y cada bebé son diferentes: ante cualquier duda, consulta con tu matrona o pediatra.
   </p>
 </div>
 
@@ -510,6 +568,8 @@ function calculate(){
 
   result.className='result';
   est.textContent='';
+  const aap=document.getElementById('result-aap');
+  aap.textContent='';
   timeEl.textContent='';timeLbl.textContent='';
 
   if(r.estado==='sin-calculo'){
@@ -523,6 +583,7 @@ function calculate(){
     }[r.motivo];
   } else {
     const n=numEs(r.bebidas);
+    aap.textContent='Además, la Academia Americana de Pediatría (AAP) indica esperar 2 horas desde la última bebida. Si esa hora llega más tarde, espera hasta entonces.';
     if(r.estado==='listo'){
       result.classList.add('safe');
       emoji.textContent='⏱️';
