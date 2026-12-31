@@ -11,7 +11,7 @@ Actualizar al terminar cada sesión. Última actualización: 2026-12-31.
 - Periodo anterior (2026-08-06 a 2026-11-03): 27 sesiones, 9 clics y 1.720 impresiones.
 - Existe demanda en inglés para "breastfeeding alcohol calculator" (posiciones ~65–72, sin clics).
 - Desde el cambio a GoatCounter (D91a) las cifras no se comparan directamente con las de GA4: GoatCounter cuenta visitas por página, no sesiones.
-- Cautelas: los dos pueden infravalorar (bloqueadores) y "Direct" puede incluir visitas del propio autor. Valorar excluir tráfico interno.
+- Cautelas: los dos pueden infravalorar (bloqueadores) y "Direct" puede incluir visitas del propio autor. En GoatCounter, el autor se excluye abriendo `babyfaq.es/#no-contar` en cada navegador.
 - Las estimaciones antiguas de ~150–240 sesiones/mes eran erróneas.
 
 ## Metas orientativas (estimaciones, ajustables)

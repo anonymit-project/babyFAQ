@@ -54,16 +54,36 @@ test('al abrir cada página se envía una visita y no se guarda nada en el naveg
     await page.goto(`https://babyfaq.es/${f}`);
     await expect.poll(() => enviados.length, f).toBe(1);
     expect(Object.fromEntries(enviados[0].searchParams), f).toEqual({ p: f === 'index.html' ? '/' : `/${f}`, t: await page.title() });
-    expect(await page.evaluate(() => document.cookie), f).toBe('');
+    expect(await page.evaluate(() => [document.cookie, localStorage.getItem('no-contar')]), f).toEqual(['', null]);
   }
   expect(await context.cookies()).toEqual([]);
   expect(errores).toEqual([]);
   expect(ajenos.filter(h => !/^fonts\.(googleapis|gstatic)\.com$/.test(h))).toEqual([]);
 });
 
-test('el contador no usa cookies ni el almacenamiento del navegador', () => {
+test('el contador no usa cookies y solo guarda algo si se pide no contar', () => {
   const codigo = readFileSync('contador.js', 'utf8').replace(/\/\/.*$/gm, '');
-  expect(codigo).not.toMatch(/cookie|localStorage|sessionStorage|indexedDB|caches/);
+  expect(codigo).not.toMatch(/cookie|sessionStorage|indexedDB|caches/);
+  expect(codigo.match(/localStorage\.\w+\([^)]*\)/g)).toEqual(['localStorage.getItem(CLAVE)', "localStorage.setItem(CLAVE, '1')", 'localStorage.removeItem(CLAVE)']);
+});
+
+test('#no-contar deja de contar en todas las páginas y #si-contar vuelve a contar', async ({ page, context }) => {
+  const { enviados } = await preparar(context);
+  const avisos = [];
+  page.on('dialog', d => { avisos.push(d.message()); d.accept(); });
+  await page.goto('https://babyfaq.es/#no-contar');
+  await expect.poll(() => avisos.length).toBe(1);
+  expect(avisos[0]).toContain('ya no se cuentan');
+  expect(page.url()).toBe('https://babyfaq.es/');
+  await page.goto('https://babyfaq.es/patadas.html');
+  await page.waitForTimeout(300);
+  expect(enviados).toEqual([]);
+  // Sin recargar, con la página ya abierta
+  await page.evaluate(() => { location.hash = 'si-contar'; });
+  await expect.poll(() => avisos.length).toBe(2);
+  expect(avisos[1]).toContain('se vuelven a contar');
+  await page.goto('https://babyfaq.es/tomas-leche.html');
+  await expect.poll(() => enviados.length).toBe(1);
 });
 
 test('apunta de qué web se viene, sin lo que va detrás de «?»; entre páginas propias, no', async ({ page, context }) => {
