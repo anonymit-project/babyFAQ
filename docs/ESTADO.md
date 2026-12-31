@@ -10,7 +10,8 @@ Actualizar al terminar cada sesión. Última actualización: 2026-12-31.
 - La portada no llevaba GA4 hasta el 2026-12-31: antes de esa fecha no se cuenta.
 - Periodo anterior (2026-08-06 a 2026-11-03): 27 sesiones, 9 clics y 1.720 impresiones.
 - Existe demanda en inglés para "breastfeeding alcohol calculator" (posiciones ~65–72, sin clics).
-- Cautelas: GA4 puede infravalorar (bloqueadores) y "Direct" puede incluir visitas del propio autor. Valorar excluir tráfico interno.
+- Desde el cambio a GoatCounter (D91a) las cifras no se comparan directamente con las de GA4: GoatCounter cuenta visitas por página, no sesiones.
+- Cautelas: los dos pueden infravalorar (bloqueadores) y "Direct" puede incluir visitas del propio autor. Valorar excluir tráfico interno.
 - Las estimaciones antiguas de ~150–240 sesiones/mes eran erróneas.
 
 ## Metas orientativas (estimaciones, ajustables)
@@ -127,6 +128,7 @@ Actualizar al terminar cada sesión. Última actualización: 2026-12-31.
 - Auditoría de `colicos-bebe` (2026-12-31, D87a–D87c), la vigésima de Nivel 2: temporizador conservado y rotulado como orientación, señales de alarma iguales que en `llanto-bebe` (2 horas de llanto sin parar, no 3) y 22 fuentes concretas. Citas en el inventario; test nuevo `tests/colicos-bebe.spec.mjs`; alta en `DEFAULT_FILES` y `validate:sources`.
 - Auditoría de `cuna-a-cama` (2026-12-31, D88a–D88c), la última de Nivel 2: lista y porcentaje conservados y rotulados, señal nueva «Mide 89 cm o más» (AAP), arreglados el aviso que se borraba al cambiar la edad y el deslizamiento sobre la lista en el móvil, y 12 fuentes concretas. Citas en el inventario; test nuevo `tests/cuna-a-cama.spec.mjs`; alta en `DEFAULT_FILES` y `validate:sources`. **Ronda de auditorías de Nivel 1 y 2 terminada.**
 - `calculadora-lactancia` reforzada (2026-12-31, D90a–D90b): tabla visible de 13 pesos × 5 bebidas con las cifras de la calculadora, aviso de la AAP (2 horas desde la última bebida) en la tabla y en el resultado, 4 herramientas relacionadas más y textos para lectores de pantalla corregidos. GA4 en la portada. 4 tests nuevos.
+- Google Analytics retirado de todas las páginas (2026-12-31, D91a): lo sustituye `contador.js`, que avisa a GoatCounter sin guardar nada en el móvil. GA4 conserva lo anterior, pero no recibe visitas nuevas. Test nuevo `tests/contador.spec.mjs`.
 
 ## Siguiente
 - Siguiente a proponer: añadir la edad del bebé a `semanas-a-meses` («48/50/60 semanas cuántos meses son»); después, migrar a Eleventy las 9 de Nivel 1. Medir «tabla alcohol lactancia» del 2027-01-28 al 2027-02-11.
@@ -142,7 +144,8 @@ Reestructurada el 2026-11-19 (D18b) en 4 bloques.
 
 ### 0. Pendientes del autor (se preguntan con botones en la conversación principal; la más importante primero)
 1. Comprobar a mano las citas en PDF (bloque 2). Primero las de más riesgo: `dosis-fiebre`, `cuando-urgencias` y `primeros-auxilios`.
-2. Opcional: buscar «agua» en el PDF de la AEP y, si da pauta, reincorporarla a `solidos-agua` con cita literal (D45b).
+2. Privacidad: la web no tiene página de privacidad y sigue haciendo falta aunque no haya cookies (contador de visitas, formulario de `sugerir` y fuentes de Google). Decidir cómo hacerla compatible con el anonimato (D91b).
+3. Opcional: buscar «agua» en el PDF de la AEP y, si da pauta, reincorporarla a `solidos-agua` con cita literal (D45b).
 
 No queda ninguna decisión abierta sin tarea, salvo las que dependen de encontrar una fuente (bloque 4).
 

@@ -32,7 +32,7 @@ La gracia de la web es interpretar los datos: metes tu caso y sales con algo que
 - Estados vacíos bien manejados.
 
 ## Técnico
-- Google Analytics G-55NR11957W · `<link rel="icon" href="/favicon.svg" type="image/svg+xml">` · `<meta name="theme-color" content="#fdf6ee">` · `lang="es"`.
+- Contador de visitas sin cookies `<script defer src="/contador.js"></script>` (D91a; nada de Google Analytics) · `<link rel="icon" href="/favicon.svg" type="image/svg+xml">` · `<meta name="theme-color" content="#fdf6ee">` · `lang="es"`.
 - Instalable (D89a): manifest, icono de iPhone, metas de app y registro de `sw.js`, como en cualquier otra página (lo comprueba `tests/instalar.spec.mjs`).
 - `aria-label` en todos los controles interactivos (botones +/−, toggles).
 - Disclaimer médico al pie en toda herramienta de salud.

@@ -32,6 +32,7 @@ Ubicación en el repo: `docs/CLAUDE.md` y `docs/ESTADO.md` (el resto de rutas so
 | `docs/08-agentes-y-flujos.md` | Cómo se automatiza y se migra a Eleventy | Eleventy, tests, monitor de fuentes, agentes |
 | `docs/09-decisiones.md` | Registro de decisiones y motivos | Para no repetir debates; se añade al final |
 | `data/inventario.json` | Ficha de las 42 herramientas (nivel, prioridad, métricas, relacionadas, fuentes). Pesado | Solo interlinking, priorizar, fuentes, informes |
+| `contador.js` | Contador de visitas sin cookies (GoatCounter). La dirección de la cuenta está solo ahí | Cambiar la cuenta o medir algo nuevo |
 | `.github/workflows/pages.yml` | Define qué ficheros se publican en babyfaq.es | Al añadir ficheros públicos que no sean .html, o al migrar a Eleventy |
 | `scripts/`, `tests/`, `.github/workflows/validate.yml` | Validador de Capa 1: checks estáticos, fuentes y tests Playwright | Al auditar o cambiar una herramienta, y al añadir una al validador |
 | `eleventy.config.cjs`, `src/` | Capa de build: layout común (`src/_includes/layouts/herramienta.njk`) y, por herramienta migrada, una plantilla `.njk` + un `.json` de datos | Migrar o editar una herramienta ya migrada |
@@ -47,7 +48,7 @@ Ubicación en el repo: `docs/CLAUDE.md` y `docs/ESTADO.md` (el resto de rutas so
 | Crear herramienta nueva | 01, 02, 03, 05, 06 | Una herramienta de referencia (p. ej. `src/herramientas/juguetes-edad.njk` y su `.json`) |
 | Migrar a Eleventy | 08, 09, 02 | HTML de la herramienta a migrar, `scripts/compare-equivalence.mjs` y, como referencia, la `.njk` y el `.json` de una ya migrada (p. ej. `src/herramientas/checker-productos.*` y `scripts/equivalencia/checker-productos.json`) |
 | Interlinking o priorizar | 06 | `data/inventario.json` |
-| Informe de visitas | ESTADO | **Adjunta el autor:** CSV nuevos de Search Console y GA4 |
+| Informe de visitas | ESTADO | **Adjunta el autor:** CSV nuevos de Search Console y GoatCounter |
 | Backlinks y promoción | 06 (Fase 4) | — |
 | Monetización | 07 | — |
 | Buscar fuentes oficiales | 04, 05 | `data/inventario.json` (solo las herramientas de la tarea) |

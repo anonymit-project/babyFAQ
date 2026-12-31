@@ -4,7 +4,7 @@ import { readFileSync, existsSync } from 'node:fs';
 
 const DEFAULT_FILES = ['tomas-leche.html', 'calculadora-lactancia.html', 'primeros-auxilios.html', 'dosis-fiebre.html', 'fiebre.html', 'cuando-urgencias.html', 'temperatura-habitacion.html', 'ruido-bebe.html', 'silla-coche.html', 'vacunas.html', 'revisiones-pediatra.html', 'peso-embarazo.html', 'masaje-bebe.html', 'bano-bebe.html', 'fecha-parto.html', 'sueno-bebe.html', 'regresiones-sueno.html', 'hora-acostarse.html', 'edad-corregida.html', 'desarrollo.html', 'patadas.html', 'tamano-bebe.html', 'semanas-a-meses.html', 'control-esfinteres.html', 'denticion.html', 'denticion-alivio.html', 'llanto-bebe.html', 'colicos-bebe.html', 'cuna-a-cama.html'];
 const SITE = 'https://babyfaq.es';
-const ALLOWED_SCRIPT_HOSTS = ['www.googletagmanager.com'];
+const ALLOWED_SCRIPT_HOSTS = ['babyfaq.es'];
 const MESES = ['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];
 const FRASES_PROHIBIDAS = ['es seguro', 'no pasa nada', 'no hace falta ir al médico', 'no es necesario ir al médico'];
 
@@ -56,7 +56,8 @@ for (const file of files) {
   check(meta('og:url') === canonical, 'og:url = canonical', 'og:url no coincide con el canonical');
   check(links.some(l => l.rel === 'icon' && l.href === '/favicon.svg' && l.type === 'image/svg+xml'), 'favicon', 'falta el favicon /favicon.svg');
   check(meta('theme-color') === '#fdf6ee', 'theme-color', 'theme-color distinto de #fdf6ee');
-  check(html.includes('G-55NR11957W'), 'Google Analytics', 'falta Google Analytics G-55NR11957W');
+  check(html.split('<script defer src="/contador.js"></script>').length === 2, 'contador de visitas', 'falta /contador.js o está repetido');
+  check(!/googletagmanager|google-analytics|gtag\(/.test(html), 'sin Google Analytics', 'queda código de Google Analytics (guarda cookies sin permiso, D91a)');
 
   // ── Estructura y contenido ──
   check((body.match(/<h1\b/gi) || []).length === 1, 'un único h1', 'debe haber exactamente un <h1>');
