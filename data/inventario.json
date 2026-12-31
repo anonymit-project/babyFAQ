@@ -4862,9 +4862,257 @@
         "AEP",
         "AAP"
       ],
-      "fuentes": [],
-      "estado_verificacion": "pendiente",
-      "ultima_revision": null,
+      "fuentes": [
+        {
+          "fuente_organismo": "AEP, En Familia (Le están saliendo los dientes a mi bebé)",
+          "fuente_url": "https://www.aeped.es/enfamilia/salud-en-familia/le-estan-saliendo-dientes-mi-bebe",
+          "fecha_consulta": "2026-12-31",
+          "cita_literal_breve": "Los primeros dientes suelen salir entre los 6 y los 12 meses"
+        },
+        {
+          "fuente_organismo": "AEP, En Familia (Le están saliendo los dientes a mi bebé)",
+          "fuente_url": "https://www.aeped.es/enfamilia/salud-en-familia/le-estan-saliendo-dientes-mi-bebe",
+          "fecha_consulta": "2026-12-31",
+          "cita_literal_breve": "Hay muchos niños que no notan ninguna molestia con la salida de los dientes"
+        },
+        {
+          "fuente_organismo": "AEP, En Familia (Le están saliendo los dientes a mi bebé)",
+          "fuente_url": "https://www.aeped.es/enfamilia/salud-en-familia/le-estan-saliendo-dientes-mi-bebe",
+          "fecha_consulta": "2026-12-31",
+          "cita_literal_breve": "estos síntomas no son debidos a la erupción de los dientes"
+        },
+        {
+          "fuente_organismo": "AEP, En Familia (Le están saliendo los dientes a mi bebé)",
+          "fuente_url": "https://www.aeped.es/enfamilia/salud-en-familia/le-estan-saliendo-dientes-mi-bebe",
+          "fecha_consulta": "2026-12-31",
+          "cita_literal_breve": "produce un pequeño hematoma en la encía antes de salir"
+        },
+        {
+          "fuente_organismo": "AEP, En Familia (Le están saliendo los dientes a mi bebé)",
+          "fuente_url": "https://www.aeped.es/enfamilia/salud-en-familia/le-estan-saliendo-dientes-mi-bebe",
+          "fecha_consulta": "2026-12-31",
+          "cita_literal_breve": "frotarle la encía con el dedo limpio o con una cucharilla fría"
+        },
+        {
+          "fuente_organismo": "AEP, En Familia (Le están saliendo los dientes a mi bebé)",
+          "fuente_url": "https://www.aeped.es/enfamilia/salud-en-familia/le-estan-saliendo-dientes-mi-bebe",
+          "fecha_consulta": "2026-12-31",
+          "cita_literal_breve": "enfriarle el chupete en la nevera"
+        },
+        {
+          "fuente_organismo": "AEP, En Familia (Le están saliendo los dientes a mi bebé)",
+          "fuente_url": "https://www.aeped.es/enfamilia/salud-en-familia/le-estan-saliendo-dientes-mi-bebe",
+          "fecha_consulta": "2026-12-31",
+          "cita_literal_breve": "como por ejemplo una zanahoria cruda"
+        },
+        {
+          "fuente_organismo": "AEP, En Familia (Le están saliendo los dientes a mi bebé)",
+          "fuente_url": "https://www.aeped.es/enfamilia/salud-en-familia/le-estan-saliendo-dientes-mi-bebe",
+          "fecha_consulta": "2026-12-31",
+          "cita_literal_breve": "lo que realmente calma el posible dolor en la encía es la presión"
+        },
+        {
+          "fuente_organismo": "AEP, En Familia (Le están saliendo los dientes a mi bebé)",
+          "fuente_url": "https://www.aeped.es/enfamilia/salud-en-familia/le-estan-saliendo-dientes-mi-bebe",
+          "fecha_consulta": "2026-12-31",
+          "cita_literal_breve": "No se deben aplicar sobre las encías"
+        },
+        {
+          "fuente_organismo": "AEP, En Familia (Le están saliendo los dientes a mi bebé)",
+          "fuente_url": "https://www.aeped.es/enfamilia/salud-en-familia/le-estan-saliendo-dientes-mi-bebe",
+          "fecha_consulta": "2026-12-31",
+          "cita_literal_breve": "sería excesivo tratarle durante las 24 horas"
+        },
+        {
+          "fuente_organismo": "AEP, En Familia (Le están saliendo los dientes a mi bebé)",
+          "fuente_url": "https://www.aeped.es/enfamilia/salud-en-familia/le-estan-saliendo-dientes-mi-bebe",
+          "fecha_consulta": "2026-12-31",
+          "cita_literal_breve": "los geles que contienen benzocaína pueden producir una enfermedad de la sangre"
+        },
+        {
+          "fuente_organismo": "AEP, En Familia (Le están saliendo los dientes a mi bebé)",
+          "fuente_url": "https://www.aeped.es/enfamilia/salud-en-familia/le-estan-saliendo-dientes-mi-bebe",
+          "fecha_consulta": "2026-12-31",
+          "cita_literal_breve": "tienen peligro de poder producir estrangulamiento"
+        },
+        {
+          "fuente_organismo": "AEPap, Familia y Salud (¿Le duele cuando salen los dientes?)",
+          "fuente_url": "https://www.familiaysalud.es/vivimos-sanos/higiene/salud-bucodental/le-duele-cuando-salen-los-dientes",
+          "fecha_consulta": "2026-12-31",
+          "cita_literal_breve": "La ciencia dice que los dientes al salir no duelen"
+        },
+        {
+          "fuente_organismo": "AEPap, Familia y Salud (Dentición del bebé, ¿qué es normal y qué alteración?)",
+          "fuente_url": "https://www.familiaysalud.es/vivimos-sanos/higiene/salud-bucodental/denticion-del-bebe-que-es-normal-y-que-alteracion",
+          "fecha_consulta": "2026-12-31",
+          "cita_literal_breve": "si no ha salido ningún diente hacia los 15-16 meses"
+        },
+        {
+          "fuente_organismo": "AEPap, Familia y Salud (Dentición del bebé, ¿qué es normal y qué alteración?)",
+          "fuente_url": "https://www.familiaysalud.es/vivimos-sanos/higiene/salud-bucodental/denticion-del-bebe-que-es-normal-y-que-alteracion",
+          "fecha_consulta": "2026-12-31",
+          "cita_literal_breve": "A veces no sale ningún diente hasta los 12-13 meses"
+        },
+        {
+          "fuente_organismo": "AEPap, Familia y Salud (Dentición del bebé, ¿qué es normal y qué alteración?)",
+          "fuente_url": "https://www.familiaysalud.es/vivimos-sanos/higiene/salud-bucodental/denticion-del-bebe-que-es-normal-y-que-alteracion",
+          "fecha_consulta": "2026-12-31",
+          "cita_literal_breve": "tarda más de 6 meses en salir el diente del lado contrario"
+        },
+        {
+          "fuente_organismo": "AEPap, Familia y Salud (No le salen los dientes a mi bebé, ¿le faltará alguna vitamina?)",
+          "fuente_url": "https://www.familiaysalud.es/vivimos-sanos/higiene/salud-bucodental/no-le-salen-los-dientes-mi-bebe-le-faltara-alguna-vitamina",
+          "fecha_consulta": "2026-12-31",
+          "cita_literal_breve": "Si a los 18 meses el niño no tiene ningún diente se debe consultar"
+        },
+        {
+          "fuente_organismo": "AEPap, Familia y Salud (Mi hijo babea)",
+          "fuente_url": "https://www.familiaysalud.es/vivimos-sanos/higiene/salud-bucodental/mi-hijo-babea",
+          "fecha_consulta": "2026-12-31",
+          "cita_literal_breve": "El babeo es común desde los 2-3 meses de edad"
+        },
+        {
+          "fuente_organismo": "AEPap, Familia y Salud (Mi hijo babea)",
+          "fuente_url": "https://www.familiaysalud.es/vivimos-sanos/higiene/salud-bucodental/mi-hijo-babea",
+          "fecha_consulta": "2026-12-31",
+          "cita_literal_breve": "Tiende a desaparecer en torno a los 15-18 meses"
+        },
+        {
+          "fuente_organismo": "AEPap, Familia y Salud (Mi hijo babea)",
+          "fuente_url": "https://www.familiaysalud.es/vivimos-sanos/higiene/salud-bucodental/mi-hijo-babea",
+          "fecha_consulta": "2026-12-31",
+          "cita_literal_breve": "como fiebre, dolor al tragar o dificultad para respirar"
+        },
+        {
+          "fuente_organismo": "AEPap, Familia y Salud (Los collares de ámbar: inútiles y peligrosos)",
+          "fuente_url": "https://www.familiaysalud.es/podemos-prevenir/prevencion-de-accidentes/como-prevenir/los-collares-de-ambar-inutiles-y-peligrosos",
+          "fecha_consulta": "2026-12-31",
+          "cita_literal_breve": "Los pediatras recomendamos no usar ningún tipo de collar en el cuello"
+        },
+        {
+          "fuente_organismo": "AAP, HealthyChildren (Dolor de dentición; fuente estadounidense)",
+          "fuente_url": "https://www.healthychildren.org/Spanish/ages-stages/baby/teething-tooth-care/Paginas/Teething-Pain.aspx",
+          "fecha_consulta": "2026-12-31",
+          "cita_literal_breve": "Esto suele ser un efecto secundario del babeo"
+        },
+        {
+          "fuente_organismo": "AAP, HealthyChildren (Dolor de dentición; fuente estadounidense)",
+          "fuente_url": "https://www.healthychildren.org/Spanish/ages-stages/baby/teething-tooth-care/Paginas/Teething-Pain.aspx",
+          "fecha_consulta": "2026-12-31",
+          "cita_literal_breve": "No deje que su bebé muerda directamente nada que esté congelado"
+        },
+        {
+          "fuente_organismo": "AAP, HealthyChildren (Dolor de dentición; fuente estadounidense)",
+          "fuente_url": "https://www.healthychildren.org/Spanish/ages-stages/baby/teething-tooth-care/Paginas/Teething-Pain.aspx",
+          "fecha_consulta": "2026-12-31",
+          "cita_literal_breve": "se absorbe rápidamente en el torrente sanguíneo"
+        },
+        {
+          "fuente_organismo": "AAP, HealthyChildren (Dolor de dentición; fuente estadounidense)",
+          "fuente_url": "https://www.healthychildren.org/Spanish/ages-stages/baby/teething-tooth-care/Paginas/Teething-Pain.aspx",
+          "fecha_consulta": "2026-12-31",
+          "cita_literal_breve": "especialmente los que contienen belladona"
+        },
+        {
+          "fuente_organismo": "AAP, HealthyChildren (Dolor de dentición; fuente estadounidense)",
+          "fuente_url": "https://www.healthychildren.org/Spanish/ages-stages/baby/teething-tooth-care/Paginas/Teething-Pain.aspx",
+          "fecha_consulta": "2026-12-31",
+          "cita_literal_breve": "llenos de líquido que pueden romperse o tener pérdidas"
+        },
+        {
+          "fuente_organismo": "FDA, EE. UU. (Safely Soothing Teething Pain; fuente estadounidense)",
+          "fuente_url": "https://www.fda.gov/consumers/consumer-updates/safely-soothing-teething-pain-infants-and-children",
+          "fecha_consulta": "2026-12-31",
+          "cita_literal_breve": "should not be used for teething pain in children"
+        },
+        {
+          "fuente_organismo": "FDA, EE. UU. (Safely Soothing Teething Pain; fuente estadounidense)",
+          "fuente_url": "https://www.fda.gov/consumers/consumer-updates/safely-soothing-teething-pain-infants-and-children",
+          "fecha_consulta": "2026-12-31",
+          "cita_literal_breve": "heart problems, severe brain injury"
+        },
+        {
+          "fuente_organismo": "FDA, EE. UU. (Safely Soothing Teething Pain; fuente estadounidense)",
+          "fuente_url": "https://www.fda.gov/consumers/consumer-updates/safely-soothing-teething-pain-infants-and-children",
+          "fecha_consulta": "2026-12-31",
+          "cita_literal_breve": "Make sure the teething ring is not frozen"
+        },
+        {
+          "fuente_organismo": "NHS, Reino Unido (Tips for helping your teething baby)",
+          "fuente_url": "https://www.nhs.uk/baby/babys-development/teething/tips-for-helping-your-teething-baby/",
+          "fecha_consulta": "2026-12-31",
+          "cita_literal_breve": "Never put a teething ring in the freezer"
+        },
+        {
+          "fuente_organismo": "NHS, Reino Unido (Tips for helping your teething baby)",
+          "fuente_url": "https://www.nhs.uk/baby/babys-development/teething/tips-for-helping-your-teething-baby/",
+          "fecha_consulta": "2026-12-31",
+          "cita_literal_breve": "Soft fruit like melon can soothe gums"
+        },
+        {
+          "fuente_organismo": "NHS, Reino Unido (Tips for helping your teething baby)",
+          "fuente_url": "https://www.nhs.uk/baby/babys-development/teething/tips-for-helping-your-teething-baby/",
+          "fecha_consulta": "2026-12-31",
+          "cita_literal_breve": "Never tie a teething ring around your baby's neck"
+        },
+        {
+          "fuente_organismo": "NHS, Reino Unido (Tips for helping your teething baby)",
+          "fuente_url": "https://www.nhs.uk/baby/babys-development/teething/tips-for-helping-your-teething-baby/",
+          "fecha_consulta": "2026-12-31",
+          "cita_literal_breve": "gently wiping their face may help prevent a rash"
+        },
+        {
+          "fuente_organismo": "AEMPS (ficha técnica Apiretal 100 mg/mL)",
+          "fuente_url": "https://cima.aemps.es/cima/dochtml/ft/76028/FT_76028.html",
+          "fecha_consulta": "2026-12-31",
+          "cita_literal_breve": "el paracetamol debe ser usado solo por recomendación médica"
+        },
+        {
+          "fuente_organismo": "AEP (protocolo «Lactante febril»)",
+          "fuente_url": "https://static.aeped.es/11_lactante_febril_4b1d3aeef7.pdf",
+          "fecha_consulta": "2026-12-31",
+          "cita_literal_breve": "En menores de 6 meses usaremos paracetamol"
+        },
+        {
+          "fuente_organismo": "AEP, En Familia (Flúor y prevención de la caries: cómo aplicarlo y a quién)",
+          "fuente_url": "https://www.aeped.es/enfamilia/salud-en-familia/fluor-previene-caries-como-aplicarlo-quien",
+          "fecha_consulta": "2026-12-31",
+          "cita_literal_breve": "La cantidad de pasta será como un grano de arroz"
+        },
+        {
+          "fuente_organismo": "AEP, En Familia (Flúor y prevención de la caries: cómo aplicarlo y a quién)",
+          "fuente_url": "https://www.aeped.es/enfamilia/salud-en-familia/fluor-previene-caries-como-aplicarlo-quien",
+          "fecha_consulta": "2026-12-31",
+          "cita_literal_breve": "la cantidad de pasta será equivalente a un guisante"
+        },
+        {
+          "fuente_organismo": "AEP, En Familia (Dientes del bebé: ¿Hay que limpiar ya el primer diente?)",
+          "fuente_url": "https://www.aeped.es/enfamilia/salud-en-familia/dientes-bebe-hay-que-limpiar-ya-primer-diente-bebe",
+          "fecha_consulta": "2026-12-31",
+          "cita_literal_breve": "Tan pronto sale el primer diente ya es susceptible a la caries"
+        },
+        {
+          "fuente_organismo": "AEP, En Familia (10 recomendaciones sobre el cuidado de los dientes de los niños)",
+          "fuente_url": "https://www.aeped.es/enfamilia/actualidad/10-recomendaciones-sobre-cuidado-dientes-ninos",
+          "fecha_consulta": "2026-12-31",
+          "cita_literal_breve": "la revisión por un odontopediatra desde el primer año de vida"
+        },
+        {
+          "fuente_organismo": "AEP, En Familia (10 recomendaciones sobre el cuidado de los dientes de los niños)",
+          "fuente_url": "https://www.aeped.es/enfamilia/actualidad/10-recomendaciones-sobre-cuidado-dientes-ninos",
+          "fecha_consulta": "2026-12-31",
+          "cita_literal_breve": "No mojar su chupete en sustancias dulces"
+        },
+        {
+          "fuente_organismo": "ADA, dentistas de EE. UU. (Baby Teeth Eruption Chart, 2012; fuente estadounidense)",
+          "fuente_url": "https://www.mouthhealthy.org/-/media/project/ada-organization/ada/mouthhealthy/files/activity-sheets/adaprimarytoothdev_eng.pdf",
+          "fecha_consulta": "2026-12-31",
+          "cita_literal_breve": "Central incisor 8-12 mos. 6-7 yrs."
+        }
+      ],
+      "estado_verificacion": "verificado",
+      "notas_verificacion": "2026-12-31 (D85a–D85c): fichas de la AEP leídas por Claude en el original; Familia y Salud, AAP, FDA y NHS, a través de resúmenes con citas; ADA, AEMPS y «Lactante febril», citas ya usadas en otras herramientas.",
+      "ultima_revision": "2026-12-31",
       "relacionadas": [
         "denticion",
         "juguetes-edad",
