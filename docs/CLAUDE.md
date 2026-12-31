@@ -37,7 +37,7 @@ Ubicación en el repo: `docs/CLAUDE.md` y `docs/ESTADO.md` (el resto de rutas so
 | `.github/workflows/pages.yml` | Define qué ficheros se publican en babyfaq.es | Al añadir ficheros públicos que no sean .html, o al migrar a Eleventy |
 | `scripts/`, `tests/`, `.github/workflows/validate.yml` | Validador de Capa 1: checks estáticos, fuentes y tests Playwright | Al auditar o cambiar una herramienta, y al añadir una al validador |
 | `eleventy.config.cjs`, `src/` | Capa de build: layout común (`src/_includes/layouts/herramienta.njk`) y, por herramienta migrada, una plantilla `.njk` + un `.json` de datos | Migrar o editar una herramienta ya migrada |
-| `src/paginas/` | Páginas que no son herramientas (hoy, `como-verificamos`). No van en el inventario. Sus listas y cifras salen de `src/_data/revision.cjs` | Cambiar cómo se revisa la información |
+| `src/paginas/` | Páginas que no son herramientas (`como-verificamos` y `privacidad`). No van en el inventario. Las listas y cifras de `como-verificamos` salen de `src/_data/revision.cjs` | Cambiar cómo se revisa la información o qué datos recoge la web |
 | `scripts/compare-equivalence.mjs`, `scripts/equivalencia/`, `legacy/` | Compara el HTML original (guardado en `legacy/`) con el generado: `node scripts/compare-equivalence.mjs <slug>`, con las desviaciones declaradas en `scripts/equivalencia/<slug>.json` | Al migrar una herramienta |
 
 ## Qué abrir según la tarea (Claude lo lee del repo; el autor no adjunta nada salvo lo marcado)
@@ -107,6 +107,7 @@ Revisa esta tabla y actualiza en el mismo pull request solo lo que cambie:
 | Se verifica una fuente oficial | `fuentes` en `data/inventario.json` y `docs/04-fuentes-autorizadas.md` |
 | Se audita una herramienta de Nivel 1 o 2 | Enlace a `como-verificamos.html` junto a su «Última revisión» (lo exige el test) |
 | Cambia cómo se revisa (quién aprueba, papel de la IA, citas en PDF ya comprobadas a mano, revisor médico) | Texto y fecha de `src/paginas/como-verificamos.*` |
+| Cambia qué datos recoge o guarda la web, o qué empresas intervienen | Texto y fecha de `src/paginas/privacidad.*` |
 | Cambian las reglas de salud | `docs/05-politica-medica.md` y una línea en `docs/09-decisiones.md` |
 
 Reglas:

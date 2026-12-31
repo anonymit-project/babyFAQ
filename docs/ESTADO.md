@@ -145,7 +145,7 @@ Reestructurada el 2026-11-19 (D18b) en 4 bloques.
 
 ### 0. Pendientes del autor (se preguntan con botones en la conversación principal; la más importante primero)
 1. Comprobar a mano las citas en PDF (bloque 2). Primero las de más riesgo: `dosis-fiebre`, `cuando-urgencias` y `primeros-auxilios`.
-2. Privacidad: la web no tiene página de privacidad y sigue haciendo falta aunque no haya cookies (contador de visitas, formulario de `sugerir` y fuentes de Google). Decidir cómo hacerla compatible con el anonimato (D91b).
+2. Privacidad: `privacidad.html` preparada (D93a). Antes de publicar, decidir cómo identificarte en ella (RGPD art. 13 frente al anonimato, D91b).
 3. Opcional: buscar «agua» en el PDF de la AEP y, si da pauta, reincorporarla a `solidos-agua` con cita literal (D45b).
 
 No queda ninguna decisión abierta sin tarea, salvo las que dependen de encontrar una fuente (bloque 4).
