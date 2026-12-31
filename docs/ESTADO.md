@@ -1,6 +1,6 @@
 # Estado actual — babyFAQ
 
-Actualizar al terminar cada sesión. Última actualización: 2026-12-30.
+Actualizar al terminar cada sesión. Última actualización: 2026-12-31.
 
 ## Línea base real (periodo 2026-08-06 a 2026-11-03, GA4 + Search Console)
 
@@ -118,11 +118,12 @@ Actualizar al terminar cada sesión. Última actualización: 2026-12-30.
 - Auditoría de `desarrollo` (2026-12-30, D79a–D79c), la duodécima de Nivel 2: hitos con su fuente a la vista (AEPap, AEP y CDC), lo siguiente en cada área, señales de alerta con las edades de la AEPap (no andar solo, a los 18 meses) y tabla de la OMS para sentarse, gatear y andar. Citas en el inventario; test nuevo `tests/desarrollo.spec.mjs`; alta en `DEFAULT_FILES` y `validate:sources`.
 - Auditoría de `patadas` (2026-12-30, D80a–D80c), la decimotercera de Nivel 2: el contador avisa solo a las 2 horas si hay menos de 10 movimientos (Junta de Andalucía), aviso fijo de llamar sin contar si se mueve menos, sin «método Cardiff» en el título ni rutina diaria, y textos sin fuente retirados. Citas en el inventario; test nuevo `tests/patadas.spec.mjs`; alta en `DEFAULT_FILES` y `validate:sources`.
 - Auditoría de `tamano-bebe` (2026-12-30, D81a–D81c), la decimocuarta de Nivel 2: peso y margen de las tablas de la OMS (desde la semana 14), longitud y desarrollo de cada semana según el NHS con enlace, frutas rotuladas como orientación de babyFAQ, aviso de movimientos desde la 24 y «Mi semana» con semanas y días. Citas en el inventario; test nuevo `tests/tamano-bebe.spec.mjs`; alta en `DEFAULT_FILES` y `validate:sources`.
+- Auditoría de `semanas-a-meses` (2026-12-31, D82a–D82c), la decimoquinta de Nivel 2: meses de calendario (40 semanas = 9 meses y 1 semana, sin «10.º mes»), trimestres del Ministerio, un texto por semana con enlace a su fuente, «Qué toca ahora» y aviso de movimientos desde la 24. Citas en el inventario; test nuevo `tests/semanas-a-meses.spec.mjs`; alta en `DEFAULT_FILES` y `validate:sources`.
 
 ## Siguiente
 0. Recuperar utilidad (propuesta del repaso D70a; hechas la 1, `calculadora-lactancia`, la 2, agua y comidas al día, la 3, `contracciones`, la 4, `temperatura-habitacion`, la 5, `porteo`, y la 6, `masaje-bebe` y `ruido-bebe`): lista terminada. Al tocar de nuevo `calculadora-lactancia`: el texto para lectores de pantalla de horas y minutos dice «desde la última copa» y el visible, el correcto, «desde que empezaste a beber».
    Las demás auditadas conservan su parte interactiva. En las que faltan por auditar, conservar: listas con resultado de `cuna-a-cama` y `control-esfinteres`, causas por edad de `llanto-bebe`, diagrama de `denticion`, y temporizadores de `colicos-bebe` y `denticion-alivio`.
-1. Nivel 2: el resto de herramientas con tráfico, una por hilo. `hora-acostarse` y `sueno-bebe` van a la par (D77a): cambiar las dos a la vez. La edad de «no anda solo» (18 meses) va a la par en `desarrollo`, `edad-corregida` y `revisiones-pediatra`. Al auditar `semanas-a-meses`, usar los trimestres de `fecha-parto` (D68b) y las semanas de los primeros movimientos de `patadas` (16–24, NHS), y revisar en `semanas-a-meses` la frase de la semana 35 sobre el poco espacio y que no contradiga a `tamano-bebe`.
+1. Nivel 2: el resto de herramientas con tráfico, una por hilo. `hora-acostarse` y `sueno-bebe` van a la par (D77a): cambiar las dos a la vez. La edad de «no anda solo» (18 meses) va a la par en `desarrollo`, `edad-corregida` y `revisiones-pediatra`. Los trimestres (14 y 28) van a la par en `fecha-parto`, `tamano-bebe` y `semanas-a-meses` (un test las compara).
 2. Migrar a Eleventy las 9 de Nivel 1 ya auditadas (las de `DEFAULT_FILES`), una por hilo.
 3. Fase 4 (backlinks) en paralelo: 4 correos enviados por el autor el 2026-12-28 (textos en el proyecto de Claude). Revisar respuestas y enlaces hacia el 2027-01-25.
 4. Repaso de documentación (D21c): último completo el 2026-12-27; el siguiente, antes del 2027-01-27. Al cerrar cada tarea, repaso corto de lo tocado.
@@ -179,6 +180,7 @@ Tras cada lote se actualizan `09` (quitar «pendiente de confirmación») y las 
 - **desarrollo (14 avisos en 4 PDF de la AEPap):** Claude los leyó en el original. Falta la pasada a mano. Las cifras de la OMS (sentarse, gatear, estar de pie y andar) están en dos tablas PDF enlazadas desde su página: compararlas con la tabla de «¿Cuándo empieza a andar un bebé?».
 - **patadas (5 avisos en 3 PDF: 3 de la Junta de Andalucía, 1 de la SEGO y 1 del hospital de Bath):** la de la SEGO la leyó Claude en el original. Falta buscar con Ctrl+F las 3 de la Junta (p. 9) y la del hipo.
 - **tamano-bebe (7 citas en PDF de la SEGO y del Ministerio):** son las mismas de `fecha-parto`; se comprueban en la misma pasada.
+- **semanas-a-meses (14 citas en PDF de la SEGO y del Ministerio):** casi todas son las de `fecha-parto`. Nuevas, leídas por Claude en el original: «FUM + 7 días + 1 año - 3 meses» (Ministerio, p. 22) y el ácido fólico los tres primeros meses (SEGO, p. 521).
 - **calculadora-lactancia:** no hay PDF. La Tabla 1 de Koren es una imagen y la comprueba el test.
 - **introduccion-solidos (18 citas del mismo PDF de la AEP 2018, avisos «!»):** busca con Ctrl+F cada cita del inventario (enlace en `04`). Comprueba además, sin cita individual: «alrededor de los 6 meses» para prematuros («debe individualizarse»), las fuentes de hierro (carne roja, yema, cereales enriquecidos), 4–5 tomas de pecho sin otros lácteos, al menos 2 raciones de lácteos (unos 500 ml), sal menos de 1 g hasta 12 meses y 2 g de 1 a 3 años, y la ventaja del BLW sobre la lactancia.
 - **solidos-agua (14 citas de la AEP; la de la AEPap ya la leyó Claude en el PDF) y alimentos-edad (9 citas):** son del mismo PDF de la AEP 2018 y se comprueban en la misma pasada. La AESAN y R7 de `alimentos-edad` ya están resueltas (D44a, D44c).
