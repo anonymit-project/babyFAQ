@@ -1,0 +1,64 @@
+{% extends "layouts/herramienta.njk" %}
+
+{% block css %}{% raw %}
+  .subtitle { text-align: center; }
+  .seo-section h2:not(:first-child) { margin-top: 32px; }
+  .seo-section a { color: var(--terracota); overflow-wrap: anywhere; }
+  .datos { padding-left: 20px; font-size: 14px; color: var(--mid); line-height: 1.6; font-weight: 300; margin-bottom: 14px; }
+  .datos li { margin-bottom: 8px; }
+  .datos strong { color: var(--deep); font-weight: 500; }
+{% endraw %}{% endblock %}
+
+{% block contenido %}
+  <header>
+    <span class="badge">Sobre babyFAQ</span>
+    <h1>Privacidad: <em>tus datos</em></h1>
+    <p class="subtitle">Qué se recoge al usar babyFAQ, qué no sale de tu móvil y qué puedes pedir.</p>
+  </header>
+
+  <div class="card">
+    <div class="section-label">En resumen</div>
+    <ul class="datos">
+      <li><strong>No usamos cookies</strong> ni mostramos publicidad.</li>
+      <li>Lo que escribes o marcas en las herramientas <strong>no se envía a babyFAQ</strong>.</li>
+      <li>Contamos las visitas para saber qué páginas se usan.</li>
+      <li>Solo tenemos tu correo si nos lo das.</li>
+    </ul>
+  </div>
+
+  <div class="seo-section">
+    <h2>¿Quién responde de tus datos?</h2>
+    <p>babyFAQ (babyfaq.es), un proyecto personal de un autor que prefiere no publicar su nombre. Para cualquier duda o petición sobre tus datos, escribe a <a href="mailto:babyfaq.es@gmail.com">babyfaq.es@gmail.com</a>.</p>
+
+    <h2>¿Qué se recoge al visitar la web?</h2>
+    <ul class="datos">
+      <li><strong>Contador de visitas (GoatCounter).</strong> Recibe la página que abres, su título y, si llegas desde otra web, la dirección de esa página sin lo que vaya detrás de «?». También si pulsas «Compartir». Como en cualquier conexión, recibe tu dirección IP y los datos de tu navegador, de los que puede deducir el sistema, el idioma y el país o zona aproximada. GoatCounter explica que no guarda la IP: la usa en memoria hasta 8 horas para no contar dos veces la misma visita. Sus servidores están en Finlandia y Alemania. <a href="https://www.goatcounter.com/help/privacy" rel="noopener">Privacidad de GoatCounter</a>.</li>
+      <li><strong>Alojamiento (GitHub Pages).</strong> GitHub guarda la dirección IP de quien visita la web por motivos de seguridad. <a href="https://docs.github.com/es/site-policy/privacy-policies/github-general-privacy-statement" rel="noopener">Privacidad de GitHub</a>.</li>
+      <li><strong>Tipos de letra (Google Fonts).</strong> Tu navegador los descarga de Google, así que Google recibe tu dirección IP y los datos de tu navegador. <a href="https://policies.google.com/privacy?hl=es" rel="noopener">Privacidad de Google</a>.</li>
+    </ul>
+    <p>Lo hacemos por nuestro interés en que la web funcione, se vea bien y sepamos qué páginas sirven. GitHub y Google pueden tratar esos datos fuera de la Unión Europea, por ejemplo en Estados Unidos. Los recuentos de visitas no tienen un plazo de borrado fijado.</p>
+
+    <h2>¿Qué se guarda en tu móvil?</h2>
+    <p>Algunas cosas se guardan en tu navegador para que no se pierdan al cerrar la página. No se envían a babyFAQ ni a nadie:</p>
+    <ul class="datos">
+      <li>El registro del <a href="/contracciones.html">contador de contracciones</a>.</li>
+      <li>Las sesiones del <a href="/patadas.html">contador de movimientos</a>.</li>
+      <li>Lo que marcas en la <a href="/bolsa-hospital.html">lista de la bolsa del hospital</a>.</li>
+      <li>Tu petición de que no contemos tus visitas, si la haces.</li>
+      <li>Una copia de algunas páginas, para abrirlas sin conexión.</li>
+    </ul>
+    <p>Puedes borrarlo todo desde los ajustes de tu navegador, borrando los datos de babyfaq.es. Si compartes el móvil, quien lo use puede ver esos registros.</p>
+
+    <h2>¿Y si nos envías una sugerencia o un correo?</h2>
+    <p>El <a href="/sugerir.html">formulario de sugerencias</a> se envía a través de Formspree, una empresa que lo recibe en servidores de Estados Unidos y nos lo hace llegar. Recibe el texto que escribas, tu correo si decides ponerlo y los datos técnicos de la conexión. <a href="https://formspree.io/legal/privacy-policy" rel="noopener">Privacidad de Formspree</a>. Si nos escribes por correo, el mensaje llega a una cuenta de Gmail, de Google.</p>
+    <p>Lo usamos solo para leerte, responderte y mejorar la web, con el permiso que nos das al enviarlo. No escribas datos de salud ni datos que identifiquen a tu bebé. Lo conservamos mientras haga falta para eso, o hasta que pidas que lo borremos.</p>
+
+    <h2>¿Cómo pido que no me contéis?</h2>
+    <p>Abre <a href="/privacidad.html#no-contar">babyfaq.es/#no-contar</a> una vez en cada navegador. Para volver atrás, <a href="/privacidad.html#si-contar">babyfaq.es/#si-contar</a>.</p>
+
+    <h2>¿Qué derechos tienes?</h2>
+    <p>Puedes pedirnos ver tus datos, corregirlos, borrarlos, limitar su uso, oponerte, recibir una copia o retirar tu permiso, escribiendo a <a href="mailto:babyfaq.es@gmail.com">babyfaq.es@gmail.com</a>. De las visitas no podemos saber cuáles son tuyas. Si crees que no tratamos bien tus datos, puedes reclamar ante la <a href="https://www.aepd.es" rel="noopener">Agencia Española de Protección de Datos</a>.</p>
+  </div>
+
+  <p class="disclaimer">Página actualizada el {{ actualizada | fechaLarga }}</p>
+{% endblock %}

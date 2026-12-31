@@ -13,6 +13,7 @@
     '.compartir{margin:12px 0;text-align:center;font-size:13px;color:#7a5c4e}' +
     '.compartir button{font:inherit;color:inherit;background:#fffcf8;border:1px solid #c4a898;border-radius:20px;padding:0 18px;min-height:44px;cursor:pointer}' +
     '.compartir p{margin:6px 0 0;line-height:1.5}' +
+    '.compartir a{color:inherit;display:inline-block;padding:6px 12px}' +
     '.compartir input{font:inherit;color:inherit;width:100%;max-width:360px;margin-top:6px;padding:8px;border:1px solid #c4a898;border-radius:8px;text-align:center}' +
     '@media print{.compartir{display:none}}';
 
@@ -20,7 +21,8 @@
   caja.className = 'compartir';
   caja.innerHTML =
     '<button type="button" aria-label="Compartir esta herramienta"><span aria-hidden="true">🔗 </span>Compartir esta herramienta</button>' +
-    '<p role="status"></p>';
+    '<p role="status"></p>' +
+    '<p><a href="/privacidad.html">Privacidad</a></p>';
   const aviso = caja.querySelector('p');
 
   function contar() {
