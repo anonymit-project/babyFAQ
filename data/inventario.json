@@ -2306,9 +2306,221 @@
         "AAP",
         "AEP"
       ],
-      "fuentes": [],
-      "estado_verificacion": "pendiente",
-      "ultima_revision": null,
+      "fuentes": [
+        {
+          "fuente_organismo": "AAP, EE. UU.: Choosing a Crib (en inglés, 2026)",
+          "fuente_url": "https://www.healthychildren.org/English/ages-stages/prenatal/decisions-to-make/Pages/Choosing-a-crib.aspx",
+          "fecha_consulta": "2026-12-31",
+          "cita_literal_breve": "Most children should move to a bed when they reach 35 inches tall"
+        },
+        {
+          "fuente_organismo": "AAP, EE. UU.: Choosing a Crib (en inglés, 2026)",
+          "fuente_url": "https://www.healthychildren.org/English/ages-stages/prenatal/decisions-to-make/Pages/Choosing-a-crib.aspx",
+          "fecha_consulta": "2026-12-31",
+          "cita_literal_breve": "begin climbing out of the crib, whichever happens first"
+        },
+        {
+          "fuente_organismo": "AAP, EE. UU.: Choosing a Crib (en inglés, 2026)",
+          "fuente_url": "https://www.healthychildren.org/English/ages-stages/prenatal/decisions-to-make/Pages/Choosing-a-crib.aspx",
+          "fecha_consulta": "2026-12-31",
+          "cita_literal_breve": "Lower the mattress as your child gets taller"
+        },
+        {
+          "fuente_organismo": "AAP, EE. UU.: Choosing a Crib (en inglés, 2026)",
+          "fuente_url": "https://www.healthychildren.org/English/ages-stages/prenatal/decisions-to-make/Pages/Choosing-a-crib.aspx",
+          "fecha_consulta": "2026-12-31",
+          "cita_literal_breve": "keep large toys and stuffed animals out of the crib"
+        },
+        {
+          "fuente_organismo": "AAP, EE. UU.: Choosing a Crib (en inglés, 2026)",
+          "fuente_url": "https://www.healthychildren.org/English/ages-stages/prenatal/decisions-to-make/Pages/Choosing-a-crib.aspx",
+          "fecha_consulta": "2026-12-31",
+          "cita_literal_breve": "start with a mattress placed directly on the floor"
+        },
+        {
+          "fuente_organismo": "AAP, EE. UU.: la misma guía, en español",
+          "fuente_url": "https://www.healthychildren.org/Spanish/ages-stages/prenatal/decisions-to-make/Paginas/choosing-a-crib.aspx",
+          "fecha_consulta": "2026-12-31",
+          "cita_literal_breve": "una estatura aproximada de 3 pies (91 centímetros)"
+        },
+        {
+          "fuente_organismo": "AAP, EE. UU.: Big Kid Beds (en inglés, 2022)",
+          "fuente_url": "https://www.healthychildren.org/English/healthy-living/sleep/Pages/Big-Kid-Beds-When-to-Make-the-Switch.aspx",
+          "fecha_consulta": "2026-12-31",
+          "cita_literal_breve": "Keep the same bedtime routine"
+        },
+        {
+          "fuente_organismo": "AAP, EE. UU.: Big Kid Beds (en inglés, 2022)",
+          "fuente_url": "https://www.healthychildren.org/English/healthy-living/sleep/Pages/Big-Kid-Beds-When-to-Make-the-Switch.aspx",
+          "fecha_consulta": "2026-12-31",
+          "cita_literal_breve": "for several nights in a row"
+        },
+        {
+          "fuente_organismo": "AAP, EE. UU.: Big Kid Beds (en inglés, 2022)",
+          "fuente_url": "https://www.healthychildren.org/English/healthy-living/sleep/Pages/Big-Kid-Beds-When-to-Make-the-Switch.aspx",
+          "fecha_consulta": "2026-12-31",
+          "cita_literal_breve": "they should be brief and boring"
+        },
+        {
+          "fuente_organismo": "AAP, EE. UU.: Big Kid Beds (en inglés, 2022)",
+          "fuente_url": "https://www.healthychildren.org/English/healthy-living/sleep/Pages/Big-Kid-Beds-When-to-Make-the-Switch.aspx",
+          "fecha_consulta": "2026-12-31",
+          "cita_literal_breve": "safety gate across your toddler's bedroom door"
+        },
+        {
+          "fuente_organismo": "AAP, EE. UU.: Big Kid Beds (en inglés, 2022)",
+          "fuente_url": "https://www.healthychildren.org/English/healthy-living/sleep/Pages/Big-Kid-Beds-When-to-Make-the-Switch.aspx",
+          "fecha_consulta": "2026-12-31",
+          "cita_literal_breve": "gate at the top of the stairs"
+        },
+        {
+          "fuente_organismo": "AAP, EE. UU.: Big Kid Beds (en inglés, 2022)",
+          "fuente_url": "https://www.healthychildren.org/English/healthy-living/sleep/Pages/Big-Kid-Beds-When-to-Make-the-Switch.aspx",
+          "fecha_consulta": "2026-12-31",
+          "cita_literal_breve": "place the crib mattress on the floor"
+        },
+        {
+          "fuente_organismo": "AAP, EE. UU.: Preparing Your Family for a New Baby (en inglés, 2026)",
+          "fuente_url": "https://healthychildren.org/English/ages-stages/prenatal/Pages/Preparing-Your-Family-for-a-New-Baby.aspx",
+          "fecha_consulta": "2026-12-31",
+          "cita_literal_breve": "switching from a crib to a bed before the baby arrives"
+        },
+        {
+          "fuente_organismo": "AAP, EE. UU.: Preparing Your Family for a New Baby (en inglés, 2026)",
+          "fuente_url": "https://healthychildren.org/English/ages-stages/prenatal/Pages/Preparing-Your-Family-for-a-New-Baby.aspx",
+          "fecha_consulta": "2026-12-31",
+          "cita_literal_breve": "put it off until after the baby is settled at home"
+        },
+        {
+          "fuente_organismo": "Healthdirect, Gobierno de Australia: Moving from cot to bed (en inglés, 2024)",
+          "fuente_url": "https://www.pregnancybirthbaby.org.au/moving-from-cot-to-bed",
+          "fecha_consulta": "2026-12-31",
+          "cita_literal_breve": "between the ages of 18 months and 3 and a half years"
+        },
+        {
+          "fuente_organismo": "Healthdirect, Gobierno de Australia: Moving from cot to bed (en inglés, 2024)",
+          "fuente_url": "https://www.pregnancybirthbaby.org.au/moving-from-cot-to-bed",
+          "fecha_consulta": "2026-12-31",
+          "cita_literal_breve": "it is safer to wait until they are at least 2 years old"
+        },
+        {
+          "fuente_organismo": "Healthdirect, Gobierno de Australia: Moving from cot to bed (en inglés, 2024)",
+          "fuente_url": "https://www.pregnancybirthbaby.org.au/moving-from-cot-to-bed",
+          "fecha_consulta": "2026-12-31",
+          "cita_literal_breve": "at least 6 to 8 weeks before the baby is born"
+        },
+        {
+          "fuente_organismo": "Healthdirect, Gobierno de Australia: Moving from cot to bed (en inglés, 2024)",
+          "fuente_url": "https://www.pregnancybirthbaby.org.au/moving-from-cot-to-bed",
+          "fecha_consulta": "2026-12-31",
+          "cita_literal_breve": "there is no gap between the mattress and the rail"
+        },
+        {
+          "fuente_organismo": "Healthdirect, Gobierno de Australia: Moving from cot to bed (en inglés, 2024)",
+          "fuente_url": "https://www.pregnancybirthbaby.org.au/moving-from-cot-to-bed",
+          "fecha_consulta": "2026-12-31",
+          "cita_literal_breve": "cords from curtains and blinds are out of reach"
+        },
+        {
+          "fuente_organismo": "Raising Children Network, Australia: Moving from cot to bed (en inglés)",
+          "fuente_url": "https://raisingchildren.net.au/toddlers/sleep/where-your-child-sleeps/cot-to-bed",
+          "fecha_consulta": "2026-12-31",
+          "cita_literal_breve": "when they're between 2 and 3 years old"
+        },
+        {
+          "fuente_organismo": "Raising Children Network, Australia: Moving from cot to bed (en inglés)",
+          "fuente_url": "https://raisingchildren.net.au/toddlers/sleep/where-your-child-sleeps/cot-to-bed",
+          "fecha_consulta": "2026-12-31",
+          "cita_literal_breve": "start with day naps in the bed"
+        },
+        {
+          "fuente_organismo": "Raising Children Network, Australia: Moving from cot to bed (en inglés)",
+          "fuente_url": "https://raisingchildren.net.au/toddlers/sleep/where-your-child-sleeps/cot-to-bed",
+          "fecha_consulta": "2026-12-31",
+          "cita_literal_breve": "Position the bed or mattress away from walls"
+        },
+        {
+          "fuente_organismo": "Raising Children Network, Australia: Moving from cot to bed (en inglés)",
+          "fuente_url": "https://raisingchildren.net.au/toddlers/sleep/where-your-child-sleeps/cot-to-bed",
+          "fecha_consulta": "2026-12-31",
+          "cita_literal_breve": "Children usually feel happier when they've had a say in the move too"
+        },
+        {
+          "fuente_organismo": "AEP, En Familia: Caídas, muy frecuentes y a veces peligrosas",
+          "fuente_url": "https://www.aeped.es/enfamilia/salud-en-familia/caidas-muy-frecuentes-veces-peligrosas",
+          "fecha_consulta": "2026-12-31",
+          "cita_literal_breve": "atrapados entre el colchón y la pared"
+        },
+        {
+          "fuente_organismo": "AEP, En Familia: Caídas, muy frecuentes y a veces peligrosas",
+          "fuente_url": "https://www.aeped.es/enfamilia/salud-en-familia/caidas-muy-frecuentes-veces-peligrosas",
+          "fecha_consulta": "2026-12-31",
+          "cita_literal_breve": "Los niños menores de 6 años no deben dormir en la cama superior"
+        },
+        {
+          "fuente_organismo": "AEP, En Familia: Caídas, muy frecuentes y a veces peligrosas",
+          "fuente_url": "https://www.aeped.es/enfamilia/salud-en-familia/caidas-muy-frecuentes-veces-peligrosas",
+          "fecha_consulta": "2026-12-31",
+          "cita_literal_breve": "Solo se recomiendan para niños menores de 24 meses"
+        },
+        {
+          "fuente_organismo": "AEP, En Familia: Caídas, muy frecuentes y a veces peligrosas",
+          "fuente_url": "https://www.aeped.es/enfamilia/salud-en-familia/caidas-muy-frecuentes-veces-peligrosas",
+          "fecha_consulta": "2026-12-31",
+          "cita_literal_breve": "Es necesario que los muebles estén sujetos a la pared"
+        },
+        {
+          "fuente_organismo": "AEP, En Familia: Caídas, muy frecuentes y a veces peligrosas",
+          "fuente_url": "https://www.aeped.es/enfamilia/salud-en-familia/caidas-muy-frecuentes-veces-peligrosas",
+          "fecha_consulta": "2026-12-31",
+          "cita_literal_breve": "para que no se puedan abrir totalmente"
+        },
+        {
+          "fuente_organismo": "AEP, En Familia: Prevención de accidentes entre los 2 y los 6 años",
+          "fuente_url": "https://www.aeped.es/enfamilia/salud-en-familia/prevencion-accidentes-en-ninos-entre-2-6-anos",
+          "fecha_consulta": "2026-12-31",
+          "cita_literal_breve": "Coloque sistemas de seguridad en los enchufes"
+        },
+        {
+          "fuente_organismo": "AEP, En Familia: Prevención de accidentes entre los 2 y los 6 años",
+          "fuente_url": "https://www.aeped.es/enfamilia/salud-en-familia/prevencion-accidentes-en-ninos-entre-2-6-anos",
+          "fecha_consulta": "2026-12-31",
+          "cita_literal_breve": "deben tener un cierre de seguridad"
+        },
+        {
+          "fuente_organismo": "AEP, En Familia: Sueño entre los 2 y los 5 años",
+          "fuente_url": "https://www.aeped.es/enfamilia/salud-en-familia/sueno-entre-2-5-anos",
+          "fecha_consulta": "2026-12-31",
+          "cita_literal_breve": "deben actuar siempre de la misma forma"
+        },
+        {
+          "fuente_organismo": "AEP, En Familia: Sueño entre los 2 y los 5 años",
+          "fuente_url": "https://www.aeped.es/enfamilia/salud-en-familia/sueno-entre-2-5-anos",
+          "fecha_consulta": "2026-12-31",
+          "cita_literal_breve": "pida constantemente cosas (agua, hacer pis...)"
+        },
+        {
+          "fuente_organismo": "AEPap: Consejos preventivos sobre el sueño (2009, PDF)",
+          "fuente_url": "https://aepap.org/wp-content/uploads/2024/02/PSI-Consejos-preventivos-sobre-el-sueno.pdf",
+          "fecha_consulta": "2026-12-31",
+          "cita_literal_breve": "si lo desea una luz tenue en el pasillo"
+        },
+        {
+          "fuente_organismo": "OMS: talla de niñas de 2 a 5 años (PDF)",
+          "fuente_url": "https://cdn.who.int/media/docs/default-source/child-growth/child-growth-standards/indicators/length-height-for-age/hfa_girls_2_5_zscores.pdf?sfvrsn=9d3a6c08_9",
+          "fecha_consulta": "2026-12-31",
+          "cita_literal_breve": "Height-for-age GIRLS 2 to 5 years (z-scores) Z-scores (height in cm)"
+        },
+        {
+          "fuente_organismo": "OMS: talla de niños de 2 a 5 años (PDF)",
+          "fuente_url": "https://cdn.who.int/media/docs/default-source/child-growth/child-growth-standards/indicators/length-height-for-age/hfa_boys_2_5_zscoresba2ba0820f064f4abf5915abac01e894.pdf?sfvrsn=4d77e340_9",
+          "fecha_consulta": "2026-12-31",
+          "cita_literal_breve": "Height-for-age BOYS 2 to 5 years (z-scores) Z-scores (height in cm)"
+        }
+      ],
+      "estado_verificacion": "verificado",
+      "notas_verificacion": "2026-12-31 (D88a–D88c): fichas de la AEP y PDF de la AEPap leídos por Claude en el original; AAP, Healthdirect y Raising Children, a través de resúmenes con citas. Las tablas de la OMS son las de `percentil`.",
+      "ultima_revision": "2026-12-31",
       "relacionadas": [
         "sueno-bebe",
         "temperatura-habitacion",
