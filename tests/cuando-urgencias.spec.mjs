@@ -99,8 +99,8 @@ test('ingesta de tóxicos: Toxicología, síntomas y no provocar el vómito seg�
   expect(await page.locator(`a[href="${SEUP}"]`).count()).toBe(1);
   const t = await ficha(page, 'ingesta de tóxicos');
   for (const s of ['inconsciente o no respira con normalidad', 'posición de seguridad', 'centro sanitario cuanto antes', 'vómitos continuos',
-    'babeo y dolor en la boca', '91 562 04 20', 'aunque esté bien', 'no se puede identificar', 'no intentes provocar el vómito',
-    'agua abundante durante 15 minutos', 'envases', 'agua del retrete', 'gran cantidad', 'a la vista junto al teléfono']) expect(t, s).toContain(s);
+    'babeo y dolor en la boca', '91 562 04 20', 'aunque esté bien', 'no se puede identificar', 'no intentes provocar el vómito', 'Tampoco le des de comer ni de beber', 'producto que quema (cáustico', 'consulta urgente en el hospital', 'ni agua ni leche', '20 minutos con un chorro suave',
+    'La SEUP indica 15 minutos', 'envases', 'agua del retrete', 'gran cantidad', 'a la vista junto al teléfono']) expect(t, s).toContain(s);
   expect(t).not.toMatch(/pila|24 h|365|no pasa nada|salvo que el toxicólogo|perfora/i);
   expect(await niv(page, 'red')).toBe(1);
   expect(await niv(page, 'amber')).toBe(1);
@@ -117,7 +117,7 @@ test('vómitos: bilis, shock y signos de alarma de deshidratación, 5 ml cada 2�
   expect(await page.locator(`a[href="${AEP_REFLUJO}"]`).count()).toBe(1);
   const t = await ficha(page, 'vómitos');
   for (const s of ['Vómito de color verde (bilis), aunque no sea abundante ni frecuente', 'entre los signos de alarma', 'criterio prudente de babyFAQ', 'patología orgánica importante', 'piel pálida o moteada',
-    'El shock descompensado es una urgencia vital', 'ausencia de lágrimas', 'fontanela hundida en los lactantes', 'pérdida de turgencia de la piel',
+    'El shock descompensado es una urgencia vital', 'ausencia de lágrimas', 'fontanela hundida en los lactantes', 'respiración o pulso acelerados', 'pérdida de turgencia de la piel', 'boca y mucosas secas', 'cuando es grave',
     'Vómitos persistentes tras un golpe en la cabeza', 'vómitos incoercibles', 'contraindicación relativa', 'no da cifras de número de vómitos',
     'deshidratación leve no detectable clínicamente', '5 ml de solución de rehidratación oral cada 2–5 minutos', 'no debe interrumpirse',
     'nunca debe diluirse', 'ni para preparar biberones']) expect(t, s).toContain(s);
@@ -179,9 +179,9 @@ test('reacción alérgica: criterios de anafilaxia, adrenalina sin retraso y obs
   for (const s of ['afectación de la piel o las mucosas', 'criterio de anafilaxia', 'urticaria generalizada', 'hinchazón de labios, úvula o lengua',
     'silbidos (sibilancias)', 'opresión en el pecho o en la garganta', 'ficha «Dificultad para respirar»', 'mareo, palidez, desmayo, flacidez o menos alerta',
     'dos o más de estos grupos de síntomas', 'autoinyector de adrenalina prescrito', 'úsalo y llama al 112', 'nunca debe retrasarse', 'ni deben retrasarla',
-    'primeros auxilios', 'sin lesiones en la piel', 'no reemplazan al juicio clínico', 'aparecen muy rápido', 'al menos 6 horas', 'primeras 6–8 horas',
-    'no dan criterios para estos casos', 'Alergología Infantil', 'retira el aguijón', 'no da más pautas para casa']) expect(t, s).toContain(s);
-  expect(t).not.toMatch(/hidrocortisona|frío local|antihistamínico oral|alimento nuevo|voz ronca|tragar|pérdida de conocimiento|mg\/kg|roseola/i);
+    'primeros auxilios', 'sin lesiones en la piel', 'no reemplazan al juicio clínico', 'aparecen muy rápido', 'mínimo de 6 horas', 'desde 2 horas', 'hasta un mínimo de 12', 'primeras 6–8 horas',
+    'no da criterios para estos casos', 'Alergología Infantil', 'lava con agua y jabón', 'clorhexidina', 'frío local', 'sácalo con unas pinzas', 'dentro de la boca', 'picor en ojos, palmas o plantas']) expect(t, s).toContain(s);
+  expect(t).not.toMatch(/hidrocortisona|antihistamínico oral|alimento nuevo|voz ronca|tragar|pérdida de conocimiento|mg\/kg|roseola/i);
   expect(await niv(page, 'red')).toBe(1);
   expect(await niv(page, 'amber')).toBe(1);
   expect(await niv(page, 'green')).toBe(1);
@@ -196,7 +196,7 @@ test('problemas en los ojos: químico, celulitis orbitaria y párpado hinchado s
   await open(page);
   expect(await page.locator(`a[href="${AEP_SINUSITIS}"]`).count()).toBe(1);
   const t = await ficha(page, 'problemas en los ojos');
-  for (const s of ['agua abundante durante 15 minutos', '91 562 04 20', 'ficha «Ingesta de tóxicos»', 'más de la mitad del ojo', 'visión doble',
+  for (const s of ['chorro suave de agua fría durante 20 minutos', 've al hospital', '91 562 04 20', 'ficha «Ingesta de tóxicos»', 'más de la mitad del ojo', 'visión doble',
     'dificultad para mover el ojo', 'celulitis orbitaria', 'Dolor al mover el ojo', 'ojo que sobresale', 'alteración del nivel de consciencia',
     'Lactante menor de 1 año', 'tratamiento intravenoso inicial', 'distinguirlas al principio puede ser complicado',
     'no dan criterios para conjuntivitis']) expect(t, s).toContain(s);
@@ -252,7 +252,7 @@ test('cierre: fuentes sin portadas, banner con convulsión, sin plazos ni textos
     'https://cima.aemps.es/cima/dochtml/ft/76028/FT_76028.html',
   ];
   for (const u of FUENTES) expect(await page.locator(`a[href="${u}"]`).count(), u).toBe(1);
-  for (const h of ['https://www.aeped.es', 'https://www.mscbs.gob.es', 'https://www.seup.org', 'https://www.aap.org'])
+  for (const h of ['https://www.aeped.es', 'https://www.mscbs.gob.es', 'https://www.seup.org', 'https://seup.org/', 'https://www.aap.org'])
     expect(await page.locator(`a[href="${h}"]`).count(), h).toBe(0);
   const body = (await page.locator('body').innerText()).replace(/\s+/g, ' ');
   expect(body).not.toMatch(/sin excepciones|inmune|8–10 horas|24 h, 365|mirada perdida|muy flácido|ido de más|antes de que pase el día|Sistema Nacional de Salud|reserva de agua/);
@@ -272,7 +272,7 @@ test('convulsión febril: pasos y criterios de llamada de la AAP, atipicidad de 
   const banner = (await page.locator('.emergency-sub').innerText()).replace(/\s+/g, ' ');
   for (const s of ['convulsión', 'más de 5 minutos', 'es la primera', '(AAP)']) expect(banner, s).toContain(s);
   const t = await ficha(page, 'convulsión febril');
-  for (const s of ['quédate a su lado', 'póngalo de lado', 'nada en la boca', 'mide cuánto dura', 'Llama al 112', 'primera convulsión',
+  for (const s of ['quédate a su lado', 'ponlo de lado', 'nada en la boca', 'mide cuánto dura', 'Llama al 112', 'primera convulsión',
     'más de 5 minutos', 'sin volver a la normalidad', 'si no se despierta', 'si ocurre en el agua', 'potencialmente mortal', 'habla del 911',
     'menor de 6 meses', 'clasifica como atípica', 'desviación de los ojos', 'más de 15 minutos', 'parálisis de Todd', 'plantear análisis de sangre',
     'signos meníngeos', 'fontanela abombada', 'punción lumbar', 'La AAP no fija plazo', 'dura menos de 15 minutos', 'no previenen',
@@ -282,6 +282,17 @@ test('convulsión febril: pasos y criterios de llamada de la AAP, atipicidad de 
   expect(await niv(page, 'amber')).toBe(1);
   expect(await niv(page, 'green')).toBe(0);
   const body = (await page.locator('body').innerText()).replace(/\s+/g, ' ');
-  expect(body).toContain('Última revisión: 27 de diciembre de 2026');
+  expect(body).toContain('Última revisión: 31 de diciembre de 2026');
   expect(body).toContain('una guía de la AAP (Estados Unidos)');
+});
+
+test('fiebre: 38 °C hasta los 90 días (AEP), aunque la SEUP de 2026 baje a 60; orina en menores de 6 meses', async ({ page }) => {
+  await open(page);
+  expect(await page.locator('a[href*="11_Lactante_febril_Versio"]').count()).toBe(1);
+  const t = await ficha(page, 'fiebre en menores de 3 meses');
+  for (const x of ['≥ 38 °C', 'hasta los 90 días', 'Hasta los 21 días', 'De 22 a 90 días', 'siempre hasta los 60 días', 'el límite más prudente'])
+    expect(t, x).toContain(x);
+  const t2 = await page.evaluate(() => JSON.stringify(SYMPTOMS.find(x => x.name === 'Fiebre entre los 3 y los 24 meses')));
+  for (const x of ['Menor de 6 meses con fiebre sin causa clara', 'aunque no llegue a 39 °C', 'niñas menores de 24 meses', 'niños menores de 12 meses'])
+    expect(t2, x).toContain(x);
 });
