@@ -2,7 +2,7 @@
 // Con internet: siempre la versión nueva. Sin conexión, o si la red
 // tarda más de 5 segundos: la copia guardada (D55f, D56b)
 
-const CACHE_NAME = 'babyfaq-v3';
+const CACHE_NAME = 'babyfaq-v4';
 const NETWORK_TIMEOUT_MS = 5000;
 
 // Páginas y assets a precachear en la instalación
@@ -62,13 +62,8 @@ self.addEventListener('fetch', event => {
   const isSameOrigin  = url.origin === self.location.origin;
   const isGoogleFont  = url.hostname.includes('fonts.googleapis.com') ||
                         url.hostname.includes('fonts.gstatic.com');
-  const isGoogleTag   = url.hostname.includes('googletagmanager.com') ||
-                        url.hostname.includes('google-analytics.com');
 
-  // No interceptar analytics (no bloquear si falla)
-  if (isGoogleTag) return;
-
-  // Solo interceptar mismo origen + fuentes Google
+  // Solo interceptar mismo origen + fuentes Google (el contador de visitas va directo a la red)
   if (!isSameOrigin && !isGoogleFont) return;
 
   event.respondWith(isSameOrigin ? networkFirst(event) : cacheFirst(event));

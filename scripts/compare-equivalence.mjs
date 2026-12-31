@@ -41,6 +41,8 @@ const INSTALAR = [
   '<meta name="apple-mobile-web-app-title" content="babyFAQ">',
 ];
 const esRegistroSw = s => /^\s*if \('serviceWorker' in navigator\) \{\s*window\.addEventListener\('load'/.test(s.code);
+// Los originales llevan Google Analytics y el generado, contador.js (D91a): no se compara. Lo comprueba tests/contador.spec.mjs.
+const esAnalytics = s => /window\.dataLayer/.test(s.code);
 
 // ── Cabecera ──
 cmpList([/<html[^>]*\blang="es"/.test(A)], [/<html[^>]*\blang="es"/.test(B)], 'lang="es"');
@@ -60,7 +62,6 @@ cmpList(sinInstalar(tagsOf(A, 'link')), sinInstalar(tagsOf(B, 'link')), 'link ta
 // ── JSON-LD (salvo FAQPage) y scripts en línea ──
 const scripts = h => [...h.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/gi)].map(m => ({ attrs: m[1], code: m[2] }));
 const ld = h => scripts(h).filter(s => /ld\+json/.test(s.attrs)).map(s => JSON.parse(s.code)).filter(d => d['@type'] !== 'FAQPage').map(d => JSON.stringify(d));
-// El script de Analytics se compara sin espacios y con comillas dobles (el layout lo escribe compacto); el resto, con espacios normalizados.
 // Si la herramienta declara "jsSinDatos" ([inicio, fin]), el bloque de datos del JS entre esos dos marcadores no se compara (D32d).
 const recortar = c => {
   const j = cfg.jsSinDatos;
@@ -81,7 +82,7 @@ const datosJs = h => {
 const jsNuevos = cfg.jsBloquesNuevos || [];
 const esNuevo = s => jsNuevos.some(m => s.code.trim().startsWith(m));
 for (const m of jsNuevos) if (!scripts(B).some(s => s.code.trim().startsWith(m))) fail(`no está en el generado el bloque de JS declarado: "${m}"`);
-const inline = h => scripts(h).filter(s => !/src=|ld\+json/.test(s.attrs) && !esNuevo(s) && !esRegistroSw(s)).map(s => recortar(/dataLayer/.test(s.code) ? s.code.replace(/\s+/g, '').replace(/'/g, '"') : norm(s.code)));
+const inline = h => scripts(h).filter(s => !/src=|ld\+json/.test(s.attrs) && !esNuevo(s) && !esRegistroSw(s) && !esAnalytics(s)).map(s => recortar(norm(s.code)));
 const ldSust = cfg.jsonLdSustituciones || [];
 for (const [de] of ldSust) if (!ld(A).some(s => s.includes(de))) fail(`el JSON-LD del original ya no contiene el texto sustituido: "${de.slice(0, 60)}…"`);
 const ldA = ld(A).map(s => ldSust.reduce((r, [de, a]) => r.split(de).join(a), s));
@@ -90,7 +91,7 @@ const jsSust = (cfg.jsSustituciones || []).map(([de, a]) => [norm(de), norm(a)])
 const inlineA = inline(A);
 for (const [de] of jsSust) if (!inlineA.some(c => c.includes(de))) fail(`el JS del original ya no contiene el texto sustituido: "${de.slice(0, 60)}…"`);
 const inlineAsust = inlineA.map(c => jsSust.reduce((r, [de, a]) => r.replace(de, () => a), c));
-cmpList(inlineAsust, inline(B), `JS en línea (GA + herramienta; ${jsSust.length} sustitución(es) declarada(s))`);
+cmpList(inlineAsust, inline(B), `JS en línea (herramienta; ${jsSust.length} sustitución(es) declarada(s))`);
 if (cfg.jsSinDatos) {
   const dA = datosJs(A), dB = datosJs(B);
   if (dA === null || dB === null) fail('jsSinDatos: no se encontraron los marcadores en el original o en el generado');
