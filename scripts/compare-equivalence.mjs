@@ -30,6 +30,18 @@ const diffArr = (a, b) => {
 const cmpList = (a, b, nombre) =>
   JSON.stringify(a) === JSON.stringify(b) ? ok(`${nombre} idéntico (${a.length})`) : fail(`${nombre} distinto${diffArr(a, b)}`);
 
+// Instalación como app (D89a): estas etiquetas y el registro de sw.js van en todas las páginas y no se comparan.
+// Que estén lo comprueba tests/instalar.spec.mjs.
+const INSTALAR = [
+  '<link rel="manifest" href="/manifest.json">',
+  '<link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">',
+  '<meta name="mobile-web-app-capable" content="yes">',
+  '<meta name="apple-mobile-web-app-capable" content="yes">',
+  '<meta name="apple-mobile-web-app-status-bar-style" content="default">',
+  '<meta name="apple-mobile-web-app-title" content="babyFAQ">',
+];
+const esRegistroSw = s => /^\s*if \('serviceWorker' in navigator\) \{\s*window\.addEventListener\('load'/.test(s.code);
+
 // ── Cabecera ──
 cmpList([/<html[^>]*\blang="es"/.test(A)], [/<html[^>]*\blang="es"/.test(B)], 'lang="es"');
 const titleOf = h => norm((h.match(/<title>([\s\S]*?)<\/title>/i) || [])[1] || '');
@@ -38,11 +50,12 @@ if (tSust && titleOf(A) !== norm(tSust[0])) fail(`el title del original ya no es
 cmpList([tSust ? norm(tSust[1]) : titleOf(A)], [titleOf(B)], tSust ? 'title (1 sustitución declarada)' : 'title');
 const metaExtra = (cfg.metaSoloEnGenerado || []).map(norm);
 const metaSust = (cfg.metaSustituciones || []).map(([de, a]) => [norm(de), norm(a)]);
-const metaA = tagsOf(A, 'meta');
+const sinInstalar = l => l.filter(t => !INSTALAR.includes(t));
+const metaA = sinInstalar(tagsOf(A, 'meta'));
 for (const [de] of metaSust) if (!metaA.some(t => t.includes(de))) fail(`el meta del original ya no contiene el texto sustituido: "${de.slice(0, 60)}…"`);
 const metaAsust = metaA.map(t => metaSust.reduce((r, [de, a]) => r.split(de).join(a), t));
-cmpList([...metaAsust, ...metaExtra].sort(), tagsOf(B, 'meta'), `meta tags (${metaExtra.length} añadida(s) y ${metaSust.length} sustitución(es) declarada(s))`);
-cmpList(tagsOf(A, 'link'), tagsOf(B, 'link'), 'link tags');
+cmpList([...metaAsust, ...metaExtra].sort(), sinInstalar(tagsOf(B, 'meta')), `meta tags (${metaExtra.length} añadida(s) y ${metaSust.length} sustitución(es) declarada(s))`);
+cmpList(sinInstalar(tagsOf(A, 'link')), sinInstalar(tagsOf(B, 'link')), 'link tags');
 
 // ── JSON-LD (salvo FAQPage) y scripts en línea ──
 const scripts = h => [...h.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/gi)].map(m => ({ attrs: m[1], code: m[2] }));
@@ -68,7 +81,7 @@ const datosJs = h => {
 const jsNuevos = cfg.jsBloquesNuevos || [];
 const esNuevo = s => jsNuevos.some(m => s.code.trim().startsWith(m));
 for (const m of jsNuevos) if (!scripts(B).some(s => s.code.trim().startsWith(m))) fail(`no está en el generado el bloque de JS declarado: "${m}"`);
-const inline = h => scripts(h).filter(s => !/src=|ld\+json/.test(s.attrs) && !esNuevo(s)).map(s => recortar(/dataLayer/.test(s.code) ? s.code.replace(/\s+/g, '').replace(/'/g, '"') : norm(s.code)));
+const inline = h => scripts(h).filter(s => !/src=|ld\+json/.test(s.attrs) && !esNuevo(s) && !esRegistroSw(s)).map(s => recortar(/dataLayer/.test(s.code) ? s.code.replace(/\s+/g, '').replace(/'/g, '"') : norm(s.code)));
 const ldSust = cfg.jsonLdSustituciones || [];
 for (const [de] of ldSust) if (!ld(A).some(s => s.includes(de))) fail(`el JSON-LD del original ya no contiene el texto sustituido: "${de.slice(0, 60)}…"`);
 const ldA = ld(A).map(s => ldSust.reduce((r, [de, a]) => r.split(de).join(a), s));
