@@ -1,6 +1,7 @@
 import { test, expect } from '@playwright/test';
 import { pathToFileURL } from 'node:url';
 import path from 'node:path';
+import { readFileSync } from 'node:fs';
 
 const URL_PAGE = pathToFileURL(path.resolve('primeros-auxilios.html')).href;
 const ERC = 'https://www.erc.edu/media/vatl54cg/01_gl2025_exec-summary_es_v10.pdf';
@@ -77,7 +78,7 @@ test('caída: el chichón blando es señal de aviso y vigilancia 24–48 h', asy
   expect(t).toContain('va a más, se hace largo o blando');
   expect(t).toContain('24–48');
   expect(t).toContain('un par de veces por la noche');
-  expect(t).not.toMatch(/blando es normal|buena señal|cada 2–3 horas/);
+  expect(t).not.toMatch(/blando es normal|buena señal/);
 });
 
 test('atragantamiento bebé: dos pulgares sobre las rodillas, parar al resolverse y 5 ventilaciones (ERC 2025)', async ({ page }) => {
@@ -99,7 +100,7 @@ test('página: fuentes enlazadas, fecha de revisión y sin textos retirados', as
   expect(await page.locator(`a[href="${AEP}"]`).count()).toBe(1);
   expect(await page.locator('a[href="tel:112"]').count()).toBeGreaterThan(0);
   const body = (await page.locator('body').innerText()).replace(/\s+/g, ' ');
-  expect(body).toContain('Última revisión: 19 de noviembre de 2026');
+  expect(body).toContain('Última revisión: 31 de diciembre de 2026');
   expect(body).not.toMatch(/ERC 2021|multiplica por dos o tres|Nunca uses hielo|4 a 8 horas/);
   const diff = (await page.locator('.diff-card').innerText()).replace(/\s+/g, ' ');
   expect(diff).not.toMatch(/4 cm|5 cm|2 dedos en el centro/);
@@ -127,9 +128,54 @@ test('quemadura: zonas de riesgo y quemadura eléctrica según la AEP; sin tama�
   await open(page);
   const t = await protocolo(page, 'quemadura');
   for (const s of ['zonas especiales de riesgo inmediato', 'llama siempre al 112',
-    'las manos, los pies, los pliegues (axilas e ingles), las articulaciones y los genitales',
+    'las manos, los pies, los pliegues (axilas e ingles), las articulaciones y los genitales', 'la boca, los ojos o la nariz',
     'palmas de las manos y las plantas de los pies', 'valoración médica',
-    'avisa siempre al 112/061', 'aunque los síntomas parezcan muy leves', 'centro hospitalario más cercano']) expect(t, s).toContain(s);
+    'Avisa siempre al 112/061', 'aunque los síntomas parezcan muy leves', 'llévalo siempre a un centro médico', 'desconecta la corriente antes de tocar al niño']) expect(t, s).toContain(s);
   expect(t).not.toMatch(/\b5 ?%|\b[35] cm|menor de 1 año|menores de 1 año/);
   expect(await page.locator('.step-item').count()).toBe(5);
+});
+
+// D97a: contrastado con el PDF de la AEP (pp. 181–184 y 194–196) y el del ERC 2025 (pp. 126–132).
+test('caída: más de 1 metro a cualquier edad, y las mismas señales que cuando-urgencias', async ({ page }) => {
+  await open(page);
+  const t = await protocolo(page, 'caida');
+  expect(t).toMatch(/a cualquier edad, si ha caído desde más de 1 metro/);
+  expect(t).not.toMatch(/1 metro en menores/);
+  const urg = readFileSync('cuando-urgencias.html', 'utf8');
+  expect(urg).toContain('caída de más de 1 metro de altura (AEP)');
+  for (const s of ['accidente de tráfico', 'líquido claro', 'detrás de las orejas', 'movimientos extraños', 'cada 2–3 horas']) {
+    expect(t, s).toContain(s);
+    expect(urg, s).toContain(s);
+  }
+});
+
+test('quemadura: primero la ropa y las joyas, después el agua; cuándo ir al médico y excepción de la crema', async ({ page }) => {
+  await open(page);
+  const t = await protocolo(page, 'quemadura');
+  expect(t.indexOf('Quita la ropa mojada')).toBeLessThan(t.indexOf('Agua fría corriente enseguida'));
+  for (const s of ['si hay ampollas', 'profunda, extensa o no duele', 'cambios en la voz', 'chamuscados',
+    'solo admite crema hidratante si la piel está roja y sin ampollas', 'no le des comida ni bebida']) expect(t, s).toContain(s);
+});
+
+test('RCP: tapar la nariz al niño, solo compresiones si no se puede ventilar y DEA sin modo pediátrico', async ({ page }) => {
+  await open(page);
+  expect(await protocolo(page, 'rcp-nino')).toContain('Tápale la nariz');
+  expect(await protocolo(page, 'rcp-bebe')).not.toContain('Tápale la nariz');
+  for (const id of ['rcp-bebe', 'rcp-nino']) {
+    const t = await protocolo(page, id);
+    expect(t, id).toContain('haz solo las compresiones');
+    expect(t, id).toContain('si no lo tiene, úsalo igualmente en modo estándar');
+  }
+});
+
+test('atragantamiento: cita el ERC y la AEP, y dice cuándo valorar después', async ({ page }) => {
+  await open(page);
+  for (const id of ['atragan-bebe', 'atragan-nino']) {
+    const t = await protocolo(page, id);
+    expect(t, id).toContain('Fuente: ERC 2025 (resumen ejecutivo) · AEP');
+    expect(t, id).toContain('hasta 5 golpes fuertes');
+    expect(t, id).toContain('llévalo a urgencias aunque el objeto haya salido');
+    expect(t, id).toContain('seguimiento médico urgente');
+  }
+  expect(readFileSync('cuando-urgencias.html', 'utf8')).toContain('seguimiento médico urgente');
 });

@@ -81,12 +81,12 @@ test('bronquiolitis: criterios de ingreso del protocolo de la AEP, sin pautas si
   expect(await niv(page, 'green')).toBe(0);
 });
 
-test('atragantamiento: criterios de la AEP y sin urgencias sin respaldo tras expulsar el objeto', async ({ page }) => {
+test('atragantamiento: criterios de la AEP y urgencias tras las maniobras (ERC 2025, D97a)', async ({ page }) => {
   await open(page);
   const t = await ficha(page, 'atragantamiento');
   for (const s of ['anímale a toser', 'ni sacarle el objeto de la boca a ciegas', 'la tos es ineficaz', 'casi no se oye', 'está morado',
-    'ha perdido el conocimiento', 'no indica qué hacer cuando el objeto sale']) expect(t, s).toContain(s);
-  expect(t).not.toMatch(/aunque el objeto salga|ve a urgencias para descartar/);
+    'ha perdido el conocimiento', 'no indica qué hacer cuando el objeto sale', 'llévalo a urgencias aunque el objeto haya salido']) expect(t, s).toContain(s);
+  expect(t).not.toMatch(/ve a urgencias para descartar/);
   expect(await niv(page, 'red')).toBe(1);
   expect(await niv(page, 'amber')).toBe(1);
   expect(await niv(page, 'green')).toBe(0);
