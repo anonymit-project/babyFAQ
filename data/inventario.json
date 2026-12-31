@@ -4027,6 +4027,7 @@
         "AAP (convulsiones)"
       ],
       "fuentes": [
+        { "fuente_organismo": "ERC (Guías 2025, resumen ejecutivo, p. 132, figura 28)", "fuente_url": "https://www.erc.edu/media/vatl54cg/01_gl2025_exec-summary_es_v10.pdf", "fecha_consulta": "2026-12-31", "cita_literal_breve": "Es necesario un seguimiento médico urgente" },
         { "fuente_organismo": "AEP (capítulo «Primeros auxilios»)", "fuente_url": "https://static.aeped.es/capitulo_5_0_b962064ae5.pdf", "fecha_consulta": "2026-11-16", "cita_literal_breve": "Es un lactante menor de 1 año." },
         { "fuente_organismo": "AEP (capítulo «Primeros auxilios»)", "fuente_url": "https://static.aeped.es/capitulo_5_0_b962064ae5.pdf", "fecha_consulta": "2026-11-16", "cita_literal_breve": "alto impacto: accidente de tráfico, caída de más de 1 metro de altura" },
         { "fuente_organismo": "AEP (capítulo «Primeros auxilios»)", "fuente_url": "https://static.aeped.es/capitulo_5_0_b962064ae5.pdf", "fecha_consulta": "2026-11-16", "cita_literal_breve": "Le sale sangre o un líquido claro por la nariz o el oído" },
@@ -6055,61 +6056,157 @@
         {
           "fuente_organismo": "ERC (Guías 2025, resumen ejecutivo, traducción al español)",
           "fuente_url": "https://www.erc.edu/media/vatl54cg/01_gl2025_exec-summary_es_v10.pdf",
-          "fecha_consulta": "2026-11-11",
+          "fecha_consulta": "2026-12-31",
           "cita_literal_breve": "Realice cinco ventilaciones de rescate iniciales."
         },
         {
           "fuente_organismo": "ERC (Guías 2025, resumen ejecutivo, traducción al español)",
           "fuente_url": "https://www.erc.edu/media/vatl54cg/01_gl2025_exec-summary_es_v10.pdf",
-          "fecha_consulta": "2026-11-11",
+          "fecha_consulta": "2026-12-31",
           "cita_literal_breve": "Utilice la técnica de los dos pulgares con las manos rodeando el tórax"
         },
         {
           "fuente_organismo": "ERC (Guías 2025, resumen ejecutivo, traducción al español)",
           "fuente_url": "https://www.erc.edu/media/vatl54cg/01_gl2025_exec-summary_es_v10.pdf",
-          "fecha_consulta": "2026-11-11",
+          "fecha_consulta": "2026-12-31",
           "cita_literal_breve": "signos de resolución de la obstrucción (tos, respiración ruidosa o llanto)"
         },
         {
           "fuente_organismo": "ERC (Guías 2025, resumen ejecutivo, traducción al español)",
           "fuente_url": "https://www.erc.edu/media/vatl54cg/01_gl2025_exec-summary_es_v10.pdf",
-          "fecha_consulta": "2026-11-11",
+          "fecha_consulta": "2026-12-31",
           "cita_literal_breve": "No utilice barridos a ciegas para despejar la obstrucción de la boca"
         },
         {
           "fuente_organismo": "AEP",
           "fuente_url": "https://static.aeped.es/capitulo_5_0_b962064ae5.pdf",
-          "fecha_consulta": "2026-11-11",
+          "fecha_consulta": "2026-12-31",
           "cita_literal_breve": "Realizaremos 5 respiraciones de rescate."
         },
         {
           "fuente_organismo": "AEP",
           "fuente_url": "https://static.aeped.es/capitulo_5_0_b962064ae5.pdf",
-          "fecha_consulta": "2026-11-11",
+          "fecha_consulta": "2026-12-31",
           "cita_literal_breve": "Aplicar agua fría durante 10-20 minutos"
         },
         {
           "fuente_organismo": "AEP",
           "fuente_url": "https://static.aeped.es/capitulo_5_0_b962064ae5.pdf",
-          "fecha_consulta": "2026-11-11",
+          "fecha_consulta": "2026-12-31",
           "cita_literal_breve": "Si el chichón va a más, se hace largo o blando"
         },
         {
           "fuente_organismo": "AEP",
           "fuente_url": "https://static.aeped.es/capitulo_5_0_b962064ae5.pdf",
-          "fecha_consulta": "2026-11-11",
+          "fecha_consulta": "2026-12-31",
           "cita_literal_breve": "cada 2 minutos debe revisar la boca del niño"
         },
         {
           "fuente_organismo": "AEP (capítulo «Primeros auxilios»)",
           "fuente_url": "https://static.aeped.es/capitulo_5_0_b962064ae5.pdf",
-          "fecha_consulta": "2026-11-19",
+          "fecha_consulta": "2026-12-31",
           "cita_literal_breve": "La cara y el cuello son zonas especiales de riesgo inmediato"
+        },
+        {
+          "fuente_organismo": "ERC (Guías 2025, resumen ejecutivo, traducción al español)",
+          "fuente_url": "https://www.erc.edu/media/vatl54cg/01_gl2025_exec-summary_es_v10.pdf",
+          "fecha_consulta": "2026-12-31",
+          "cita_literal_breve": "de lo contrario, use una relación de 30:2"
+        },
+        {
+          "fuente_organismo": "ERC (Guías 2025, resumen ejecutivo, traducción al español)",
+          "fuente_url": "https://www.erc.edu/media/vatl54cg/01_gl2025_exec-summary_es_v10.pdf",
+          "fecha_consulta": "2026-12-31",
+          "cita_literal_breve": "Frecuencia de 100-120 por minuto"
+        },
+        {
+          "fuente_organismo": "ERC (Guías 2025, resumen ejecutivo, traducción al español)",
+          "fuente_url": "https://www.erc.edu/media/vatl54cg/01_gl2025_exec-summary_es_v10.pdf",
+          "fecha_consulta": "2026-12-31",
+          "cita_literal_breve": "Comprima al menos un tercio del diámetro anteroposterior del tórax"
+        },
+        {
+          "fuente_organismo": "ERC (Guías 2025, resumen ejecutivo, traducción al español)",
+          "fuente_url": "https://www.erc.edu/media/vatl54cg/01_gl2025_exec-summary_es_v10.pdf",
+          "fecha_consulta": "2026-12-31",
+          "cita_literal_breve": "debe realizar RCP durante 1 minuto antes de ir a buscar ayuda"
+        },
+        {
+          "fuente_organismo": "ERC (Guías 2025, resumen ejecutivo, traducción al español)",
+          "fuente_url": "https://www.erc.edu/media/vatl54cg/01_gl2025_exec-summary_es_v10.pdf",
+          "fecha_consulta": "2026-12-31",
+          "cita_literal_breve": "Si el DEA no tiene instrucciones para niños, úselo en modo estándar para adultos"
+        },
+        {
+          "fuente_organismo": "ERC (Guías 2025, resumen ejecutivo, traducción al español)",
+          "fuente_url": "https://www.erc.edu/media/vatl54cg/01_gl2025_exec-summary_es_v10.pdf",
+          "fecha_consulta": "2026-12-31",
+          "cita_literal_breve": "instar a la realización de RCP solo con compresiones torácicas en todos los niños"
+        },
+        {
+          "fuente_organismo": "ERC (Guías 2025, resumen ejecutivo, traducción al español)",
+          "fuente_url": "https://www.erc.edu/media/vatl54cg/01_gl2025_exec-summary_es_v10.pdf",
+          "fecha_consulta": "2026-12-31",
+          "cita_literal_breve": "debe ser evaluada por un profesional sanitario"
+        },
+        {
+          "fuente_organismo": "AEP (capítulo «Primeros auxilios»)",
+          "fuente_url": "https://static.aeped.es/capitulo_5_0_b962064ae5.pdf",
+          "fecha_consulta": "2026-12-31",
+          "cita_literal_breve": "taparemos la nariz del niño"
+        },
+        {
+          "fuente_organismo": "AEP (capítulo «Primeros auxilios»)",
+          "fuente_url": "https://static.aeped.es/capitulo_5_0_b962064ae5.pdf",
+          "fecha_consulta": "2026-12-31",
+          "cita_literal_breve": "Quitar también anillos y pulseras"
+        },
+        {
+          "fuente_organismo": "AEP (capítulo «Primeros auxilios»)",
+          "fuente_url": "https://static.aeped.es/capitulo_5_0_b962064ae5.pdf",
+          "fecha_consulta": "2026-12-31",
+          "cita_literal_breve": "NO aplique pomadas, cremas o pasta dentífrica"
+        },
+        {
+          "fuente_organismo": "AEP (capítulo «Primeros auxilios»)",
+          "fuente_url": "https://static.aeped.es/capitulo_5_0_b962064ae5.pdf",
+          "fecha_consulta": "2026-12-31",
+          "cita_literal_breve": "Si es de 2º grado: habría que acudir a valoración a un servicio médico"
+        },
+        {
+          "fuente_organismo": "AEP (capítulo «Primeros auxilios»)",
+          "fuente_url": "https://static.aeped.es/capitulo_5_0_b962064ae5.pdf",
+          "fecha_consulta": "2026-12-31",
+          "cita_literal_breve": "NO dé comida ni bebida al niño, hasta que lo valoren los servicios médicos"
+        },
+        {
+          "fuente_organismo": "AEP (capítulo «Primeros auxilios»)",
+          "fuente_url": "https://static.aeped.es/capitulo_5_0_b962064ae5.pdf",
+          "fecha_consulta": "2026-12-31",
+          "cita_literal_breve": "Desconectar la corriente antes de tocar a la víctima"
+        },
+        {
+          "fuente_organismo": "AEP (capítulo «Primeros auxilios»)",
+          "fuente_url": "https://static.aeped.es/capitulo_5_0_b962064ae5.pdf",
+          "fecha_consulta": "2026-12-31",
+          "cita_literal_breve": "accidente de tráfico, caída de más de 1 metro de altura"
+        },
+        {
+          "fuente_organismo": "AEP (capítulo «Primeros auxilios»)",
+          "fuente_url": "https://static.aeped.es/capitulo_5_0_b962064ae5.pdf",
+          "fecha_consulta": "2026-12-31",
+          "cita_literal_breve": "Es un lactante menor de 1 año"
+        },
+        {
+          "fuente_organismo": "AEP (capítulo «Primeros auxilios»)",
+          "fuente_url": "https://static.aeped.es/capitulo_5_0_b962064ae5.pdf",
+          "fecha_consulta": "2026-12-31",
+          "cita_literal_breve": "ha de ser despertado un par de veces por la noche"
         }
       ],
       "estado_verificacion": "verificado",
-      "notas_verificacion": "Auditoría cerrada 2026-11-11. Aprobada por el autor el 2026-11-20 (lote 3, D21a–D21b), junto con D17a–D17b, sin comprobar aún en los PDF las citas del ERC y de la AEP. ERC 2025 manda en RCP y atragantamiento (excepción al principio 4 registrada en 05); AEP en quemaduras y traumatismo craneal. Fuentes en PDF: verificación manual (validate-sources avisa, no falla). Citas de la AEP comprobadas contra el texto del capítulo publicado en aeped.es; citas del ERC por capturas del autor. Conflictos resueltos con el ERC: compresión del lactante atragantado (ERC dos pulgares; AEP dos dedos), 5 ventilaciones iniciales, dos pulgares en RCP. Profundidad: ERC «al menos un tercio», AEP 4–5 cm (se muestran ambas). Retirado por falta de fuente: tamaño y «menor de 1 año» como criterios de gravedad de quemaduras, «chichón que no sale», «rechazo del alimento», «no adherente». Añadido AEP: lactante menor de 1 año con golpe en la cabeza → urgencias. 2026-11-19 (D17a–D17b): reincorporadas en quemaduras las zonas de especial riesgo (cara y cuello con 112, manos, pies, pliegues, articulaciones, genitales, palmas y plantas) y la quemadura eléctrica (112/061 siempre), con el mismo texto de la AEP que cuando-urgencias; solo hay una cita nueva en el inventario y el resto se comprueba a mano en el PDF; «orificios naturales» no incluido por falta de cita. Pendiente de comprobación manual (D21b, página sin tocar): «No apliques cremas ni pasta de dientes» frente a la crema hidratante que la AEP cita en cuando-urgencias; cifras de RCP del ERC sin cita (30:2, 100–120 por minuto, un tercio, 10 s, 1 s, 15:2, 1 minuto sin móvil, DEA por debajo de 25 kg); ampollas, gasas húmedas y ropa no pegada; golpe en la cabeza (pupila, vómitos repetidos, somnolencia, confusión, zona hundida, hematoma, «más de 1 metro» en menores de 1 año). Cubierto por validador de Capa 1 y tests Playwright.",
-      "ultima_revision": "2026-11-19",
+      "notas_verificacion": "Auditoría cerrada 2026-11-11. Aprobada por el autor el 2026-11-20 (lote 3, D21a–D21b), junto con D17a–D17b, sin comprobar aún en los PDF las citas del ERC y de la AEP. ERC 2025 manda en RCP y atragantamiento (excepción al principio 4 registrada en 05); AEP en quemaduras y traumatismo craneal. Fuentes en PDF: verificación manual (validate-sources avisa, no falla). Citas de la AEP comprobadas contra el texto del capítulo publicado en aeped.es; citas del ERC por capturas del autor. Conflictos resueltos con el ERC: compresión del lactante atragantado (ERC dos pulgares; AEP dos dedos), 5 ventilaciones iniciales, dos pulgares en RCP. Profundidad: ERC «al menos un tercio», AEP 4–5 cm (se muestran ambas). Retirado por falta de fuente: tamaño y «menor de 1 año» como criterios de gravedad de quemaduras, «chichón que no sale», «rechazo del alimento», «no adherente». Añadido AEP: lactante menor de 1 año con golpe en la cabeza → urgencias. 2026-11-19 (D17a–D17b): reincorporadas en quemaduras las zonas de especial riesgo (cara y cuello con 112, manos, pies, pliegues, articulaciones, genitales, palmas y plantas) y la quemadura eléctrica (112/061 siempre), con el mismo texto de la AEP que cuando-urgencias; solo hay una cita nueva en el inventario y el resto se comprueba a mano en el PDF; «orificios naturales» no incluido por falta de cita. 2026-12-31 (D97a): todas las citas y frases cotejadas en los PDF originales del ERC (pp. 126–132; la figura 28, p. 132, es una imagen leída a la vista) y de la AEP (pp. 153–196); resuelto lo pendiente de D21b. La caída de más de 1 metro pasa a valer a cualquier edad y las señales van a la par que cuando-urgencias (con test). Cubierto por validador de Capa 1 y tests Playwright.",
+      "ultima_revision": "2026-12-31",
       "relacionadas": ["cuando-urgencias", "introduccion-solidos", "silla-coche"],
       "afiliados_prioridad": false
     },
