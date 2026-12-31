@@ -136,7 +136,10 @@ test('página: fuentes enlazadas, fecha de revisión y textos retirados', async 
   ];
   for (const u of FUENTES) expect(await page.locator(`a[href="${u}"]`).count(), u).toBe(1);
   const body = (await page.locator('body').innerText()).replace(/\s+/g, ' ');
-  expect(body).toContain('Última revisión: 15 de noviembre de 2026');
+  expect(body).toContain('Última revisión: 31 de diciembre de 2026');
+  // Pautas de las fichas de Apiretal y Dalsy (D95a)
+  expect(body).toContain('dejar de darlo y consultar al médico');
+  expect(await txt(page, '#ibu-content .dose-note')).toContain('nunca menos de 4 horas entre tomas');
   expect(body).toContain('No se recomienda alternarlos de forma rutinaria');
   expect(body).not.toMatch(/Sí, puedes alternar|práctica segura|mín\. 4h|Actron|250 mg|basados en la AEP|fichas técnicas oficiales|72 horas|39,5|febrícula/);
   await expect(page.locator('.alt-pill')).toHaveCount(0);
