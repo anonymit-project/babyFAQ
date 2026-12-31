@@ -33,6 +33,7 @@ Ubicación en el repo: `docs/CLAUDE.md` y `docs/ESTADO.md` (el resto de rutas so
 | `docs/09-decisiones.md` | Registro de decisiones y motivos | Para no repetir debates; se añade al final |
 | `data/inventario.json` | Ficha de las 42 herramientas (nivel, prioridad, métricas, relacionadas, fuentes). Pesado | Solo interlinking, priorizar, fuentes, informes |
 | `contador.js` | Contador de visitas sin cookies (GoatCounter). La dirección de la cuenta está solo ahí | Cambiar la cuenta o medir algo nuevo |
+| `compartir.js` | Botón «Compartir esta herramienta»: va donde está su etiqueta `<script>` en cada página (debajo de la herramienta) y comparte solo el canonical | Cambiar el botón o añadirlo a una herramienta nueva |
 | `.github/workflows/pages.yml` | Define qué ficheros se publican en babyfaq.es | Al añadir ficheros públicos que no sean .html, o al migrar a Eleventy |
 | `scripts/`, `tests/`, `.github/workflows/validate.yml` | Validador de Capa 1: checks estáticos, fuentes y tests Playwright | Al auditar o cambiar una herramienta, y al añadir una al validador |
 | `eleventy.config.cjs`, `src/` | Capa de build: layout común (`src/_includes/layouts/herramienta.njk`) y, por herramienta migrada, una plantilla `.njk` + un `.json` de datos | Migrar o editar una herramienta ya migrada |

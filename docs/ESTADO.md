@@ -129,6 +129,7 @@ Actualizar al terminar cada sesión. Última actualización: 2026-12-31.
 - Auditoría de `cuna-a-cama` (2026-12-31, D88a–D88c), la última de Nivel 2: lista y porcentaje conservados y rotulados, señal nueva «Mide 89 cm o más» (AAP), arreglados el aviso que se borraba al cambiar la edad y el deslizamiento sobre la lista en el móvil, y 12 fuentes concretas. Citas en el inventario; test nuevo `tests/cuna-a-cama.spec.mjs`; alta en `DEFAULT_FILES` y `validate:sources`. **Ronda de auditorías de Nivel 1 y 2 terminada.**
 - `calculadora-lactancia` reforzada (2026-12-31, D90a–D90b): tabla visible de 13 pesos × 5 bebidas con las cifras de la calculadora, aviso de la AAP (2 horas desde la última bebida) en la tabla y en el resultado, 4 herramientas relacionadas más y textos para lectores de pantalla corregidos. GA4 en la portada. 4 tests nuevos.
 - Google Analytics retirado de todas las páginas (2026-12-31, D91a): lo sustituye `contador.js`, que avisa a GoatCounter sin guardar nada en el móvil. GA4 conserva lo anterior, pero no recibe visitas nuevas. Test nuevo `tests/contador.spec.mjs`.
+- Botón «Compartir esta herramienta» en las 42 herramientas (2026-12-31, D92a): comparte solo el enlace y GoatCounter cuenta cada uso como `compartir-<herramienta>`. Test nuevo `tests/compartir.spec.mjs`.
 
 ## Siguiente
 - Siguiente a proponer: añadir la edad del bebé a `semanas-a-meses` («48/50/60 semanas cuántos meses son»); después, migrar a Eleventy las 9 de Nivel 1. Medir «tabla alcohol lactancia» del 2027-01-28 al 2027-02-11.
