@@ -3969,12 +3969,216 @@
         "periodo": "2026-08-06 a 2026-11-03"
       },
       "organismos_candidatos": [
+        "AEPap",
         "AEP",
-        "AAP"
+        "MedlinePlus",
+        "AAP",
+        "NHS",
+        "AAFP"
       ],
-      "fuentes": [],
-      "estado_verificacion": "pendiente",
-      "ultima_revision": null,
+      "fuentes": [
+        {
+          "fuente_organismo": "AEPap (Programa de Salud Infantil, consejo anticipado, 2009, p. 342)",
+          "fuente_url": "https://aepap.org/wp-content/uploads/2024/02/PSI-Consejo-anticipado.pdf",
+          "fecha_consulta": "2026-12-31",
+          "cita_literal_breve": "Se suele conseguir entre los 2 y 3 años, con un amplio margen"
+        },
+        {
+          "fuente_organismo": "AEPap (Programa de Salud Infantil, consejo anticipado, 2009, p. 343)",
+          "fuente_url": "https://aepap.org/wp-content/uploads/2024/02/PSI-Consejo-anticipado.pdf",
+          "fecha_consulta": "2026-12-31",
+          "cita_literal_breve": "No es conveniente iniciar el aprendizaje antes de los 2 años (salvo que el niño"
+        },
+        {
+          "fuente_organismo": "AEPap (Programa de Salud Infantil, consejo anticipado, 2009, p. 343)",
+          "fuente_url": "https://aepap.org/wp-content/uploads/2024/02/PSI-Consejo-anticipado.pdf",
+          "fecha_consulta": "2026-12-31",
+          "cita_literal_breve": "antes de empezar con el aprendizaje consultar con el pediatra"
+        },
+        {
+          "fuente_organismo": "AEPap (Programa de Salud Infantil, consejo anticipado, 2009, p. 343)",
+          "fuente_url": "https://aepap.org/wp-content/uploads/2024/02/PSI-Consejo-anticipado.pdf",
+          "fecha_consulta": "2026-12-31",
+          "cita_literal_breve": "En esa fase es conveniente retirar el pañal de día"
+        },
+        {
+          "fuente_organismo": "AEPap (Programa de Salud Infantil, consejo anticipado, 2009, p. 343)",
+          "fuente_url": "https://aepap.org/wp-content/uploads/2024/02/PSI-Consejo-anticipado.pdf",
+          "fecha_consulta": "2026-12-31",
+          "cita_literal_breve": "Cuando el niño se levante con el pañal seco por las mañanas durante una temporada"
+        },
+        {
+          "fuente_organismo": "AEPap (Programa de Salud Infantil, consejo anticipado, 2009, p. 344)",
+          "fuente_url": "https://aepap.org/wp-content/uploads/2024/02/PSI-Consejo-anticipado.pdf",
+          "fecha_consulta": "2026-12-31",
+          "cita_literal_breve": "después de 2 comidas, durante 5-10 minutos sin forzar más tiempo"
+        },
+        {
+          "fuente_organismo": "AEPap (Programa de Salud Infantil, consejo anticipado, 2009, p. 344)",
+          "fuente_url": "https://aepap.org/wp-content/uploads/2024/02/PSI-Consejo-anticipado.pdf",
+          "fecha_consulta": "2026-12-31",
+          "cita_literal_breve": "intentar que se siente aproximadamente cada 2 horas"
+        },
+        {
+          "fuente_organismo": "AEPap (Programa de Salud Infantil, consejo anticipado, 2009, p. 344)",
+          "fuente_url": "https://aepap.org/wp-content/uploads/2024/02/PSI-Consejo-anticipado.pdf",
+          "fecha_consulta": "2026-12-31",
+          "cita_literal_breve": "No pensar que por ser primavera o verano"
+        },
+        {
+          "fuente_organismo": "AEPap (Programa de Salud Infantil, consejo anticipado, 2009, p. 344)",
+          "fuente_url": "https://aepap.org/wp-content/uploads/2024/02/PSI-Consejo-anticipado.pdf",
+          "fecha_consulta": "2026-12-31",
+          "cita_literal_breve": "Una vez que se quita el pañal no hay que volverlo a poner"
+        },
+        {
+          "fuente_organismo": "AEPap, Familia y Salud (Controlando esfínteres, ¿cómo lo hago?)",
+          "fuente_url": "https://www.familiaysalud.es/podemos-prevenir/eventos-del-desarrollo/consejo-anticipado/controlando-esfinteres-como-lo-hago",
+          "fecha_consulta": "2026-12-31",
+          "cita_literal_breve": "No se trata de un capricho, desobediencia o vaguería del niño"
+        },
+        {
+          "fuente_organismo": "AEPap, Familia y Salud (Controlando esfínteres, ¿cómo lo hago?)",
+          "fuente_url": "https://www.familiaysalud.es/podemos-prevenir/eventos-del-desarrollo/consejo-anticipado/controlando-esfinteres-como-lo-hago",
+          "fecha_consulta": "2026-12-31",
+          "cita_literal_breve": "retrocesos normales y transitorios"
+        },
+        {
+          "fuente_organismo": "AEPap, Familia y Salud (Controlando esfínteres, ¿cómo lo hago?)",
+          "fuente_url": "https://www.familiaysalud.es/podemos-prevenir/eventos-del-desarrollo/consejo-anticipado/controlando-esfinteres-como-lo-hago",
+          "fecha_consulta": "2026-12-31",
+          "cita_literal_breve": "si por no usarlo causa estreñimiento"
+        },
+        {
+          "fuente_organismo": "AEPap, Familia y Salud (Controlando esfínteres, ¿cómo lo hago?)",
+          "fuente_url": "https://www.familiaysalud.es/podemos-prevenir/eventos-del-desarrollo/consejo-anticipado/controlando-esfinteres-como-lo-hago",
+          "fecha_consulta": "2026-12-31",
+          "cita_literal_breve": "un poco más tarde el vesical"
+        },
+        {
+          "fuente_organismo": "AEPap, Familia y Salud (Controlando esfínteres, ¿cómo lo hago?)",
+          "fuente_url": "https://www.familiaysalud.es/podemos-prevenir/eventos-del-desarrollo/consejo-anticipado/controlando-esfinteres-como-lo-hago",
+          "fecha_consulta": "2026-12-31",
+          "cita_literal_breve": "levantarse de la siesta con el pañal seco"
+        },
+        {
+          "fuente_organismo": "AEPap, Familia y Salud (¿Cómo y cuándo quitamos el pañal en la escuela?)",
+          "fuente_url": "https://www.familiaysalud.es/salud-y-escuela/educacion-infantil-0/educacion-para-la-salud/como-y-cuando-quitamos-el-panal-en-la",
+          "fecha_consulta": "2026-12-31",
+          "cita_literal_breve": "es mejor parar el entrenamiento y esperar un tiempo"
+        },
+        {
+          "fuente_organismo": "AEPap, Familia y Salud (¿Cómo y cuándo quitamos el pañal en la escuela?)",
+          "fuente_url": "https://www.familiaysalud.es/salud-y-escuela/educacion-infantil-0/educacion-para-la-salud/como-y-cuando-quitamos-el-panal-en-la",
+          "fecha_consulta": "2026-12-31",
+          "cita_literal_breve": "se lleva la mano a la zona genital o a la tripa"
+        },
+        {
+          "fuente_organismo": "AEP, En Familia (Enuresis)",
+          "fuente_url": "https://www.aeped.es/enfamilia/salud-en-familia/enuresis",
+          "fecha_consulta": "2026-12-31",
+          "cita_literal_breve": "Habitualmente el control durante el sueño se consigue entre los 2 y 4 años"
+        },
+        {
+          "fuente_organismo": "AEP, En Familia (Enuresis)",
+          "fuente_url": "https://www.aeped.es/enfamilia/salud-en-familia/enuresis",
+          "fecha_consulta": "2026-12-31",
+          "cita_literal_breve": "A los 5 años, 1 de cada 6 niños moja la cama"
+        },
+        {
+          "fuente_organismo": "AEP, En Familia (Enuresis)",
+          "fuente_url": "https://www.aeped.es/enfamilia/salud-en-familia/enuresis",
+          "fecha_consulta": "2026-12-31",
+          "cita_literal_breve": "consulte siempre que el niño moje la cama casi todas las noches"
+        },
+        {
+          "fuente_organismo": "AEP, En Familia (Enuresis)",
+          "fuente_url": "https://www.aeped.es/enfamilia/salud-en-familia/enuresis",
+          "fecha_consulta": "2026-12-31",
+          "cita_literal_breve": "Dolor, escozor o dificultad para orinar. Orina turbia, maloliente o con sangre"
+        },
+        {
+          "fuente_organismo": "AEP, En Familia (Enuresis)",
+          "fuente_url": "https://www.aeped.es/enfamilia/salud-en-familia/enuresis",
+          "fecha_consulta": "2026-12-31",
+          "cita_literal_breve": "Cambios en la cantidad o en el número de veces que orina al día"
+        },
+        {
+          "fuente_organismo": "MedlinePlus (consejos para aprender a usar el inodoro; fuente estadounidense)",
+          "fuente_url": "https://medlineplus.gov/spanish/ency/patientinstructions/000944.htm",
+          "fecha_consulta": "2026-12-31",
+          "cita_literal_breve": "entre las edades de 18 y 30 meses"
+        },
+        {
+          "fuente_organismo": "MedlinePlus (consejos para aprender a usar el inodoro; fuente estadounidense)",
+          "fuente_url": "https://medlineplus.gov/spanish/ency/patientinstructions/000944.htm",
+          "fecha_consulta": "2026-12-31",
+          "cita_literal_breve": "Permanece seco durante al menos 2 horas durante el día"
+        },
+        {
+          "fuente_organismo": "MedlinePlus (consejos para aprender a usar el inodoro; fuente estadounidense)",
+          "fuente_url": "https://medlineplus.gov/spanish/ency/patientinstructions/000944.htm",
+          "fecha_consulta": "2026-12-31",
+          "cita_literal_breve": "alrededor de 3 a 6 meses para aprender a usar el baño"
+        },
+        {
+          "fuente_organismo": "MedlinePlus (consejos para aprender a usar el inodoro; fuente estadounidense)",
+          "fuente_url": "https://medlineplus.gov/spanish/ency/patientinstructions/000944.htm",
+          "fecha_consulta": "2026-12-31",
+          "cita_literal_breve": "espere unas semanas antes de intentar otra vez"
+        },
+        {
+          "fuente_organismo": "MedlinePlus (consejos para aprender a usar el inodoro; fuente estadounidense)",
+          "fuente_url": "https://medlineplus.gov/spanish/ency/patientinstructions/000944.htm",
+          "fecha_consulta": "2026-12-31",
+          "cita_literal_breve": "No usa el inodoro después de los 4 años de edad"
+        },
+        {
+          "fuente_organismo": "MedlinePlus (consejos para aprender a usar el inodoro; fuente estadounidense)",
+          "fuente_url": "https://medlineplus.gov/spanish/ency/patientinstructions/000944.htm",
+          "fecha_consulta": "2026-12-31",
+          "cita_literal_breve": "ahora está teniendo más accidentes"
+        },
+        {
+          "fuente_organismo": "AAP, HealthyChildren (The Right Age to Potty Train; fuente estadounidense)",
+          "fuente_url": "https://www.healthychildren.org/English/ages-stages/toddler/toilet-training/Pages/the-right-age-to-toilet-train.aspx",
+          "fecha_consulta": "2026-12-31",
+          "cita_literal_breve": "Is dry at least 2 hours at a time during the day"
+        },
+        {
+          "fuente_organismo": "AAP, HealthyChildren (The Right Age to Potty Train; fuente estadounidense)",
+          "fuente_url": "https://www.healthychildren.org/English/ages-stages/toddler/toilet-training/Pages/the-right-age-to-toilet-train.aspx",
+          "fecha_consulta": "2026-12-31",
+          "cita_literal_breve": "Can walk to and from the bathroom and help undress themselves"
+        },
+        {
+          "fuente_organismo": "NHS, Reino Unido (quitar el pañal)",
+          "fuente_url": "https://www.nhs.uk/best-start-in-life/toddler/potty-training-your-child/",
+          "fecha_consulta": "2026-12-31",
+          "cita_literal_breve": "between 18 months and 2-and-a-half years old"
+        },
+        {
+          "fuente_organismo": "NHS, Reino Unido (quitar el pañal)",
+          "fuente_url": "https://www.nhs.uk/best-start-in-life/toddler/potty-training-your-child/",
+          "fecha_consulta": "2026-12-31",
+          "cita_literal_breve": "This happens naturally over time and is not something you need to teach"
+        },
+        {
+          "fuente_organismo": "AAFP, médicos de familia de EE. UU. (Toilet Training, 2019)",
+          "fuente_url": "https://www.aafp.org/pubs/afp/issues/2019/1015/p468.html",
+          "fecha_consulta": "2026-12-31",
+          "cita_literal_breve": "32.5 months for girls and 35 months for boys"
+        },
+        {
+          "fuente_organismo": "AAFP, médicos de familia de EE. UU. (Toilet Training, 2019)",
+          "fuente_url": "https://www.aafp.org/pubs/afp/issues/2019/1015/p468.html",
+          "fecha_consulta": "2026-12-31",
+          "cita_literal_breve": "no training method is superior to"
+        }
+      ],
+      "estado_verificacion": "verificado",
+      "notas_verificacion": "2026-12-31 (D83a–D83c): PDF de la AEPap y ficha «Enuresis» de la AEP leídos por Claude en el original; el resto, a través de resúmenes con citas. El número de señales (3 y 5) es orientación de babyFAQ, con test.",
+      "ultima_revision": "2026-12-31",
       "relacionadas": [
         "talla-panal",
         "desarrollo",
