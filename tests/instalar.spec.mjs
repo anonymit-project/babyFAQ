@@ -30,7 +30,7 @@ test('el manifest tiene iconos PNG de 192 y 512, y cada uno mide lo que dice', (
 const portada = `file://${resolve('index.html')}`;
 const boton = page => page.getByRole('button', { name: 'Instalar babyFAQ en este dispositivo' });
 
-test('sin aviso del navegador no hay botón; con él, el botón lo abre', async ({ page }) => {
+test('en ordenador, sin aviso del navegador no hay botón; con él, el botón lo abre', async ({ page }) => {
   await page.goto(portada);
   await expect(boton(page)).toBeHidden();
   await page.evaluate(() => {
@@ -48,7 +48,7 @@ test.describe('en iPhone', () => {
 
   test('el botón enseña y esconde los pasos', async ({ page }) => {
     await page.goto(portada);
-    const pasos = page.getByText('Añadir a pantalla de inicio');
+    const pasos = page.locator('#install-ios').getByText('Añadir a pantalla de inicio');
     await expect(pasos).toBeHidden();
     await boton(page).click();
     await expect(pasos).toBeVisible();
@@ -60,5 +60,29 @@ test.describe('en iPhone', () => {
     await page.addInitScript(() => Object.defineProperty(navigator, 'standalone', { get: () => true }));
     await page.goto(portada);
     await expect(boton(page)).toBeHidden();
+  });
+});
+
+test.describe('en Android', () => {
+  test.use({ userAgent: 'Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0.0.0 Mobile Safari/537.36' });
+
+  test('sin aviso del navegador, el botón sale y explica los pasos del menú', async ({ page }) => {
+    await page.goto(portada);
+    await boton(page).click();
+    await expect(page.getByText('Instalar aplicación')).toBeVisible();
+    await expect(page.getByText('Compartir')).toBeHidden();
+  });
+
+  test('con aviso, el botón lo abre y sigue ahí por si se cancela', async ({ page }) => {
+    await page.goto(portada);
+    await page.evaluate(() => {
+      const e = new Event('beforeinstallprompt');
+      e.prompt = () => { window.abierto = true; };
+      window.dispatchEvent(e);
+    });
+    await boton(page).click();
+    expect(await page.evaluate(() => window.abierto)).toBe(true);
+    await boton(page).click();
+    await expect(page.getByText('Instalar aplicación')).toBeVisible();
   });
 });
