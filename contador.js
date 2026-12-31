@@ -47,6 +47,9 @@
     enviar(datos);
   }
 
+  // Para contar un uso dentro de la página (p. ej. el botón «Compartir»). El nombre no empieza por «/»
+  window.contarEvento = (nombre, titulo) => enviar({ p: nombre, t: titulo, e: true });
+
   // Si la página se abre en segundo plano, espera a que se vea
   if (document.visibilityState === 'visible') visita();
   else document.addEventListener('visibilitychange', function alVerse() {
