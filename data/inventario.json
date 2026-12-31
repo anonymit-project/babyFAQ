@@ -3942,11 +3942,196 @@
         "periodo": "2026-08-06 a 2026-11-03"
       },
       "organismos_candidatos": [
-        "AEP"
+        "AEP",
+        "AEPap",
+        "ADA",
+        "AAP"
       ],
-      "fuentes": [],
-      "estado_verificacion": "pendiente",
-      "ultima_revision": null,
+      "fuentes": [
+        {
+          "fuente_organismo": "ADA, dentistas de EE. UU. (Baby Teeth Eruption Chart, 2012; fuente estadounidense)",
+          "fuente_url": "https://www.mouthhealthy.org/-/media/project/ada-organization/ada/mouthhealthy/files/activity-sheets/adaprimarytoothdev_eng.pdf",
+          "fecha_consulta": "2026-12-31",
+          "cita_literal_breve": "Central incisor 8-12 mos. 6-7 yrs."
+        },
+        {
+          "fuente_organismo": "ADA, dentistas de EE. UU. (Baby Teeth Eruption Chart, 2012; fuente estadounidense)",
+          "fuente_url": "https://www.mouthhealthy.org/-/media/project/ada-organization/ada/mouthhealthy/files/activity-sheets/adaprimarytoothdev_eng.pdf",
+          "fecha_consulta": "2026-12-31",
+          "cita_literal_breve": "Canine (cuspid) 16-22 mos. 10-12 yrs."
+        },
+        {
+          "fuente_organismo": "AEPap (Actitud del pediatra ante los trastornos de la erupción dentaria, 2005, p. 302)",
+          "fuente_url": "https://aepap.org/sites/default/files/erupciondentaria.pdf",
+          "fecha_consulta": "2026-12-31",
+          "cita_literal_breve": "Erupción de los dientes de leche. Edad media y desviación estándar en meses"
+        },
+        {
+          "fuente_organismo": "AEPap, Familia y Salud (Dentición del bebé, ¿qué es normal y qué alteración?)",
+          "fuente_url": "https://www.familiaysalud.es/vivimos-sanos/higiene/salud-bucodental/denticion-del-bebe-que-es-normal-y-que-alteracion",
+          "fecha_consulta": "2026-12-31",
+          "cita_literal_breve": "si no ha salido ningún diente hacia los 15-16 meses"
+        },
+        {
+          "fuente_organismo": "AEPap, Familia y Salud (Dentición del bebé, ¿qué es normal y qué alteración?)",
+          "fuente_url": "https://www.familiaysalud.es/vivimos-sanos/higiene/salud-bucodental/denticion-del-bebe-que-es-normal-y-que-alteracion",
+          "fecha_consulta": "2026-12-31",
+          "cita_literal_breve": "A veces no sale ningún diente hasta los 12-13 meses"
+        },
+        {
+          "fuente_organismo": "AEPap, Familia y Salud (Dentición del bebé, ¿qué es normal y qué alteración?)",
+          "fuente_url": "https://www.familiaysalud.es/vivimos-sanos/higiene/salud-bucodental/denticion-del-bebe-que-es-normal-y-que-alteracion",
+          "fecha_consulta": "2026-12-31",
+          "cita_literal_breve": "tarda más de 6 meses en salir el diente del lado contrario"
+        },
+        {
+          "fuente_organismo": "AEPap, Familia y Salud (Dentición del bebé, ¿qué es normal y qué alteración?)",
+          "fuente_url": "https://www.familiaysalud.es/vivimos-sanos/higiene/salud-bucodental/denticion-del-bebe-que-es-normal-y-que-alteracion",
+          "fecha_consulta": "2026-12-31",
+          "cita_literal_breve": "suele ser un defecto del esmalte dental"
+        },
+        {
+          "fuente_organismo": "AEPap, Familia y Salud (No le salen los dientes a mi bebé, ¿le faltará alguna vitamina?)",
+          "fuente_url": "https://www.familiaysalud.es/vivimos-sanos/higiene/salud-bucodental/no-le-salen-los-dientes-mi-bebe-le-faltara-alguna-vitamina",
+          "fecha_consulta": "2026-12-31",
+          "cita_literal_breve": "Si a los 18 meses el niño no tiene ningún diente se debe consultar"
+        },
+        {
+          "fuente_organismo": "AEPap, Familia y Salud (No le salen los dientes a mi bebé, ¿le faltará alguna vitamina?)",
+          "fuente_url": "https://www.familiaysalud.es/vivimos-sanos/higiene/salud-bucodental/no-le-salen-los-dientes-mi-bebe-le-faltara-alguna-vitamina",
+          "fecha_consulta": "2026-12-31",
+          "cita_literal_breve": "A las niñas generalmente les salen los dientes antes que a los niños"
+        },
+        {
+          "fuente_organismo": "AEPap, Familia y Salud (Los dientes de leche, ¿por qué son tan importantes?)",
+          "fuente_url": "https://www.familiaysalud.es/vivimos-sanos/higiene/salud-bucodental/los-dientes-de-leche-por-que-son-tan-importantes",
+          "fecha_consulta": "2026-12-31",
+          "cita_literal_breve": "Mantener el espacio para los dientes permanentes"
+        },
+        {
+          "fuente_organismo": "AEPap, Familia y Salud (¿Cómo se cuidan los dientes de un niño menor de 2 años?)",
+          "fuente_url": "https://www.familiaysalud.es/vivimos-sanos/higiene/salud-bucodental/como-se-cuidan-los-dientes-de-un-nino-menor-de-2-anos",
+          "fecha_consulta": "2026-12-31",
+          "cita_literal_breve": "No hay una opinión única"
+        },
+        {
+          "fuente_organismo": "AEP, En Familia (Le están saliendo los dientes a mi bebé)",
+          "fuente_url": "https://www.aeped.es/enfamilia/salud-en-familia/le-estan-saliendo-dientes-mi-bebe",
+          "fecha_consulta": "2026-12-31",
+          "cita_literal_breve": "Los primeros dientes suelen salir entre los 6 y los 12 meses"
+        },
+        {
+          "fuente_organismo": "AEP, En Familia (Le están saliendo los dientes a mi bebé)",
+          "fuente_url": "https://www.aeped.es/enfamilia/salud-en-familia/le-estan-saliendo-dientes-mi-bebe",
+          "fecha_consulta": "2026-12-31",
+          "cita_literal_breve": "Antes de los 3 años suele completarse la erupción de la dentición infantil"
+        },
+        {
+          "fuente_organismo": "AEP, En Familia (Le están saliendo los dientes a mi bebé)",
+          "fuente_url": "https://www.aeped.es/enfamilia/salud-en-familia/le-estan-saliendo-dientes-mi-bebe",
+          "fecha_consulta": "2026-12-31",
+          "cita_literal_breve": "estos síntomas no son debidos a la erupción de los dientes"
+        },
+        {
+          "fuente_organismo": "AEP, En Familia (Le están saliendo los dientes a mi bebé)",
+          "fuente_url": "https://www.aeped.es/enfamilia/salud-en-familia/le-estan-saliendo-dientes-mi-bebe",
+          "fecha_consulta": "2026-12-31",
+          "cita_literal_breve": "el tardío también lo será a la hora de cambiar los dientes"
+        },
+        {
+          "fuente_organismo": "AEP, En Familia (Le están saliendo los dientes a mi bebé)",
+          "fuente_url": "https://www.aeped.es/enfamilia/salud-en-familia/le-estan-saliendo-dientes-mi-bebe",
+          "fecha_consulta": "2026-12-31",
+          "cita_literal_breve": "los geles que contienen benzocaína pueden producir una enfermedad de la sangre"
+        },
+        {
+          "fuente_organismo": "AEP, En Familia (Le están saliendo los dientes a mi bebé)",
+          "fuente_url": "https://www.aeped.es/enfamilia/salud-en-familia/le-estan-saliendo-dientes-mi-bebe",
+          "fecha_consulta": "2026-12-31",
+          "cita_literal_breve": "tienen peligro de poder producir estrangulamiento"
+        },
+        {
+          "fuente_organismo": "AEP, En Familia (Flúor y prevención de la caries: cómo aplicarlo y a quién)",
+          "fuente_url": "https://www.aeped.es/enfamilia/salud-en-familia/fluor-previene-caries-como-aplicarlo-quien",
+          "fecha_consulta": "2026-12-31",
+          "cita_literal_breve": "La cantidad de pasta será como un grano de arroz"
+        },
+        {
+          "fuente_organismo": "AEP, En Familia (Flúor y prevención de la caries: cómo aplicarlo y a quién)",
+          "fuente_url": "https://www.aeped.es/enfamilia/salud-en-familia/fluor-previene-caries-como-aplicarlo-quien",
+          "fecha_consulta": "2026-12-31",
+          "cita_literal_breve": "la cantidad de pasta será equivalente a un guisante"
+        },
+        {
+          "fuente_organismo": "AEP, En Familia (Flúor y prevención de la caries: cómo aplicarlo y a quién)",
+          "fuente_url": "https://www.aeped.es/enfamilia/salud-en-familia/fluor-previene-caries-como-aplicarlo-quien",
+          "fecha_consulta": "2026-12-31",
+          "cita_literal_breve": "realizado por un adulto hasta aproximadamente los 8 años de edad"
+        },
+        {
+          "fuente_organismo": "AEP, En Familia (10 recomendaciones sobre el cuidado de los dientes de los niños)",
+          "fuente_url": "https://www.aeped.es/enfamilia/actualidad/10-recomendaciones-sobre-cuidado-dientes-ninos",
+          "fecha_consulta": "2026-12-31",
+          "cita_literal_breve": "No acostar al niño con un biberón que contenga algo que no sea agua"
+        },
+        {
+          "fuente_organismo": "AEP, En Familia (10 recomendaciones sobre el cuidado de los dientes de los niños)",
+          "fuente_url": "https://www.aeped.es/enfamilia/actualidad/10-recomendaciones-sobre-cuidado-dientes-ninos",
+          "fecha_consulta": "2026-12-31",
+          "cita_literal_breve": "la revisión por un odontopediatra desde el primer año de vida"
+        },
+        {
+          "fuente_organismo": "AEP, En Familia (10 recomendaciones sobre el cuidado de los dientes de los niños)",
+          "fuente_url": "https://www.aeped.es/enfamilia/actualidad/10-recomendaciones-sobre-cuidado-dientes-ninos",
+          "fecha_consulta": "2026-12-31",
+          "cita_literal_breve": "No mojar su chupete en sustancias dulces"
+        },
+        {
+          "fuente_organismo": "AEP, En Familia (Caries en los niños: cómo prevenirlas)",
+          "fuente_url": "https://www.aeped.es/enfamilia/salud-en-familia/caries-en-ninos-como-prevenirlas",
+          "fecha_consulta": "2026-12-31",
+          "cita_literal_breve": "los azúcares quedan adheridos durante horas"
+        },
+        {
+          "fuente_organismo": "AEP, En Familia (Dientes del bebé: ¿Hay que limpiar ya el primer diente?)",
+          "fuente_url": "https://www.aeped.es/enfamilia/salud-en-familia/dientes-bebe-hay-que-limpiar-ya-primer-diente-bebe",
+          "fecha_consulta": "2026-12-31",
+          "cita_literal_breve": "Tan pronto sale el primer diente ya es susceptible a la caries"
+        },
+        {
+          "fuente_organismo": "AEP, En Familia (Dientes. ¿Por qué los tenemos? ¿Qué hace que salgan?)",
+          "fuente_url": "https://www.aeped.es/enfamilia/salud-en-familia/por-que-tenemos-dientes",
+          "fecha_consulta": "2026-12-31",
+          "cita_literal_breve": "necesarios para el desarrollo adecuado del lenguaje y de la masticación"
+        },
+        {
+          "fuente_organismo": "AEP, En Familia (Golpes en los dientes)",
+          "fuente_url": "https://www.aeped.es/enfamilia/salud-en-familia/golpes-en-dientes-0",
+          "fecha_consulta": "2026-12-31",
+          "cita_literal_breve": "NO se debe intentar recolocar el diente"
+        },
+        {
+          "fuente_organismo": "AEP, En Familia (Golpes en los dientes)",
+          "fuente_url": "https://www.aeped.es/enfamilia/salud-en-familia/golpes-en-dientes-0",
+          "fecha_consulta": "2026-12-31",
+          "cita_literal_breve": "Todos los golpes dentales deben ser valorados posteriormente por el dentista"
+        },
+        {
+          "fuente_organismo": "AAP, HealthyChildren (When Do Children Start Losing Their Baby Teeth?; fuente estadounidense)",
+          "fuente_url": "https://www.healthychildren.org/English/healthy-living/oral-health/Pages/When-Children-Begin-to-Lose-their-Baby-Teeth.aspx",
+          "fecha_consulta": "2026-12-31",
+          "cita_literal_breve": "Baby teeth ordinarily are shed first at about age 6"
+        },
+        {
+          "fuente_organismo": "AAP, HealthyChildren (When Does Teething Start?; fuente estadounidense)",
+          "fuente_url": "https://www.healthychildren.org/English/ages-stages/baby/teething-tooth-care/Pages/Teething-4-to-7-Months.aspx",
+          "fecha_consulta": "2026-12-31",
+          "cita_literal_breve": "The timing may be influenced by heredity"
+        }
+      ],
+      "estado_verificacion": "verificado",
+      "notas_verificacion": "2026-12-31 (D84a–D84c): PDF de la AEPap y fichas de la AEP leídos por Claude en el original; ADA, Familia y Salud y AAP, a través de resúmenes con citas.",
+      "ultima_revision": "2026-12-31",
       "relacionadas": [
         "denticion-alivio",
         "desarrollo",
