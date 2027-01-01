@@ -97,6 +97,15 @@
     .columnas { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; align-items: start; }
     dialog { margin: auto; border-radius: 24px; }
   }
+
+  /* Colores propios de esta página en modo oscuro (los comunes están en la plantilla) */
+  @media screen and (prefers-color-scheme: dark) {
+    .card.apuntado { border-color: var(--sage); } /* la regla común de .card no debe apagar el borde verde */
+    .pecho-der { background: #2b4534; }
+    .pecho:active, .otro:active { filter: brightness(1.25); }
+    .aviso-guardar { background: #4a1f1c; color: #ffd0cb; }
+    dialog::backdrop { background: rgba(0,0,0,0.65); }
+  }
 {% endraw %}{% endblock %}
 
 {% block contenido %}

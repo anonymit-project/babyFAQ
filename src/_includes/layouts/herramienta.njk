@@ -9,7 +9,9 @@
 <meta property="og:description" content="{{ ogDescription or description }}">
 <meta property="og:type" content="website">
 <meta property="og:url" content="{{ site.url }}{{ page.url }}">
-<meta name="theme-color" content="{{ site.themeColor }}">
+{% if oscuro %}<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#1c1512" media="(prefers-color-scheme: dark)">
+{% endif %}<meta name="theme-color" content="{{ site.themeColor }}">
 <link rel="canonical" href="{{ site.url }}{{ page.url }}">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="manifest" href="/manifest.json">
@@ -83,7 +85,23 @@
     .blob-2 { width: 180px; height: 180px; opacity: 0.25; bottom: -40px; left: 40px; }
   }
 {% endraw %}
-{% block css %}{% endblock %}
+{% block css %}{% endblock %}{% if oscuro %}
+  /* ── Modo oscuro (D119a): sigue el ajuste del móvil. Solo pantalla: al imprimir sale en claro ── */
+  @media screen and (prefers-color-scheme: dark) {
+    :root {
+      color-scheme: dark;
+      --cream: #1c1512; --warm-white: #28201b; --blush: #55352b;
+      --terracota: #e29b7f; --deep: #f1e6dc; --mid: #cbb5a8; --soft: #a8928a;
+      --sage: #7aaa8a; --sage-bg: #203027;
+    }
+    .blob-1 { background: #2e4a6e; }
+    .blob-2 { background: #2c4d38; }
+    .badge { background: #22354a; color: #a9ccee; }
+    .card { border-color: rgba(203,181,168,0.14); box-shadow: none; }
+    /* compartir.js trae sus colores claros: «body» delante para ganarles */
+    body .compartir { color: var(--mid); }
+    body .compartir button, body .compartir input { background: var(--warm-white); border-color: var(--soft); }
+  }{% endif %}
 </style>
 
 <script defer src="/contador.js"></script>
