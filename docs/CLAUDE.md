@@ -31,8 +31,10 @@ Ubicación en el repo: `docs/CLAUDE.md` y `docs/ESTADO.md` (el resto de rutas so
 | `docs/07-monetizacion.md` | Reglas de afiliados Amazon | Solo si se habla de ingresos |
 | `docs/08-agentes-y-flujos.md` | Cómo se automatiza y se migra a Eleventy | Eleventy, tests, monitor de fuentes, agentes |
 | `docs/09-decisiones.md` | Registro de decisiones y motivos | Para no repetir debates; se añade al final |
+| `docs/10-mantenimiento.md` | Lo poco que hay que mirar al año si nadie mantiene la web | Mantener la web sin Claude; al añadir algo que pueda caducar |
 | `data/inventario.json` | Ficha de las 43 herramientas (nivel, prioridad, métricas, relacionadas, fuentes). Pesado | Solo interlinking, priorizar, fuentes, informes |
 | `contador.js` | Contador de visitas sin cookies (GoatCounter). La dirección de la cuenta está solo ahí | Cambiar la cuenta o medir algo nuevo |
+| `vigencia.js` | Aviso arriba de las herramientas de salud con más de 2 años sin revisar o con un calendario de vacunas de otro año (D113a). Lee la «Última revisión» del pie | Cambiar el plazo o el texto; añadir una herramienta de salud o cambiar el año del calendario |
 | `compartir.js` | Botón «Compartir esta herramienta»: va donde está su etiqueta `<script>` en cada página (debajo de la herramienta) y comparte solo el canonical | Cambiar el botón o añadirlo a una herramienta nueva |
 | `.github/workflows/pages.yml` | Define qué ficheros se publican en babyfaq.es | Al añadir ficheros públicos que no sean .html, o al migrar a Eleventy |
 | `scripts/`, `tests/`, `.github/workflows/validate.yml` | Validador de Capa 1: checks estáticos, fuentes y tests Playwright | Al auditar o cambiar una herramienta, y al añadir una al validador |

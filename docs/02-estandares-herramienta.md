@@ -33,6 +33,7 @@ La gracia de la web es interpretar los datos: metes tu caso y sales con algo que
 
 ## Técnico
 - Contador de visitas sin cookies `<script defer src="/contador.js"></script>` (D91a; nada de Google Analytics) · `<link rel="icon" href="/favicon.svg" type="image/svg+xml">` · `<meta name="theme-color" content="#fdf6ee">` · `lang="es"`.
+- En salud (Nivel 1 y 2), `<script defer src="/vigencia.js"></script>` (D113a; el layout ya lo lleva). Necesita un `<header>` y, al pie, «Última revisión: D de mes de AAAA» con el enlace a `como-verificamos.html`.
 - Instalable (D89a): manifest, icono de iPhone, metas de app y registro de `sw.js`, como en cualquier otra página (lo comprueba `tests/instalar.spec.mjs`).
 - `aria-label` en todos los controles interactivos (botones +/−, toggles).
 - Disclaimer médico al pie en toda herramienta de salud.

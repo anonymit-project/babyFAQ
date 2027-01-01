@@ -150,6 +150,7 @@ Actualizar al terminar cada sesión. Última actualización: 2027-01-01.
 - Citas de `introduccion-solidos`, `solidos-agua` y `alimentos-edad` comprobadas en el PDF de la AEP 2018 (2027-01-01, D110a): todas literales. Corregidas las frases que no coincidían: manzana y zanahoria crudas, nitratos, sal desde los 3 años, bebidas azucaradas, zumos, edulcorantes, avena y alergias.
 
 - Herramienta nueva `registro-tomas` (2027-01-01, D111a–D111c, Nivel 3): un botón por pecho, biberón y pañales; última toma y su lado arriba, últimas 24 horas y envío del resumen. Todo se guarda solo en el móvil (clave `babyfaq_tomas_v1`). Sin datos de salud. Test nuevo `tests/registro-tomas.spec.mjs`; alta en portada, `sitemap.xml`, `sw.js` (caché v5), privacidad, `pages.yml` y `validate.yml`. Sin probar en un móvil real. Duración opcional del pecho, aviso de Safari en iPhone y acceso directo desde el icono de la aplicación, añadidos el mismo día (D112a).
+- Web sin mantenimiento (2027-01-01, D113a–D113b): aviso automático en las 35 herramientas de salud a los 2 años sin revisar, y en las 2 con vacunas al cambiar de año; guía anual en `docs/10-mantenimiento.md`; acciones de GitHub al día. Test nuevo `tests/vigencia.spec.mjs`.
 
 ## Siguiente
 - Hacia el 2027-01-28, mirar si «48/50/60 semanas cuántos meses son» (puesto ~11) sube tras D94a. Medir «tabla alcohol lactancia» del 2027-01-28 al 2027-02-11.

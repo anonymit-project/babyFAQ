@@ -21,11 +21,11 @@ jobs:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v6
 
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v6
         with:
-          node-version: 20
+          node-version: 22
 
       - name: Construir con Eleventy (herramientas migradas)
         run: npx --yes @11ty/eleventy@3.0.0
@@ -61,14 +61,14 @@ jobs:
             [ -e "_site/$f" ] || cp "$f" _site/
           done
           rm -f _site/index_old.html
-          cp CNAME favicon.svg favicon-48.png manifest.json robots.txt sitemap.xml sw.js contador.js compartir.js _site/
+          cp CNAME favicon.svg favicon-48.png manifest.json robots.txt sitemap.xml sw.js contador.js compartir.js vigencia.js _site/
           cp -r icons _site/icons
 
-      - uses: actions/configure-pages@v5
+      - uses: actions/configure-pages@v6
 
-      - uses: actions/upload-pages-artifact@v3
+      - uses: actions/upload-pages-artifact@v5
         with:
           path: _site
 
       - id: deployment
-        uses: actions/deploy-pages@v4
+        uses: actions/deploy-pages@v5

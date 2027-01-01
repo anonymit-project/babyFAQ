@@ -57,6 +57,7 @@ for (const file of files) {
   check(links.some(l => l.rel === 'icon' && l.href === '/favicon.svg' && l.type === 'image/svg+xml'), 'favicon', 'falta el favicon /favicon.svg');
   check(meta('theme-color') === '#fdf6ee', 'theme-color', 'theme-color distinto de #fdf6ee');
   check(html.split('<script defer src="/contador.js"></script>').length === 2, 'contador de visitas', 'falta /contador.js o está repetido');
+  if (salud) check((html.match(/<script defer src="\/vigencia\.js"/g) || []).length === 1, 'aviso de datos antiguos', 'falta /vigencia.js o está repetido (D113a)');
   check(!/googletagmanager|google-analytics|gtag\(/.test(html), 'sin Google Analytics', 'queda código de Google Analytics (guarda cookies sin permiso, D91a)');
 
   // ── Estructura y contenido ──
