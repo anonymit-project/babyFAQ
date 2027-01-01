@@ -2,7 +2,7 @@ import { test, expect } from '@playwright/test';
 import { pathToFileURL } from 'node:url';
 import path from 'node:path';
 
-const URL_PAGE = pathToFileURL(path.resolve('dosis-fiebre.html')).href;
+const URL_PAGE = pathToFileURL(path.resolve('_site/dosis-fiebre.html')).href;
 
 async function open(page) {
   // Bloquea Analytics y fuentes: los tests no deben contar como visitas en GA4.

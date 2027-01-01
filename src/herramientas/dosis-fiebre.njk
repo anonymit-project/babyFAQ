@@ -1,0 +1,938 @@
+{% extends "layouts/herramienta.njk" %}
+
+{% block jsonld %}{% raw %}
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Calculadora de dosis paracetamol e ibuprofeno para bebés",
+    "description": "Calcula la dosis en mL de paracetamol e ibuprofeno para bebés y niños según su peso, a partir de las fichas técnicas de la AEMPS de Apiretal y Dalsy.",
+    "url": "https://babyfaq.es/dosis-fiebre.html",
+    "applicationCategory": "HealthApplication",
+    "operatingSystem": "Web",
+    "inLanguage": "es",
+    "isPartOf": { "@type": "WebSite", "url": "https://babyfaq.es" },
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "EUR" },
+    "publisher": { "@type": "Organization", "name": "babyFAQ", "url": "https://babyfaq.es" }
+  }
+  </script>
+{% endraw %}{% endblock %}
+
+{% block css %}{% raw %}
+    :root {
+      --cream: #fdf6ee;
+      --warm-white: #fffcf8;
+      --blush: #f2c4b0;
+      --terracota: #c97a5e;
+      --deep: #3d2b1f;
+      --mid: #7a5c4e;
+      --soft: #c4a898;
+      /* Paracetamol */
+      --para: #c97a5e;
+      --para-dk: #8a4a30;
+      --para-bg: #fff4ef;
+      --para-border: #e8b498;
+      /* Ibuprofen */
+      --ibu: #6a52a8;
+      --ibu-dk: #3a2878;
+      --ibu-bg: #f2eef9;
+      --ibu-border: #c2b2e4;
+      /* Status */
+      --amber: #b07018;
+      --amber-bg: #fdf0e0;
+      --red: #a83030;
+      --red-bg: #fdf0f0;
+      --green-bg: #edf5f0;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background: var(--cream);
+      font-family: 'DM Sans', sans-serif;
+      color: var(--deep);
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* ── Noise + blobs ── */
+    .noise {
+      position: fixed; inset: 0; pointer-events: none; z-index: 0; opacity: 0.025;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+    }
+    .blob { position: fixed; border-radius: 50%; filter: blur(80px); pointer-events: none; z-index: 0; }
+    .blob-1 { width: 310px; height: 310px; background: #f7c4a0; top: -110px; right: -80px; opacity: 0.42; }
+    .blob-2 { width: 260px; height: 260px; background: #c0b2e8; bottom: -80px; left: -60px; opacity: 0.3; }
+
+    @media (min-width: 640px) {
+      .blob-1 { width: 420px; height: 420px; top: -130px; right: -60px; opacity: 0.3; }
+      .blob-2 { width: 340px; height: 340px; bottom: 120px; left: -80px; opacity: 0.22; }
+    }
+
+    /* ── Offline banner ── */
+    .offline-banner {
+      display: none; background: #3d2b1f; color: #f2c4b0;
+      font-size: 12px; font-weight: 500; text-align: center;
+      padding: 8px 16px; position: sticky; top: 0; z-index: 100;
+    }
+    .offline-banner.show { display: block; }
+
+    /* ── Layout ── */
+    .container {
+      position: relative; z-index: 1;
+      max-width: 440px; margin: 0 auto;
+      padding: 36px 22px 60px;
+    }
+
+    @media (min-width: 640px) {
+      .container { max-width: 860px; padding: 48px 40px 80px; }
+    }
+
+    /* ── Back link ── */
+    .back-link {
+      display: inline-flex; align-items: center; gap: 6px;
+      font-size: 13px; color: var(--soft);
+      text-decoration: none; margin-bottom: 32px;
+      transition: color 0.2s;
+    }
+    .back-link:hover { color: var(--terracota); }
+    .back-link svg { width: 14px; height: 14px; }
+
+    /* ── Header ── */
+    header { text-align: center; margin-bottom: 26px; }
+
+    .badge {
+      display: inline-block; background: var(--blush); color: var(--terracota);
+      font-size: 11px; font-weight: 500; letter-spacing: 0.12em;
+      text-transform: uppercase; padding: 5px 14px;
+      border-radius: 20px; margin-bottom: 14px;
+    }
+
+    h1 {
+      font-family: 'Fraunces', serif; font-weight: 300;
+      font-size: 28px; line-height: 1.2;
+      color: var(--deep); margin-bottom: 8px;
+    }
+    @media (min-width: 480px) { h1 { font-size: 34px; } }
+    @media (min-width: 640px) { h1 { font-size: 38px; } }
+    h1 em { font-style: italic; color: var(--terracota); }
+
+    .subtitle {
+      font-size: 13px; color: var(--mid); line-height: 1.5;
+      font-weight: 300; max-width: 380px; margin: 0 auto;
+      text-align: justify;
+    }
+    @media (min-width: 640px) { .subtitle { max-width: 560px; } }
+
+    /* ── Cards ── */
+    .card {
+      background: var(--warm-white); border-radius: 20px;
+      padding: 18px 16px; margin-bottom: 12px;
+      box-shadow: 0 2px 16px rgba(61,43,31,0.06);
+      border: 1px solid rgba(196,168,152,0.2);
+    }
+
+    .section-label {
+      font-size: 11px; font-weight: 500; letter-spacing: 0.1em;
+      text-transform: uppercase; color: var(--soft); margin-bottom: 12px;
+    }
+
+    /* ── Desktop: inputs + drugs side by side ── */
+    @media (min-width: 640px) {
+      .top-grid {
+        display: grid;
+        grid-template-columns: 220px 1fr;
+        gap: 12px;
+        align-items: start;
+        margin-bottom: 0;
+      }
+      .top-grid .card { margin-bottom: 0; }
+      
+      .top-grid .inputs-grid { grid-template-columns: 1fr; }
+      
+      .drugs-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 12px;
+        align-items: start;
+      }
+      .drugs-grid .drug-card { margin-bottom: 0; }
+    }
+
+    /* ── Hold selector ── */
+    .inputs-grid {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 10px;
+    }
+    .hold-sel-title {
+      display: block; font-size: 10px; font-weight: 500;
+      letter-spacing: 0.09em; text-transform: uppercase;
+      color: var(--soft); text-align: center; margin-bottom: 6px;
+    }
+    .hold-sel {
+      background: var(--cream); border-radius: 13px;
+      border: 1.5px solid rgba(196,168,152,0.35);
+      display: flex; align-items: center; height: 66px; padding: 0 2px;
+    }
+    .hold-btn {
+      width: 38px; height: 50px; flex-shrink: 0;
+      border-radius: 10px; border: none; background: transparent;
+      color: var(--terracota); font-size: 22px; font-weight: 300;
+      cursor: pointer; display: flex; align-items: center; justify-content: center;
+      touch-action: manipulation; user-select: none; -webkit-user-select: none;
+      transition: background 0.1s; line-height: 1;
+    }
+    .hold-btn:active, .hold-btn.pressing { background: var(--blush); }
+
+    .hold-center { flex: 1; text-align: center; overflow: hidden; }
+    .hold-val  { font-family: 'Fraunces', serif; font-size: 26px; font-weight: 300; color: var(--deep); display: block; line-height: 1; font-variant-numeric: tabular-nums; }
+    .hold-unit { font-size: 11px; color: var(--soft); font-family: 'DM Sans', sans-serif; }
+    .hold-sub  { font-size: 10px; color: var(--soft); display: block; margin-top: 1px; font-style: italic; white-space: nowrap; text-overflow: ellipsis; overflow: hidden; }
+
+      /* ── Edad y peso (OMS) ── */
+    .oms-box {
+      background: var(--warm-white); border-radius: 16px;
+      padding: 14px 15px; margin-bottom: 12px;
+      border: 1px solid rgba(196,168,152,0.2);
+      box-shadow: 0 2px 16px rgba(61,43,31,0.06);
+    }
+    .oms-range { font-size: 12px; color: var(--mid); line-height: 1.6; text-align: justify; }
+    .oms-range strong { color: var(--deep); font-weight: 500; }
+    .oms-warn {
+      display: none; margin-top: 10px; background: var(--amber-bg);
+      border: 1px solid #e8c470; border-radius: 10px;
+      padding: 9px 12px; font-size: 12px; color: #8a5010;
+      line-height: 1.5; text-align: justify;
+    }
+    .oms-warn.show { display: block; }
+    .oms-btn {
+      margin-top: 10px; width: 100%; padding: 10px 12px; border-radius: 12px;
+      border: 1.5px solid rgba(196,168,152,0.4); background: var(--cream);
+      font-family: 'DM Sans', sans-serif; font-size: 13px; font-weight: 500;
+      color: var(--mid); cursor: pointer; touch-action: manipulation;
+      transition: border-color 0.2s, color 0.2s;
+    }
+    .oms-btn:hover { border-color: var(--terracota); color: var(--terracota); }
+    .oms-note { font-size: 11px; color: var(--soft); line-height: 1.5; margin-top: 10px; text-align: justify; }
+    
+    /* ── Drug cards ── */
+    .drug-card {
+      border-radius: 20px; padding: 18px 16px; margin-bottom: 12px;
+      box-shadow: 0 2px 16px rgba(61,43,31,0.07); border: 1.5px solid transparent;
+    }
+    .drug-card.para-card { background: var(--para-bg); border-color: var(--para-border); }
+    .drug-card.ibu-card  { background: var(--ibu-bg);  border-color: var(--ibu-border); }
+
+    .drug-header {
+      display: flex; align-items: baseline;
+      justify-content: space-between; margin-bottom: 10px;
+    }
+    .drug-name { font-family: 'Fraunces', serif; font-size: 20px; font-weight: 400; }
+    .para-card .drug-name { color: var(--para); }
+    .ibu-card  .drug-name { color: var(--ibu); }
+    .drug-dose-ref { font-size: 11px; color: var(--soft); }
+
+    /* ── Concentration toggle ── */
+    .conc-row { display: flex; gap: 6px; margin-bottom: 12px; }
+    .conc-btn {
+      flex: 1; padding: 8px 6px; border-radius: 10px;
+      border: 1.5px solid rgba(196,168,152,0.3);
+      background: rgba(255,255,255,0.65);
+      font-family: 'DM Sans', sans-serif; font-size: 11px;
+      font-weight: 500; color: var(--mid);
+      cursor: pointer; transition: all 0.18s;
+      text-align: center; touch-action: manipulation; line-height: 1.4;
+    }
+    .conc-btn .cb-brand { display: block; font-size: 9px; font-weight: 400; color: var(--soft); margin-top: 2px; }
+    .conc-fixed { cursor: default; }
+    .para-card .conc-btn.active { background: var(--para); border-color: var(--para); color: white; }
+    .para-card .conc-btn.active .cb-brand { color: rgba(255,255,255,0.72); }
+    .ibu-card  .conc-btn.active { background: var(--ibu);  border-color: var(--ibu);  color: white; }
+    .ibu-card  .conc-btn.active .cb-brand { color: rgba(255,255,255,0.72); }
+    .conc-row.dimmed { opacity: 0.4; pointer-events: none; }
+
+    /* ── Main dose display ── */
+    .dose-display { text-align: center; padding: 10px 0 14px; }
+    .dose-ml-row  { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: center; gap: 7px; margin-bottom: 5px; }
+    .dose-ml   { font-family: 'Fraunces', serif; font-size: 82px; font-weight: 300; line-height: 1; font-variant-numeric: tabular-nums; }
+    .dose-ml.dose-range { font-size: 46px; }
+    @media (min-width: 640px) { .dose-ml.dose-range { font-size: 36px; } }
+    .para-card .dose-ml { color: var(--para); }
+    .ibu-card  .dose-ml { color: var(--ibu); }
+    .dose-unit { font-family: 'Fraunces', serif; font-size: 30px; font-weight: 300; color: var(--soft); }
+    .dose-mg   { font-size: 14px; color: var(--mid); }
+
+    /* ── Info row ── */
+    .info-row { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 6px; }
+    .info-block { background: rgba(255,255,255,0.55); border-radius: 10px; padding: 9px 5px; text-align: center; }
+    .info-lbl { font-size: 9px; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; color: var(--soft); display: block; margin-bottom: 3px; }
+    .info-val { font-size: 12px; font-weight: 500; display: block; }
+    .para-card .info-val { color: var(--para-dk); }
+    .ibu-card  .info-val { color: var(--ibu-dk); }
+
+    /* ── Blocked / warning states ── */
+    .drug-blocked { text-align: center; padding: 18px 8px 6px; }
+    .blocked-icon { font-size: 34px; display: block; margin-bottom: 8px; }
+    .blocked-txt  { font-size: 13px; color: var(--mid); line-height: 1.55; }
+    .hidden { display: none !important; }
+
+    .mini-warn {
+      display: none; background: var(--amber-bg);
+      border: 1px solid #e8c470; border-radius: 10px;
+      padding: 9px 12px; font-size: 12px; color: #8a5010;
+      line-height: 1.5; margin-top: 10px; text-align: justify;
+    }
+    .mini-warn.show { display: block; }
+
+    .est-note {
+      display: none; font-size: 11px; color: var(--mid); font-style: italic;
+      line-height: 1.5; margin-top: 10px; text-align: justify;
+    }
+    .est-note.show { display: block; }
+
+    .dose-note {
+      font-size: 11px; color: var(--soft); line-height: 1.5;
+      margin-top: 10px; text-align: justify;
+    }
+
+    /* ── Alternation guide ── */
+    .alt-guide {
+      background: var(--warm-white); border-radius: 20px;
+      padding: 16px; margin-bottom: 12px;
+      box-shadow: 0 2px 16px rgba(61,43,31,0.06);
+      border: 1px solid rgba(196,168,152,0.2);
+    }
+    .alt-title { font-size: 11px; font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase; color: var(--soft); margin-bottom: 12px; display: block; }
+    .alt-note  { font-size: 12px; color: var(--mid); line-height: 1.6; text-align: justify; }
+    .alt-note strong { color: var(--deep); font-weight: 500; }
+
+    /* ── Warnings card ── */
+    .warnings {
+      background: var(--red-bg); border-radius: 16px;
+      padding: 14px 15px; margin-bottom: 12px; border: 1px solid #e4b4b4;
+    }
+    .warn-title { font-size: 11px; font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase; color: #a03030; margin-bottom: 9px; display: block; }
+    .warn-item  { display: flex; gap: 8px; font-size: 12px; color: #7a2828; line-height: 1.55; margin-bottom: 6px; text-align: justify; }
+    .warn-item:last-child { margin-bottom: 0; }
+    .warn-item a { color: #7a2828; }
+    .wi { flex-shrink: 0; margin-top: 1px; font-size: 13px; }
+
+    /* ── Info sections ── */
+    .info-section {
+      background: var(--warm-white); border-radius: 20px;
+      padding: 22px 18px; margin-bottom: 12px;
+      box-shadow: 0 2px 16px rgba(61,43,31,0.06);
+      border: 1px solid rgba(196,168,152,0.2);
+    }
+    .info-section h2 {
+      font-family: 'Fraunces', serif; font-weight: 400;
+      font-size: 18px; color: var(--deep);
+      margin-bottom: 12px; line-height: 1.3;
+    }
+    .info-section h2 em { font-style: italic; color: var(--terracota); }
+    .info-section h3 { font-size: 13px; font-weight: 500; color: var(--deep); margin: 14px 0 6px; }
+    .info-section p {
+      font-size: 13px; color: var(--mid);
+      line-height: 1.7; margin-bottom: 10px;
+      text-align: justify;
+    }
+    .info-section p:last-child { margin-bottom: 0; }
+    .info-section strong { color: var(--deep); font-weight: 500; }
+    .info-section a { color: var(--terracota); }
+
+    @media (min-width: 640px) {
+      .info-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 12px;
+      }
+      .info-grid .info-section { margin-bottom: 0; }
+      .info-wide { grid-column: 1 / -1; }
+    }
+
+    /* ── Tips list inside info ── */
+    .info-tips { list-style: none; margin-top: 8px; }
+    .info-tips li {
+      display: flex; gap: 10px; align-items: flex-start;
+      font-size: 12px; color: var(--mid); line-height: 1.6;
+      padding: 6px 0;
+      border-bottom: 1px solid rgba(196,168,152,0.15);
+      text-align: justify;
+    }
+    .info-tips li:last-child { border-bottom: none; }
+    .info-tips li span:first-child { flex-shrink: 0; }
+
+    /* ── Fuentes ── */
+    .fuentes-card {
+      background: var(--cream); border-radius: 16px;
+      border: 1px solid rgba(196,168,152,0.25);
+      padding: 18px 20px; margin-bottom: 12px;
+    }
+    .fuentes-card h3 {
+      font-size: 12px; font-weight: 600;
+      letter-spacing: 0.08em; text-transform: uppercase;
+      color: var(--soft); margin-bottom: 12px;
+    }
+    .fuentes-list { list-style: none; display: flex; flex-direction: column; gap: 6px; }
+    .fuentes-list li { font-size: 12px; color: var(--mid); }
+    .fuentes-list a { color: var(--terracota); text-decoration: none; transition: color 0.2s; }
+    .fuentes-list a:hover { color: var(--deep); text-decoration: underline; }
+
+    /* ── Disclaimer ── */
+    .disclaimer {
+      font-size: 11px; color: var(--soft); text-align: center;
+      line-height: 1.6; margin-top: 20px; padding: 0 8px;
+    }
+{% endraw %}{% endblock %}
+
+{% block aviso %}{% raw %}
+<div id="offline-banner" class="offline-banner" role="alert">📴 Sin conexión — mostrando datos guardados</div>
+{% endraw %}{% endblock %}
+
+{% block volver %}{% raw %}
+  <a class="back-link" href="/">
+    <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M10 12L6 8l4-4"/>
+    </svg>
+    Volver al inicio
+  </a>
+{% endraw %}{% endblock %}
+
+{% block contenido %}{% raw %}
+
+  <header>
+    <span class="badge">💊 Salud · Fiebre</span>
+    <h1>Paracetamol e <em>ibuprofeno</em></h1>
+    <p class="subtitle">Dosis en mL según el peso de tu bebé o niño, calculada con las fichas técnicas de la AEMPS de Apiretal y Dalsy.</p>
+  </header>
+
+  <!-- Desktop: inputs (left) + drugs grid (right) -->
+  <div class="top-grid">
+
+    <!-- Columna izquierda: selector peso + edad -->
+    <div>
+      <div class="card">
+        <div class="section-label">Datos del niño o niña</div>
+        <div class="inputs-grid">
+          <div>
+            <span class="hold-sel-title">Peso</span>
+            <div class="hold-sel">
+              <button class="hold-btn" id="kg-m" data-dir="-1" aria-label="Reducir peso">−</button>
+              <div class="hold-center" aria-live="polite">
+                <span class="hold-val" id="kg-v">8,0</span>
+                <span class="hold-unit">kg</span>
+              </div>
+              <button class="hold-btn" id="kg-p" data-dir="1" aria-label="Aumentar peso">+</button>
+            </div>
+          </div>
+          <div>
+            <span class="hold-sel-title">Edad</span>
+            <div class="hold-sel">
+              <button class="hold-btn" id="age-m" data-dir="-1" aria-label="Reducir edad">−</button>
+              <div class="hold-center" aria-live="polite">
+                <span class="hold-val" id="age-v">8</span>
+                <span class="hold-unit" id="age-u">meses</span>
+                <span class="hold-sub" id="age-sub"></span>
+              </div>
+              <button class="hold-btn" id="age-p" data-dir="1" aria-label="Aumentar edad">+</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Columna derecha: drug cards en grid 2 columnas (desktop) / columna (mobile) -->
+    <div class="right-wrap">
+
+    <!-- Edad y peso: rango de la OMS (opción C) -->
+    <div class="oms-box" id="oms-box">
+      <p class="oms-range" id="oms-range" aria-live="polite"></p>
+      <p class="oms-warn" id="oms-warn" role="status"></p>
+      <button class="oms-btn" id="oms-btn" type="button" onclick="usarPesoMedio()" aria-label="Usar el peso medio de la OMS para esta edad">Usar peso medio para esta edad</button>
+      <p class="oms-note">Rango y peso medio según los patrones de crecimiento de la OMS (2006, de 0 a 60 meses). Como no preguntamos el sexo, el rango va del menor P3 al mayor P97 de niñas y niños y el peso medio es el menor de los dos P50: estimación de babyFAQ. Úsalo solo si no puedes pesar al niño: la dosis va por peso, no por edad.</p>
+    </div>
+
+    <div class="drugs-grid">
+
+      <!-- ── PARACETAMOL ── -->
+      <div class="drug-card para-card" aria-live="polite">
+        <div class="drug-header">
+          <span class="drug-name">Paracetamol</span>
+          <span class="drug-dose-ref">15 mg/kg por toma</span>
+        </div>
+
+        <div class="conc-row" id="para-conc-row">
+          <div class="conc-btn conc-fixed active">
+            100 mg/mL
+            <span class="cb-brand">Apiretal · solución oral</span>
+          </div>
+        </div>
+
+        <div id="para-content">
+          <div class="dose-display">
+            <div class="dose-ml-row">
+              <span class="dose-ml" id="para-ml">1,2</span>
+              <span class="dose-unit">mL</span>
+            </div>
+            <div class="dose-mg" id="para-mg">= 120 mg</div>
+          </div>
+
+          <div class="info-row">
+            <div class="info-block">
+              <span class="info-lbl">Frecuencia</span>
+              <span class="info-val">cada 6 h</span>
+            </div>
+            <div class="info-block">
+              <span class="info-lbl">Mín. entre tomas</span>
+              <span class="info-val">4 h</span>
+            </div>
+            <div class="info-block">
+              <span class="info-lbl">Total / día</span>
+              <span class="info-val" id="para-daily">4,8 mL</span>
+            </div>
+          </div>
+          <p class="dose-note">Ficha técnica de Apiretal (AEMPS): 15 mg/kg cada 6 horas, unos 60 mg/kg al día. Calculado como 0,15 mL por kg y redondeado a la baja a 0,1 mL.</p>
+        </div>
+
+        <div class="drug-blocked hidden" id="para-blocked">
+          <span class="blocked-icon">🚫</span>
+          <div class="blocked-txt" id="para-blocked-reason"></div>
+        </div>
+
+        <div class="mini-warn" id="para-warn"></div>
+      </div>
+
+      <!-- ── IBUPROFENO ── -->
+      <div class="drug-card ibu-card" aria-live="polite">
+        <div class="drug-header">
+          <span class="drug-name">Ibuprofeno</span>
+          <span class="drug-dose-ref">por toma, 3 tomas al día</span>
+        </div>
+
+        <div class="conc-row" id="ibu-conc-row">
+          <button class="conc-btn active" id="ibu-btn-a"
+            onclick="setIbuConc('A')"
+            aria-label="Seleccionar concentración 20 mg/mL — Dalsy 20 mg/mL"
+            aria-pressed="true">
+            20 mg/mL
+            <span class="cb-brand">Dalsy 20 mg/mL</span>
+          </button>
+          <button class="conc-btn" id="ibu-btn-b"
+            onclick="setIbuConc('B')"
+            aria-label="Seleccionar concentración 40 mg/mL — Dalsy 40 mg/mL"
+            aria-pressed="false">
+            40 mg/mL
+            <span class="cb-brand">Dalsy 40 mg/mL</span>
+          </button>
+        </div>
+
+        <div id="ibu-content">
+          <div class="dose-display">
+            <div class="dose-ml-row">
+              <span class="dose-ml dose-range"><span id="ibu-lo">2,8</span>–<span id="ibu-hi">4,0</span></span>
+              <span class="dose-unit">mL</span>
+            </div>
+            <div class="dose-mg" id="ibu-mg">= 56–80 mg</div>
+          </div>
+          <div class="info-row">
+            <div class="info-block">
+              <span class="info-lbl">Tomas</span>
+              <span class="info-val">3 al día</span>
+            </div>
+            <div class="info-block">
+              <span class="info-lbl">Máx. al día</span>
+              <span class="info-val" id="ibu-max-ml">12,0 mL</span>
+            </div>
+            <div class="info-block">
+              <span class="info-lbl">Máx. al día</span>
+              <span class="info-val" id="ibu-max-mg">240 mg</span>
+            </div>
+          </div>
+          <p class="dose-note">Ficha técnica de Dalsy (AEMPS): rango por toma según el peso, repartido en 3 tomas al día, sin dejar nunca menos de 4 horas entre tomas. Usa la dosis eficaz más baja durante el menor tiempo posible.</p>
+          <p class="est-note" id="ibu-est">Estimación de babyFAQ: el peso está entre dos filas de la tabla de la ficha de Dalsy.</p>
+        </div>
+
+        <div class="drug-blocked hidden" id="ibu-blocked">
+          <span class="blocked-icon">🚫</span>
+          <div class="blocked-txt" id="ibu-blocked-reason"></div>
+        </div>
+
+        <div class="mini-warn" id="ibu-warn"></div>
+      </div>
+
+    </div><!-- /drugs-grid -->
+      
+    </div><!-- /right-wrap -->
+
+  </div><!-- /top-grid -->
+
+  <!-- ── Alternation guide (full width) ── -->
+  <div class="alt-guide">
+    <span class="alt-title">💊 ¿Puedo alternarlos?</span>
+    <p class="alt-note">
+      <strong>No se recomienda alternarlos de forma rutinaria.</strong> La ficha técnica de Apiretal indica que, con la dosis diaria completa de paracetamol, asociar otro antipirético solo está justificado si no ha sido eficaz, y la Guía de dosificación en pediatría para atención primaria señala que no se ha demostrado la seguridad de esta pauta. Si crees que lo necesitas, consúltalo antes con tu pediatra o farmacéutico.
+    </p>
+  </div>
+
+  <!-- ── Warnings ── -->
+  <div class="warnings" role="alert">
+    <span class="warn-title">⚠️ Importante</span>
+    <div class="warn-item">
+      <span class="wi">🔴</span>
+      <span>Si tu hijo tiene <strong>varicela</strong>, evita el ibuprofeno: la ficha técnica de Dalsy lo recomienda así.</span>
+    </div>
+    <div class="warn-item">
+      <span class="wi">🔴</span>
+      <span>No des ibuprofeno si hay <strong>deshidratación grave</strong> (por vómitos, diarrea o poca ingesta de líquidos): la ficha de Dalsy lo contraindica.</span>
+    </div>
+    <div class="warn-item">
+      <span class="wi">🔴</span>
+      <span>No des <strong>aspirina</strong> (ácido acetilsalicílico) a menores de 16 años: su ficha técnica lo relaciona con el síndrome de Reye.</span>
+    </div>
+    <div class="warn-item">
+      <span class="wi">🔴</span>
+      <span>No superes la dosis ni acortes el intervalo: la ficha de Apiretal advierte de riesgo hepático grave con dosis mayores a las recomendadas. Comprueba también que otros medicamentos no lleven paracetamol.</span>
+    </div>
+    <div class="warn-item">
+      <span class="wi">🟡</span>
+      <span>Si la fiebre dura <strong>más de 3 días</strong>, empeora o aparecen otros síntomas, la ficha de Apiretal indica <strong>dejar de darlo y consultar al médico</strong>. Si reaparece o supera los 39 °C, pide que un médico revise el tratamiento. La ficha de Dalsy también pide consultar si hace falta más de 3 días o los síntomas empeoran.</span>
+    </div>
+    <div class="warn-item">
+      <span class="wi">🟡</span>
+      <span>¿Dudas sobre si ir a urgencias? Mira <a href="/cuando-urgencias.html">¿Urgencias o puede esperar?</a>. Ante cualquier duda, consulta con tu pediatra o farmacéutico; en una emergencia, llama al 112.</span>
+    </div>
+  </div>
+
+
+  <script defer src="/compartir.js"></script>
+
+  <!-- ── SECCIONES INFORMATIVAS ── -->
+  <div class="info-grid">
+
+    <div class="info-section">
+      <h2>Paracetamol: <em>cuándo y cómo</em></h2>
+      <p>El paracetamol es un analgésico y antipirético. La ficha técnica de Apiretal (AEMPS) lo indica para tratar los síntomas de la fiebre que dura menos de 3 días y el dolor de intensidad leve a moderada, en niños de hasta 32 kg.</p>
+      <p>Según esa ficha, la dosis diaria recomendada es de unos <strong>60 mg por kilo de peso</strong>, repartidos en 4 tomas: <strong>15 mg/kg cada 6 horas</strong>, sin dejar menos de 4 horas entre tomas. Con la concentración de Apiretal (100 mg por mL), eso equivale a 0,15 mL por cada kilo. La guía de dosificación avisa de que algunos jarabes de otras marcas tienen otra concentración y no se dosifican con esta tabla.</p>
+      <p>En menores de 3 años, la ficha indica que el paracetamol se use solo por recomendación médica. Con menos de 7 kg, recomienda considerar los supositorios.</p>
+    </div>
+
+    <div class="info-section">
+      <h2>Ibuprofeno: <em>cuándo y cómo</em></h2>
+      <p>El ibuprofeno es un antiinflamatorio (AINE) con efecto analgésico y antipirético. La ficha técnica de Dalsy (AEMPS) lo indica a partir de los 3 meses de edad y no lo recomienda con menos de 5 kg de peso. Por otro lado, el protocolo «Lactante febril» de la AEP indica usar paracetamol en menores de 6 meses, así que esta herramienta no calcula ibuprofeno por debajo de esa edad.</p>
+      <p>La ficha da la dosis como un <strong>rango por toma</strong> según el peso: entre 20 y 30 mg por kilo y día, repartidos en 3 tomas. Pide usar la dosis eficaz más baja durante el menor tiempo posible, y que en menores de 2 años el médico lo prescriba previamente. La presentación de 40 mg/mL necesita la mitad de volumen que la de 20 mg/mL para la misma dosis.</p>
+      <p>Otras marcas o presentaciones pueden tener indicaciones distintas: sigue siempre el prospecto de tu envase.</p>
+    </div>
+
+    <div class="info-section info-wide">
+      <h2>Cuándo consultar <em>al pediatra</em></h2>
+      <p>Los antitérmicos tratan los síntomas, no la causa de la fiebre. Estos son los avisos que recogen las fichas técnicas:</p>
+      <ul class="info-tips">
+        <li><span>🔴</span><span><strong>Ibuprofeno y varicela:</strong> la ficha de Dalsy recomienda evitar el ibuprofeno si hay varicela.</span></li>
+        <li><span>🔴</span><span><strong>Ibuprofeno y deshidratación grave:</strong> la ficha de Dalsy lo contraindica cuando la deshidratación es grave, por ejemplo por vómitos, diarrea o ingesta insuficiente de líquidos.</span></li>
+        <li><span>🟡</span><span><strong>Fiebre que se alarga o empeora:</strong> la ficha de Apiretal indica dejar el tratamiento y consultar al médico si la fiebre dura más de 3 días, empeora o aparecen otros síntomas, y que un médico lo revise si es recurrente, supera los 39 °C o hay signos de otra infección. La de Dalsy pide consultar si se necesita más de 3 días o los síntomas empeoran.</span></li>
+        <li><span>🟡</span><span><strong>Menores de 6 meses:</strong> el protocolo de la AEP indica paracetamol. La ficha de Dalsy admite el ibuprofeno desde los 3 meses y, en menores de 2 años, pide prescripción médica previa; en los de 3 a 5 meses indica consultar al médico si los síntomas empeoran o persisten pasadas 24 horas.</span></li>
+        <li><span>🟡</span><span><strong>Infecciones ocultas:</strong> según la ficha de Dalsy, el ibuprofeno puede enmascarar los síntomas de una infección. Vigila a tu hijo y consulta si los síntomas persisten o empeoran.</span></li>
+      </ul>
+      <p style="margin-top:10px;">Para decidir si hay que ir a urgencias, consulta <a href="/cuando-urgencias.html">¿Urgencias o puede esperar?</a> y <a href="/fiebre.html">¿Es fiebre?</a>.</p>
+    </div>
+
+    <div class="info-section">
+      <h2>Errores frecuentes <em>al dosificar</em></h2>
+      <p>La mayoría de los errores tienen que ver con la medida, la concentración o el peso.</p>
+      <p><strong>Usa la jeringa del envase.</strong> La ficha de Apiretal indica dosificar con la jeringa para uso oral que incluye el envase.</p>
+      <p><strong>La dosis se calcula por peso, no por edad.</strong> Las tablas de las fichas van por peso y dan la edad como aproximada: por eso aquí se calcula con el peso del niño.</p>
+      <p><strong>Fíjate en la concentración.</strong> La misma dosis en miligramos ocupa un volumen distinto en cada presentación, por ejemplo con ibuprofeno de 20 o de 40 mg/mL.</p>
+      <p><strong>No superes la dosis.</strong> Con dosis mayores a las recomendadas, la ficha de Apiretal advierte de riesgo hepático grave.</p>
+    </div>
+
+    <div class="info-section">
+      <h2>La alternancia: <em>qué dice la ficha</em></h2>
+      <p>La ficha técnica de Apiretal señala que, en niños que reciben la dosis diaria completa de paracetamol, asociar otro antipirético solo está justificado cuando no ha sido eficaz. La guía de dosificación pediátrica que usamos como referencia indica que no deben alternarse de forma rutinaria y que no se ha demostrado la seguridad de esta pauta.</p>
+      <p>Según las fichas, cada medicamento se da a su intervalo, sin acortarlo. Si tu bebé no mejora con uno solo, consulta con tu pediatra o farmacéutico antes de combinarlos.</p>
+    </div>
+
+    <div class="info-section info-wide">
+      <h2>Cómo calculamos <em>las dosis</em></h2>
+      <p><strong>Paracetamol:</strong> multiplicamos el peso por 0,15 para obtener los mL de Apiretal, tal como propone su prospecto, y redondeamos a la baja a 0,1 mL. Por eso, en algunos pesos, puede salir 0,1 mL menos que la tabla por tramos de la ficha. Por encima de 32 kg la herramienta no calcula.</p>
+      <p><strong>Ibuprofeno:</strong> mostramos el rango por toma de la ficha de Dalsy. Cuando el peso coincide con una fila de su tabla, el rango es el de la ficha. Entre dos filas es una estimación de babyFAQ, calculada a partir del rango de 20 a 30 mg/kg al día en 3 tomas y ajustada hacia dentro a pasos de 0,2 mL. Con menos de 5 kg, menos de 6 meses o más de 30 kg, la herramienta no calcula: la ficha de Dalsy no recomienda el ibuprofeno antes de los 3 meses y el protocolo de la AEP indica paracetamol en menores de 6 meses.</p>
+    </div>
+
+      <div class="info-section info-wide">
+      <h2>La edad y el peso: <em>qué usamos de la OMS</em></h2>
+      <p>Las tablas de las fichas técnicas de la AEMPS dan la dosis por peso, con la edad solo aproximada. Por eso la edad no cambia la cifra de la dosis: solo activa los avisos y límites por edad de las fichas y del protocolo de la AEP, y sirve para comparar el peso con las tablas de la OMS.</p>
+      <p>Esas tablas son los patrones de crecimiento infantil de la OMS (2006): peso para la edad, de 0 a 5 años. Mostramos el rango entre los percentiles 3 y 97 de niñas y niños. Si el peso que indicas queda fuera, te avisamos para que compruebes que no hay un error al escribirlo; no es un diagnóstico y la dosis se sigue calculando con tu peso.</p>
+      <p>El botón «Usar peso medio para esta edad» pone el menor de los dos percentiles 50 (el de las niñas). Es una estimación de babyFAQ, no el peso de tu hijo: si puedes, pésalo. Las tablas de 2006 llegan hasta los 5 años (60 meses); a partir de ahí no mostramos rango ni botón.</p>
+    </div>
+    
+  </div><!-- /info-grid -->
+
+
+  <!-- Fuentes consultadas -->
+  <div class="fuentes-card">
+    <h3>📚 Fuentes consultadas</h3>
+    <ul class="fuentes-list">
+      <li>📖 <a href="https://cima.aemps.es/cima/dochtml/ft/76028/FT_76028.html" target="_blank" rel="noopener">AEMPS — Ficha técnica de Apiretal 100 mg/mL solución oral</a></li>
+      <li>📖 <a href="https://cima.aemps.es/cima/dochtml/p/76028/P_76028.html" target="_blank" rel="noopener">AEMPS — Prospecto de Apiretal 100 mg/mL solución oral</a></li>
+      <li>📖 <a href="https://cima.aemps.es/cima/dochtml/ft/69726/FichaTecnica_69726.html" target="_blank" rel="noopener">AEMPS — Ficha técnica de Dalsy 40 mg/mL suspensión oral</a></li>
+      <li>📖 <a href="https://cima.aemps.es/cima/dochtml/ft/59166/FichaTecnica_59166.html" target="_blank" rel="noopener">AEMPS — Ficha técnica de Dalsy 20 mg/mL suspensión oral</a></li>
+      <li>📖 <a href="https://cima.aemps.es/cima/dochtml/ft/67875/FichaTecnica_67875.html" target="_blank" rel="noopener">AEMPS — Ficha técnica de Aspirina 500 mg granulado</a></li>
+      <li>📖 <a href="https://www.aepap.org/sites/default/files/documento/archivos-adjuntos/20120530_guia_pediatria.pdf" target="_blank" rel="noopener">Servicio Aragonés de Salud — Guía de dosificación en pediatría para atención primaria (2012, avalada por ArAPAP y SEUP)</a></li>
+      <li>📖 <a href="https://static.aeped.es/11_lactante_febril_4b1d3aeef7.pdf" target="_blank" rel="noopener">AEP — Protocolo «Lactante febril» (Mintegi y Gómez, 2020)</a></li>
+      <li>📖 <a href="https://cdn.who.int/media/docs/default-source/child-growth/child-growth-standards/indicators/weight-for-age/wfa-girls-0-5-percentiles.pdf?sfvrsn=1a008a84_11" target="_blank" rel="noopener">OMS — Patrones de crecimiento infantil: peso para la edad, niñas, 0–5 años (percentiles)</a></li>
+      <li>📖 <a href="https://cdn.who.int/media/docs/default-source/child-growth/child-growth-standards/indicators/weight-for-age/wfa-boys-0-5-percentiles.pdf?sfvrsn=488e74e6_11" target="_blank" rel="noopener">OMS — Patrones de crecimiento infantil: peso para la edad, niños, 0–5 años (percentiles)</a></li>
+    </ul>
+  </div>
+
+  <p class="disclaimer">Última revisión: {% endraw %}{{ ultimaRevision | fechaLarga }}{% raw %}<br><a href="/como-verificamos.html" style="color:var(--mid)">Cómo verificamos la información</a></p>
+
+  <p class="disclaimer">
+    Información orientativa basada en las fichas técnicas de la AEMPS. <strong>No sustituye</strong> la valoración de un profesional sanitario. Cada bebé es diferente: consulta siempre con tu pediatra o farmacéutico. babyFAQ no proporciona consejo médico.
+  </p>
+
+{% endraw %}{% endblock %}
+
+{% block script %}{% raw %}
+<script>
+// ── Datos ────────────────────────────────────────────────────────
+const KG_VALUES = [];
+for (let v = 3.0; v <= 50.0 + 1e-9; v = Math.round((v + 0.1) * 10) / 10)
+  KG_VALUES.push(parseFloat(v.toFixed(1)));
+
+const EPS       = 1e-9;
+const IBU_CONC  = { A: 20, B: 40 };   // mg/mL (Dalsy 20 y 40 mg/mL)
+// Pesos de las filas de la tabla de la ficha de Dalsy (entre filas, el rango es estimación de babyFAQ)
+const IBU_FILAS = [5, 6, 7, 8, 9, 10, 12, 14, 16, 18, 20, 22, 24, 26, 28, 30];
+
+let kgIdx   = KG_VALUES.indexOf(8.0);
+let ageVal  = 8;
+let ibuConc = 'A';
+let pesoMedio = null;   // { idx, edad }: se fijó con el botón «Usar peso medio para esta edad»
+
+// ── Peso para la edad: patrones de crecimiento infantil de la OMS (2006), 0–60 meses ──
+// Percentiles 3, 50 y 97 (kg), un valor por mes. Tablas «Weight-for-age, birth to 5 years (percentiles)», niñas y niños.
+const OMS_MAX_MESES = 60;
+const OMS_NINAS = {
+  p3: [2.4,3.2,4.0,4.6,5.1,5.5,5.8,6.1,6.3,6.6,6.8,7.0,7.1,7.3,7.5,7.7,7.8,8.0,8.2,8.3,8.5,8.7,8.8,9.0,9.2,9.3,9.5,9.6,9.8,10.0,10.1,10.3,10.4,10.5,10.7,10.8,11.0,11.1,11.2,11.4,11.5,11.6,11.8,11.9,12.0,12.1,12.3,12.4,12.5,12.6,12.8,12.9,13.0,13.1,13.2,13.4,13.5,13.6,13.7,13.8,14.0],
+  p50: [3.2,4.2,5.1,5.8,6.4,6.9,7.3,7.6,7.9,8.2,8.5,8.7,8.9,9.2,9.4,9.6,9.8,10.0,10.2,10.4,10.6,10.9,11.1,11.3,11.5,11.7,11.9,12.1,12.3,12.5,12.7,12.9,13.1,13.3,13.5,13.7,13.9,14.0,14.2,14.4,14.6,14.8,15.0,15.2,15.3,15.5,15.7,15.9,16.1,16.3,16.4,16.6,16.8,17.0,17.2,17.3,17.5,17.7,17.9,18.0,18.2],
+  p97: [4.2,5.4,6.5,7.4,8.1,8.7,9.2,9.6,10.0,10.4,10.7,11.0,11.3,11.6,11.9,12.2,12.5,12.7,13.0,13.3,13.5,13.8,14.1,14.3,14.6,14.9,15.2,15.4,15.7,16.0,16.2,16.5,16.8,17.0,17.3,17.6,17.8,18.1,18.4,18.6,18.9,19.2,19.5,19.7,20.0,20.3,20.6,20.8,21.1,21.4,21.7,22.0,22.2,22.5,22.8,23.1,23.3,23.6,23.9,24.2,24.4],
+};
+const OMS_NINOS = {
+  p3: [2.5,3.4,4.4,5.1,5.6,6.1,6.4,6.7,7.0,7.2,7.5,7.7,7.8,8.0,8.2,8.4,8.5,8.7,8.9,9.0,9.2,9.3,9.5,9.7,9.8,10.0,10.1,10.2,10.4,10.5,10.7,10.8,10.9,11.1,11.2,11.3,11.4,11.6,11.7,11.8,11.9,12.1,12.2,12.3,12.4,12.5,12.7,12.8,12.9,13.0,13.1,13.3,13.4,13.5,13.6,13.7,13.8,13.9,14.1,14.2,14.3],
+  p50: [3.3,4.5,5.6,6.4,7.0,7.5,7.9,8.3,8.6,8.9,9.2,9.4,9.6,9.9,10.1,10.3,10.5,10.7,10.9,11.1,11.3,11.5,11.8,12.0,12.2,12.4,12.5,12.7,12.9,13.1,13.3,13.5,13.7,13.8,14.0,14.2,14.3,14.5,14.7,14.8,15.0,15.2,15.3,15.5,15.7,15.8,16.0,16.2,16.3,16.5,16.7,16.8,17.0,17.2,17.3,17.5,17.7,17.8,18.0,18.2,18.3],
+  p97: [4.3,5.7,7.0,7.9,8.6,9.2,9.7,10.2,10.5,10.9,11.2,11.5,11.8,12.1,12.4,12.7,12.9,13.2,13.5,13.7,14.0,14.3,14.5,14.8,15.1,15.3,15.6,15.9,16.1,16.4,16.6,16.9,17.1,17.3,17.6,17.8,18.0,18.3,18.5,18.7,19.0,19.2,19.4,19.7,19.9,20.1,20.4,20.6,20.9,21.1,21.3,21.6,21.8,22.1,22.3,22.5,22.8,23.0,23.3,23.5,23.8],
+};
+const AVISO_PESO_MEDIO = 'Estás usando el peso medio de la OMS para esta edad, no el peso real del niño. Si puedes, pésalo: la dosis va por peso.';
+
+// Sin selector de sexo: rango = menor P3 y mayor P97 de los dos sexos; peso medio = menor P50 (estimación de babyFAQ).
+function omsPesoEdad(meses) {
+  if (meses < 0 || meses > OMS_MAX_MESES) return null;
+  return {
+    lo:  Math.min(OMS_NINAS.p3[meses],  OMS_NINOS.p3[meses]),
+    hi:  Math.max(OMS_NINAS.p97[meses], OMS_NINOS.p97[meses]),
+    med: Math.min(OMS_NINAS.p50[meses], OMS_NINOS.p50[meses])
+  };
+}
+
+// El aviso de «peso medio» solo vale mientras no se toque ni el peso ni la edad.
+function pesoEsMedio() {
+  return pesoMedio !== null && pesoMedio.idx === kgIdx && pesoMedio.edad === ageVal;
+}
+
+function usarPesoMedio() {
+  const o = omsPesoEdad(ageVal);
+  if (!o) return;
+  const idx = KG_VALUES.indexOf(o.med);
+  if (idx < 0) return;
+  kgIdx = idx;
+  pesoMedio = { idx, edad: ageVal };
+  render();
+}
+
+const fmt1 = x => x.toFixed(1).replace('.', ',');
+const edadTexto = m => m === 0 ? 'recién nacido' : m === 1 ? '1 mes' : `${m} meses`;
+
+function renderOms(kg, av) {
+  const o = omsPesoEdad(av);
+  const rango = document.getElementById('oms-range');
+  const warn  = document.getElementById('oms-warn');
+  const btn   = document.getElementById('oms-btn');
+  let aviso = '';
+  if (!o) {
+    rango.textContent = 'Las tablas de la OMS (2006) llegan hasta los 5 años (60 meses). A partir de ahí no mostramos rango: usa el peso real del niño.';
+    btn.classList.add('hidden');
+  } else {
+    rango.innerHTML = `Edad indicada: <strong>${edadTexto(av)}</strong>. Rango de la OMS para esta edad: <strong>${fmt1(o.lo)}–${fmt1(o.hi)} kg</strong> (percentiles 3 a 97, niñas y niños).`;
+    btn.classList.remove('hidden');
+    const cola = ' La dosis se calcula con el peso que indicas, no con la edad. Si el peso es correcto, consúltalo con tu pediatra o farmacéutico.';
+    if (kg < o.lo - EPS)      aviso = `El peso indicado (${fmt1(kg)} kg) queda por debajo del rango de la OMS para esta edad. Comprueba que lo has puesto bien.${cola}`;
+    else if (kg > o.hi + EPS) aviso = `El peso indicado (${fmt1(kg)} kg) queda por encima del rango de la OMS para esta edad. Comprueba que lo has puesto bien.${cola}`;
+  }
+  warn.textContent = aviso;
+  warn.classList.toggle('show', aviso !== '');
+}
+  
+const r1 = x => Math.round(x * 10) / 10;
+
+// ── Cálculo (funciones globales: las usan los tests) ─────────────
+// Paracetamol 100 mg/mL (ficha y prospecto de Apiretal): 15 mg/kg = 0,15 mL por kg, a la baja a 0,1 mL. Hasta 32 kg.
+function calcParacetamol(kg) {
+  if (kg > 32 + EPS) return { estado: 'sin-calculo', motivo: 'peso' };
+  const ml = Math.floor(kg * 1.5 + EPS) / 10;
+  return { estado: 'ok', ml: r1(ml), mg: Math.round(ml * 100), diaMl: r1(ml * 4) };
+}
+
+// Ibuprofeno (ficha de Dalsy 20 y 40 mg/mL): rango por toma = 20–30 mg/kg/día en 3 tomas,
+// ajustado hacia dentro a pasos de 0,2 mL (mínimo hacia arriba, máximo hacia abajo). De 5 a 30 kg y desde 6 meses (AEP: paracetamol en <6 meses; la ficha de Dalsy admite desde 3).
+function calcIbuprofeno(kg, edadMeses, conc) {
+  if (edadMeses < 3)      return { estado: 'sin-calculo', motivo: 'edad' };
+  if (edadMeses < 6)      return { estado: 'sin-calculo', motivo: 'edad-aep' };
+  if (kg < 5 - EPS)       return { estado: 'sin-calculo', motivo: 'peso-min' };
+  if (kg > 30 + EPS)      return { estado: 'sin-calculo', motivo: 'peso-max' };
+  const lo = Math.ceil(kg * 200 / (3 * conc) / 2 - EPS) * 2 / 10;
+  const hi = Math.floor(kg * 100 / conc / 2 + EPS) * 2 / 10;
+  const exacta = IBU_FILAS.some(f => Math.abs(f - kg) < EPS) && !(conc === 40 && Math.abs(kg - 5) < EPS);
+  return {
+    estado: 'ok', lo: r1(lo), hi: r1(hi),
+    loMg: Math.round(lo * conc), hiMg: Math.round(hi * conc),
+    maxMl: r1(hi * 3), maxMg: Math.round(hi * 3 * conc),
+    estimacion: !exacta
+  };
+}
+
+const MOTIVOS = {
+  paraPeso: 'Apiretal está pensado para niños de hasta 32 kg. Por encima de ese peso, consulta con tu pediatra o farmacéutico.',
+  ibuEdad: 'La ficha técnica de Dalsy no recomienda el ibuprofeno en menores de 3 meses.',
+  ibuEdadAep: 'El protocolo «Lactante febril» de la AEP indica usar paracetamol en menores de 6 meses. La ficha de Dalsy admite el ibuprofeno desde los 3 meses y, en menores de 2 años, pide prescripción médica previa: consúltalo con tu pediatra.',
+  ibuPesoMin: 'La ficha técnica de Dalsy no recomienda el ibuprofeno con menos de 5 kg de peso.',
+  ibuPesoMax: 'Por encima de 30 kg esta herramienta no calcula: la ficha de Dalsy da la dosis por tramos de peso. Consulta el prospecto o a tu pediatra.'
+};
+
+// ── Hold-repeat engine ───────────────────────────────────────────
+function makeHoldBtn(el, onStep) {
+  let hold = null, rep = null, step = 0;
+  function fire() { onStep(parseInt(el.dataset.dir)); }
+  function start() {
+    fire(); step = 1;
+    hold = setTimeout(() => {
+      rep = setInterval(() => {
+        fire(); step++;
+        if (step === 10) { clearInterval(rep); rep = setInterval(fire, 60); }
+      }, 150);
+    }, 350);
+  }
+  function stop() {
+    clearTimeout(hold); clearInterval(rep);
+    hold = rep = null; step = 0;
+    el.classList.remove('pressing');
+  }
+  el.addEventListener('touchstart', e => { e.preventDefault(); el.classList.add('pressing'); start(); }, { passive: false });
+  el.addEventListener('touchend',    stop, { passive: true });
+  el.addEventListener('touchcancel', stop, { passive: true });
+  el.addEventListener('mousedown',  () => { el.classList.add('pressing'); start(); });
+  el.addEventListener('mouseup',    stop);
+  el.addEventListener('mouseleave', stop);
+}
+
+makeHoldBtn(document.getElementById('kg-m'),  d => { kgIdx  = Math.max(0, Math.min(KG_VALUES.length - 1, kgIdx + d));  render(); });
+makeHoldBtn(document.getElementById('kg-p'),  d => { kgIdx  = Math.max(0, Math.min(KG_VALUES.length - 1, kgIdx + d));  render(); });
+makeHoldBtn(document.getElementById('age-m'), d => { ageVal = Math.max(0, Math.min(180, ageVal + d)); render(); });
+makeHoldBtn(document.getElementById('age-p'), d => { ageVal = Math.max(0, Math.min(180, ageVal + d)); render(); });
+
+function setIbuConc(opt) {
+  ibuConc = opt;
+  document.getElementById('ibu-btn-a').classList.toggle('active', opt === 'A');
+  document.getElementById('ibu-btn-a').setAttribute('aria-pressed', opt === 'A' ? 'true' : 'false');
+  document.getElementById('ibu-btn-b').classList.toggle('active', opt === 'B');
+  document.getElementById('ibu-btn-b').setAttribute('aria-pressed', opt === 'B' ? 'true' : 'false');
+  render();
+}
+
+// ── Render ───────────────────────────────────────────────────────
+function renderParacetamol(kg, av) {
+  const r = calcParacetamol(kg);
+  const content = document.getElementById('para-content');
+  const blocked = document.getElementById('para-blocked');
+  if (r.estado === 'ok') {
+    content.classList.remove('hidden');
+    blocked.classList.add('hidden');
+    document.getElementById('para-ml').textContent    = fmt1(r.ml);
+    document.getElementById('para-mg').textContent    = `= ${r.mg} mg`;
+    document.getElementById('para-daily').textContent = `${fmt1(r.diaMl)} mL`;
+  } else {
+    content.classList.add('hidden');
+    blocked.classList.remove('hidden');
+    document.getElementById('para-blocked-reason').textContent = MOTIVOS.paraPeso;
+  }
+  const notas = [];
+  if (av < 36) notas.push('Según la ficha técnica de Apiretal, en menores de 3 años el paracetamol debe usarse solo por recomendación médica.');
+  if (kg < 7)  notas.push('Con menos de 7 kg, la ficha indica considerar el uso de supositorios.');
+  if (pesoEsMedio()) notas.push(AVISO_PESO_MEDIO);
+  const warn = document.getElementById('para-warn');
+  warn.textContent = notas.join(' ');
+  warn.classList.toggle('show', notas.length > 0);
+}
+
+function renderIbuprofeno(kg, av) {
+  const r = calcIbuprofeno(kg, av, IBU_CONC[ibuConc]);
+  const content = document.getElementById('ibu-content');
+  const blocked = document.getElementById('ibu-blocked');
+  const concRow = document.getElementById('ibu-conc-row');
+  if (r.estado === 'ok') {
+    content.classList.remove('hidden');
+    blocked.classList.add('hidden');
+    concRow.classList.remove('dimmed');
+    document.getElementById('ibu-lo').textContent     = fmt1(r.lo);
+    document.getElementById('ibu-hi').textContent     = fmt1(r.hi);
+    document.getElementById('ibu-mg').textContent     = `= ${r.loMg}–${r.hiMg} mg`;
+    document.getElementById('ibu-max-ml').textContent = `${fmt1(r.maxMl)} mL`;
+    document.getElementById('ibu-max-mg').textContent = `${r.maxMg} mg`;
+    document.getElementById('ibu-est').classList.toggle('show', r.estimacion);
+  } else {
+    content.classList.add('hidden');
+    blocked.classList.remove('hidden');
+    concRow.classList.add('dimmed');
+    document.getElementById('ibu-blocked-reason').textContent =
+      r.motivo === 'edad' ? MOTIVOS.ibuEdad : r.motivo === 'edad-aep' ? MOTIVOS.ibuEdadAep : r.motivo === 'peso-min' ? MOTIVOS.ibuPesoMin : MOTIVOS.ibuPesoMax;
+  }
+  const notas = [];
+  if (av >= 6 && av < 24) notas.push('Según la ficha técnica de Dalsy, en menores de 2 años el médico debe prescribir el medicamento previamente.');
+  if (pesoEsMedio()) notas.push(AVISO_PESO_MEDIO);
+  const warn = document.getElementById('ibu-warn');
+  warn.textContent = notas.join(' ');
+  warn.classList.toggle('show', notas.length > 0);
+}
+
+function render() {
+  const kg = KG_VALUES[kgIdx];
+
+  // Weight display
+  document.getElementById('kg-v').textContent = fmt1(kg);
+
+  // Age display
+  const av = ageVal;
+  document.getElementById('age-v').textContent = av;
+  document.getElementById('age-u').textContent = av === 1 ? 'mes' : 'meses';
+  let sub = '';
+  if (av === 0) sub = 'recién nacido';
+  else if (av >= 24) {
+    const y = Math.floor(av / 12), m = av % 12;
+    sub = m > 0 ? `${y}a ${m}m` : `${y} año${y > 1 ? 's' : ''}`;
+  }
+  document.getElementById('age-sub').textContent = sub;
+
+  renderParacetamol(kg, av);
+  renderIbuprofeno(kg, av);
+  renderOms(kg, av);
+}
+
+render();
+
+// ── PWA: offline banner ───────────────────────────────────────────
+const offBanner = document.getElementById('offline-banner');
+window.addEventListener('online',  () => offBanner.classList.remove('show'));
+window.addEventListener('offline', () => offBanner.classList.add('show'));
+if (!navigator.onLine) offBanner.classList.add('show');
+</script>
+{% endraw %}{% endblock %}
