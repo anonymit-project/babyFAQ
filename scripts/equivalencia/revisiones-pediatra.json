@@ -1,0 +1,38 @@
+{
+  "sustituciones": [],
+  "textosObligatorios": [
+    "Última revisión: 28 de diciembre de 2026",
+    "Fuentes consultadas",
+    "Con menos de 3 meses y 38 °C o más, acude a urgencias",
+    "calendario común de 2027",
+    "PrevInfad recomienda 10 revisiones entre los 0 y los 14 años",
+    "del SNS para 2027"
+  ],
+  "retirados": [],
+  "portadas": [
+    "https://www.who.int",
+    "https://www.aap.org",
+    "https://www.aeped.es",
+    "https://www.familiaysalud.es"
+  ],
+  "enlacesObligatorios": [
+    "https://www.sanidad.gob.es/areas/promocionPrevencion/vacunaciones/calendario/docs/CalendarioVacunacion_Todalavida.pdf",
+    "https://aepap.org/wp-content/uploads/2024/02/PSI-organizacion.pdf",
+    "https://aepap.org/wp-content/uploads/2024/02/PSI-prenatal-primer_mes.pdf",
+    "https://aepap.org/wp-content/uploads/2024/02/PSI-2_meses_a_2_anos.pdf",
+    "https://aepap.org/wp-content/uploads/2024/02/PSI-3_-_14_anos.pdf",
+    "https://www.analesdepediatria.org/es-sirven-realmente-revisiones-salud-infantil-articulo-S1695403326000858",
+    "https://www.sanidad.gob.es/areas/promocionPrevencion/cribado/cribadoNeonatal/enfermedadesEndocrinoMetabolicas/infoGeneral.htm",
+    "https://www.sanidad.gob.es/areas/promocionPrevencion/cribado/cribadoNeonatal/enfermedadesEndocrinoMetabolicas/home.htm",
+    "https://static.aeped.es/recomendaciones_aep_sobre_alimentacio_n_complementaria_nov2018_v3_final_0d83dbbd5a.pdf",
+    "https://vacunasaep.org/familias/efectos-secundarios-de-las-vacunas",
+    "https://vacunasaep.org/familias/preguntas-y-respuestas",
+    "https://static.aeped.es/11_lactante_febril_4b1d3aeef7.pdf",
+    "https://www.healthychildren.org/Spanish/safety-prevention/at-home/Paginas/Abusive-Head-Trauma-Shaken-Baby-Syndrome.aspx"
+  ],
+  "metaSoloEnGenerado": [],
+  "cssExacto": false,
+  "cssSelectoresAdmitidos": [
+    "*"
+  ]
+}

@@ -1,0 +1,857 @@
+{% extends "layouts/herramienta.njk" %}
+
+{% block jsonld %}{% raw %}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Calendario de revisiones del pediatra",
+  "description": "Guía interactiva de las revisiones pediátricas de 0 a 6 años. Qué se explora en cada visita, qué vacunas tocan y qué preguntas llevar al pediatra.",
+  "url": "https://babyfaq.es/revisiones-pediatra.html",
+  "applicationCategory": "HealthApplication",
+  "inLanguage": "es",
+  "publisher": {
+    "@type": "Organization",
+    "name": "babyFAQ"
+  }
+}
+</script>
+{% endraw %}{% endblock %}
+
+{% block css %}{% raw %}
+  :root {
+    --cream: #fdf6ee;
+    --warm-white: #fffcf8;
+    --terracota: #c97a5e;
+    --terra-light: #e8a080;
+    --terra-bg: #fdf0e8;
+    --terra-border: #e8c4b0;
+    --deep: #2d1f1a;
+    --mid: #6b4c40;
+    --soft: #b09080;
+    --amber: #b07020;
+    --amber-bg: #fdf3e0;
+    --amber-border: #f0cc8a;
+    --blue: #3a6aaa;
+    --blue-bg: #eef3fc;
+    --blue-border: #a8c0e8;
+    --purple: #7a5aaa;
+    --purple-bg: #ede8f8;
+    --purple-border: #c4b0e8;
+    --red: #a83030;
+    --red-bg: #fdf0f0;
+    --red-border: #e8a8a8;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: var(--cream); font-family: 'DM Sans', sans-serif; color: var(--deep); min-height: 100vh; }
+
+  /* ── Decorative background ── */
+  .noise {
+    position: fixed; inset: 0; pointer-events: none; z-index: 0; opacity: 0.025;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+  }
+  .blob { position: fixed; border-radius: 50%; filter: blur(80px); pointer-events: none; z-index: 0; }
+  .blob-1 { width: 300px; height: 300px; background: #e8b4a0; top: -100px; right: -80px; opacity: 0.3; }
+  .blob-2 { width: 250px; height: 250px; background: #d4c0f0; bottom: -80px; left: -60px; opacity: 0.25; }
+
+  @media (min-width: 640px) {
+    .blob-1 { width: 420px; height: 420px; top: -140px; right: -120px; opacity: 0.18; }
+    .blob-2 { width: 360px; height: 360px; bottom: -120px; left: -100px; opacity: 0.15; }
+  }
+
+  /* ── Layout ── */
+  .container {
+    position: relative; z-index: 1;
+    max-width: 440px; margin: 0 auto; padding: 40px 24px 60px;
+  }
+  @media (min-width: 640px) {
+    .container { max-width: 860px; padding: 48px 40px 72px; }
+  }
+
+  /* ── Back link ── */
+  .back-link {
+    display: inline-flex; align-items: center; gap: 6px;
+    font-size: 13px; color: var(--soft); text-decoration: none;
+    margin-bottom: 32px; transition: color 0.2s;
+  }
+  .back-link:hover { color: var(--terracota); }
+
+  /* ── Header ── */
+  header { text-align: center; margin-bottom: 32px; }
+  .badge {
+    display: inline-block; background: var(--terra-bg); color: var(--terracota);
+    font-size: 11px; font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase;
+    padding: 5px 14px; border-radius: 20px; margin-bottom: 14px;
+  }
+  h1 {
+    font-family: 'Fraunces', serif; font-weight: 300;
+    font-size: 28px; line-height: 1.2; color: var(--deep); margin-bottom: 8px;
+  }
+  @media (min-width: 480px) { h1 { font-size: 34px; } }
+  @media (min-width: 640px) { h1 { font-size: 38px; } }
+  h1 em { font-style: italic; color: var(--terracota); }
+  .subtitle {
+    font-size: 13px; color: var(--mid); line-height: 1.6; font-weight: 300;
+    text-align: justify;
+  }
+
+  /* ── Timeline selector ── */
+  .timeline-wrap {
+    margin-bottom: 14px; overflow-x: auto;
+    -webkit-overflow-scrolling: touch; padding-bottom: 4px;
+  }
+  .timeline-wrap::-webkit-scrollbar { height: 3px; }
+  .timeline-wrap::-webkit-scrollbar-track { background: transparent; }
+  .timeline-wrap::-webkit-scrollbar-thumb { background: var(--terra-border); border-radius: 2px; }
+
+  .timeline { display: flex; gap: 6px; padding: 2px; min-width: max-content; }
+
+  .timeline-item {
+    display: flex; flex-direction: column; align-items: center;
+    gap: 4px; cursor: pointer; touch-action: manipulation;
+  }
+  .tl-dot {
+    width: 36px; height: 36px; border-radius: 50%;
+    border: 2px solid rgba(201,122,94,0.3); background: var(--warm-white);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 14px; transition: all 0.18s; flex-shrink: 0;
+  }
+  .tl-label {
+    font-size: 9px; font-weight: 500; color: var(--soft);
+    letter-spacing: 0.04em; text-align: center; white-space: nowrap; transition: color 0.18s;
+  }
+  .timeline-item.active .tl-dot {
+    background: var(--terracota); border-color: var(--terracota);
+    box-shadow: 0 2px 10px rgba(201,122,94,0.35);
+  }
+  .timeline-item.active .tl-label { color: var(--terracota); font-weight: 600; }
+  .timeline-item:not(.active):hover .tl-dot { border-color: var(--terra-light); }
+
+  .tl-line {
+    width: 14px; height: 2px; background: rgba(201,122,94,0.25);
+    margin-top: 17px; flex-shrink: 0;
+  }
+
+  /* ── Desktop: two-column tool area ── */
+  @media (min-width: 640px) {
+    .tool-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+      align-items: start;
+    }
+    .tool-col-left { display: flex; flex-direction: column; gap: 14px; }
+    .tool-col-right { display: flex; flex-direction: column; gap: 14px; }
+  }
+
+  /* ── Visit card ── */
+  .visit-card {
+    background: var(--warm-white); border-radius: 20px; padding: 24px 20px;
+    box-shadow: 0 2px 16px rgba(45,31,26,0.07); border: 1px solid rgba(201,122,94,0.18);
+    animation: fadeUp 0.25s ease;
+  }
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(6px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  .visit-header {
+    display: flex; align-items: center; gap: 14px;
+    margin-bottom: 20px; padding-bottom: 16px;
+    border-bottom: 1px solid rgba(201,122,94,0.15);
+  }
+  .visit-icon {
+    width: 52px; height: 52px; border-radius: 14px;
+    background: var(--terra-bg); border: 1.5px solid var(--terra-border);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 24px; flex-shrink: 0;
+  }
+  .visit-meta { flex: 1; }
+  .visit-age { font-family: 'Fraunces', serif; font-size: 22px; font-weight: 400; color: var(--deep); line-height: 1.1; }
+  .visit-type { font-size: 11px; color: var(--soft); font-weight: 500; letter-spacing: 0.06em; text-transform: uppercase; margin-top: 3px; }
+
+  .section-label {
+    font-size: 10px; font-weight: 500; letter-spacing: 0.1em;
+    text-transform: uppercase; color: var(--soft); margin-bottom: 10px;
+  }
+
+  .happens-list { display: flex; flex-direction: column; gap: 7px; margin-bottom: 16px; }
+  .happens-item {
+    display: flex; align-items: flex-start; gap: 9px;
+    font-size: 13px; color: var(--mid); line-height: 1.55;
+  }
+  .happens-dot {
+    width: 6px; height: 6px; border-radius: 50%;
+    background: var(--terracota); flex-shrink: 0; margin-top: 5px;
+  }
+
+  /* Vaccines badge */
+  .vaccines-block {
+    background: var(--blue-bg); border: 1px solid var(--blue-border);
+    border-radius: 13px; padding: 13px 14px; margin-bottom: 14px;
+  }
+  .vaccines-label {
+    font-size: 10px; font-weight: 600; letter-spacing: 0.09em;
+    text-transform: uppercase; color: var(--blue); margin-bottom: 7px; display: block;
+  }
+  .vaccine-pill-wrap { display: flex; flex-wrap: wrap; gap: 5px; }
+  .vaccine-pill {
+    background: white; border: 1px solid var(--blue-border);
+    border-radius: 20px; font-size: 11px; font-weight: 500; color: var(--blue); padding: 3px 10px;
+  }
+  .no-vaccine { font-size: 12px; color: var(--blue); opacity: 0.7; font-style: italic; }
+
+  /* Ask the pediatrician */
+  .ask-block {
+    background: var(--amber-bg); border: 1px solid var(--amber-border);
+    border-radius: 13px; padding: 13px 14px; margin-bottom: 14px;
+  }
+  .ask-label {
+    font-size: 10px; font-weight: 600; letter-spacing: 0.09em;
+    text-transform: uppercase; color: var(--amber); margin-bottom: 8px; display: block;
+  }
+  .ask-list { display: flex; flex-direction: column; gap: 6px; }
+  .ask-item {
+    font-size: 12px; color: #7a5010; line-height: 1.55;
+    padding-left: 14px; position: relative;
+    text-align: justify;
+  }
+  .ask-item::before { content: '→'; position: absolute; left: 0; color: var(--amber); font-size: 11px; }
+
+  /* Context note */
+  .context-note {
+    background: var(--cream); border-radius: 12px; padding: 12px 14px;
+    font-size: 12px; color: var(--mid); line-height: 1.65;
+    border: 1px solid rgba(201,122,94,0.18);
+    text-align: justify;
+  }
+  .context-note strong { color: var(--deep); font-weight: 500; }
+
+  /* Navigation arrows */
+  .nav-row { display: flex; gap: 10px; }
+  .nav-btn {
+    flex: 1; background: var(--warm-white); border: 1.5px solid rgba(201,122,94,0.3);
+    border-radius: 14px; padding: 12px; font-family: 'DM Sans', sans-serif;
+    font-size: 13px; color: var(--mid); cursor: pointer;
+    transition: border-color 0.2s, color 0.2s; touch-action: manipulation;
+  }
+  .nav-btn:hover { border-color: var(--terracota); color: var(--terracota); }
+  .nav-btn:disabled { opacity: 0.35; cursor: default; pointer-events: none; }
+  .nav-btn.next { font-weight: 500; }
+
+  /* ── Info sections ── */
+  .info-section {
+    background: var(--warm-white); border-radius: 20px; padding: 28px 22px;
+    margin-bottom: 14px;
+    box-shadow: 0 2px 16px rgba(45,31,26,0.07); border: 1px solid rgba(201,122,94,0.18);
+  }
+  h2 {
+    font-family: 'Fraunces', serif; font-weight: 300;
+    font-size: 20px; color: var(--deep); margin-bottom: 10px; line-height: 1.3;
+  }
+  h2 em { font-style: italic; color: var(--terracota); }
+  h3 {
+    font-family: 'Fraunces', serif; font-weight: 300;
+    font-size: 16px; color: var(--deep); margin-bottom: 8px; margin-top: 18px; line-height: 1.3;
+  }
+  .info-section p {
+    font-size: 13px; color: var(--mid); line-height: 1.75;
+    margin-bottom: 12px; text-align: justify;
+  }
+  .info-section p:last-child { margin-bottom: 0; }
+  .info-section strong { color: var(--deep); font-weight: 500; }
+  .info-divider { height: 1px; background: rgba(201,122,94,0.15); margin: 22px 0; }
+
+  @media (min-width: 640px) {
+    .info-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      margin-bottom: 14px;
+    }
+    .info-grid .info-section { margin-bottom: 0; }
+  }
+
+  /* ── Sources ── */
+  .sources-section {
+    background: var(--warm-white); border-radius: 20px; padding: 22px 22px;
+    margin-bottom: 14px;
+    box-shadow: 0 2px 16px rgba(45,31,26,0.07); border: 1px solid rgba(201,122,94,0.18);
+  }
+  .sources-section h2 { font-size: 16px; margin-bottom: 14px; }
+  .sources-list { display: flex; flex-direction: column; gap: 8px; }
+  .sources-list a {
+    font-size: 13px; color: var(--terracota); text-decoration: none;
+    display: flex; align-items: center; gap: 8px; transition: color 0.2s;
+  }
+  .sources-list a:hover { color: var(--deep); }
+
+  /* ── Disclaimer ── */
+  .disclaimer {
+    font-size: 11px; color: var(--soft); text-align: center;
+    line-height: 1.65; margin-top: 20px; padding: 0 8px;
+  }
+{% endraw %}{% endblock %}
+
+{% block oscuro %}
+    /* Colores propios de esta página en modo oscuro (los comunes están en la plantilla) */
+    :root { --terra-light: #b06a50; --terra-bg: #38261e; --terra-border: #6b4636; --amber: #e6b566; --amber-bg: #3a2c14; --amber-border: #6e5626; --blue: #a9ccee; --blue-bg: #1f2e40; --blue-border: #3c5a7c; --purple: #c6b0ee; --purple-bg: #2e2640; --purple-border: #55467a; --red: #ff968c; --red-bg: #431d1c; --red-border: #a8443f; }
+    .blob-1 { background: #5a3628; }
+    .blob-2 { background: #46366e; }
+    .badge { background: var(--terra-bg); color: var(--terracota); }
+    .vaccine-pill { background: var(--warm-white); }
+    .no-vaccine { opacity: 1; }
+    .ask-item { color: #f0dcb4; }
+{% endblock %}
+
+{% block contenido %}{% raw %}
+  <header>
+    <span class="badge">Salud · Revisiones</span>
+    <h1>¿Qué pasa en la revisión del <em>pediatra</em>?</h1>
+    <p class="subtitle">Qué se hace en cada visita según los pediatras de atención primaria (AEPap), qué vacunas tocan según el calendario común de 2027 y qué preguntas llevar preparadas.</p>
+  </header>
+
+  <!-- Timeline -->
+  <div class="timeline-wrap" id="timeline-wrap" aria-label="Selector de revisión por edad">
+    <div class="timeline" id="timeline" role="tablist"></div>
+  </div>
+
+  <!-- Desktop grid: card + nav en columna izquierda, bloques en derecha -->
+  <div class="tool-grid" id="tool-grid">
+    <div class="tool-col-left">
+      <!-- Visit card -->
+      <div class="visit-card" id="visit-card" role="region" aria-live="polite" aria-label="Detalle de la revisión seleccionada">
+        <div class="visit-header">
+          <div class="visit-icon" id="v-icon" aria-hidden="true"></div>
+          <div class="visit-meta">
+            <div class="visit-age" id="v-age"></div>
+            <div class="visit-type" id="v-type"></div>
+          </div>
+        </div>
+
+        <div class="section-label">Qué se hace en esta visita</div>
+        <div class="happens-list" id="v-happens"></div>
+
+        <div class="vaccines-block">
+          <span class="vaccines-label">💉 Vacunas en esta visita</span>
+          <div class="vaccine-pill-wrap" id="v-vaccines"></div>
+        </div>
+
+        <div class="ask-block">
+          <span class="ask-label">💬 Preguntas que puedes llevar preparadas</span>
+          <div class="ask-list" id="v-ask"></div>
+        </div>
+
+        <div class="context-note" id="v-note"></div>
+      </div>
+
+      <!-- Navigation -->
+      <div class="nav-row">
+        <button class="nav-btn" id="btn-prev" onclick="navigate(-1)" aria-label="Visita anterior">← Visita anterior</button>
+        <button class="nav-btn next" id="btn-next" onclick="navigate(1)" aria-label="Siguiente visita">Siguiente visita →</button>
+      </div>
+    </div>
+
+    <div class="tool-col-right" id="tool-col-right">
+      <!-- Hint card on desktop, hidden on mobile (content moves below) -->
+      <div class="info-section" id="hint-desktop" style="display:none;">
+        <h2>Cómo <em>aprovechar</em> bien la visita</h2>
+        <p><strong>Lleva las dudas apuntadas.</strong> Es muy habitual que en la sala de espera o durante la exploración se olvide la mitad de lo que querías preguntar. Una nota en el móvil con 2 o 3 preguntas concretas es suficiente para no irse con la sensación de que se te olvidó algo.</p>
+        <p><strong>Trae la libreta de salud</strong> (carnet de vacunación) aunque no toque ninguna vacuna. El pediatra anota el peso, la talla y el perímetro cefálico en las revisiones, y así se ve cómo evoluciona.</p>
+        <p><strong>No compares hitos</strong> con otros bebés. El pediatra valora la evolución del tuyo. Si algo tarda en llegar, coméntalo en la visita.</p>
+        <p><strong>Si algo te preocupa entre revisiones, no esperes.</strong> Ante cualquier señal que te inquiete, consulta sin esperar a la próxima cita. Con menos de 3 meses y 38 °C o más, acude a urgencias.</p>
+      </div>
+    </div>
+  </div>
+
+  <script defer src="/compartir.js"></script>
+
+  <!-- Info sections (full width below tool) -->
+  <div class="info-section" style="margin-top:14px;">
+    <h2>El <em>programa de salud</em> infantil en España</h2>
+    <p>No hay un único calendario de revisiones para toda España: cada comunidad autónoma tiene su programa. Las visitas de esta página siguen el <strong>Programa de Salud Infantil</strong> de la Asociación Española de Pediatría de Atención Primaria (AEPap), de 2009, completado con las recomendaciones de su grupo PrevInfad, revisadas en 2026. En tu centro de salud pueden cambiar las edades o lo que se hace en cada una.</p>
+    <p>PrevInfad recomienda 10 revisiones entre los 0 y los 14 años, coordinadas con el calendario de vacunas. Las hacen pediatras y enfermeras de atención primaria: algunas visitas son solo con enfermería.</p>
+
+    <div class="info-divider"></div>
+
+    <h2>¿Qué se <em>valora</em> en las revisiones?</h2>
+    <p>Según la edad, se mide el <strong>crecimiento</strong> (peso, talla y perímetro craneal; más adelante, el índice de masa corporal) y se hace una <strong>exploración física</strong>: ojos, oído, corazón y pulsos, caderas, testículos y boca. No todo se mira en todas las visitas.</p>
+    <p>También se valora el <strong>desarrollo</strong>: cómo se mueve, cómo se comunica y cómo se relaciona. El programa de la AEPap da para cada edad unos signos de alerta. No son un diagnóstico: sirven para decidir si hay que mirarlo con más calma. Los encontrarás en el apartado «Ten en cuenta» de varias visitas.</p>
+    <p>Por último, se habla de la <strong>alimentación</strong>, el <strong>sueño</strong> y la <strong>prevención de accidentes</strong>. Es también el momento de resolver dudas y preguntar todo lo que te ronde por la cabeza.</p>
+
+    <div class="info-divider"></div>
+
+    <h2>Cómo <em>aprovechar</em> bien la visita</h2>
+    <p><strong>Lleva las dudas apuntadas.</strong> Es muy habitual que en la sala de espera o durante la exploración se olvide la mitad de lo que querías preguntar. Una nota en el móvil con 2 o 3 preguntas concretas es suficiente.</p>
+    <p><strong>Trae la libreta de salud</strong> (carnet de vacunación) aunque no toque ninguna vacuna. El pediatra anota el peso, la talla y el perímetro cefálico en las revisiones, y así se ve cómo evoluciona.</p>
+    <p><strong>No compares hitos</strong> con otros bebés de la guardería o de tu grupo de WhatsApp. El pediatra valora la evolución del tuyo. Si algo tarda en llegar, coméntalo en la visita.</p>
+    <p><strong>Si algo te preocupa entre revisiones, no esperes.</strong> Ante cualquier señal que te inquiete, consulta sin esperar a la próxima cita. Con menos de 3 meses y 38 °C o más, acude a urgencias.</p>
+
+    <div class="info-divider"></div>
+
+    <h2>Vacunas: <em>qué toca y cuándo</em></h2>
+    <p>Las vacunas de cada visita son las del <strong>calendario común de 2027</strong> del Ministerio de Sanidad: a los 2, 4, 11, 12 y 15 meses, a los 3–4 años y a los 6 años. A los 6 meses puede haber alguna dosis más según la vacuna que use tu comunidad, y desde esa edad hasta los 59 meses toca la de la gripe cada temporada. Tu comunidad puede tener diferencias.</p>
+    <p>Las dosis, de qué protege cada una y sus reacciones están en el <a href="/vacunas.html" style="color:var(--terracota)">Calendario de vacunas</a>. Según la AEP, la mayoría de las reacciones son leves y pasajeras.</p>
+    <p><strong>Ojo con la fiebre antes de los 3 meses:</strong> si llega a 38 °C, acude a urgencias, también si se acaba de vacunar.</p>
+
+    <div class="info-divider"></div>
+
+    <h2>Cuándo consultar <em>fuera de revisión</em></h2>
+    <p>Las revisiones son para seguir a un niño que está bien. Si está enfermo o algo te preocupa, no esperes a la próxima. <strong>Con menos de 3 meses y 38 °C o más, acude a urgencias</strong>: la AEP recomienda hacer pruebas a todos los bebés de esa edad con esa temperatura. Más detalles en <a href="/fiebre.html" style="color:var(--terracota)">Fiebre</a>.</p>
+    <p>Para otros síntomas, como dificultad para respirar, vómitos o golpes, mira <a href="/cuando-urgencias.html" style="color:var(--terracota)">Cuándo ir a urgencias</a>.</p>
+  </div>
+
+  <!-- Fuentes consultadas -->
+  <div class="sources-section">
+    <h2>📚 <em>Fuentes</em> consultadas</h2>
+    <div class="sources-list">
+      <a href="https://www.sanidad.gob.es/areas/promocionPrevencion/vacunaciones/calendario/docs/CalendarioVacunacion_Todalavida.pdf" target="_blank" rel="noopener">Ministerio de Sanidad — Calendario común de vacunación e inmunización 2027 (PDF): vacunas, edades y dosis</a>
+      <a href="https://aepap.org/wp-content/uploads/2024/02/PSI-organizacion.pdf" target="_blank" rel="noopener">AEPap — Programa de Salud Infantil (2009), organización de las visitas (PDF)</a>
+      <a href="https://aepap.org/wp-content/uploads/2024/02/PSI-prenatal-primer_mes.pdf" target="_blank" rel="noopener">AEPap — Programa de Salud Infantil (2009), primer mes (PDF)</a>
+      <a href="https://aepap.org/wp-content/uploads/2024/02/PSI-2_meses_a_2_anos.pdf" target="_blank" rel="noopener">AEPap — Programa de Salud Infantil (2009), de 2 meses a 2 años (PDF)</a>
+      <a href="https://aepap.org/wp-content/uploads/2024/02/PSI-3_-_14_anos.pdf" target="_blank" rel="noopener">AEPap — Programa de Salud Infantil (2009), de 3 a 14 años (PDF)</a>
+      <a href="https://www.analesdepediatria.org/es-sirven-realmente-revisiones-salud-infantil-articulo-S1695403326000858" target="_blank" rel="noopener">PrevInfad (AEPap) — «¿Sirven realmente las revisiones de salud infantil?», Anales de Pediatría, 2026: número de revisiones, vitaminas K y D, autismo y visión</a>
+      <a href="https://www.sanidad.gob.es/areas/promocionPrevencion/cribado/cribadoNeonatal/enfermedadesEndocrinoMetabolicas/infoGeneral.htm" target="_blank" rel="noopener">Ministerio de Sanidad — Prueba del talón, información general</a>
+      <a href="https://www.sanidad.gob.es/areas/promocionPrevencion/cribado/cribadoNeonatal/enfermedadesEndocrinoMetabolicas/home.htm" target="_blank" rel="noopener">Ministerio de Sanidad — Prueba del talón, enfermedades incluidas</a>
+      <a href="https://static.aeped.es/recomendaciones_aep_sobre_alimentacio_n_complementaria_nov2018_v3_final_0d83dbbd5a.pdf" target="_blank" rel="noopener">AEP — Recomendaciones sobre alimentación complementaria (2018, PDF)</a>
+      <a href="https://vacunasaep.org/familias/efectos-secundarios-de-las-vacunas" target="_blank" rel="noopener">AEP — Efectos secundarios de las inmunizaciones (2025)</a>
+      <a href="https://vacunasaep.org/familias/preguntas-y-respuestas" target="_blank" rel="noopener">AEP — Preguntas frecuentes sobre vacunas (2026): diferencias entre comunidades</a>
+      <a href="https://static.aeped.es/11_lactante_febril_4b1d3aeef7.pdf" target="_blank" rel="noopener">AEP — Protocolo «Lactante febril» (2020, PDF). No menciona la fiebre tras vacunar: aplicarlo también en ese caso es un criterio prudente de babyFAQ</a>
+      <a href="https://www.healthychildren.org/Spanish/safety-prevention/at-home/Paginas/Abusive-Head-Trauma-Shaken-Baby-Syndrome.aspx" target="_blank" rel="noopener">AAP — Nunca sacudir a un bebé. Es una fuente estadounidense, no normativa española</a>
+    </div>
+  </div>
+
+  <p class="disclaimer">
+    Última revisión: {% endraw %}{{ ultimaRevision | fechaLarga }}{% raw %}<br><a href="/como-verificamos.html" style="color:var(--mid)">Cómo verificamos la información</a><br>
+    Información orientativa basada en el Programa de Salud Infantil de la AEPap y en el calendario común de vacunación del SNS para 2027. No sustituye la valoración de un profesional sanitario. Tu comunidad autónoma puede tener diferencias: confirma siempre las visitas y las vacunas en tu centro de salud.
+  </p>
+
+{% endraw %}{% endblock %}
+
+{% block script %}{% raw %}
+<script>
+// ── Visit data ──────────────────────────────────────────────────────
+// Vacunas: calendario común del SNS 2027, igual que vacunas.html. Contenido de las visitas: AEPap, Programa de Salud Infantil (2009) y PrevInfad (2026).
+const VISITS = [
+  {
+    id: 'rn',
+    age: 'Recién nacido',
+    ageShort: 'RN',
+    icon: '👶',
+    type: 'Primera semana de vida',
+    happens: [
+      'Peso, talla y perímetro craneal. Si el peso sigue bajando, harán un seguimiento estrecho.',
+      'Prueba del talón, entre las 24 y las 72 horas de vida: detecta enfermedades congénitas como el hipotiroidismo, la fenilcetonuria o la fibrosis quística. Es voluntaria y te pedirán el consentimiento.',
+      'Cribado auditivo a todos los recién nacidos, con otoemisiones acústicas.',
+      'Vitamina K al nacer, para prevenir hemorragias.',
+      'Valoración de la lactancia: a demanda, sin horarios rígidos.',
+      'Consejos para dormir: boca arriba es la postura más segura.',
+    ],
+    vaccines: ['VRS · 1 dosis (anticuerpo, no es una vacuna)', 'Hepatitis B · solo en algunos casos'],
+    ask: [
+      '¿Está perdiendo el peso normal o hay que preocuparse?',
+      '¿El agarre al pecho es correcto? ¿Cómo sé si está comiendo suficiente?',
+      '¿Qué señales deben hacerme ir a urgencias sin esperar?',
+      '¿Cuándo recuperará el peso del nacimiento?',
+    ],
+    note: 'El anticuerpo contra el VRS se pone preferiblemente en las primeras 24–48 horas si nace entre octubre y marzo; si nace entre abril y septiembre, al empezar la temporada. La hepatitis B al nacer es solo si la madre la tiene, o si no está vacunada y no se le hizo la prueba en el embarazo. En el programa de la AEPap, esta visita la hace enfermería. Algunas de estas pruebas se hacen en la maternidad.',
+  },
+  {
+    id: '1m',
+    age: '1 mes',
+    ageShort: '1m',
+    icon: '🌱',
+    type: 'Antes de cumplir el mes',
+    happens: [
+      'Peso, talla y perímetro craneal.',
+      'Exploración física: ojos, corazón, pulsos y caderas (maniobras de Ortolani y Barlow).',
+      'Comprobar que se hicieron la prueba del talón y el cribado auditivo.',
+      'Desarrollo: si fija la mirada un momento, reacciona a los ruidos y succiona bien.',
+      'Vitamina D: PrevInfad recomienda un suplemento diario si toma solo pecho, o si toma menos de un litro de fórmula al día. Te dirán la dosis en la visita.',
+      'Consejos: boca arriba para dormir y boca abajo para jugar.',
+    ],
+    vaccines: [],
+    noVaccine: 'No toca ninguna vacuna: las primeras son a los 2 meses.',
+    ask: [
+      '¿Está creciendo bien o debo ajustar algo en la alimentación?',
+      '¿Cuántas tomas al día son normales a esta edad?',
+      '¿Es normal que llore tanto? ¿Puede tener cólicos?',
+      '¿La vitamina D hay que darla todos los días?',
+    ],
+    note: 'En el programa de la AEPap, esta visita se hace antes del primer mes, con pediatra y enfermería. Son signos de alerta la irritabilidad persistente, los problemas para succionar, no fijar la mirada ni un momento y no reaccionar a los ruidos.',
+  },
+  {
+    id: '2m',
+    age: '2 meses',
+    ageShort: '2m',
+    icon: '😊',
+    type: 'Primeras vacunas',
+    happens: [
+      'Peso, talla y perímetro craneal.',
+      'Exploración física, con atención a los ojos, el oído y las caderas.',
+      'Desarrollo: si sigue con la mirada a una persona que se mueve.',
+      'Alimentación, sueño y prevención de la muerte súbita.',
+      'Seguridad: silla de coche homologada en todos los trayectos y nunca sacudir al bebé. Si el llanto te desespera, déjalo en un lugar seguro, como la cuna, y pide ayuda.',
+    ],
+    vaccines: ['Hexavalente · 1.ª dosis (difteria, tétanos, tosferina, polio, Hib y hepatitis B)', 'Meningococo B · 1.ª dosis', 'Neumococo · 1.ª dosis', 'Rotavirus · 1.ª dosis (oral)'],
+    ask: [
+      '¿Qué hago si tiene fiebre después de las vacunas?',
+      '¿Cuándo puedo esperar la sonrisa social?',
+      '¿El tiempo boca abajo cuándo empiezo a hacerlo?',
+      '¿Está bien el agarre al pecho a estas alturas?',
+    ],
+    note: 'Con menos de 3 meses, si llega a 38 °C hay que ir a urgencias, también después de vacunar. Pregunta en la visita qué hacer si tiene fiebre y si puede tomar paracetamol; no se lo des por tu cuenta.',
+  },
+  {
+    id: '4m',
+    age: '4 meses',
+    ageShort: '4m',
+    icon: '🙌',
+    type: 'Segundas dosis',
+    happens: [
+      'Peso, talla y perímetro craneal.',
+      'Desarrollo: si sostiene la cabeza, sonríe, sigue un objeto de lado a lado (180°) y se apoya en los antebrazos boca abajo.',
+      'Exploración física, con atención a los ojos, el oído y las caderas.',
+      'Alimentación: con lactancia materna, la AEP espera a los 6 meses para empezar con los sólidos.',
+      'Prevención de accidentes: agua del baño y caídas desde sitios altos, como el cambiador.',
+    ],
+    vaccines: ['Hexavalente · 2.ª dosis', 'Meningococo B · 2.ª dosis', 'Meningococo C · 1.ª dosis (en muchas comunidades, ACWY)', 'Neumococo · 2.ª dosis', 'Rotavirus · 2.ª dosis (oral)'],
+    ask: [
+      '¿Cuándo y cómo debo empezar con los sólidos?',
+      '¿El tiempo boca abajo lo hago bien? ¿Cuánto rato?',
+      '¿Es normal la regresión del sueño de los 4 meses?',
+      '¿Debo preocuparme si no ha empezado a darse la vuelta?',
+    ],
+    note: 'Para la AEPap son signos de alerta a esta edad no sostener la cabeza, no sonreír, no apoyarse en los antebrazos boca abajo o tener las manos siempre cerradas. Si ves alguno, coméntalo.',
+  },
+  {
+    id: '6m',
+    age: '6 meses',
+    ageShort: '6m',
+    icon: '🥣',
+    type: 'Inicio de los sólidos',
+    happens: [
+      'Peso, talla y perímetro craneal.',
+      'Desarrollo: si se sienta con apoyo, balbucea y coge objetos.',
+      'Exploración física: ojos, oído, boca, corazón, pulsos y caderas; en los niños, también los testículos.',
+      'Alimentación complementaria: cómo empezar y la importancia de los alimentos con hierro, como la carne.',
+      'Sueño, chupete y prevención de accidentes.',
+    ],
+    vaccines: ['Neumococo · 3.ª dosis (solo con la vacuna VNC20)', 'Rotavirus · 3.ª dosis (solo con RotaTeq)', 'Gripe · 1 dosis cada temporada'],
+    ask: [
+      '¿Por qué alimento empiezo? ¿En qué orden?',
+      '¿Puedo hacer BLW o necesito triturados?',
+      '¿Cuánta agua necesita a partir de ahora?',
+      '¿Los primeros dientes requieren algún cuidado especial?',
+    ],
+    note: 'La AEP recomienda introducir los alimentos de uno en uno, con intervalos de unos días, y señala que retrasar los que suelen dar alergia más allá de los 6 meses no la previene. Tienes la guía en <a href="/introduccion-solidos.html" style="color:var(--terracota)">Introducción de sólidos</a>. La vacuna de la gripe se pone en otoño, desde los 6 hasta los 59 meses.',
+  },
+  {
+    id: '9m',
+    age: '9 meses',
+    ageShort: '9m',
+    icon: '🐛',
+    type: 'Revisión de los 9–10 meses',
+    happens: [
+      'Peso, talla y perímetro craneal.',
+      'Desarrollo: si se sienta sin apoyo, coge objetos pequeños con el pulgar y el índice, parlotea y extraña a los desconocidos.',
+      'Oído: si responde a su nombre.',
+      'Exploración física, con atención a los ojos y las caderas; en los niños, también los testículos.',
+      'Alimentación más variada, todavía sin leche de vaca, que espera a los 12 meses.',
+      'Prevención de accidentes en casa.',
+    ],
+    vaccines: [],
+    noVaccine: 'No toca ninguna vacuna de edad fija. Solo la de la gripe, si es temporada y no se la han puesto.',
+    ask: [
+      '¿Es normal que no gatee todavía?',
+      '¿Qué alimentos le faltan por probar?',
+      '¿La ansiedad de separación es normal? ¿Qué hago cuando llora al dejarlo?',
+      '¿Qué medidas de seguridad son prioritarias en casa ahora que se mueve?',
+    ],
+    note: 'Para la AEPap son signos de alerta a esta edad no sentarse sin apoyo, no coger objetos pequeños con el pulgar y el índice, no emitir sonidos de una o dos sílabas y no responder a su nombre. Si ves alguno, coméntalo.',
+  },
+  {
+    id: '11m',
+    age: '11 meses',
+    ageShort: '11m',
+    icon: '💉',
+    type: 'Cita para vacunas',
+    happens: [
+      'En el programa de la AEPap no hay revisión a esta edad: la siguiente es entre los 12 y los 15 meses.',
+      'El calendario insiste en poner a tiempo la hexavalente de los 11 meses.',
+    ],
+    vaccines: ['Hexavalente · 3.ª dosis (última)', 'Neumococo · refuerzo', 'Gripe · 1 dosis cada temporada'],
+    ask: [
+      '¿Está al día de todas las vacunas?',
+      '¿Cuándo es la próxima revisión completa?',
+      '¿Qué hago si tiene fiebre después de las vacunas?',
+    ],
+    note: 'En algunos centros pueden aprovechar esta cita para pesarlo y medirlo o para adelantar la revisión. Pregunta al pedir la cita.',
+  },
+  {
+    id: '12m',
+    age: '12 meses',
+    ageShort: '1 año',
+    icon: '🎂',
+    type: 'Primer cumpleaños',
+    happens: [
+      'Peso, talla y perímetro craneal.',
+      'Desarrollo: si se pone de pie, se comunica con gestos, imita y entiende órdenes sencillas.',
+      'Exploración física, con atención a los ojos, el oído y los dientes; en los niños, también los testículos.',
+      'Alimentación variada. Si no toma el pecho, ya puede tomar leche entera de vaca.',
+      'Consejos para ir dejando el chupete y el biberón, y prevención de accidentes.',
+    ],
+    vaccines: ['Meningococo B · 3.ª dosis (última)', 'Meningococo C · 2.ª dosis (en muchas comunidades, ACWY)', 'Triple vírica · 1.ª dosis (sarampión, rubeola y parotiditis)', 'Gripe · 1 dosis cada temporada'],
+    ask: [
+      '¿Cuándo dará los primeros pasos? ¿Debo preocuparme si aún no lo hace?',
+      '¿Puedo darle ya leche entera de vaca?',
+      '¿Cuánto tiempo puede seguir con lactancia materna?',
+      '¿Cuándo retirar el chupete?',
+    ],
+    note: 'La AEPap propone una sola revisión entre los 12 y los 15 meses; en tu centro puede tocar a una edad o a la otra. Que todavía no ande no es un signo de alerta a esta edad; sí lo son no ponerse de pie, no hacer gestos para comunicarse y no entender órdenes sencillas. No andar solo pasa a ser signo de alerta a los 18 meses.',
+  },
+  {
+    id: '15m',
+    age: '15 meses',
+    ageShort: '15m',
+    icon: '🚶',
+    type: 'Vacuna de la varicela',
+    happens: [
+      'Si no se hizo a los 12 meses, la misma revisión: crecimiento, desarrollo, ojos, oído y dientes.',
+      'Desarrollo: si responde a «no» y a «adiós» y señala de dónde viene un ruido inesperado.',
+      'Alimentación variada y equilibrada.',
+      'Prevención de accidentes y protección solar.',
+    ],
+    vaccines: ['Varicela · 1.ª dosis', 'Gripe · 1 dosis cada temporada'],
+    ask: [
+      '¿Cuántas palabras debería decir ya? ¿Cuándo hay que preocuparse?',
+      '¿Es normal que coma tan poco o rechace alimentos nuevos?',
+      '¿Cuándo empezamos con el control de esfínteres?',
+      '¿El chupete sigue siendo compatible con el desarrollo del lenguaje?',
+    ],
+    note: 'Según la AEPap, no decir ninguna palabra a los 16 meses es un signo de alerta. Si es el caso, coméntalo sin esperar a la próxima revisión.',
+  },
+  {
+    id: '18m',
+    age: '18 meses',
+    ageShort: '18m',
+    icon: '🗣️',
+    type: 'Revisión del desarrollo',
+    happens: [
+      'Peso, talla y perímetro craneal.',
+      'Desarrollo: si anda solo, hace torres de dos cubos, conoce partes de su cuerpo y entiende órdenes sencillas.',
+      'Lenguaje: si dice algunas palabras con sentido, además de «mamá» y «papá».',
+      'Autismo: si hay sospecha o factores de riesgo, se puede usar un cuestionario (M-CHAT-R/F), previsto entre los 16 y los 30 meses.',
+      'Exploración de la vista y el oído.',
+      'Consejos sobre rabietas, límites, cepillado de dientes y accidentes.',
+    ],
+    vaccines: [],
+    noVaccine: 'No toca ninguna vacuna de edad fija. Solo la de la gripe, si es temporada y no se la han puesto.',
+    ask: [
+      '¿Tiene suficiente vocabulario para su edad?',
+      '¿Cómo gestiono las rabietas sin reforzarlas?',
+      '¿Las pantallas son ya aceptables a esta edad?',
+      '¿Cuándo empezamos a preparar el control de esfínteres?',
+    ],
+    note: 'Para la AEPap son signos de alerta a esta edad no andar solo, decir solo «mamá» y «papá», no entender órdenes sencillas, no responder al saludo y no jugar a imaginar. Si ves alguno, coméntalo sin esperar.',
+  },
+  {
+    id: '2y',
+    age: '2 años',
+    ageShort: '2a',
+    icon: '🧒',
+    type: 'Revisión de los 2 años',
+    happens: [
+      'Peso y talla.',
+      'Desarrollo: si corre, chuta una pelota, junta dos palabras y entiende instrucciones simples.',
+      'Exploración de la vista, el oído y los dientes.',
+      'Consejos sobre el control de esfínteres durante el día y las rabietas.',
+      'Alimentación, sueño y prevención de accidentes.',
+    ],
+    vaccines: [],
+    noVaccine: 'No toca ninguna vacuna de edad fija en el calendario común. Solo la de la gripe, si es temporada y no se la han puesto.',
+    ask: [
+      '¿El control de esfínteres va bien o necesito cambiar el enfoque?',
+      '¿Cuánto tiempo de pantalla es aceptable?',
+      '¿Es normal que las rabietas sean tan intensas?',
+      '¿Cuándo debería pasar de la cuna a la cama?',
+    ],
+    note: 'Para la AEPap son signos de alerta a esta edad no correr, no juntar dos palabras y no entender instrucciones simples. Si dice 10 palabras o menos, recomienda comprobar cómo oye. Según la AEP (2026), Andalucía y la Comunidad Valenciana adelantan a los 2 años la segunda dosis de triple vírica.',
+  },
+  {
+    id: '3-4y',
+    age: '3–4 años',
+    ageShort: '3-4a',
+    icon: '🎨',
+    type: 'Revisión preescolar',
+    happens: [
+      'Peso, talla e índice de masa corporal (IMC).',
+      'Vista: agudeza visual de cada ojo por separado. PrevInfad la recomienda a todos los niños entre los 3 y los 4 años.',
+      'Lenguaje: a los 3 años se le debería entender el 75 % de lo que dice.',
+      'Tensión arterial: una toma entre los 3 y los 6 años.',
+      'Dientes: caries, encías y mordida.',
+      'Consejos sobre alimentación, cepillado, juego y límites, y silla de coche.',
+    ],
+    vaccines: ['Triple vírica · 2.ª dosis', 'Varicela · 2.ª dosis', 'Gripe · 1 dosis cada temporada (hasta los 59 meses)'],
+    ask: [
+      '¿El lenguaje es el adecuado para su edad o necesita valoración logopédica?',
+      '¿Cómo ayudo a mi hijo a prepararse emocionalmente para la escuela?',
+      '¿Cuándo se hace la revisión visual y qué busca exactamente?',
+      '¿Tiene que saber ya escribir su nombre o atarse los zapatos?',
+    ],
+    note: 'Para la AEPap son signos de alerta no decir frases sencillas de dos palabras a los 3 años, no sujetar un lápiz, no subir ni bajar escaleras sin ayuda y no jugar a imaginar. Si ves alguno, coméntalo.',
+  },
+  {
+    id: '6y',
+    age: '6 años',
+    ageShort: '6a',
+    icon: '🎒',
+    type: 'Revisión escolar',
+    happens: [
+      'Peso y talla.',
+      'Vista: agudeza visual de cada ojo por separado.',
+      'Tensión arterial, si no se le ha tomado antes.',
+      'Dientes: caries, encías y salida del primer molar definitivo. Es el momento de ir al odontopediatra.',
+      'Cómo va en casa y en el colegio.',
+      'Consejos: alimentación, actividad física, casco para la bici, aprender a nadar y educación vial.',
+    ],
+    vaccines: ['DTPa/VPI · refuerzo (difteria, tétanos, tosferina y polio)'],
+    ask: [
+      '¿Cómo detecto si tiene dificultades de aprendizaje o atención (TDAH)?',
+      '¿La mochila del cole puede afectar a su espalda? ¿Cuánto peso máximo?',
+      '¿Cuánto deporte es recomendable a esta edad?',
+      '¿Cuándo hay que hacer la primera revisión con el dentista?',
+    ],
+    note: 'El refuerzo de los 6 años es para quienes recibieron la hexavalente a los 2, 4 y 11 meses. Si notas dificultades para leer, prestar atención o seguir la clase, coméntalo en la visita.',
+  },
+];
+
+// ── State ──────────────────────────────────────────────────────────
+let currentIdx = 0;
+
+// ── Responsive: show/hide hint card ───────────────────────────────
+function updateHintCard() {
+  const hint = document.getElementById('hint-desktop');
+  if (window.innerWidth >= 640) {
+    hint.style.display = 'block';
+  } else {
+    hint.style.display = 'none';
+  }
+}
+window.addEventListener('resize', updateHintCard);
+updateHintCard();
+
+// ── Build timeline ─────────────────────────────────────────────────
+function buildTimeline() {
+  const tl = document.getElementById('timeline');
+  tl.innerHTML = '';
+  VISITS.forEach((v, i) => {
+    if (i > 0) {
+      const line = document.createElement('div');
+      line.className = 'tl-line';
+      tl.appendChild(line);
+    }
+    const item = document.createElement('div');
+    item.className = 'timeline-item' + (i === currentIdx ? ' active' : '');
+    item.setAttribute('role', 'tab');
+    item.setAttribute('aria-selected', i === currentIdx ? 'true' : 'false');
+    item.setAttribute('aria-label', `Revisión ${v.age}`);
+    item.setAttribute('tabindex', '0');
+    item.innerHTML = `
+      <div class="tl-dot" aria-hidden="true">${v.icon}</div>
+      <div class="tl-label">${v.ageShort}</div>`;
+    item.addEventListener('click', () => { currentIdx = i; render(); });
+    item.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); currentIdx = i; render(); }
+    });
+    tl.appendChild(item);
+  });
+
+  scrollActiveIntoView();
+}
+
+function scrollActiveIntoView() {
+  const tl = document.getElementById('timeline');
+  setTimeout(() => {
+    const activeItem = tl.querySelectorAll('.timeline-item')[currentIdx];
+    if (activeItem) activeItem.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' });
+  }, 50);
+}
+
+// ── Render visit ───────────────────────────────────────────────────
+function render() {
+  const v = VISITS[currentIdx];
+
+  // Timeline highlight
+  document.querySelectorAll('.timeline-item').forEach((el, i) => {
+    el.classList.toggle('active', i === currentIdx);
+    el.setAttribute('aria-selected', i === currentIdx ? 'true' : 'false');
+  });
+
+  scrollActiveIntoView();
+
+  // Header
+  document.getElementById('v-icon').textContent = v.icon;
+  document.getElementById('v-age').textContent   = v.age;
+  document.getElementById('v-type').textContent  = v.type;
+
+  // Happens
+  const happensList = document.getElementById('v-happens');
+  happensList.innerHTML = v.happens.map(h =>
+    `<div class="happens-item"><div class="happens-dot" aria-hidden="true"></div><span>${h}</span></div>`
+  ).join('');
+
+  // Vaccines
+  const vaccWrap = document.getElementById('v-vaccines');
+  if (v.vaccines && v.vaccines.length > 0) {
+    vaccWrap.innerHTML = v.vaccines.map(vac =>
+      `<span class="vaccine-pill">${vac}</span>`
+    ).join('');
+  } else {
+    vaccWrap.innerHTML = `<span class="no-vaccine">${v.noVaccine || 'Sin vacunas en esta visita.'}</span>`;
+  }
+
+  // Ask
+  const askList = document.getElementById('v-ask');
+  askList.innerHTML = v.ask.map(q =>
+    `<div class="ask-item">${q}</div>`
+  ).join('');
+
+  // Note
+  document.getElementById('v-note').innerHTML = `<strong>Ten en cuenta:</strong> ${v.note}`;
+
+  // Nav buttons
+  const btnPrev = document.getElementById('btn-prev');
+  const btnNext = document.getElementById('btn-next');
+  btnPrev.disabled = currentIdx === 0;
+  btnNext.disabled = currentIdx === VISITS.length - 1;
+
+  if (currentIdx > 0) {
+    btnPrev.textContent = `← ${VISITS[currentIdx - 1].age}`;
+    btnPrev.setAttribute('aria-label', `Ir a revisión de ${VISITS[currentIdx - 1].age}`);
+  }
+  if (currentIdx < VISITS.length - 1) {
+    btnNext.textContent = `${VISITS[currentIdx + 1].age} →`;
+    btnNext.setAttribute('aria-label', `Ir a revisión de ${VISITS[currentIdx + 1].age}`);
+  }
+
+  // Re-animate card
+  const card = document.getElementById('visit-card');
+  card.style.animation = 'none';
+  card.offsetHeight; // reflow
+  card.style.animation = '';
+}
+
+function navigate(dir) {
+  const next = currentIdx + dir;
+  if (next >= 0 && next < VISITS.length) {
+    currentIdx = next;
+    render();
+  }
+}
+
+buildTimeline();
+render();
+</script>
+{% endraw %}{% endblock %}

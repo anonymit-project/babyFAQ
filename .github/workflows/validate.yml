@@ -21,7 +21,7 @@ jobs:
       - name: Construir con Eleventy
         run: npx --yes @11ty/eleventy@3.0.0
       - name: Validar herramientas migradas (salida de _site)
-        run: node scripts/validate-static.mjs _site/talla-zapato.html _site/talla-panal.html _site/tallas-ropa.html _site/bolsa-hospital.html _site/juguetes-edad.html _site/porteo.html _site/checker-productos.html _site/percentil.html _site/alimentos-edad.html _site/introduccion-solidos.html _site/solidos-agua.html _site/contracciones.html _site/temperatura-habitacion.html _site/ruido-bebe.html _site/tomas-leche.html _site/calculadora-lactancia.html _site/primeros-auxilios.html _site/silla-coche.html _site/dosis-fiebre.html _site/fiebre.html _site/cuando-urgencias.html _site/fecha-parto.html _site/semanas-a-meses.html _site/tamano-bebe.html _site/peso-embarazo.html _site/patadas.html _site/sueno-bebe.html _site/hora-acostarse.html _site/regresiones-sueno.html _site/cuna-a-cama.html _site/ruido-blanco.html _site/registro-tomas.html
+        run: node scripts/validate-static.mjs _site/talla-zapato.html _site/talla-panal.html _site/tallas-ropa.html _site/bolsa-hospital.html _site/juguetes-edad.html _site/porteo.html _site/checker-productos.html _site/percentil.html _site/alimentos-edad.html _site/introduccion-solidos.html _site/solidos-agua.html _site/contracciones.html _site/temperatura-habitacion.html _site/ruido-bebe.html _site/tomas-leche.html _site/calculadora-lactancia.html _site/primeros-auxilios.html _site/silla-coche.html _site/dosis-fiebre.html _site/fiebre.html _site/cuando-urgencias.html _site/fecha-parto.html _site/semanas-a-meses.html _site/tamano-bebe.html _site/peso-embarazo.html _site/patadas.html _site/sueno-bebe.html _site/hora-acostarse.html _site/regresiones-sueno.html _site/cuna-a-cama.html _site/desarrollo.html _site/edad-corregida.html _site/revisiones-pediatra.html _site/vacunas.html _site/control-esfinteres.html _site/ruido-blanco.html _site/registro-tomas.html
       - name: Equivalencia con el HTML original (talla-zapato)
         run: node scripts/compare-equivalence.mjs talla-zapato
       - name: Equivalencia con el HTML original (talla-panal)
@@ -82,6 +82,16 @@ jobs:
         run: node scripts/compare-equivalence.mjs regresiones-sueno
       - name: Equivalencia con el HTML original (cuna-a-cama)
         run: node scripts/compare-equivalence.mjs cuna-a-cama
+      - name: Equivalencia con el HTML original (desarrollo)
+        run: node scripts/compare-equivalence.mjs desarrollo
+      - name: Equivalencia con el HTML original (edad-corregida)
+        run: node scripts/compare-equivalence.mjs edad-corregida
+      - name: Equivalencia con el HTML original (revisiones-pediatra)
+        run: node scripts/compare-equivalence.mjs revisiones-pediatra
+      - name: Equivalencia con el HTML original (vacunas)
+        run: node scripts/compare-equivalence.mjs vacunas
+      - name: Equivalencia con el HTML original (control-esfinteres)
+        run: node scripts/compare-equivalence.mjs control-esfinteres
         
   fuentes-y-tests:
     runs-on: ubuntu-latest

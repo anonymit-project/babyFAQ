@@ -1,0 +1,48 @@
+{
+  "sustituciones": [],
+  "textosObligatorios": [
+    "Última revisión: 28 de diciembre de 2026",
+    "Fuentes consultadas",
+    "para 2027",
+    "Menor de 3 meses con 38 °C o más: acude a urgencias",
+    "Llama al 112",
+    "entre 15 y 30 minutos",
+    "Llanto continuo de más de 3 horas o fiebre de más de 40 °C"
+  ],
+  "retirados": [],
+  "portadas": [
+    "https://www.who.int",
+    "https://www.aap.org",
+    "https://www.aeped.es",
+    "https://www.familiaysalud.es"
+  ],
+  "enlacesObligatorios": [
+    "https://www.sanidad.gob.es/areas/promocionPrevencion/vacunaciones/calendario/docs/CalendarioVacunacion_Todalavida.pdf",
+    "https://www.sanidad.gob.es/areas/promocionPrevencion/vacunaciones/seguridad/mitos/docs/PREGUNTAS_SEGURIDAD_24_julio.pdf",
+    "https://vacunasaep.org/familias/preguntas-y-respuestas",
+    "https://vacunasaep.org/familias/calendario-de-vacunaciones-e-inmunizaciones-aep-2026-version-resumida-para-familias",
+    "https://vacunasaep.org/familias/efectos-secundarios-de-las-vacunas",
+    "https://vacunasaep.org/familias/alivio-del-dolor-al-vacunar",
+    "https://vacunasaep.org/documentos/manual/cap-5",
+    "https://vacunasaep.org/familias/vacunas-una-a-una/vacuna-tosferina",
+    "https://vacunasaep.org/familias/vacunas-una-a-una/vacuna-tetanos",
+    "https://vacunasaep.org/familias/vacunas-una-a-una/vacuna-hepatitis-b",
+    "https://vacunasaep.org/familias/vacunas-una-a-una/vacuna-meningococo-b",
+    "https://vacunasaep.org/familias/vacunas-una-a-una/vacuna-meningococo-c",
+    "https://vacunasaep.org/familias/vacunas-una-a-una/vacuna-meningococos-acwy",
+    "https://vacunasaep.org/familias/vacunas-una-a-una/vacuna-neumococo",
+    "https://vacunasaep.org/familias/vacunas-una-a-una/vacuna-rotavirus",
+    "https://vacunasaep.org/familias/vacunas-una-a-una/vacuna-sarampion",
+    "https://vacunasaep.org/familias/vacunas-una-a-una/vacuna-varicela",
+    "https://vacunasaep.org/familias/vacunas-una-a-una/vacuna-papilomavirus-humano",
+    "https://vacunasaep.org/familias/vacunas-una-a-una/vacuna-gripe",
+    "https://vacunasaep.org/familias/vacunas-una-a-una/anticuerpo-virus-respiratorio-sincitial",
+    "https://static.aeped.es/11_lactante_febril_4b1d3aeef7.pdf",
+    "https://www.healthychildren.org/Spanish/tips-tools/symptom-checker/Paginas/symptomviewer.aspx?symptom=Reacciones+a+las+vacunas"
+  ],
+  "metaSoloEnGenerado": [],
+  "cssExacto": false,
+  "cssSelectoresAdmitidos": [
+    "*"
+  ]
+}

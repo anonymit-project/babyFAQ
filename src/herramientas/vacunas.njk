@@ -1,0 +1,920 @@
+{% extends "layouts/herramienta.njk" %}
+
+{% block jsonld %}{% raw %}
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Calendario de vacunas infantil España 2027",
+    "description": "Consulta el calendario común de vacunación infantil del SNS en España para 2027. Elige la edad y mira qué vacunas corresponden, de qué protegen y qué reacciones pueden aparecer.",
+    "url": "https://babyfaq.es/vacunas.html",
+    "applicationCategory": "HealthApplication",
+    "operatingSystem": "Web",
+    "inLanguage": "es",
+    "isPartOf": { "@type": "WebSite", "url": "https://babyfaq.es" },
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "EUR" },
+    "publisher": { "@type": "Organization", "name": "babyFAQ", "url": "https://babyfaq.es" }
+  }
+  </script>
+{% endraw %}{% endblock %}
+
+{% block css %}{% raw %}
+    :root {
+      --cream: #f3f8f4;
+      --warm-white: #fafdfb;
+      --mint: #a8d8b8;
+      --terracota: #c97a5e;
+      --green: #3a7a4a;
+      --deep: #1a2d1f;
+      --mid: #3a5a44;
+      --soft: #7aaa88;
+      --green-bg: #e8f5ec;
+      --green-border: #a8d8b0;
+      --blue: #3a6aaa;
+      --blue-bg: #e8f0fa;
+      --blue-border: #a8c4e8;
+      --amber: #b07020;
+      --amber-bg: #fdf3e0;
+      --amber-border: #e8c870;
+      --purple: #7048a8;
+      --purple-bg: #f0eaf8;
+      --purple-border: #c8aae8;
+      --red: #a83030;
+      --red-bg: #fdf0f0;
+      --red-border: #e8a8a8;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background: var(--cream);
+      font-family: 'DM Sans', sans-serif;
+      color: var(--deep);
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* ── Noise + blobs ── */
+    .noise {
+      position: fixed; inset: 0; pointer-events: none; z-index: 0; opacity: 0.02;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+    }
+    .blob { position: fixed; border-radius: 50%; filter: blur(80px); pointer-events: none; z-index: 0; }
+    .blob-1 { width: 320px; height: 320px; background: #a0d0b8; top: -100px; right: -80px; opacity: 0.28; }
+    .blob-2 { width: 260px; height: 260px; background: #a0b8d8; bottom: -80px; left: -60px; opacity: 0.22; }
+
+    @media (min-width: 640px) {
+      .blob-1 { width: 420px; height: 420px; top: -120px; right: -60px; opacity: 0.2; }
+      .blob-2 { width: 320px; height: 320px; bottom: 100px; left: -80px; opacity: 0.16; }
+    }
+
+    /* ── Layout ── */
+    .container {
+      position: relative; z-index: 1;
+      max-width: 440px;
+      margin: 0 auto;
+      padding: 40px 20px 64px;
+    }
+
+    @media (min-width: 640px) {
+      .container { max-width: 860px; padding: 48px 40px 80px; }
+    }
+
+    /* ── Back link ── */
+    .back-link {
+      display: inline-flex; align-items: center; gap: 6px;
+      font-size: 13px; color: var(--soft);
+      text-decoration: none; margin-bottom: 28px;
+      transition: color 0.2s;
+    }
+    .back-link:hover { color: var(--terracota); }
+    .back-link svg { width: 14px; height: 14px; }
+
+    /* ── Header ── */
+    header { text-align: center; margin-bottom: 32px; }
+
+    .badge {
+      display: inline-block; background: var(--green-bg); color: var(--green);
+      font-size: 11px; font-weight: 500; letter-spacing: 0.12em;
+      text-transform: uppercase; padding: 5px 14px;
+      border-radius: 20px; margin-bottom: 14px;
+    }
+
+    h1 {
+      font-family: 'Fraunces', serif; font-weight: 300;
+      font-size: 28px; line-height: 1.2;
+      color: var(--deep); margin-bottom: 10px;
+    }
+    @media (min-width: 480px) { h1 { font-size: 34px; } }
+    @media (min-width: 640px) { h1 { font-size: 38px; } }
+    h1 em { font-style: italic; color: var(--green); }
+
+    .subtitle {
+      font-size: 13px; color: var(--mid); line-height: 1.5;
+      font-weight: 300; max-width: 340px; margin: 0 auto;
+      text-align: justify;
+    }
+    @media (min-width: 480px) { .subtitle { font-size: 14px; } }
+    @media (min-width: 640px) { .subtitle { max-width: 560px; } }
+
+    /* ── Card ── */
+    .card {
+      background: var(--warm-white);
+      border-radius: 20px;
+      padding: 22px 18px;
+      margin-bottom: 14px;
+      box-shadow: 0 2px 16px rgba(26,45,31,0.07);
+      border: 1px solid rgba(122,170,136,0.22);
+    }
+
+    .section-label {
+      font-size: 11px; font-weight: 500;
+      letter-spacing: 0.1em; text-transform: uppercase;
+      color: var(--soft); margin-bottom: 14px;
+    }
+
+    /* ── Age pills ── */
+    .age-scroll { display: flex; gap: 7px; flex-wrap: wrap; }
+    .age-pill {
+      padding: 8px 14px; border-radius: 20px;
+      border: 1.5px solid rgba(122,170,136,0.3);
+      background: var(--cream);
+      font-family: 'DM Sans', sans-serif;
+      font-size: 12px; font-weight: 500; color: var(--mid);
+      cursor: pointer; transition: all 0.15s; white-space: nowrap;
+      touch-action: manipulation;
+    }
+    .age-pill:hover { border-color: var(--green); color: var(--green); }
+    .age-pill.active { background: var(--green); border-color: var(--green); color: white; }
+
+    /* ── Visit hero ── */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(8px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    .visit-hero {
+      background: var(--green-bg);
+      border: 1.5px solid var(--green-border);
+      border-radius: 18px; padding: 20px;
+      margin-bottom: 14px;
+      animation: fadeUp 0.3s ease;
+    }
+    .visit-label {
+      font-size: 10px; font-weight: 500; letter-spacing: 0.1em;
+      text-transform: uppercase; color: var(--green);
+      margin-bottom: 6px; display: block;
+    }
+    .visit-title {
+      font-family: 'Fraunces', serif; font-size: 26px;
+      font-weight: 400; color: var(--deep); margin-bottom: 4px;
+    }
+    .visit-sub {
+      font-size: 12px; color: var(--mid); line-height: 1.5;
+      text-align: justify;
+    }
+
+    /* ── Vaccines grid (2 cols on desktop) ── */
+    .vaccines-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+    }
+    @media (min-width: 640px) {
+      .vaccines-grid { grid-template-columns: 1fr 1fr; }
+    }
+
+    /* ── Vaccine card ── */
+    .vaccine-card {
+      background: var(--warm-white); border-radius: 16px;
+      padding: 14px 16px;
+      border: 1.5px solid rgba(122,170,136,0.2);
+      box-shadow: 0 1px 6px rgba(26,45,31,0.05);
+      cursor: pointer; transition: border-color 0.2s;
+      animation: fadeUp 0.3s ease;
+    }
+    .vaccine-card:hover { border-color: var(--green-border); }
+    .vaccine-card.expanded { border-color: var(--green-border); }
+
+    .vc-top { display: flex; align-items: center; gap: 10px; }
+    .vc-icon { font-size: 22px; flex-shrink: 0; }
+    .vc-main { flex: 1; min-width: 0; }
+    .vc-name { font-size: 14px; font-weight: 500; color: var(--deep); margin-bottom: 2px; }
+    .vc-abbr { font-size: 11px; color: var(--soft); }
+    .vc-dose-badge {
+      flex-shrink: 0; font-size: 10px; font-weight: 500;
+      padding: 3px 9px; border-radius: 20px; white-space: nowrap;
+    }
+    .dose-1 { background: var(--blue-bg);   color: var(--blue);   border: 1px solid var(--blue-border); }
+    .dose-2 { background: var(--purple-bg); color: var(--purple); border: 1px solid var(--purple-border); }
+    .dose-3 { background: var(--amber-bg);  color: var(--amber);  border: 1px solid var(--amber-border); }
+    .dose-4 { background: var(--green-bg);  color: var(--green);  border: 1px solid var(--green-border); }
+    .dose-5 { background: var(--red-bg);    color: var(--red);    border: 1px solid var(--red-border); }
+    .dose-r { background: #f4f2ff; color: var(--purple); border: 1px solid var(--purple-border); }
+
+    .vc-chevron { color: var(--soft); font-size: 14px; transition: transform 0.2s; flex-shrink: 0; }
+    .vaccine-card.expanded .vc-chevron { transform: rotate(90deg); }
+
+    .vc-detail {
+      display: none;
+      padding-top: 12px;
+      border-top: 1px solid rgba(122,170,136,0.15);
+      margin-top: 12px;
+    }
+    .vaccine-card.expanded .vc-detail { display: block; }
+
+    .vc-protects { margin-bottom: 10px; }
+    .vc-protects-label {
+      font-size: 10px; font-weight: 500; letter-spacing: 0.08em;
+      text-transform: uppercase; color: var(--soft);
+      margin-bottom: 5px; display: block;
+    }
+    .vc-protects-text {
+      font-size: 12px; color: var(--mid); line-height: 1.6;
+      text-align: justify;
+    }
+
+    .vc-sections { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 10px; }
+    .vc-section { background: var(--cream); border-radius: 10px; padding: 9px 10px; }
+    .vcs-label { font-size: 9px; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; color: var(--soft); display: block; margin-bottom: 4px; }
+    .vcs-val { font-size: 12px; color: var(--mid); line-height: 1.5; }
+
+    .vc-side { background: var(--amber-bg); border-radius: 10px; padding: 10px 12px; border: 1px solid var(--amber-border); }
+    .vc-side-label { font-size: 9px; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; color: var(--amber); margin-bottom: 4px; display: block; }
+    .vc-side-text { font-size: 12px; color: var(--mid); line-height: 1.5; text-align: justify; }
+
+    /* ── No vaccines banner ── */
+    .no-vax { text-align: center; padding: 28px 16px; color: var(--soft); }
+    .no-vax-icon { font-size: 36px; margin-bottom: 10px; display: block; }
+    .no-vax p { font-size: 13px; text-align: center; }
+
+    /* ── Full schedule table ── */
+    .table-toggle {
+      width: 100%; background: transparent;
+      border: 1.5px solid rgba(122,170,136,0.35);
+      border-radius: 13px; padding: 11px;
+      font-family: 'DM Sans', sans-serif; font-size: 13px;
+      color: var(--mid); cursor: pointer;
+      transition: border-color 0.2s, color 0.2s;
+    }
+    .table-toggle:hover { border-color: var(--green); color: var(--green); }
+    .full-table { display: none; margin-top: 12px; overflow-x: auto; }
+    .full-table.visible { display: block; }
+
+    table { width: 100%; border-collapse: collapse; font-size: 11px; }
+    thead th {
+      font-size: 9px; font-weight: 500; letter-spacing: 0.07em;
+      text-transform: uppercase; color: var(--soft);
+      padding: 5px; text-align: left;
+      border-bottom: 1px solid rgba(122,170,136,0.25);
+    }
+    tbody td {
+      padding: 7px 5px;
+      border-bottom: 1px solid rgba(122,170,136,0.1);
+      vertical-align: top; font-size: 11px; color: var(--mid);
+    }
+    tbody td:first-child { font-weight: 500; color: var(--deep); white-space: nowrap; }
+    tbody tr:last-child td { border-bottom: none; }
+    .dot { display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: var(--green); margin: 1px; }
+
+    /* ── Tips ── */
+    .tips-list { display: flex; flex-direction: column; gap: 8px; }
+    @media (min-width: 640px) {
+      .tips-list { display: grid; grid-template-columns: 1fr 1fr; }
+    }
+    .tip-item {
+      display: flex; gap: 10px; align-items: flex-start;
+      background: var(--cream); border-radius: 12px; padding: 11px 12px;
+    }
+    .tip-icon { font-size: 18px; flex-shrink: 0; margin-top: 1px; }
+    .tip-text { font-size: 12px; color: var(--mid); line-height: 1.6; text-align: justify; }
+    .tip-text strong { color: var(--deep); font-weight: 500; }
+
+    /* ── Info sections ── */
+    .info-section {
+      background: var(--warm-white);
+      border-radius: 20px;
+      padding: 22px 18px;
+      margin-bottom: 14px;
+      box-shadow: 0 2px 16px rgba(26,45,31,0.07);
+      border: 1px solid rgba(122,170,136,0.22);
+    }
+    .info-section h2 {
+      font-family: 'Fraunces', serif; font-weight: 400;
+      font-size: 18px; color: var(--deep);
+      margin-bottom: 12px; line-height: 1.3;
+    }
+    .info-section h2 em { font-style: italic; color: var(--green); }
+    .info-section h3 {
+      font-size: 13px; font-weight: 500;
+      color: var(--deep); margin: 14px 0 6px;
+    }
+    .info-section p {
+      font-size: 13px; color: var(--mid);
+      line-height: 1.7; margin-bottom: 10px;
+      text-align: justify;
+    }
+    .info-section p:last-child { margin-bottom: 0; }
+
+    @media (min-width: 640px) {
+      .info-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 14px;
+      }
+      .info-grid .info-section { margin-bottom: 0; }
+      .info-wide { grid-column: 1 / -1; }
+    }
+
+    /* ── Alarm list ── */
+    .alarm-list { list-style: none; margin-top: 8px; }
+    .alarm-list li {
+      display: flex; gap: 10px; align-items: flex-start;
+      font-size: 12px; color: var(--mid); line-height: 1.6;
+      padding: 6px 0;
+      border-bottom: 1px solid rgba(122,170,136,0.12);
+      text-align: justify;
+    }
+    .alarm-list li:last-child { border-bottom: none; }
+    .alarm-list li span:first-child { flex-shrink: 0; }
+
+    /* ── Fuentes ── */
+    .fuentes-card {
+      background: var(--cream);
+      border-radius: 16px;
+      border: 1px solid rgba(122,170,136,0.25);
+      padding: 18px 20px;
+      margin-bottom: 14px;
+    }
+    .fuentes-card h3 {
+      font-size: 12px; font-weight: 600;
+      letter-spacing: 0.08em; text-transform: uppercase;
+      color: var(--soft); margin-bottom: 12px;
+    }
+    .fuentes-list { list-style: none; display: flex; flex-direction: column; gap: 6px; }
+    .fuentes-list li { font-size: 12px; color: var(--mid); }
+    .fuentes-list a { color: var(--green); text-decoration: none; transition: color 0.2s; }
+    .fuentes-list a:hover { color: var(--deep); text-decoration: underline; }
+
+    /* ── Disclaimer ── */
+    .disclaimer {
+      font-size: 11px; color: var(--soft);
+      text-align: center; line-height: 1.6;
+      margin-top: 8px; padding: 0 8px;
+    }
+{% endraw %}{% endblock %}
+
+{% block oscuro %}
+    /* Colores propios de esta página en modo oscuro (los comunes están en la plantilla) */
+    :root { --mint: #3f5f49; --green: #95cda4; --green-bg: #203027; --green-border: #3f5f49; --blue: #a9ccee; --blue-bg: #1f2e40; --blue-border: #3c5a7c; --amber: #e6b566; --amber-bg: #3a2c14; --amber-border: #6e5626; --purple: #c6b0ee; --purple-bg: #2e2640; --purple-border: #55467a; --red: #ff968c; --red-bg: #431d1c; --red-border: #a8443f; }
+    .blob-1 { background: #2c4d38; }
+    .blob-2 { background: #2e4a6e; }
+    .badge { background: var(--green-bg); color: var(--green); }
+    .age-pill.active { color: var(--cream); }
+    .dose-r { background: var(--purple-bg); }
+{% endblock %}
+
+{% block volver %}{% raw %}
+  <a class="back-link" href="/">
+    <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M10 12L6 8l4-4"/>
+    </svg>
+    Volver al inicio
+  </a>
+{% endraw %}{% endblock %}
+
+{% block contenido %}{% raw %}
+  <header>
+    <span class="badge">💉 Salud · Vacunas</span>
+    <h1>¿Qué vacunas le tocan <em>ahora</em>?</h1>
+    <p class="subtitle">Calendario común del Sistema Nacional de Salud (SNS) para 2027. Elige la edad de tu bebé y mira qué vacunas corresponden, de qué protegen y qué reacciones pueden aparecer.</p>
+  </header>
+
+  <!-- Age selector -->
+  <div class="card">
+    <div class="section-label">Edad del bebé o niño</div>
+    <div class="age-scroll" id="age-pills" role="group" aria-label="Selecciona la edad para ver las vacunas correspondientes"></div>
+  </div>
+
+  <!-- Results (rendered by JS) -->
+  <div id="results-wrap"></div>
+
+  <!-- Full schedule -->
+  <div class="card">
+    <button class="table-toggle" onclick="toggleTable()" aria-expanded="false" aria-controls="full-table" aria-label="Mostrar u ocultar el calendario completo de vacunación">
+      Ver calendario completo ↓
+    </button>
+    <div class="full-table" id="full-table">
+      <table id="sched-table" aria-label="Calendario de vacunación infantil España 2027"></table>
+      <p style="font-size:11px;color:var(--mid);line-height:1.6;margin-top:10px;">D1, D2 y D3: primera, segunda y tercera dosis. R: refuerzo. *: solo en algunos casos; toca esa edad arriba y abre la vacuna para ver cuáles.</p>
+    </div>
+  </div>
+
+  <!-- Tips -->
+  <div class="card">
+    <div class="section-label">Consejos antes y después de vacunar</div>
+    <div class="tips-list">
+      <div class="tip-item">
+        <span class="tip-icon" aria-hidden="true">📒</span>
+        <p class="tip-text"><strong>Antes:</strong> Lleva la cartilla de vacunación. Según la AEP, un resfriado no impide vacunar, pero una fiebre importante ese día puede aconsejar retrasarlo. Si ha tenido una reacción alérgica grave a una vacuna, avisa antes.</p>
+      </div>
+      <div class="tip-item">
+        <span class="tip-icon" aria-hidden="true">🤗</span>
+        <p class="tip-text"><strong>Durante:</strong> La AEP recomienda darle el pecho antes, durante y después del pinchazo, porque alivia el dolor, y tenerlo en brazos en lugar de tumbado en la camilla.</p>
+      </div>
+      <div class="tip-item">
+        <span class="tip-icon" aria-hidden="true">⏱️</span>
+        <p class="tip-text"><strong>Justo después:</strong> Quedaos en el centro entre 15 y 30 minutos, por si aparece una reacción inmediata.</p>
+      </div>
+      <div class="tip-item">
+        <span class="tip-icon" aria-hidden="true">💉</span>
+        <p class="tip-text"><strong>Zona del pinchazo:</strong> Si duele o está hinchada, la AEP aconseja una compresa fría. A veces queda un bultito duro que desaparece solo al cabo de semanas o meses.</p>
+      </div>
+      <div class="tip-item">
+        <span class="tip-icon" aria-hidden="true">🌡️</span>
+        <p class="tip-text"><strong>Paracetamol:</strong> El manual de la AEP no recomienda darlo de forma rutinaria para prevenir la fiebre. Con la vacuna del meningococo B, la propia AEP admite que se podría dar antes. No lo decidas por tu cuenta: pregunta en la visita si puede tomarlo y cuánto.</p>
+      </div>
+    </div>
+  </div>
+
+
+  <script defer src="/compartir.js"></script>
+
+  <!-- ── SECCIONES INFORMATIVAS ── -->
+  <div class="info-grid">
+
+    <div class="info-section">
+      <h2>¿Cómo <em>funcionan</em> las vacunas?</h2>
+      <p>Las vacunas enseñan al sistema inmunitario a defenderse. Contienen parte del microbio que causa la enfermedad, o el microbio entero pero muerto o debilitado. El cuerpo fabrica defensas contra él y queda preparado para cuando se encuentre con el verdadero.</p>
+      <p>Muchas de estas enfermedades son hoy muy poco frecuentes en España, pero la AEP recuerda que eso se debe a que se sigue vacunando: los virus y bacterias que las causan siguen presentes.</p>
+    </div>
+
+    <div class="info-section">
+      <h2>Vacunar también <em>protege a los demás</em></h2>
+      <p>Hay niños que todavía no se han podido vacunar, porque no tienen la edad o porque una enfermedad se lo impide. Según la AEP, vacunar a tu hijo contribuye a protegerlos también a ellos.</p>
+      <p>No ocurre con todas las vacunas. Con el tétanos, que se contrae por las heridas, los vacunados no sirven de escudo para los demás: solo protege la vacuna de cada uno.</p>
+    </div>
+
+    <div class="info-section info-wide">
+      <h2>Reacciones habituales y <em>señales de alerta</em> tras vacunar</h2>
+      <p>Según la AEP, la mayoría de las reacciones son leves y pasajeras. Conocerlas de antemano ayuda a saber cuándo hay que consultar.</p>
+      <h3>Reacciones habituales</h3>
+      <ul class="alarm-list">
+        <li><span>🟢</span><span><strong>Zona del pinchazo:</strong> dolor, hinchazón y enrojecimiento. También puede quedar un bultito duro durante semanas o meses.</span></li>
+        <li><span>🟢</span><span><strong>Fiebre a partir de los 3 meses:</strong> suele durar 24–48 horas. Es más frecuente con el meningococo B, la triple vírica y las vacunas con tosferina, como la hexavalente. Los menores de 3 meses van aparte: mira las señales de alerta.</span></li>
+        <li><span>🟢</span><span><strong>Irritabilidad o somnolencia</strong> en los días siguientes.</span></li>
+        <li><span>🟢</span><span><strong>Reacción tardía (triple vírica y varicela):</strong> la fiebre suele aparecer varios días después, entre 5 y 15, a veces con un sarpullido.</span></li>
+      </ul>
+      <h3 style="margin-top:14px;">Señales de alerta</h3>
+      <ul class="alarm-list">
+        <li><span>🔴</span><span><strong>Llama al 112</strong> si le cuesta respirar o tragar, se le hinchan los labios o la cara, está muy débil o no logras despertarlo. Si tiene una convulsión, sigue los pasos de <a href="/cuando-urgencias.html" style="color:var(--green)">Cuándo ir a urgencias</a>.</span></li>
+        <li><span>🔴</span><span><strong>Menor de 3 meses con 38 °C o más:</strong> acude a urgencias, también si se acaba de vacunar. La AEP recomienda hacer pruebas a todos los menores de 3 meses con esa temperatura. Más detalles en <a href="/fiebre.html" style="color:var(--green)">Fiebre</a>.</span></li>
+        <li><span>🔴</span><span><strong>Después de la vacuna del rotavirus:</strong> dolor de barriga intenso que va y viene, vómitos o sangre en las heces. Acude a urgencias: puede ser una invaginación intestinal, una complicación muy poco frecuente que, según la AEP, aparece sobre todo en la semana siguiente a la primera dosis.</span></li>
+        <li><span>🔴</span><span><strong>Llanto continuo de más de 3 horas o fiebre de más de 40 °C:</strong> llama al médico en ese momento, según la AAP (pediatras de Estados Unidos).</span></li>
+        <li><span>🟠</span><span><strong>Consulta con tu pediatra</strong> si la fiebre dura más de 24–48 horas, si el enrojecimiento crece y duele más a partir del tercer día o si algo te preocupa.</span></li>
+      </ul>
+    </div>
+
+    <div class="info-section">
+      <h2>¿El calendario varía <em>según la comunidad autónoma</em>?</h2>
+      <p>Poco. Esta herramienta muestra el calendario común, que acuerdan el Ministerio de Sanidad y las comunidades. Cada comunidad aplica el suyo y puede añadir vacunas o adelantar dosis.</p>
+      <p>Según la AEP (abril de 2026), en muchas comunidades se pone la vacuna del meningococo ACWY en lugar de la del C en el primer año. Andalucía y la Comunidad Valenciana adelantan a los 2 años la segunda dosis de triple vírica, y varias comunidades ponen a los adolescentes una vacuna que también protege de la tosferina. En tu centro de salud te dirán la pauta de tu comunidad.</p>
+    </div>
+
+    <div class="info-section">
+      <h2>Preguntas frecuentes <em>sobre las vacunas</em></h2>
+      <h3>¿Las vacunas pueden causar la enfermedad que previenen?</h3>
+      <p>Según la AEP, no. Contienen microbios muertos o debilitados, o solo una parte de ellos. La triple vírica y la de la varicela llevan virus vivos debilitados, que no provocan la enfermedad. Aun así, no se ponen a personas con las defensas bajas ni a embarazadas. La de la varicela puede causar, raramente, unos pocos granos o ampollas.</p>
+      <h3>¿Se pueden poner varias vacunas el mismo día?</h3>
+      <p>Sí. El Ministerio de Sanidad explica que son igual de efectivas juntas que por separado, que así se completa antes el calendario y que se reducen las visitas.</p>
+      <h3>¿Qué pasa si nos saltamos una vacuna o llegamos tarde?</h3>
+      <p>No hay que empezar de nuevo: las dosis puestas siguen contando aunque haya pasado más tiempo del aconsejado. Coméntalo con tu pediatra o tu enfermera para completar las que falten. En los primeros meses conviene no retrasarse: el calendario insiste en poner a tiempo las de los 2, 4 y 11 meses.</p>
+    </div>
+
+  </div><!-- /info-grid -->
+
+
+  <!-- Fuentes consultadas -->
+  <div class="fuentes-card">
+    <h3>📚 Fuentes consultadas</h3>
+    <ul class="fuentes-list">
+      <li>📖 <a href="https://www.sanidad.gob.es/areas/promocionPrevencion/vacunaciones/calendario/docs/CalendarioVacunacion_Todalavida.pdf" target="_blank" rel="noopener">Ministerio de Sanidad, Calendario común de vacunación e inmunización 2027 (PDF)</a> — Vacunas, edades y dosis. Aprobado el 19 de noviembre de 2026</li>
+      <li>📖 <a href="https://www.sanidad.gob.es/areas/promocionPrevencion/vacunaciones/seguridad/mitos/docs/PREGUNTAS_SEGURIDAD_24_julio.pdf" target="_blank" rel="noopener">Ministerio de Sanidad, preguntas sobre la seguridad de las vacunas (PDF)</a> — Varias vacunas el mismo día</li>
+      <li>📖 <a href="https://vacunasaep.org/familias/preguntas-y-respuestas" target="_blank" rel="noopener">AEP, Respuestas a preguntas frecuentes sobre vacunas (2026)</a> — Cómo funcionan, retrasos y diferencias entre comunidades</li>
+      <li>📖 <a href="https://vacunasaep.org/familias/calendario-de-vacunaciones-e-inmunizaciones-aep-2026-version-resumida-para-familias" target="_blank" rel="noopener">AEP, Calendario de vacunaciones 2026 para familias</a> — Protección de quienes no pueden vacunarse</li>
+      <li>📖 <a href="https://vacunasaep.org/familias/efectos-secundarios-de-las-vacunas" target="_blank" rel="noopener">AEP, Efectos secundarios de las inmunizaciones (2025)</a> — Reacciones habituales y cuándo consultar por la fiebre</li>
+      <li>📖 <a href="https://vacunasaep.org/familias/alivio-del-dolor-al-vacunar" target="_blank" rel="noopener">AEP, Alivio del dolor al inmunizar (2025)</a> — Pecho y brazos durante el pinchazo</li>
+      <li>📖 <a href="https://vacunasaep.org/documentos/manual/cap-5" target="_blank" rel="noopener">AEP, Manual de inmunizaciones, capítulo 5</a> — Paracetamol y espera de 15–30 minutos</li>
+      <li>📖 AEP, «Las vacunas una a una» — <a href="https://vacunasaep.org/familias/vacunas-una-a-una/vacuna-tosferina" target="_blank" rel="noopener">hexavalente, DTPa y tosferina</a>, <a href="https://vacunasaep.org/familias/vacunas-una-a-una/vacuna-tetanos" target="_blank" rel="noopener">tétanos y Td</a>, <a href="https://vacunasaep.org/familias/vacunas-una-a-una/vacuna-hepatitis-b" target="_blank" rel="noopener">hepatitis B</a>, <a href="https://vacunasaep.org/familias/vacunas-una-a-una/vacuna-meningococo-b" target="_blank" rel="noopener">meningococo B</a>, <a href="https://vacunasaep.org/familias/vacunas-una-a-una/vacuna-meningococo-c" target="_blank" rel="noopener">meningococo C</a>, <a href="https://vacunasaep.org/familias/vacunas-una-a-una/vacuna-meningococos-acwy" target="_blank" rel="noopener">meningococo ACWY</a>, <a href="https://vacunasaep.org/familias/vacunas-una-a-una/vacuna-neumococo" target="_blank" rel="noopener">neumococo</a>, <a href="https://vacunasaep.org/familias/vacunas-una-a-una/vacuna-rotavirus" target="_blank" rel="noopener">rotavirus</a>, <a href="https://vacunasaep.org/familias/vacunas-una-a-una/vacuna-sarampion" target="_blank" rel="noopener">sarampión y triple vírica</a>, <a href="https://vacunasaep.org/familias/vacunas-una-a-una/vacuna-varicela" target="_blank" rel="noopener">varicela</a>, <a href="https://vacunasaep.org/familias/vacunas-una-a-una/vacuna-papilomavirus-humano" target="_blank" rel="noopener">papiloma</a>, <a href="https://vacunasaep.org/familias/vacunas-una-a-una/vacuna-gripe" target="_blank" rel="noopener">gripe</a>, <a href="https://vacunasaep.org/familias/vacunas-una-a-una/anticuerpo-virus-respiratorio-sincitial" target="_blank" rel="noopener">anticuerpo contra el VRS</a></li>
+      <li>📖 <a href="https://static.aeped.es/11_lactante_febril_4b1d3aeef7.pdf" target="_blank" rel="noopener">AEP, protocolo «Lactante febril» (PDF, 2020)</a> — Fiebre en menores de 3 meses. No menciona la fiebre después de vacunar: aplicarlo también en ese caso es un criterio prudente de babyFAQ</li>
+      <li>📖 <a href="https://www.healthychildren.org/Spanish/tips-tools/symptom-checker/Paginas/symptomviewer.aspx?symptom=Reacciones+a+las+vacunas" target="_blank" rel="noopener">AAP (EE. UU.), «Reacciones a las vacunas»</a> — Señales para llamar al médico. Es una fuente estadounidense, no normativa española</li>
+    </ul>
+  </div>
+
+  <p class="disclaimer">
+    Última revisión: {% endraw %}{{ ultimaRevision | fechaLarga }}{% raw %}<br><a href="/como-verificamos.html" style="color:var(--mid)">Cómo verificamos la información</a><br>
+    Información orientativa basada en el calendario común de vacunación del SNS para 2027 y en la AEP. No sustituye la valoración de un profesional sanitario. Tu comunidad autónoma puede tener diferencias: confirma siempre la pauta en tu centro de salud.
+  </p>
+
+{% endraw %}{% endblock %}
+
+{% block script %}{% raw %}
+<script>
+// ── Vaccine database ───────────────────────────────────────────────
+// Reacciones, vías y marcas: AEP, «Las vacunas una a una». Edades y dosis (VISITS): calendario común del SNS 2027.
+const VACCINES = {
+  vrs: {
+    name: 'Virus respiratorio sincitial (VRS)',
+    abbr: 'Anticuerpo, no es una vacuna',
+    icon: '🫧',
+    protects: 'Protege contra el VRS, el virus que causa la mayoría de las bronquiolitis. No es una vacuna: son defensas ya fabricadas (un anticuerpo), que actúan de inmediato.',
+    route: 'Inyección intramuscular en el muslo',
+    brand: 'Beyfortus (nirsevimab)',
+    sides: 'Enrojecimiento en la zona del pinchazo o fiebre baja, en un pequeño porcentaje de casos.',
+  },
+  hb: {
+    name: 'Hepatitis B',
+    abbr: 'HB',
+    icon: '🔵',
+    protects: 'Protege contra el virus de la hepatitis B, que afecta al hígado, puede volverse crónico y llegar a provocar cáncer de hígado.',
+    route: 'Inyección intramuscular en el muslo o el brazo, según la edad',
+    sides: 'Poco frecuentes y leves: fiebre o febrícula, hinchazón o enrojecimiento en la zona del pinchazo, irritabilidad o somnolencia.',
+  },
+  hex: {
+    name: 'Hexavalente',
+    abbr: 'DTPa-VPI-Hib-HB',
+    icon: '💉',
+    protects: 'Protege contra seis enfermedades con un solo pinchazo: difteria, tétanos, tosferina, polio, Haemophilus influenzae tipo b y hepatitis B.',
+    route: 'Inyección intramuscular en el muslo o el brazo, según la edad',
+    sides: 'Fiebre o febrícula, hinchazón o enrojecimiento en la zona del pinchazo, irritabilidad o somnolencia en los días siguientes. Excepcionalmente, llanto persistente, alteraciones neurológicas o reacciones alérgicas.',
+  },
+  menb: {
+    name: 'Meningococo B',
+    abbr: 'Men B',
+    icon: '🧬',
+    protects: 'Protege contra la meningitis y la sepsis por meningococo B, el principal causante de enfermedad meningocócica en España.',
+    route: 'Inyección intramuscular, preferiblemente en el muslo hasta los 1–2 años',
+    brand: 'Bexsero',
+    sides: 'Fiebre, que suele durar unas 24 horas, e irritabilidad. También dolor y enrojecimiento en la zona del pinchazo. Si tu bebé tiene menos de 3 meses y llega a 38 °C, acude a urgencias.',
+  },
+  menc: {
+    name: 'Meningococo C',
+    abbr: 'Men C · en muchas comunidades, Men ACWY',
+    icon: '🧬',
+    protects: 'Protege contra la meningitis y la sepsis por meningococo C. En muchas comunidades se pone en su lugar la vacuna ACWY, que protege contra cuatro grupos: A, C, W e Y.',
+    route: 'Inyección intramuscular en el muslo o el brazo, según la edad',
+    sides: 'Poco frecuentes y leves: enrojecimiento, hinchazón y dolor en la zona del pinchazo. En algún caso, fiebre e irritabilidad.',
+  },
+  neumococo: {
+    name: 'Neumococo',
+    abbr: 'VNC15 o VNC20',
+    icon: '🫁',
+    protects: 'Protege contra el neumococo, una bacteria que puede causar otitis, sinusitis, neumonía, meningitis y sepsis. El número del nombre indica contra cuántos tipos protege.',
+    route: 'Inyección. Se puede poner a la vez que el resto de las vacunas del calendario',
+    sides: 'Como con otras vacunas inyectables, dolor, hinchazón y enrojecimiento en la zona del pinchazo, o fiebre que suele durar 24–48 horas.',
+  },
+  rv: {
+    name: 'Rotavirus',
+    abbr: 'RV · Oral',
+    icon: '🧪',
+    protects: 'Protege contra la gastroenteritis por rotavirus, la principal causa de ingreso en el hospital por diarrea aguda en España. No es un pinchazo: se bebe.',
+    route: 'Oral (bebida)',
+    brand: 'Rotarix (2 dosis) o RotaTeq (3 dosis)',
+    sides: 'Vómitos, diarrea y fiebre moderada, todos leves. En casos aislados, invaginación intestinal: si tiene dolor de barriga intenso que va y viene, vómitos o sangre en las heces, acude a urgencias.',
+  },
+  gripe: {
+    name: 'Gripe',
+    abbr: 'De 6 a 59 meses, cada temporada',
+    icon: '🤧',
+    protects: 'Protege contra la gripe. El virus cambia de un año a otro, por eso hay que vacunarse cada temporada.',
+    route: 'Inyección en el muslo o el brazo, según la edad, o espray en la nariz, que la AEP prefiere a partir de los 2 años',
+    sides: 'Dolor y enrojecimiento en la zona del pinchazo, fiebre, febrícula o malestar. La de la nariz puede dar estornudos y picor.',
+  },
+  tv: {
+    name: 'Triple vírica',
+    abbr: 'TV',
+    icon: '🦠',
+    protects: 'Protege contra tres enfermedades causadas por virus: sarampión, rubeola y parotiditis (paperas).',
+    route: 'Inyección, preferentemente subcutánea, en el muslo o el brazo, según la edad',
+    sides: 'Fiebre moderada, con o sin sarpullido, entre 5 y 15 días después. Raramente, bajada pasajera de las plaquetas o hinchazón de una articulación.',
+  },
+  varicela: {
+    name: 'Varicela',
+    abbr: 'VVZ',
+    icon: '🌟',
+    protects: 'Protege contra la varicela, que causa fiebre y una erupción con picor.',
+    route: 'Inyección subcutánea en el muslo o el brazo, según la edad',
+    brand: 'Varivax o Varilrix; ProQuad si va unida a la triple vírica',
+    sides: 'Poco frecuentes: dolor, picor y enrojecimiento en la zona del pinchazo, y fiebre escasa entre 5 y 12 días después. Raramente, unos pocos granos o ampollas entre 1 y 4 semanas después.',
+  },
+  dtpavpi: {
+    name: 'Difteria, tétanos, tosferina y polio',
+    abbr: 'DTPa/VPI',
+    icon: '💉',
+    protects: 'Refuerza la protección contra difteria, tétanos, tosferina y polio que empezó con la hexavalente.',
+    route: 'Inyección en el muslo o el brazo, según la edad',
+    sides: 'Fiebre o febrícula, hinchazón o enrojecimiento en la zona del pinchazo, irritabilidad o somnolencia en los días siguientes.',
+  },
+  menacwy: {
+    name: 'Meningococo ACWY',
+    abbr: 'Men ACWY',
+    icon: '🧬',
+    protects: 'Protege contra la meningitis y la sepsis por cuatro grupos de meningococo: A, C, W e Y.',
+    route: 'Inyección intramuscular en el brazo',
+    brand: 'MenQuadfi, Menveo o Nimenrix',
+    sides: 'Poco frecuentes y leves: enrojecimiento, hinchazón y dolor en la zona del pinchazo. En algún caso, fiebre e irritabilidad.',
+  },
+  hpv: {
+    name: 'Virus del papiloma humano',
+    abbr: 'VPH',
+    icon: '🛡️',
+    protects: 'Protege contra los tipos de VPH que causan la mayoría de los cánceres relacionados con este virus: cuello de útero, vulva, vagina, pene, ano y garganta. También contra las verrugas genitales.',
+    route: 'Inyección',
+    brand: 'Gardasil 9 es la habitual; también está autorizada Cervarix',
+    sides: 'Dolor, enrojecimiento o inflamación en la zona del pinchazo, dolor de cabeza, cansancio o febrícula. Puede haber un mareo o desmayo justo después: la AEP recomienda seguir sentado o tumbado unos minutos.',
+  },
+  td: {
+    name: 'Tétanos y difteria',
+    abbr: 'Td',
+    icon: '💉',
+    protects: 'Refuerza la protección contra el tétanos y la difteria. En varias comunidades se pone una vacuna que también protege de la tosferina (Tdpa).',
+    route: 'Inyección',
+    sides: 'Como con otras vacunas inyectables, dolor, hinchazón y enrojecimiento en la zona del pinchazo, o fiebre que suele durar 24–48 horas.',
+  },
+};
+
+// ── Age / visit data ───────────────────────────────────────────────
+// tag: lo que se ve en la tabla. dose 'S' = dosis única, de temporada o solo en algunos casos.
+const VISITS = [
+  {
+    id: 'rn', label: 'Recién nacido', short: 'RN', sublabel: 'Primeros días',
+    intro: 'Al nacer no hay ninguna vacuna para todos los bebés. Lo que se pone es el anticuerpo contra el VRS, según la época del año, y la hepatitis B en algunos casos.',
+    vaccines: [
+      { id: 'vrs', dose: 'S', tag: '1 dosis', doseLabel: '1 dosis', note: 'Si nace entre octubre y marzo, preferiblemente en las primeras 24–48 horas. Si nace entre abril y septiembre, se le pone al empezar la temporada; según la AEP, en octubre.' },
+      { id: 'hb',  dose: 'S', tag: '*', doseLabel: 'Solo algunos casos', note: 'En las primeras 24 horas, solo si la madre tiene hepatitis B, o si no está vacunada y no se le hizo la prueba en el embarazo. Los demás bebés empiezan a los 2 meses, con la hexavalente.' },
+    ]
+  },
+  {
+    id: '2m', label: '2 meses', short: '2 m', sublabel: 'Primeras vacunas',
+    intro: 'Empiezan cuatro vacunas: tres pinchazos y una que se bebe. El calendario insiste en ponerlas a tiempo. Ojo con la fiebre: por debajo de los 3 meses, si llega a 38 °C hay que ir a urgencias, también después de vacunar.',
+    vaccines: [
+      { id: 'hex',       dose: 1, tag: 'D1', doseLabel: '1.ª dosis' },
+      { id: 'menb',      dose: 1, tag: 'D1', doseLabel: '1.ª dosis', note: 'La fiebre es una de sus reacciones más habituales. Pregunta en la visita qué hacer si aparece y si puede tomar paracetamol.' },
+      { id: 'neumococo', dose: 1, tag: 'D1', doseLabel: '1.ª dosis' },
+      { id: 'rv',        dose: 1, tag: 'D1', doseLabel: '1.ª dosis (oral)', note: 'Se puede poner desde las 6 semanas de vida. La AEP recomienda empezar antes de las 12 semanas.' },
+    ]
+  },
+  {
+    id: '4m', label: '4 meses', short: '4 m', sublabel: 'Segundas dosis',
+    intro: 'Segunda dosis de las cuatro vacunas de los 2 meses y primera del meningococo C.',
+    vaccines: [
+      { id: 'hex',       dose: 2, tag: 'D2', doseLabel: '2.ª dosis' },
+      { id: 'menb',      dose: 2, tag: 'D2', doseLabel: '2.ª dosis' },
+      { id: 'menc',      dose: 1, tag: 'D1', doseLabel: '1.ª dosis' },
+      { id: 'neumococo', dose: 2, tag: 'D2', doseLabel: '2.ª dosis' },
+      { id: 'rv',        dose: 2, tag: 'D2', doseLabel: '2.ª dosis (oral)', note: 'Con Rotarix es la última dosis.' },
+    ]
+  },
+  {
+    id: '6m', label: '6 meses', short: '6 m', sublabel: 'Según la vacuna usada, y gripe',
+    intro: 'A los 6 meses puede tocar una tercera dosis de neumococo o de rotavirus: depende de la vacuna que use tu comunidad. Además, empieza la vacuna de la gripe.',
+    vaccines: [
+      { id: 'neumococo', dose: 'S', tag: 'D3*', doseLabel: 'Según la vacuna', note: 'Solo con la vacuna VNC20, que lleva 4 dosis (2, 4, 6 y 11 meses). Con la VNC15 son 3 dosis (2, 4 y 11 meses) y a los 6 meses no toca.' },
+      { id: 'rv',        dose: 'S', tag: 'D3*', doseLabel: 'Según la vacuna', note: 'Solo con RotaTeq, que lleva 3 dosis.' },
+      { id: 'gripe',     dose: 'S', tag: 'cada temporada', doseLabel: 'Cada temporada', note: '1 dosis cada temporada, entre los 6 y los 59 meses. La campaña es en otoño.' },
+    ]
+  },
+  {
+    id: '11m', label: '11 meses', short: '11 m', sublabel: 'Hexavalente y neumococo',
+    intro: 'Última dosis de la hexavalente y refuerzo del neumococo. Si es temporada de gripe y no se la han puesto, también le corresponde (de 6 a 59 meses).',
+    vaccines: [
+      { id: 'hex',       dose: 3,   tag: 'D3', doseLabel: '3.ª dosis' },
+      { id: 'neumococo', dose: 'R', tag: 'R',  doseLabel: 'Refuerzo' },
+    ]
+  },
+  {
+    id: '12m', label: '12 meses', short: '12 m', sublabel: 'Meningococos y triple vírica',
+    intro: 'Última dosis del meningococo B y del C, y primera de la triple vírica. La reacción de la triple vírica no es inmediata: puede aparecer entre 5 y 15 días después.',
+    vaccines: [
+      { id: 'menb', dose: 3, tag: 'D3', doseLabel: '3.ª dosis' },
+      { id: 'menc', dose: 2, tag: 'D2', doseLabel: '2.ª dosis' },
+      { id: 'tv',   dose: 1, tag: 'D1', doseLabel: '1.ª dosis' },
+    ]
+  },
+  {
+    id: '15m', label: '15 meses', short: '15 m', sublabel: 'Varicela',
+    intro: 'Primera dosis de la varicela. Las reacciones pueden aparecer días o semanas después, no solo el mismo día.',
+    vaccines: [
+      { id: 'varicela', dose: 1, tag: 'D1', doseLabel: '1.ª dosis' },
+    ]
+  },
+  {
+    id: '3a', label: '3–4 años', short: '3–4 a', sublabel: 'Segundas dosis de triple vírica y varicela',
+    intro: 'Segunda y última dosis de la triple vírica y de la varicela. La vacuna de la gripe sigue tocando cada temporada hasta los 59 meses, es decir, hasta que cumpla 5 años.',
+    vaccines: [
+      { id: 'tv',       dose: 2, tag: 'D2', doseLabel: '2.ª dosis', note: 'En muchas comunidades va unida a la de la varicela en un solo pinchazo (tetravírica).' },
+      { id: 'varicela', dose: 2, tag: 'D2', doseLabel: '2.ª dosis' },
+    ]
+  },
+  {
+    id: '6a', label: '6 años', short: '6 a', sublabel: 'Refuerzo',
+    intro: 'Refuerzo de difteria, tétanos, tosferina y polio para quienes recibieron la hexavalente a los 2, 4 y 11 meses.',
+    vaccines: [
+      { id: 'dtpavpi', dose: 'R', tag: 'R', doseLabel: 'Refuerzo' },
+    ]
+  },
+  {
+    id: '12a', label: '12 años', short: '12 a', sublabel: 'Adolescencia',
+    intro: 'Meningococo ACWY y virus del papiloma humano, para chicos y chicas.',
+    vaccines: [
+      { id: 'menacwy', dose: 'S', tag: '1 dosis', doseLabel: '1 dosis', note: 'Para quienes no hayan recibido ninguna dosis de esta vacuna desde los 10 años.' },
+      { id: 'hpv',     dose: 'S', tag: '1 dosis', doseLabel: '1 dosis' },
+    ]
+  },
+  {
+    id: '14a', label: '14 años', short: '14 a', sublabel: 'Refuerzo de tétanos y difteria',
+    intro: 'Refuerzo de tétanos y difteria. Hasta los 18 años se pueden poner las que falten de hepatitis B, meningococo ACWY y papiloma; la triple vírica y la varicela, también más adelante.',
+    vaccines: [
+      { id: 'td', dose: 'R', tag: 'R', doseLabel: 'Refuerzo' },
+    ]
+  },
+];
+
+// Columnas de la tabla completa
+const COLUMNS = [
+  { label: 'VRS',            ids: ['vrs'] },
+  { label: 'Hepatitis B',    ids: ['hb'] },
+  { label: 'Hexavalente',    ids: ['hex'] },
+  { label: 'Men B',          ids: ['menb'] },
+  { label: 'Men C / ACWY',   ids: ['menc', 'menacwy'] },
+  { label: 'Neumococo',      ids: ['neumococo'] },
+  { label: 'Rotavirus',      ids: ['rv'] },
+  { label: 'Gripe',          ids: ['gripe'] },
+  { label: 'Triple vírica',  ids: ['tv'] },
+  { label: 'Varicela',       ids: ['varicela'] },
+  { label: 'DTPa/VPI o Td',  ids: ['dtpavpi', 'td'] },
+  { label: 'Papiloma',       ids: ['hpv'] },
+];
+
+// ── State ─────────────────────────────────────────────────────────
+let selectedVisit = '2m';
+
+// ── Build age pills ────────────────────────────────────────────────
+function buildPills() {
+  const wrap = document.getElementById('age-pills');
+  VISITS.forEach(v => {
+    const btn = document.createElement('button');
+    btn.className = 'age-pill' + (v.id === selectedVisit ? ' active' : '');
+    btn.textContent = v.label;
+    btn.setAttribute('aria-label', `Ver vacunas: ${v.label}`);
+    btn.setAttribute('aria-pressed', v.id === selectedVisit ? 'true' : 'false');
+    btn.addEventListener('click', () => {
+      selectedVisit = v.id;
+      document.querySelectorAll('.age-pill').forEach(b => {
+        b.classList.remove('active');
+        b.setAttribute('aria-pressed', 'false');
+      });
+      btn.classList.add('active');
+      btn.setAttribute('aria-pressed', 'true');
+      renderResults();
+    });
+    wrap.appendChild(btn);
+  });
+}
+
+// ── Dose color ─────────────────────────────────────────────────────
+function doseClass(d) {
+  if (d === 'R') return 'dose-r';
+  if (d === 1)   return 'dose-1';
+  if (d === 2)   return 'dose-2';
+  if (d === 3)   return 'dose-3';
+  return 'dose-4';
+}
+
+// ── Render results ─────────────────────────────────────────────────
+function renderResults() {
+  const visit = VISITS.find(v => v.id === selectedVisit);
+  if (!visit) return;
+
+  const wrap = document.getElementById('results-wrap');
+  wrap.innerHTML = '';
+
+  // Visit hero
+  const hero = document.createElement('div');
+  hero.className = 'visit-hero';
+  hero.innerHTML = `
+    <span class="visit-label">💉 ${visit.label}</span>
+    <div class="visit-title">${visit.sublabel}</div>
+    <div class="visit-sub">${visit.intro}</div>`;
+  wrap.appendChild(hero);
+
+  // Count label
+  const countEl = document.createElement('div');
+  countEl.style.cssText = 'font-size:12px;color:var(--soft);margin-bottom:8px;padding-left:2px;';
+  countEl.textContent = `${visit.vaccines.length} vacuna${visit.vaccines.length !== 1 ? 's' : ''} en el calendario común a esta edad. Toca cada una para ver los detalles.`;
+  wrap.appendChild(countEl);
+
+  // Vaccines grid
+  const grid = document.createElement('div');
+  grid.className = 'vaccines-grid';
+
+  visit.vaccines.forEach((vv) => {
+    const vdef = VACCINES[vv.id];
+    if (!vdef) return;
+    const card = document.createElement('div');
+    card.className = 'vaccine-card';
+    card.setAttribute('role', 'button');
+    card.setAttribute('aria-expanded', 'false');
+    card.setAttribute('aria-label', `Ver detalles de ${vdef.name}`);
+    card.setAttribute('tabindex', '0');
+
+    card.innerHTML = `
+      <div class="vc-top">
+        <span class="vc-icon" aria-hidden="true">${vdef.icon}</span>
+        <div class="vc-main">
+          <div class="vc-name">${vdef.name}</div>
+          <div class="vc-abbr">${vdef.abbr}</div>
+        </div>
+        <span class="vc-dose-badge ${doseClass(vv.dose)}">${vv.doseLabel}</span>
+        <span class="vc-chevron" aria-hidden="true">›</span>
+      </div>
+      <div class="vc-detail">
+        <div class="vc-protects">
+          <span class="vc-protects-label">🛡️ Protege contra</span>
+          <p class="vc-protects-text">${vdef.protects}</p>
+        </div>
+        <div class="vc-sections">
+          <div class="vc-section">
+            <span class="vcs-label">Vía</span>
+            <span class="vcs-val">${vdef.route}</span>
+          </div>
+          ${vdef.brand ? `<div class="vc-section">
+            <span class="vcs-label">Marcas</span>
+            <span class="vcs-val">${vdef.brand}</span>
+          </div>` : ''}
+        </div>
+        ${vv.note ? `<div class="vc-section" style="margin-bottom:8px"><span class="vcs-label">Nota de esta dosis</span><span class="vcs-val">${vv.note}</span></div>` : ''}
+        <div class="vc-side">
+          <span class="vc-side-label">⚠️ Reacciones que pueden aparecer</span>
+          <p class="vc-side-text">${vdef.sides}</p>
+        </div>
+      </div>`;
+
+    const toggle = () => {
+      const expanded = card.classList.toggle('expanded');
+      card.setAttribute('aria-expanded', expanded);
+    };
+    card.addEventListener('click', toggle);
+    card.addEventListener('keydown', e => { if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); toggle(); } });
+    grid.appendChild(card);
+  });
+
+  wrap.appendChild(grid);
+
+  // Highlight full table row
+  document.querySelectorAll('#sched-table tbody tr').forEach(tr => {
+    tr.style.background = tr.dataset.visit === selectedVisit ? 'var(--green-bg)' : '';
+  });
+}
+
+// ── Build full schedule table ──────────────────────────────────────
+function buildTable() {
+  const table = document.getElementById('sched-table');
+  const thead = document.createElement('thead');
+  thead.innerHTML = `<tr><th scope="col">Edad</th>${COLUMNS.map(c => `<th scope="col">${c.label}</th>`).join('')}</tr>`;
+  table.appendChild(thead);
+
+  // Las casillas salen de VISITS: la tabla y las fichas no pueden decir cosas distintas.
+  const tbody = document.createElement('tbody');
+  VISITS.forEach(visit => {
+    const tr = document.createElement('tr');
+    tr.dataset.visit = visit.id;
+    const cell = col => {
+      const vv = visit.vaccines.find(v => col.ids.includes(v.id));
+      return vv ? `<span class="dot" aria-hidden="true"></span><span style="font-size:9px;color:var(--mid)">${vv.tag}</span>` : '—';
+    };
+    tr.innerHTML = `<td>${visit.short}</td>${COLUMNS.map(c => `<td>${cell(c)}</td>`).join('')}`;
+    tbody.appendChild(tr);
+  });
+  table.appendChild(tbody);
+}
+
+function toggleTable() {
+  const t   = document.getElementById('full-table');
+  const btn = document.querySelector('.table-toggle');
+  const open = t.classList.toggle('visible');
+  btn.textContent = open ? 'Ocultar calendario ↑' : 'Ver calendario completo ↓';
+  btn.setAttribute('aria-expanded', open);
+  if (open) {
+    document.querySelectorAll('#sched-table tbody tr').forEach(tr => {
+      tr.style.background = tr.dataset.visit === selectedVisit ? 'var(--green-bg)' : '';
+    });
+  }
+}
+
+// ── Init ──────────────────────────────────────────────────────────
+buildPills();
+buildTable();
+renderResults();
+</script>
+{% endraw %}{% endblock %}

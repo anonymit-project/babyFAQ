@@ -2,7 +2,7 @@ import { test, expect } from '@playwright/test';
 import { pathToFileURL } from 'node:url';
 import path from 'node:path';
 
-async function open(page, fichero = 'desarrollo.html') {
+async function open(page, fichero = '_site/desarrollo.html') {
   // Bloquea Analytics y fuentes: los tests no deben contar como visitas en GA4.
   await page.route(/googletagmanager\.com|google-analytics\.com|fonts\.(googleapis|gstatic)\.com/, r => r.abort());
   await page.goto(pathToFileURL(path.resolve(fichero)).href, { waitUntil: 'domcontentloaded' });
@@ -36,7 +36,7 @@ test('andar solo: señal de alerta desde los 18 meses, no antes (AEPap y AEP)', 
   await expect(page.locator('#rf-list')).toContainText('No anda solo');
   await expect(page.locator('#ah-desc')).not.toContainText('Todavía no anda solo');
   // Misma edad en las otras dos páginas que lo dicen.
-  await open(page, 'edad-corregida.html');
+  await open(page, '_site/edad-corregida.html');
   expect(await page.evaluate(() => CONSULTAR.find(c => c.text === 'no camina solo').m)).toBe(18);
 });
 

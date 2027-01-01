@@ -1,0 +1,34 @@
+{
+  "sustituciones": [],
+  "textosObligatorios": [
+    "Última revisión: 30 de diciembre de 2026",
+    "Fuentes consultadas",
+    "hasta los 2 años",
+    "los 9 meses corregidos para sentarse y los 18 para andar",
+    "empezando a los 2 meses, sin importar las semanas de gestación",
+    "antes de completar 37 semanas"
+  ],
+  "retirados": [],
+  "portadas": [
+    "https://www.who.int",
+    "https://www.aap.org",
+    "https://www.aeped.es",
+    "https://www.familiaysalud.es"
+  ],
+  "enlacesObligatorios": [
+    "https://www.aeped.es/enfamilia/salud-en-familia/edad-corregida-bebes-prematuros",
+    "https://www.aeped.es/enfamilia/salud-en-familia/bebe-prematuro-desarrollo-neurologico",
+    "https://www.aeped.es/enfamilia/salud-en-familia/seguimiento-bebe-prematuro-tras-alta-hospitalaria",
+    "https://aepap.org/wp-content/uploads/2024/02/Protocolo-Seguimiento_recien_nacido_SENeo-OK-web.pdf",
+    "https://aepap.org/wp-content/uploads/2024/02/PSI-nacidos-de-menos-de-1.500-gramos.pdf",
+    "https://www.sanidad.gob.es/areas/promocionPrevencion/vacunaciones/enfermedades/docs/Vacunacion_Prematuros.pdf",
+    "https://www.healthychildren.org/Spanish/ages-stages/baby/preemie/Paginas/Corrected-Age-For-Preemies.aspx",
+    "https://www.healthychildren.org/Spanish/ages-stages/baby/preemie/Paginas/Preemie-Milestones.aspx",
+    "https://www.who.int/es/news-room/fact-sheets/detail/preterm-birth"
+  ],
+  "metaSoloEnGenerado": [],
+  "cssExacto": false,
+  "cssSelectoresAdmitidos": [
+    "*"
+  ]
+}

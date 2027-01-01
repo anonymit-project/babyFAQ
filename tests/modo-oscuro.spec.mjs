@@ -6,8 +6,9 @@ import path from 'node:path';
 const SALUD = ['alimentos-edad', 'calculadora-lactancia', 'contracciones', 'cuando-urgencias', 'dosis-fiebre', 'fiebre', 'introduccion-solidos', 'percentil', 'primeros-auxilios', 'ruido-bebe', 'ruido-blanco', 'silla-coche', 'solidos-agua', 'temperatura-habitacion', 'tomas-leche'];
 const EMBARAZO = ['fecha-parto', 'semanas-a-meses', 'tamano-bebe', 'peso-embarazo', 'patadas'];
 const SUENO = ['sueno-bebe', 'hora-acostarse', 'regresiones-sueno', 'cuna-a-cama'];
+const DESARROLLO = ['desarrollo', 'edad-corregida', 'revisiones-pediatra', 'vacunas', 'control-esfinteres'];
 const SIN_PLANTILLA = ['index', 'sugerir'];
-const PAGINAS = [...SALUD, ...EMBARAZO, ...SUENO, ...SIN_PLANTILLA, 'talla-panal', 'talla-zapato', 'tallas-ropa', 'bolsa-hospital', 'juguetes-edad', 'porteo', 'checker-productos', 'privacidad', 'como-verificamos'];
+const PAGINAS = [...SALUD, ...EMBARAZO, ...SUENO, ...DESARROLLO, ...SIN_PLANTILLA, 'talla-panal', 'talla-zapato', 'tallas-ropa', 'bolsa-hospital', 'juguetes-edad', 'porteo', 'checker-productos', 'privacidad', 'como-verificamos'];
 
 test.use({ viewport: { width: 360, height: 740 } });
 
@@ -113,7 +114,7 @@ for (const slug of SALUD) {
   });
 }
 
-// Embarazo y sueño: cada página se recorre con sus propios datos, para pasar por todos sus resultados y avisos
+// Embarazo, sueño y desarrollo: cada página se recorre con sus propios datos, para pasar por todos sus resultados y avisos
 const CASOS = {
   // Fecha futura, cada trimestre, a término, semana 41 (aviso) y 42 o más
   'fecha-parto': [-5, 30, 120, 220, 265, 285, 290, 300].map(n => p => p.evaluate(dias => {
@@ -155,8 +156,34 @@ const CASOS = {
     p => p.evaluate(() => document.querySelectorAll('.check-item').forEach(e => e.click())),
     p => p.evaluate(() => document.querySelectorAll('.faq-q').forEach(e => e.click())),
   ],
+  // Cada mes, con el botón pulsado en los pares, y cada filtro por área
+  desarrollo: [
+    ...[...Array(36).keys()].map(m => p => p.evaluate(n => { currentAge = n + 1; render(); document.getElementById('age-plus').classList.toggle('pressing', n % 2 === 1); }, m)),
+    ...[...Array(6).keys()].map(i => p => p.locator('.cat-pill').nth(i).click()),
+  ],
+  // Antes de la semana 40, cada mes de un bebé de 32 semanas y ya pasados los 2 años corregidos
+  'edad-corregida': [[24, 0], [28, 2], ...[...Array(31).keys()].map(m => [32, m]), [36, 30]].map(([g, m]) => p => p.evaluate(([a, b]) => {
+    gestWeeks = a; ageMonths = b; render(); document.getElementById('am-p').classList.toggle('pressing', b % 2 === 1);
+  }, [g, m])),
+  'revisiones-pediatra': [...Array(13).keys()].map(i => p => p.locator('.timeline-item').nth(i).click()),
+  // Cada edad con todas sus vacunas abiertas y el calendario completo
+  vacunas: [
+    p => p.click('.table-toggle'),
+    ...[...Array(11).keys()].map(i => p => p.evaluate(n => {
+      const pills = document.querySelectorAll('.age-pill');
+      pills[n % pills.length].click();
+      document.querySelectorAll('.vaccine-card').forEach(e => e.click());
+    }, i)),
+  ],
+  // Cada tramo de edad, sin señales, con algunas y con todas, y las preguntas abiertas
+  'control-esfinteres': [
+    ...[12, 18, 22, 24, 30, 36, 42, 48, 60].map(m => p => p.evaluate(n => { ageMonths = n; renderAge(); document.getElementById('age-plus').classList.toggle('pressing', n % 4 === 0); }, m)),
+    p => p.evaluate(() => document.querySelector('.check-item').click()),
+    p => p.evaluate(() => document.querySelectorAll('.check-item:not(.checked)').forEach(e => e.click())),
+    p => p.evaluate(() => document.querySelectorAll('.faq-q').forEach(e => e.click())),
+  ],
 };
-for (const slug of [...EMBARAZO, ...SUENO]) {
+for (const slug of [...EMBARAZO, ...SUENO, ...DESARROLLO]) {
   test(`${slug}: en modo oscuro se lee en todos los resultados`, async ({ page }) => {
     await abrir(page, slug, { colorScheme: 'dark' });
     await page.addStyleTag({ content: '*{transition:none!important;animation:none!important}' });
@@ -169,7 +196,7 @@ for (const slug of [...EMBARAZO, ...SUENO]) {
 }
 
 // Avisos de urgencia: fondo rojo oscuro, como en las demás páginas de salud
-for (const [slug, sel] of [['fecha-parto', '#aviso-urgente'], ['peso-embarazo', '#avisoPreeclampsia'], ['patadas', '#callNow'], ['regresiones-sueno', '#aviso-fiebre']]) {
+for (const [slug, sel] of [['fecha-parto', '#aviso-urgente'], ['peso-embarazo', '#avisoPreeclampsia'], ['patadas', '#callNow'], ['regresiones-sueno', '#aviso-fiebre'], ['desarrollo', '#red-flag-card']]) {
   test(`${slug}: el aviso urgente sigue en rojo en oscuro`, async ({ page }) => {
     await abrir(page, slug, { colorScheme: 'dark' });
     const [r, g, b] = await rgb(page, sel, 'backgroundColor');
