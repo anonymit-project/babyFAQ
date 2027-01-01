@@ -52,6 +52,11 @@ jobs:
           test -f _site/dosis-fiebre.html
           test -f _site/fiebre.html
           test -f _site/cuando-urgencias.html
+          test -f _site/fecha-parto.html
+          test -f _site/semanas-a-meses.html
+          test -f _site/tamano-bebe.html
+          test -f _site/peso-embarazo.html
+          test -f _site/patadas.html
           test -f _site/ruido-blanco.html
           test -f _site/registro-tomas.html
           test -f _site/como-verificamos.html

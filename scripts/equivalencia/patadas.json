@@ -1,0 +1,48 @@
+{
+  "sustituciones": [],
+  "cssSustituciones": [
+    [
+      ".subtitle { font-size: 13px; color: var(--mid); max-width: 340px; margin: 0 auto; line-height: 1.6; text-align: justify; }",
+      ".subtitle { font-size: 13px; color: var(--mid); max-width: 340px; margin: 0 auto; line-height: 1.6; text-align: justify; font-weight: 400; } div.noise { display: none; }"
+    ],
+    [
+      ".disclaimer { font-size: 11px; color: var(--soft); line-height: 1.6; text-align: center; padding: 0 8px; }",
+      ".disclaimer { font-size: 11px; color: var(--soft); line-height: 1.6; text-align: center; padding: 0 8px; margin-top: 0; }"
+    ]
+  ],
+  "textosObligatorios": [
+    "Última revisión: 30 de diciembre de 2026",
+    "Fuentes consultadas",
+    "No te pongas a contar: llama ya a tu matrona o a la maternidad",
+    "menos de 10 movimientos, consulta (Junta de Andalucía)",
+    "llegar a 10 movimientos no descarta un problema",
+    "No sustituye"
+  ],
+  "retirados": [],
+  "portadas": [
+    "https://sego.es",
+    "https://www.sanidad.gob.es",
+    "https://www.nhs.uk"
+  ],
+  "enlacesObligatorios": [
+    "https://www.juntadeandalucia.es/export/drupaljda/PDF_Cartilla_embarazada_2020.pdf",
+    "https://sego.es/documentos/progresos/v61-2018/n5/GAP_Control%20prenatal%20del%20embarazo%20normal_6105.pdf",
+    "https://www.nhs.uk/pregnancy/keeping-well/your-babys-movements/",
+    "https://www.rcog.org.uk/for-the-public/browse-our-patient-information/your-babys-movements-in-pregnancy/",
+    "https://bigg-rec.bvsalud.org/en/recommendations/33ead605397e1d6ea990c2aed0f3995ed0f52a12",
+    "https://www.cochrane.org/CD004909/PREG_fetal-movement-counting-assessment-fetal-wellbeing",
+    "https://www.ruh.nhs.uk/patients/services/maternity/documents/Patient_Information_Your_Babys_Movements.pdf"
+  ],
+  "metaSoloEnGenerado": [],
+  "cssExacto": false,
+  "cssPropsAdmitidas": {
+    "body": [
+      "background"
+    ]
+  },
+  "cssSelectoresAdmitidos": [
+    "*",
+    ".blob",
+    ".noise"
+  ]
+}

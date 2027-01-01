@@ -1,0 +1,29 @@
+{
+  "sustituciones": [],
+  "textosObligatorios": [
+    "Última revisión: 31 de diciembre de 2026",
+    "Fuentes consultadas",
+    "9 meses y 1 semana",
+    "11 meses y 2 semanas",
+    "Llama ya a tu matrona o a la maternidad",
+    "No sustituye"
+  ],
+  "retirados": [],
+  "portadas": [
+    "https://sego.es",
+    "https://www.sanidad.gob.es",
+    "https://www.nhs.uk"
+  ],
+  "enlacesObligatorios": [
+    "https://www.sanidad.gob.es/estadEstudios/estadisticas/normalizacion/CIE10/2020_Cuaderno_N10_Monogr_de_Obstetr_y_Act_COVID19.pdf",
+    "https://www.sanidad.gob.es/organizacion/sns/planCalidadSNS/pdf/equidad/guiaPracParMujer.pdf",
+    "https://sego.es/documentos/progresos/v61-2018/n5/GAP_Control%20prenatal%20del%20embarazo%20normal_6105.pdf",
+    "https://sego.es/documentos/progresos/v63-2020/n5/GAP-Parto_pretermino_2020.pdf",
+    "https://www.nhs.uk/best-start-in-life/pregnancy/week-by-week-guide-to-pregnancy/",
+    "https://www.nhs.uk/pregnancy/keeping-well/your-babys-movements/",
+    "https://medlineplus.gov/spanish/ency/article/002398.htm",
+    "https://pmc.ncbi.nlm.nih.gov/articles/PMC3777570/"
+  ],
+  "metaSoloEnGenerado": [],
+  "cssExacto": false
+}

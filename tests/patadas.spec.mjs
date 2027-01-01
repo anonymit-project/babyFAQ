@@ -9,7 +9,7 @@ async function open(page, sesiones) {
   await page.route(/googletagmanager\.com|google-analytics\.com|fonts\.(googleapis|gstatic)\.com/, r => r.abort());
   await page.clock.install({ time: new Date('2026-12-30T18:00:00') });
   if (sesiones) await page.addInitScript(s => localStorage.setItem('babyfaq_patadas_v1', JSON.stringify(s)), sesiones);
-  await page.goto(pathToFileURL(path.resolve('patadas.html')).href, { waitUntil: 'domcontentloaded' });
+  await page.goto(pathToFileURL(path.resolve('_site/patadas.html')).href, { waitUntil: 'domcontentloaded' });
 }
 const toca = async (page, n) => { for (let i = 0; i < n; i++) await page.locator('#tapBtn').click(); };
 

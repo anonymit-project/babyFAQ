@@ -4,8 +4,9 @@ import path from 'node:path';
 
 // Modo oscuro (D119a). Las páginas con plantilla se leen de _site: construir antes con Eleventy.
 const SALUD = ['alimentos-edad', 'calculadora-lactancia', 'contracciones', 'cuando-urgencias', 'dosis-fiebre', 'fiebre', 'introduccion-solidos', 'percentil', 'primeros-auxilios', 'ruido-bebe', 'ruido-blanco', 'silla-coche', 'solidos-agua', 'temperatura-habitacion', 'tomas-leche'];
+const EMBARAZO = ['fecha-parto', 'semanas-a-meses', 'tamano-bebe', 'peso-embarazo', 'patadas'];
 const SIN_PLANTILLA = ['index', 'sugerir'];
-const PAGINAS = [...SALUD, ...SIN_PLANTILLA, 'talla-panal', 'talla-zapato', 'tallas-ropa', 'bolsa-hospital', 'juguetes-edad', 'porteo', 'checker-productos', 'privacidad', 'como-verificamos'];
+const PAGINAS = [...SALUD, ...EMBARAZO, ...SIN_PLANTILLA, 'talla-panal', 'talla-zapato', 'tallas-ropa', 'bolsa-hospital', 'juguetes-edad', 'porteo', 'checker-productos', 'privacidad', 'como-verificamos'];
 
 test.use({ viewport: { width: 360, height: 740 } });
 
@@ -108,6 +109,55 @@ for (const slug of SALUD) {
     const { malos, pasos } = await recorrer(page);
     expect(malos).toEqual([]);
     expect(pasos).toBeGreaterThan(3);
+  });
+}
+
+// Embarazo: cada página se recorre con sus propios datos, para pasar por todos sus resultados y avisos
+const CASOS = {
+  // Fecha futura, cada trimestre, a término, semana 41 (aviso) y 42 o más
+  'fecha-parto': [-5, 30, 120, 220, 265, 285, 290, 300].map(n => p => p.evaluate(dias => {
+    const d = new Date(); d.setDate(d.getDate() - dias);
+    document.getElementById('lmp-date').value = isoLocal(d); calculate();
+  }, n)),
+  'semanas-a-meses': [
+    p => p.click('#table-toggle'),
+    ...[1, 13, 20, 27, 32, 41, 42].map(n => p => p.evaluate(w => { week = w; render(); }, n)),
+    p => p.click('#mode-bebe'),
+    p => p.click('#baby-toggle'),
+  ],
+  'tamano-bebe': [...[4, 13, 14, 24, 40].map(n => p => p.evaluate(w => render(w), n)), p => p.click('.date-jump-btn'), p => p.click('.expand-toggle')],
+  // Los cuatro tramos de IMC, primer trimestre y datos que faltan
+  'peso-embarazo': [
+    ...[[45, 20], [65, 20], [75, 30], [95, 40], [65, 8], ['', 20]].map(([kg, s]) => p => p.evaluate(([a, b]) => { valPeso.value = a; valSemana.value = b; calculate(); }, [kg, s])),
+    p => p.locator('.expand-toggle').first().click(),
+    p => p.locator('.expand-toggle').last().click(),
+  ],
+  // Llega a 10, no llega en 2 horas e historial con las dos sesiones
+  patadas: [
+    p => p.evaluate(() => { for (let i = 0; i < 4; i++) registerKick(); }),
+    p => p.evaluate(() => { for (let i = 0; i < 6; i++) registerKick(); }),
+    p => p.evaluate(() => { resetSession(); startSession(); registerKick(); startTime -= LIMITE_MS; tick(); }),
+    p => p.click('.expand-toggle'),
+  ],
+};
+for (const slug of EMBARAZO) {
+  test(`${slug}: en modo oscuro se lee en todos los resultados`, async ({ page }) => {
+    await abrir(page, slug, { colorScheme: 'dark' });
+    await page.addStyleTag({ content: '*{transition:none!important;animation:none!important}' });
+    for (const [i, paso] of CASOS[slug].entries()) {
+      await paso(page);
+      await page.waitForTimeout(120); // tamano-bebe pinta con retraso
+      expect(await pocoContraste(page), `paso ${i + 1}`).toEqual([]);
+    }
+  });
+}
+
+// Avisos de urgencia: fondo rojo oscuro, como en las demás páginas de salud
+for (const [slug, sel] of [['fecha-parto', '#aviso-urgente'], ['peso-embarazo', '#avisoPreeclampsia'], ['patadas', '#callNow']]) {
+  test(`${slug}: el aviso urgente sigue en rojo en oscuro`, async ({ page }) => {
+    await abrir(page, slug, { colorScheme: 'dark' });
+    const [r, g, b] = await rgb(page, sel, 'backgroundColor');
+    expect(r).toBeGreaterThan(Math.max(g, b) * 1.5);
   });
 }
 

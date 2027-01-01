@@ -190,7 +190,7 @@
         }
       ],
       "estado_verificacion": "verificado",
-      "notas_verificacion": "2026-12-29 (D68a–D68d): PDF de sego.es y del Ministerio leídos por Claude en el original; la guía de ecografía de la SEGO (2021), MedlinePlus, NIH y NHS, a través de resúmenes con citas. Ciclo distinto de 28 días: estimación de babyFAQ con test. 2027-01-01 (D115a): citas en PDF cotejadas por Claude en los originales; aparecen todas.",
+      "notas_verificacion": "Migrada a Eleventy 2027-01-01 (D123a; original en legacy/fecha-parto.original.html): sin cambios de datos ni textos; «Última revisión» no cambia. 2026-12-29 (D68a–D68d): PDF de sego.es y del Ministerio leídos por Claude en el original; la guía de ecografía de la SEGO (2021), MedlinePlus, NIH y NHS, a través de resúmenes con citas. Ciclo distinto de 28 días: estimación de babyFAQ con test. 2027-01-01 (D115a): citas en PDF cotejadas por Claude en los originales; aparecen todas.",
       "ultima_revision": "2026-12-29",
       "relacionadas": [
         "semanas-a-meses",
@@ -389,7 +389,7 @@
         }
       ],
       "estado_verificacion": "verificado",
-      "notas_verificacion": "2026-12-31 (D82a–D82c): PDF del Ministerio y de la SEGO leídos por Claude en el original; los textos del NHS y MedlinePlus son los ya comprobados en tamano-bebe y fecha-parto. La conversión a meses es una cuenta de babyFAQ, con test. D94a: la misma cuenta para la edad del bebé ya nacido, sin datos de salud. 2027-01-01 (D115a): citas en PDF cotejadas por Claude en los originales; aparecen todas.",
+      "notas_verificacion": "Migrada a Eleventy 2027-01-01 (D123a; original en legacy/semanas-a-meses.original.html): sin cambios de datos ni textos; «Última revisión» no cambia. 2026-12-31 (D82a–D82c): PDF del Ministerio y de la SEGO leídos por Claude en el original; los textos del NHS y MedlinePlus son los ya comprobados en tamano-bebe y fecha-parto. La conversión a meses es una cuenta de babyFAQ, con test. D94a: la misma cuenta para la edad del bebé ya nacido, sin datos de salud. 2027-01-01 (D115a): citas en PDF cotejadas por Claude en los originales; aparecen todas.",
       "ultima_revision": "2026-12-31",
       "relacionadas": [
         "fecha-parto",
@@ -925,7 +925,7 @@
         }
       ],
       "estado_verificacion": "verificado",
-      "notas_verificacion": "2026-12-30 (D81a–D81c): la tabla de la OMS y las páginas del NHS las leyó Claude a través de resúmenes con citas; validate-sources comprueba en la web cada fila de peso y cada longitud. Los PDF de la SEGO y del Ministerio son los de fecha-parto. 2027-01-01 (D115a): citas en PDF cotejadas por Claude en los originales; aparecen todas.",
+      "notas_verificacion": "Migrada a Eleventy 2027-01-01 (D123a; original en legacy/tamano-bebe.original.html): sin cambios de datos ni textos; «Última revisión» no cambia. 2026-12-30 (D81a–D81c): la tabla de la OMS y las páginas del NHS las leyó Claude a través de resúmenes con citas; validate-sources comprueba en la web cada fila de peso y cada longitud. Los PDF de la SEGO y del Ministerio son los de fecha-parto. 2027-01-01 (D115a): citas en PDF cotejadas por Claude en los originales; aparecen todas.",
       "ultima_revision": "2026-12-30",
       "relacionadas": [
         "semanas-a-meses",
@@ -1090,7 +1090,7 @@
         }
       ],
       "estado_verificacion": "verificado",
-      "notas_verificacion": "2026-12-30 (D80a–D80c): el PDF de la SEGO lo leyó Claude en el original; el resto, a través de resúmenes con citas. Las 5 citas en PDF, pendientes de pasada a mano. 2027-01-01 (D115a): citas en PDF cotejadas por Claude en los originales; aparecen todas.",
+      "notas_verificacion": "Migrada a Eleventy 2027-01-01 (D123a; original en legacy/patadas.original.html): sin cambios de datos ni textos; «Última revisión» no cambia. 2026-12-30 (D80a–D80c): el PDF de la SEGO lo leyó Claude en el original; el resto, a través de resúmenes con citas. Las 5 citas en PDF, pendientes de pasada a mano. 2027-01-01 (D115a): citas en PDF cotejadas por Claude en los originales; aparecen todas.",
       "ultima_revision": "2026-12-30",
       "relacionadas": [
         "contracciones",
@@ -1222,7 +1222,7 @@
         }
       ],
       "estado_verificacion": "verificado",
-      "notas_verificacion": "2026-12-28 (D65a–D65d): rangos de la SEGO (2018) y del IOM (2009); con sobrepeso, el tope más bajo. La cifra por semana es una estimación de babyFAQ entre dos datos del IOM. SEGO y Ministerio, leídos en el PDF original. Las webs del IOM (NBK32799, tabla S-1; NBK32801, tabla 7-3) no se dejan leer por programas: la cita automática usa un artículo que reproduce la tabla. Los rangos coinciden en el informe y en 3 artículos, leídos a través de resúmenes: comparar a mano. 2027-01-01 (D115a): citas en PDF cotejadas por Claude en los originales; aparecen todas. La tabla S-1 del IOM, leída a través de un resumen, coincide.",
+      "notas_verificacion": "Migrada a Eleventy 2027-01-01 (D123a; original en legacy/peso-embarazo.original.html): sin cambios de datos ni textos; «Última revisión» no cambia. 2026-12-28 (D65a–D65d): rangos de la SEGO (2018) y del IOM (2009); con sobrepeso, el tope más bajo. La cifra por semana es una estimación de babyFAQ entre dos datos del IOM. SEGO y Ministerio, leídos en el PDF original. Las webs del IOM (NBK32799, tabla S-1; NBK32801, tabla 7-3) no se dejan leer por programas: la cita automática usa un artículo que reproduce la tabla. Los rangos coinciden en el informe y en 3 artículos, leídos a través de resúmenes: comparar a mano. 2027-01-01 (D115a): citas en PDF cotejadas por Claude en los originales; aparecen todas. La tabla S-1 del IOM, leída a través de un resumen, coincide.",
       "ultima_revision": "2026-12-28",
       "relacionadas": [
         "fecha-parto",
