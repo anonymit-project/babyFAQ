@@ -1,0 +1,29 @@
+{
+  "permalink": "/tomas-leche.html",
+  "title": "Calculadora tomas de leche bebé: ml por edad y peso · babyFAQ",
+  "description": "Calcula los ml por toma de tu bebé según su edad y peso, con fórmula o leche materna extraída. Tomas al día e intervalo orientativos. Pruébala gratis.",
+  "ogDescription": "Cuántos ml por toma necesita tu bebé según su edad y peso. Leche materna y fórmula. Número de tomas al día e intervalo entre tomas.",
+  "ultimaRevision": "2026-11-22",
+  "faq": [
+    {
+      "q": "¿Y si mi bebé no termina el biberón?",
+      "a": "Según la AAP, el bebé regula su ingesta de un día a otro para cubrir sus necesidades, así que conviene dejar que sea él quien indique cuándo ha terminado: si se inquieta o se distrae durante la toma, probablemente ha acabado. La AAP añade que es mejor ofrecer menos, porque siempre se puede dar más. Si pide de forma constante más o menos que lo que indica la calculadora, consúltalo con tu pediatra."
+    },
+    {
+      "q": "¿Cuándo espaciar las tomas nocturnas?",
+      "a": "La AAP indica que entre los 2 y los 4 meses (o cuando el bebé pesa más de 5,4 kg) la mayoría de bebés alimentados con fórmula ya no necesitan una toma de madrugada, aunque varía mucho de un bebé a otro. En las primeras semanas, si duerme más de 4–5 horas y empieza a saltarse tomas, hay que despertarlo y ofrecerle el biberón; y si le cuesta ganar peso, no conviene esperar demasiado entre tomas aunque haya que despertarlo. Consúltalo con tu pediatra."
+    },
+    {
+      "q": "¿A partir de qué mes se pueden espaciar las tomas a 4 horas?",
+      "a": "En el primer mes la AAP indica tomas aproximadamente cada 3–4 horas. Entre los 2 y los 4 meses la capacidad del estómago aumenta y, de día, el bebé puede aguantar a veces hasta 4–5 horas entre tomas. Cada bebé es distinto."
+    },
+    {
+      "q": "¿Qué pasa con los ml cuando se introducen los sólidos?",
+      "a": "La AAP indica que hacia los 6 meses se empiezan a añadir alimentos sólidos y que a esa edad la toma es de 180–240 ml en 4 o 5 tomas al día. No da cifras de leche mes a mes a partir de ahí, por eso de 7 a 12 meses la calculadora solo muestra la referencia de los 6 meses y el límite habitual de 960 ml al día. Pregunta a tu pediatra cómo ajustar la leche al introducir sólidos."
+    },
+    {
+      "q": "¿Esta calculadora sirve también para bebés prematuros?",
+      "a": "No. La AAP indica que, en bebés prematuros o con determinadas condiciones médicas, lo mejor son las tomas programadas que indique su pediatra. Esta calculadora no está pensada para ellos: sigue siempre las indicaciones del neonatólogo o pediatra."
+    }
+  ]
+}

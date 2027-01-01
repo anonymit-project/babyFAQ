@@ -1,0 +1,29 @@
+{
+  "sustituciones": [],
+  "textosObligatorios": [
+    "Última revisión: 22 de noviembre de 2026",
+    "Fuentes consultadas",
+    "es una estimación de babyFAQ (24 horas entre las 3–4 horas que indica la AAP)",
+    "una fuente estadounidense, no normativa española",
+    "No sustituye"
+  ],
+  "retirados": [
+    "150 ml/kg",
+    "900 ml"
+  ],
+  "portadas": [
+    "https://www.aeped.es",
+    "https://www.who.int",
+    "https://www.healthychildren.org"
+  ],
+  "enlacesObligatorios": [
+    "https://www.healthychildren.org/English/ages-stages/baby/formula-feeding/Pages/Amount-and-Schedule-of-Formula-Feedings.aspx",
+    "https://www.healthychildren.org/English/ages-stages/baby/feeding-nutrition/Pages/how-often-and-how-much-should-your-baby-eat.aspx"
+  ],
+  "metaSoloEnGenerado": [],
+  "cssExacto": false,
+  "cssSelectoresAdmitidos": [
+    ".seo-section h2",
+    ".seo-section h3"
+  ]
+}
