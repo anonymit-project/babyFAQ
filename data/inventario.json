@@ -6390,6 +6390,7 @@
         }
       ],
       "estado_verificacion": "verificado",
+      "notas_verificacion": "Migrada a Eleventy 2027-01-01 (D106a; original en legacy/silla-coche.original.html): sin cambios de datos, textos ni JS; «Última revisión» no cambia.",
       "ultima_revision": "2026-12-28",
       "relacionadas": [
         "primeros-auxilios",

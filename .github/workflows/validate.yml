@@ -21,7 +21,7 @@ jobs:
       - name: Construir con Eleventy
         run: npx --yes @11ty/eleventy@3.0.0
       - name: Validar herramientas migradas (salida de _site)
-        run: node scripts/validate-static.mjs _site/talla-zapato.html _site/talla-panal.html _site/tallas-ropa.html _site/bolsa-hospital.html _site/juguetes-edad.html _site/porteo.html _site/checker-productos.html _site/percentil.html _site/alimentos-edad.html _site/introduccion-solidos.html _site/solidos-agua.html _site/contracciones.html _site/temperatura-habitacion.html _site/ruido-bebe.html _site/tomas-leche.html _site/calculadora-lactancia.html _site/primeros-auxilios.html _site/ruido-blanco.html
+        run: node scripts/validate-static.mjs _site/talla-zapato.html _site/talla-panal.html _site/tallas-ropa.html _site/bolsa-hospital.html _site/juguetes-edad.html _site/porteo.html _site/checker-productos.html _site/percentil.html _site/alimentos-edad.html _site/introduccion-solidos.html _site/solidos-agua.html _site/contracciones.html _site/temperatura-habitacion.html _site/ruido-bebe.html _site/tomas-leche.html _site/calculadora-lactancia.html _site/primeros-auxilios.html _site/silla-coche.html _site/ruido-blanco.html
       - name: Equivalencia con el HTML original (talla-zapato)
         run: node scripts/compare-equivalence.mjs talla-zapato
       - name: Equivalencia con el HTML original (talla-panal)
@@ -56,6 +56,8 @@ jobs:
         run: node scripts/compare-equivalence.mjs calculadora-lactancia
       - name: Equivalencia con el HTML original (primeros-auxilios)
         run: node scripts/compare-equivalence.mjs primeros-auxilios
+      - name: Equivalencia con el HTML original (silla-coche)
+        run: node scripts/compare-equivalence.mjs silla-coche
         
   fuentes-y-tests:
     runs-on: ubuntu-latest
