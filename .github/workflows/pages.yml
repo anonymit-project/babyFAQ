@@ -61,6 +61,11 @@ jobs:
           test -f _site/hora-acostarse.html
           test -f _site/regresiones-sueno.html
           test -f _site/cuna-a-cama.html
+          test -f _site/desarrollo.html
+          test -f _site/edad-corregida.html
+          test -f _site/revisiones-pediatra.html
+          test -f _site/vacunas.html
+          test -f _site/control-esfinteres.html
           test -f _site/ruido-blanco.html
           test -f _site/registro-tomas.html
           test -f _site/como-verificamos.html

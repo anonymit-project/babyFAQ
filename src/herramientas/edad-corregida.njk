@@ -1,0 +1,533 @@
+{% extends "layouts/herramienta.njk" %}
+
+{% block jsonld %}{% raw %}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Calculadora de edad corregida para bebés prematuros",
+  "description": "Calcula la edad corregida de un bebé prematuro a partir de las semanas de gestación y la edad cronológica. Incluye hitos de desarrollo ajustados y guía de uso.",
+  "url": "https://babyfaq.es/edad-corregida.html",
+  "applicationCategory": "HealthApplication",
+  "inLanguage": "es",
+  "isAccessibleForFree": true,
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "EUR" },
+  "publisher": { "@type": "Organization", "name": "babyFAQ", "url": "https://babyfaq.es" }
+}
+</script>
+{% endraw %}{% endblock %}
+
+{% block css %}{% raw %}
+  :root {
+    --cream: #fdf6ee;
+    --warm-white: #fffcf8;
+    --terracota: #c97a5e;
+    --blush: #f2c4b0;
+    --deep: #2d1f1a;
+    --mid: #7a5c52;
+    --soft: #b89a8e;
+    --tag-bg: #f7ece5;
+    --card-border: rgba(201,122,94,0.18);
+    /* Semantic colours — kept functional */
+    --green: #4a8a5a; --green-bg: #edf5f0; --green-border: #a8d8b0;
+    --amber: #b07820; --amber-bg: #fdf3e0; --amber-border: #f0cc8a;
+    --blue: #3a6aaa;  --blue-bg: #eef3fc;  --blue-border: #a8c0e8;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: var(--cream); font-family: 'DM Sans', sans-serif; color: var(--deep); min-height: 100vh; }
+
+  .noise { position: fixed; inset: 0; pointer-events: none; z-index: 0; opacity: 0.025; background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E"); }
+  .blob { position: fixed; border-radius: 50%; filter: blur(80px); pointer-events: none; z-index: 0; }
+  .blob-1 { width: 320px; height: 320px; background: #f2c4b0; top: -120px; right: -80px; opacity: 0.35; }
+  .blob-2 { width: 260px; height: 260px; background: #b0c8f0; bottom: -80px; left: -60px; opacity: 0.22; }
+
+  .container { position: relative; z-index: 1; max-width: 440px; margin: 0 auto; padding: 40px 24px 60px; }
+
+  /* ── Back ── */
+  .back-link { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; color: var(--soft); text-decoration: none; margin-bottom: 32px; transition: color 0.2s; }
+  .back-link:hover { color: var(--terracota); }
+
+  /* ── Header ── */
+  header { text-align: center; margin-bottom: 32px; }
+  .badge { display: inline-block; background: var(--tag-bg); color: var(--terracota); font-size: 11px; font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase; padding: 5px 14px; border-radius: 20px; margin-bottom: 14px; }
+  h1 { font-family: 'Fraunces', serif; font-weight: 300; font-size: 28px; line-height: 1.2; color: var(--deep); margin-bottom: 8px; }
+  h1 em { font-style: italic; color: var(--terracota); }
+  .subtitle { font-size: 13px; color: var(--mid); line-height: 1.6; font-weight: 300; text-align: justify; }
+
+  /* ── Cards ── */
+  .card { background: var(--warm-white); border-radius: 20px; padding: 24px 20px; margin-bottom: 14px; box-shadow: 0 2px 16px rgba(45,31,26,0.07); border: 1px solid var(--card-border); }
+  .section-label { font-size: 11px; font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase; color: var(--soft); margin-bottom: 14px; }
+
+  /* ── Hold selectors ── */
+  .selectors-row { display: flex; gap: 12px; }
+  .hold-sel-wrap { flex: 1; }
+  .hold-sel-title { font-size: 10px; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; color: var(--soft); margin-bottom: 8px; display: block; text-align: center; }
+  .hold-sel { background: var(--cream); border-radius: 14px; border: 1.5px solid rgba(201,122,94,0.3); display: flex; align-items: center; height: 68px; padding: 0 4px; }
+  .hold-btn { width: 44px; height: 52px; flex-shrink: 0; border-radius: 10px; border: none; background: transparent; color: var(--terracota); font-size: 24px; font-weight: 300; cursor: pointer; display: flex; align-items: center; justify-content: center; touch-action: manipulation; user-select: none; -webkit-user-select: none; transition: background 0.1s; line-height: 1; }
+  .hold-btn:active, .hold-btn.pressing { background: var(--blush); }
+  .hold-center { flex: 1; text-align: center; }
+  .hold-val { font-family: 'Fraunces', serif; font-size: 32px; font-weight: 300; color: var(--deep); display: block; line-height: 1; }
+  .hold-unit { font-size: 11px; color: var(--soft); }
+
+  .gest-note { font-size: 11px; color: var(--mid); text-align: center; margin-top: 8px; font-style: italic; min-height: 16px; }
+
+  /* ── Result card ── */
+  .result-card { background: var(--warm-white); border-radius: 20px; padding: 24px 20px; margin-bottom: 14px; box-shadow: 0 2px 16px rgba(45,31,26,0.07); border: 1px solid var(--card-border); animation: fadeUp 0.3s ease; }
+  @keyframes fadeUp { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+
+  /* Big corrected display */
+  .corrected-main { text-align: center; background: var(--tag-bg); border-radius: 16px; border: 1.5px solid var(--blush); padding: 22px 16px; margin-bottom: 16px; }
+  .corrected-label { font-size: 10px; font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase; color: var(--terracota); display: block; margin-bottom: 6px; }
+  .corrected-value { font-family: 'Fraunces', serif; font-size: 44px; font-weight: 300; color: var(--deep); line-height: 1; display: block; }
+  .corrected-sub { font-size: 12px; color: var(--mid); display: block; margin-top: 6px; }
+
+  /* Stats grid */
+  .stats-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 16px; }
+  .stat-block { background: var(--cream); border-radius: 13px; padding: 13px 10px; text-align: center; }
+  .stat-label { font-size: 9px; font-weight: 500; letter-spacing: 0.09em; text-transform: uppercase; color: var(--soft); display: block; margin-bottom: 5px; }
+  .stat-value { font-family: 'Fraunces', serif; font-size: 22px; font-weight: 400; color: var(--deep); display: block; line-height: 1; }
+  .stat-sub { font-size: 10px; color: var(--soft); display: block; margin-top: 3px; }
+
+  /* Progress bar */
+  .progress-wrap { margin-bottom: 16px; }
+  .progress-label { font-size: 10px; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; color: var(--soft); display: block; margin-bottom: 8px; }
+  .progress-track { background: rgba(201,122,94,0.15); border-radius: 6px; height: 10px; overflow: hidden; margin-bottom: 6px; position: relative; }
+  .progress-fill { height: 100%; border-radius: 6px; background: linear-gradient(to right, var(--blush), var(--terracota)); transition: width 0.45s cubic-bezier(0.34,1.2,0.64,1); }
+  .progress-note { font-size: 11px; color: var(--mid); line-height: 1.5; text-align: justify; }
+
+  /* Milestone */
+  .milestone-block { background: var(--green-bg); border: 1px solid var(--green-border); border-radius: 13px; padding: 14px 14px; margin-bottom: 12px; }
+  .milestone-title { font-size: 10px; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; color: var(--green); display: block; margin-bottom: 7px; }
+  .milestone-text { font-size: 13px; color: var(--deep); line-height: 1.65; text-align: justify; }
+
+  /* Context note */
+  .context-note { background: var(--cream); border-radius: 12px; padding: 12px 14px; font-size: 12px; color: var(--mid); line-height: 1.65; border: 1px solid var(--card-border); text-align: justify; }
+  .context-note strong { color: var(--deep); font-weight: 500; }
+
+  /* Notices */
+  .notice { border-radius: 14px; padding: 16px 16px; margin-bottom: 4px; font-size: 13px; line-height: 1.65; text-align: justify; }
+  .notice-amber { background: var(--amber-bg); border: 1px solid var(--amber-border); color: #7a5010; }
+  .notice-green  { background: var(--green-bg);  border: 1px solid var(--green-border);  color: #3a6a4a; }
+  .notice-blue   { background: var(--blue-bg);   border: 1px solid var(--blue-border);   color: var(--blue); }
+
+  /* ── Info section ── */
+  .info-section { background: var(--warm-white); border-radius: 20px; padding: 28px 22px; margin-bottom: 14px; box-shadow: 0 2px 16px rgba(45,31,26,0.07); border: 1px solid var(--card-border); }
+  .info-section h2 { font-family: 'Fraunces', serif; font-weight: 300; font-size: 20px; color: var(--deep); margin-bottom: 10px; line-height: 1.3; }
+  .info-section h2 em { font-style: italic; color: var(--terracota); }
+  .info-section h3 { font-family: 'Fraunces', serif; font-weight: 400; font-size: 16px; color: var(--deep); margin-bottom: 8px; margin-top: 20px; line-height: 1.3; }
+  .info-section p { font-size: 13px; color: var(--mid); line-height: 1.75; margin-bottom: 12px; text-align: justify; }
+  .info-section p:last-child { margin-bottom: 0; }
+  .info-section strong { color: var(--deep); font-weight: 500; }
+  .info-divider { height: 1px; background: var(--card-border); margin: 22px 0; }
+
+  /* ── Fuentes ── */
+  .sources-section { margin-top: 8px; padding: 20px; background: var(--warm-white); border-radius: 20px; border: 1px solid var(--card-border); margin-bottom: 14px; }
+  .sources-section h2 { font-family: 'Fraunces', serif; font-weight: 400; font-size: 16px; color: var(--deep); margin-bottom: 12px; }
+  .sources-list { list-style: none; display: flex; flex-direction: column; gap: 8px; }
+  .sources-list li { font-size: 13px; color: var(--mid); }
+  .sources-list a { color: var(--terracota); text-decoration: none; font-weight: 500; }
+  .sources-list a:hover { text-decoration: underline; }
+
+  .disclaimer { font-size: 11px; color: var(--soft); text-align: center; line-height: 1.65; margin-top: 8px; padding: 0 8px; }
+
+  /* ── Responsive ── */
+  @media (min-width: 480px) { h1 { font-size: 34px; } .subtitle { font-size: 14px; } }
+  @media (min-width: 640px) {
+    h1 { font-size: 38px; }
+    .container { max-width: 860px; padding: 48px 40px 80px; }
+    .page-grid {
+      display: grid;
+      grid-template-columns: 340px 1fr;
+      gap: 24px;
+      align-items: start;
+    }
+    .right-col { position: sticky; top: 28px; }
+    .blob-1 { top: -60px; right: 20px; opacity: 0.2; width: 200px; height: 200px; }
+    .blob-2 { bottom: 40%; left: auto; right: -50px; opacity: 0.15; width: 160px; height: 160px; }
+  }
+{% endraw %}{% endblock %}
+
+{% block oscuro %}
+    /* Colores propios de esta página en modo oscuro (los comunes están en la plantilla) */
+    :root { --tag-bg: #38261e; --card-border: rgba(203,181,168,0.14); --green: #95cda4; --green-bg: #203027; --green-border: #3f5f49; --amber: #e6b566; --amber-bg: #3a2c14; --amber-border: #6e5626; --blue: #a9ccee; --blue-bg: #1f2e40; --blue-border: #3c5a7c; }
+    .blob-1 { background: #5a3628; }
+    .blob-2 { background: #2e4a6e; }
+    .badge { background: var(--tag-bg); color: var(--terracota); }
+    .notice-amber { color: #f0dcb4; }
+    .notice-green { color: #cfe6d5; }
+{% endblock %}
+
+{% block contenido %}{% raw %}
+  <header>
+    <span class="badge">Prematuros</span>
+    <h1>¿Cuál es su <em>edad corregida</em>?</h1>
+    <p class="subtitle">Si nació antes de la semana 37, di en qué semana y qué edad tiene. Verás su edad corregida, qué suele hacer un bebé a esa edad y cuándo consultar.</p>
+  </header>
+
+  <div class="page-grid">
+
+    <!-- LEFT: inputs -->
+    <div class="left-col">
+
+      <!-- Semanas de gestación -->
+      <div class="card">
+        <div class="section-label">Semanas de gestación al nacer</div>
+        <div class="hold-sel">
+          <button class="hold-btn" id="gest-m" data-dir="-1" aria-label="Reducir semanas de gestación">−</button>
+          <div class="hold-center">
+            <span class="hold-val" id="gest-v">32</span>
+            <span class="hold-unit">semanas de gestación</span>
+          </div>
+          <button class="hold-btn" id="gest-p" data-dir="1" aria-label="Aumentar semanas de gestación">+</button>
+        </div>
+        <p class="gest-note" id="gest-note"></p>
+      </div>
+
+      <!-- Edad actual -->
+      <div class="card">
+        <div class="section-label">Edad actual desde el nacimiento</div>
+        <div class="selectors-row">
+          <div class="hold-sel-wrap">
+            <span class="hold-sel-title">Meses</span>
+            <div class="hold-sel">
+              <button class="hold-btn" id="am-m" data-dir="-1" aria-label="Reducir meses de edad">−</button>
+              <div class="hold-center">
+                <span class="hold-val" id="am-v">4</span>
+                <span class="hold-unit">meses</span>
+              </div>
+              <button class="hold-btn" id="am-p" data-dir="1" aria-label="Aumentar meses de edad">+</button>
+            </div>
+          </div>
+          <div class="hold-sel-wrap">
+            <span class="hold-sel-title">Semanas extra</span>
+            <div class="hold-sel">
+              <button class="hold-btn" id="aw-m" data-dir="-1" aria-label="Reducir semanas adicionales">−</button>
+              <div class="hold-center">
+                <span class="hold-val" id="aw-v">0</span>
+                <span class="hold-unit">semanas</span>
+              </div>
+              <button class="hold-btn" id="aw-p" data-dir="1" aria-label="Aumentar semanas adicionales">+</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div><!-- /left-col -->
+
+    <!-- RIGHT: result -->
+    <div class="right-col">
+      <div class="result-card" id="result-card">
+
+        <!-- Aviso: aún no ha llegado al término -->
+        <div class="notice notice-amber" id="notice-preterm" style="display:none">
+          ⏳ <strong>Tu bebé aún no ha llegado a la semana 40.</strong> Con estos datos, hoy estaría en la <strong>semana <span id="pre-week"></span></strong> del embarazo. La edad corregida se cuenta desde la semana 40, así que todavía no se compara con los hitos de otros bebés. Las vacunas no esperan: según el Ministerio de Sanidad, empiezan a los 2 meses desde que nació. Para lo demás, sigue las indicaciones de su equipo de neonatología.
+        </div>
+
+        <!-- Aviso: ya superó los 2 años corregidos -->
+        <div class="notice notice-green" id="notice-exceeded" style="display:none">
+          ✅ <strong>Ya ha superado los 2 años de edad corregida.</strong> Según la Asociación Española de Pediatría (AEP), en la mayoría de los niños se usa hasta los 2 años: desde ahora, cuenta su edad real. Si nació muy prematuro, algunos profesionales la siguen usando hasta los 3 años para aspectos concretos del desarrollo. Pregunta a su equipo.
+        </div>
+
+        <!-- Resultados principales -->
+        <div id="main-results">
+
+          <div class="corrected-main">
+            <span class="corrected-label">Edad corregida</span>
+            <span class="corrected-value" id="corr-val">—</span>
+            <span class="corrected-sub" id="corr-sub"></span>
+          </div>
+
+          <div class="stats-grid">
+            <div class="stat-block">
+              <span class="stat-label">Edad cronológica</span>
+              <span class="stat-value" id="chron-val">—</span>
+              <span class="stat-sub">desde el nacimiento</span>
+            </div>
+            <div class="stat-block">
+              <span class="stat-label">Semanas prematuro</span>
+              <span class="stat-value" id="prem-val">—</span>
+              <span class="stat-sub">antes de la semana 40</span>
+            </div>
+            <div class="stat-block">
+              <span class="stat-label">Diferencia</span>
+              <span class="stat-value" id="diff-val">—</span>
+              <span class="stat-sub">menos que la cronológica</span>
+            </div>
+            <div class="stat-block">
+              <span class="stat-label">Hasta los 2 años</span>
+              <span class="stat-value" id="until-val">—</span>
+              <span class="stat-sub" id="until-sub">meses restantes</span>
+            </div>
+          </div>
+
+          <div class="progress-wrap">
+            <span class="progress-label">Progreso hacia los 2 años corregidos</span>
+            <div class="progress-track">
+              <div class="progress-fill" id="progress-fill" style="width:0%"></div>
+            </div>
+            <p class="progress-note" id="progress-note"></p>
+          </div>
+
+          <div class="milestone-block">
+            <span class="milestone-title">🌱 Qué suele hacer · edad corregida</span>
+            <p class="milestone-text" id="milestone-text">—</p>
+          </div>
+
+          <div class="context-note" id="context-note"></div>
+
+        </div><!-- /main-results -->
+
+        <div class="notice notice-amber" id="alert-block" style="margin-top:12px;margin-bottom:0"></div>
+      </div><!-- /result-card -->
+    </div><!-- /right-col -->
+
+  </div><!-- /page-grid -->
+
+  <script defer src="/compartir.js"></script>
+
+  <!-- ── Sección de texto informativo ── -->
+  <div class="info-section">
+
+    <h2>¿Qué es la <em>edad corregida</em>?</h2>
+    <p>La edad corregida es la edad que tendría tu bebé si hubiera nacido en la semana 40 de gestación. Se calcula restando a su edad desde el nacimiento las semanas que se adelantó.</p>
+    <p>Por ejemplo, un bebé que nació en la semana 32 se adelantó 8 semanas. Si ahora tiene 4 meses, su <strong>edad corregida es de unos 2 meses</strong>: según la Academia Americana de Pediatría (AAP, de EE. UU.), se espera que empiece a sostener la cabeza y a sonreír, pero no que se dé la vuelta.</p>
+    <p>Esta calculadora usa meses de calendario. Si tu pediatra cuenta meses de 4 semanas, como hace la AAP, el resultado puede variar en unas semanas.</p>
+
+    <div class="info-divider"></div>
+
+    <h2>¿Hasta cuándo se <em>utiliza</em>?</h2>
+    <p>Según la AEP, en la mayoría de los niños se usa <strong>hasta los 2 años</strong>. En los muy prematuros, algunos profesionales la mantienen hasta los 3 para valorar aspectos concretos del desarrollo. Esta calculadora cuenta hasta los 2 años corregidos.</p>
+    <p>La AAP explica que a los 2 años la mayoría de los niños ya han alcanzado el rango esperado y no hace falta seguir haciendo la cuenta.</p>
+    <p>Dejar de corregir la edad no significa dejar el seguimiento. Para quienes nacieron antes de la semana 32 o con menos de 1.500 g, la SENeo pone como mínimo los 2 años corregidos y ve deseable seguir hasta los 5–7 años.</p>
+
+    <div class="info-divider"></div>
+
+    <h2>¿Para qué sirve en el <em>día a día</em>?</h2>
+    <p><strong>Peso, talla y cabeza:</strong> la AEP y la SENeo indican valorarlos con la edad corregida. En la <a href="/percentil.html" style="color:var(--terracota)">calculadora de percentiles</a>, pon los meses corregidos. Hasta la semana 44, es decir, hasta las 4 semanas corregidas, la SENeo recomienda otras curvas (las de Fenton), que lleva su equipo sanitario.</p>
+    <p><strong>Desarrollo:</strong> sonreír, sentarse, andar o hablar se comparan con la edad corregida, no con la de otros bebés nacidos el mismo día.</p>
+    <p><strong>Primeros alimentos:</strong> la AEP pide individualizar. En general no recomienda empezar antes de los 4 meses corregidos, y dice que la mayoría de los prematuros estarán preparados entre los 5 y los 7 meses de edad real, si ya tienen madurez suficiente: se mantienen sentados con apoyo, controlan bien la cabeza, muestran interés por la comida y no la empujan con la lengua. El programa de la Asociación Española de Pediatría de Atención Primaria (AEPap) para menores de 1.500 g o de 32 semanas los sitúa más tarde, a los 6 meses corregidos. Decide el momento con su pediatra.</p>
+    <p><strong>Vacunas:</strong> aquí no se corrige la edad. El Ministerio de Sanidad indica vacunar según la edad desde el nacimiento, empezando a los 2 meses, sin importar las semanas de gestación ni el peso al nacer. Mira qué toca en el <a href="/vacunas.html" style="color:var(--terracota)">calendario de vacunas</a>.</p>
+
+    <div class="info-divider"></div>
+
+    <h2>¿Y si va <em>más despacio</em>?</h2>
+    <p>Puede pasar aunque corrijas la edad. La SENeo explica que los prematuros con buena evolución motora pueden sentarse y andar más tarde que los nacidos a término. En un estudio español que recoge su protocolo, con niños de menos de 1.500 g al nacer y desarrollo motor normal a los 2 años:</p>
+    <p>· <strong>Sentarse sin apoyo:</strong> la mitad lo hacía a los 7–8 meses corregidos, y 9 de cada 10, entre los 9 y los 11.<br>· <strong>Andar solo:</strong> la mitad lo hacía entre los 13 y los 15 meses corregidos, y 9 de cada 10, entre los 16 y los 20.</p>
+    <p>Los que menos pesaron al nacer fueron los que más tardaron. Estas cifras no son un plazo para esperar: la AEPap usa como corte los 9 meses corregidos para sentarse y los 18 para andar. Si no lo hace a esa edad, coméntalo con su pediatra.</p>
+    <p>Para la AAP, lo más importante es que tu hijo vaya progresando. Si algo te preocupa, la AEP prefiere que consultes sin esperar a la siguiente revisión.</p>
+
+    <div class="info-divider"></div>
+
+    <h2>¿Cuándo <em>consultar</em>?</h2>
+    <p>La AEP aconseja consultar con el pediatra si, contando siempre la edad corregida, el bebé:</p>
+    <p>· no fija la mirada ni sonríe hacia los 3 meses;<br>· no coge objetos hacia los 5–6 meses;<br>· no se mantiene sentado alrededor de los 9 meses;<br>· no señala para pedir o compartir cosas alrededor del año;<br>· no dice ninguna palabra con significado, o no camina solo, alrededor de los 18 meses.</p>
+    <p>También si no sostiene bien la cabeza, no balbucea o no responde a su nombre (la AEP no pone edad a estas señales), y en cualquier momento si pierde habilidades que ya tenía.</p>
+
+    <div class="info-divider"></div>
+
+    <h2>¿Cuándo se considera <em>prematuro</em>?</h2>
+    <p>Para la Organización Mundial de la Salud (OMS), un bebé es prematuro si nace antes de completar 37 semanas. Distingue tres grupos: prematuro extremo (menos de 28 semanas), muy prematuro (de 28 a 32) y moderado a tardío (de 32 a 37).</p>
+
+  </div>
+
+  <!-- Fuentes consultadas -->
+  <div class="sources-section">
+    <h2>📚 Fuentes consultadas</h2>
+    <ul class="sources-list">
+      <li>👶 <a href="https://www.aeped.es/enfamilia/salud-en-familia/edad-corregida-bebes-prematuros" target="_blank" rel="noopener">AEP, En Familia — Edad corregida en los bebés prematuros</a>: cálculo, hasta cuándo se usa, crecimiento y primeros alimentos</li>
+      <li>🌱 <a href="https://www.aeped.es/enfamilia/salud-en-familia/bebe-prematuro-desarrollo-neurologico" target="_blank" rel="noopener">AEP, En Familia — Bebé prematuro: desarrollo neurológico</a>: qué suele hacer a cada edad corregida y cuándo consultar</li>
+      <li>📋 <a href="https://www.aeped.es/enfamilia/salud-en-familia/seguimiento-bebe-prematuro-tras-alta-hospitalaria" target="_blank" rel="noopener">AEP, En Familia — Seguimiento del bebé prematuro tras el alta</a>: consultar sin esperar a la revisión</li>
+      <li>🏥 <a href="https://aepap.org/wp-content/uploads/2024/02/Protocolo-Seguimiento_recien_nacido_SENeo-OK-web.pdf" target="_blank" rel="noopener">SENeo, con la AEPap — Seguimiento del recién nacido menor de 1.500 g o de 32 semanas (2017, PDF)</a>: curvas, edades de sentarse y andar, y seguimiento</li>
+      <li>🏥 <a href="https://aepap.org/wp-content/uploads/2024/02/PSI-nacidos-de-menos-de-1.500-gramos.pdf" target="_blank" rel="noopener">AEPap — Programa de Salud Infantil, nacidos de menos de 1.500 g o 32 semanas (2009, PDF)</a>: primeros alimentos y edades de corte para sentarse y andar</li>
+      <li>💉 <a href="https://www.sanidad.gob.es/areas/promocionPrevencion/vacunaciones/enfermedades/docs/Vacunacion_Prematuros.pdf" target="_blank" rel="noopener">Ministerio de Sanidad — Vacunación en prematuros (2019, PDF)</a></li>
+      <li>🩺 <a href="https://www.healthychildren.org/Spanish/ages-stages/baby/preemie/Paginas/Corrected-Age-For-Preemies.aspx" target="_blank" rel="noopener">AAP (EE. UU.) — Edad corregida para bebés prematuros</a>: ejemplo de cálculo</li>
+      <li>🩺 <a href="https://www.healthychildren.org/Spanish/ages-stages/baby/preemie/Paginas/Preemie-Milestones.aspx" target="_blank" rel="noopener">AAP (EE. UU.) — Hitos del desarrollo del bebé prematuro</a>: hitos de los 15 meses y los 2 años</li>
+      <li>🌍 <a href="https://www.who.int/es/news-room/fact-sheets/detail/preterm-birth" target="_blank" rel="noopener">OMS — Nacimientos prematuros</a>: grupos por semanas</li>
+    </ul>
+  </div>
+
+  <p class="disclaimer">
+    Última revisión: {% endraw %}{{ ultimaRevision | fechaLarga }}{% raw %}<br><a href="/como-verificamos.html" style="color:var(--mid)">Cómo verificamos la información</a><br>
+    Información orientativa basada en la AEP, la SENeo, la AEPap, el Ministerio de Sanidad, la OMS y la AAP. No sustituye la valoración de un profesional sanitario.
+    Cada bebé es diferente: ante cualquier duda, consulta con su pediatra o con su equipo de neonatología.
+  </p>
+
+{% endraw %}{% endblock %}
+
+{% block script %}{% raw %}
+<script>
+// ── State ──────────────────────────────────────────────────────────
+let gestWeeks = 32;
+let ageMonths = 4;
+let ageExtraWeeks = 0;
+
+const GEST_MIN = 24, GEST_MAX = 36;
+const AGE_M_MIN = 0,  AGE_M_MAX = 30;
+const AGE_W_MIN = 0,  AGE_W_MAX = 3;
+
+const SEM_MES = 365.25 / 12 / 7; // semanas por mes de calendario
+
+// ── Grupos de la OMS por semanas de gestación ──────────────────────
+function gestLabel(w) {
+  if (w < 28) return 'Prematuro extremo, según la OMS';
+  if (w < 32) return 'Muy prematuro, según la OMS';
+  return 'Prematuro moderado a tardío, según la OMS';
+}
+
+// ── Hitos por edad corregida: AEP, salvo los 15 meses (AAP) ────────
+const HITOS = [
+  { m: 2,  cuando: 'hacia los 2 meses corregidos (AEP)', text: 'sigue objetos o personas con la mirada, sonríe a quien lo cuida, gira la cabeza hacia los sonidos y empieza a sostenerla mejor boca abajo.' },
+  { m: 4,  cuando: 'hacia los 4 meses corregidos (AEP)', text: 'sujeta juguetes, se lleva las manos a la boca, ríe, muestra interés por las personas y puede empezar a girarse.' },
+  { m: 6,  cuando: 'hacia los 6 meses corregidos (AEP)', text: 'se voltea, se mantiene sentado con apoyo, coge objetos con las dos manos y los pasa de una a otra, responde a su nombre y balbucea con sonidos diferentes.' },
+  { m: 9,  cuando: 'hacia los 9 meses corregidos (AEP)', text: 'puede mantenerse sentado sin apoyo, desplazarse gateando o de otra forma, ponerse de pie con ayuda, señalar lo que le interesa e imitar sonidos y gestos sencillos.' },
+  { m: 12, cuando: 'hacia los 12 meses corregidos (AEP)', text: 'muchos dan sus primeros pasos, usan gestos (decir adiós, señalar), dicen alguna palabra sencilla y disfrutan jugando con quien los cuida.' },
+  { m: 15, cuando: 'hacia los 15 meses corregidos (AAP, EE. UU.)', text: 'camina sin ayuda, se sube a sillas y otros muebles, pide comida o bebida con sonidos o palabras y da besos.' },
+  { m: 18, cuando: 'entre los 18 y los 24 meses corregidos (AEP)', text: 'camina y empieza a correr, hace torres pequeñas con bloques, comprende órdenes sencillas, usa frases de dos palabras, juega con más imaginación y se interesa por otros niños.' },
+];
+
+// ── Cuándo consultar, por edad corregida (AEP) ─────────────────────
+const CONSULTAR = [
+  { m: 3,  text: 'no fija la mirada ni sonríe' },
+  { m: 6,  text: 'no coge objetos' },
+  { m: 9,  text: 'no se mantiene sentado' },
+  { m: 12, text: 'no señala para pedir o compartir cosas' },
+  { m: 18, text: 'no dice ninguna palabra con significado' },
+  { m: 18, text: 'no camina solo' },
+];
+
+const alcanzado = (lista, corrMonths) => lista.filter(h => corrMonths >= h.m).pop();
+const siguiente = (lista, corrMonths) => lista.find(h => corrMonths < h.m);
+
+function hitosHTML(corrMonths) {
+  const a = alcanzado(HITOS, corrMonths), s = siguiente(HITOS, corrMonths);
+  const may = t => t[0].toUpperCase() + t.slice(1);
+  return [a && `<strong>${may(a.cuando)}:</strong> ${a.text}`, s && `<strong>${a ? 'Lo siguiente' : 'Lo primero'}, ${s.cuando}:</strong> ${s.text}`].filter(Boolean).join('<br><br>');
+}
+// Todas las señales de la AEP que ya tocan por edad: lo que debía llegar antes sigue contando.
+function consultarHTML(corrMonths) {
+  const ya = CONSULTAR.filter(c => corrMonths >= c.m).map(c => c.text);
+  return ya.length
+    ? `👩‍⚕️ <strong>Consulta con su pediatra si, a su edad corregida:</strong><br>· ${ya.join('<br>· ')}<br>· no sostiene bien la cabeza, no balbucea o no responde a su nombre (la AEP no les pone edad)<br>· pierde habilidades que ya tenía`
+    : `👩‍⚕️ <strong>Consulta con su pediatra si</strong> hacia los 3 meses corregidos ${CONSULTAR[0].text}, o si en cualquier momento pierde habilidades que ya tenía (AEP). Si algo te preocupa antes, no esperes.`;
+}
+
+// ── Hold-repeat engine ─────────────────────────────────────────────
+function makeHoldBtn(el, onStep) {
+  let holdTimer = null, repeatTimer = null, step = 0;
+  function fire() { onStep(parseInt(el.dataset.dir)); }
+  function startHold() {
+    fire(); step = 1;
+    holdTimer = setTimeout(() => {
+      repeatTimer = setInterval(() => {
+        fire(); step++;
+        if (step === 10) { clearInterval(repeatTimer); repeatTimer = setInterval(fire, 60); }
+      }, 150);
+    }, 350);
+  }
+  function stopHold() {
+    clearTimeout(holdTimer); clearInterval(repeatTimer);
+    holdTimer = repeatTimer = null; step = 0;
+    el.classList.remove('pressing');
+  }
+  el.addEventListener('touchstart', e => { e.preventDefault(); el.classList.add('pressing'); startHold(); }, { passive: false });
+  el.addEventListener('touchend',    stopHold, { passive: true });
+  el.addEventListener('touchcancel', stopHold, { passive: true });
+  el.addEventListener('mousedown', () => { el.classList.add('pressing'); startHold(); });
+  el.addEventListener('mouseup',   stopHold);
+  el.addEventListener('mouseleave', stopHold);
+}
+
+makeHoldBtn(document.getElementById('gest-m'), d => { gestWeeks = Math.max(GEST_MIN, Math.min(GEST_MAX, gestWeeks + d)); render(); });
+makeHoldBtn(document.getElementById('gest-p'), d => { gestWeeks = Math.max(GEST_MIN, Math.min(GEST_MAX, gestWeeks + d)); render(); });
+makeHoldBtn(document.getElementById('am-m'),   d => { ageMonths = Math.max(AGE_M_MIN, Math.min(AGE_M_MAX, ageMonths + d)); render(); });
+makeHoldBtn(document.getElementById('am-p'),   d => { ageMonths = Math.max(AGE_M_MIN, Math.min(AGE_M_MAX, ageMonths + d)); render(); });
+makeHoldBtn(document.getElementById('aw-m'),   d => { ageExtraWeeks = Math.max(AGE_W_MIN, Math.min(AGE_W_MAX, ageExtraWeeks + d)); render(); });
+makeHoldBtn(document.getElementById('aw-p'),   d => { ageExtraWeeks = Math.max(AGE_W_MIN, Math.min(AGE_W_MAX, ageExtraWeeks + d)); render(); });
+
+// ── Helpers ────────────────────────────────────────────────────────
+// Meses y semanas cumplidos, como se cuenta la edad (el margen evita errores de redondeo).
+function fmtMonths(m) {
+  const mo = Math.floor(m + 1e-6);
+  const wk = Math.floor((m - mo) * SEM_MES + 1e-6);
+  if (mo === 0) return `${wk} sem.`;
+  if (wk === 0) return `${mo} mes${mo !== 1 ? 'es' : ''}`;
+  return `${mo}m ${wk}sem.`;
+}
+
+// ── Render ─────────────────────────────────────────────────────────
+function render() {
+  document.getElementById('gest-v').textContent = gestWeeks;
+  document.getElementById('am-v').textContent   = ageMonths;
+  document.getElementById('aw-v').textContent   = ageExtraWeeks;
+  document.getElementById('gest-note').textContent = gestLabel(gestWeeks);
+
+  const premWeeks  = 40 - gestWeeks;
+  const chronWeeks = ageMonths * SEM_MES + ageExtraWeeks;
+  const corrWeeks  = chronWeeks - premWeeks;
+  const corrMonths = corrWeeks / SEM_MES;
+
+  const preNot  = document.getElementById('notice-preterm');
+  const excNot  = document.getElementById('notice-exceeded');
+  const mainRes = document.getElementById('main-results');
+  const alerta  = document.getElementById('alert-block');
+
+  if (corrWeeks < 0) {
+    preNot.style.display  = 'block';
+    excNot.style.display  = 'none';
+    mainRes.style.display = 'none';
+    alerta.style.display  = 'none';
+    document.getElementById('pre-week').textContent = Math.floor(40 + corrWeeks + 1e-6);
+    return;
+  }
+  alerta.style.display = 'block';
+  alerta.innerHTML = consultarHTML(corrMonths);
+  preNot.style.display = 'none';
+
+  const MAX_CORR = 24;
+  if (corrMonths > MAX_CORR) {
+    excNot.style.display  = 'block';
+    mainRes.style.display = 'none';
+    return;
+  }
+  excNot.style.display  = 'none';
+  mainRes.style.display = 'block';
+
+  document.getElementById('corr-val').textContent = fmtMonths(corrMonths);
+  document.getElementById('corr-sub').textContent = `(${Math.floor(corrWeeks + 1e-6)} semanas corregidas · nació en sem. ${gestWeeks})`;
+
+  const chronStr = fmtMonths(chronWeeks / SEM_MES);
+  document.getElementById('chron-val').textContent = chronStr;
+  document.getElementById('prem-val').textContent  = `${premWeeks} sem.`;
+  document.getElementById('diff-val').textContent  = `${(premWeeks / SEM_MES).toFixed(1).replace('.', ',')} meses`;
+
+  const monthsLeft = Math.max(0, MAX_CORR - corrMonths);
+  document.getElementById('until-val').textContent = monthsLeft < 1
+    ? '<1 mes' : `${Math.round(monthsLeft)} m.`;
+  document.getElementById('until-sub').textContent = monthsLeft < 1
+    ? 'casi llegando' : 'hasta los 2 años corr.';
+
+  const pct = Math.min(100, (corrMonths / MAX_CORR) * 100);
+  document.getElementById('progress-fill').style.width = pct.toFixed(1) + '%';
+  document.getElementById('progress-note').textContent =
+    `${Math.round(pct)}% del camino hasta los 2 años corregidos, hasta cuando se suele usar según la AEP.`;
+
+  document.getElementById('milestone-text').innerHTML = hitosHTML(corrMonths);
+
+  const notes = [
+    { hasta: 3,  text: 'las vacunas no se corrigen. El Ministerio de Sanidad indica ponerlas según su edad desde el nacimiento, empezando a los 2 meses.' },
+    { hasta: 4,  text: 'es pronto para otros alimentos. En general, la AEP no recomienda empezar antes de los 4 meses corregidos.' },
+    { hasta: 9,  text: 'para empezar con otros alimentos, la AEP pide individualizar según su edad corregida y su madurez: sentado con apoyo, buen control de la cabeza e interés por la comida. La AEPap lo sitúa a los 6 meses corregidos en los menores de 1.500 g o de 32 semanas. Decide el momento con su pediatra.' },
+    { hasta: 20, text: 'andar puede llegar más tarde aunque corrijas la edad. Entre niños de menos de 1.500 g al nacer con desarrollo motor normal, la mitad andaba solo entre los 13 y los 15 meses corregidos (estudio que recoge la SENeo).' },
+    { hasta: 25, text: 'se acerca el final de la corrección. Según la AEP, en la mayoría de los niños se usa hasta los 2 años, y en algunos muy prematuros hasta los 3 para aspectos concretos.' },
+  ];
+  const mesesCumplidos = Math.floor(corrMonths + 1e-6);
+  const percentil = corrWeeks < 4
+    ? 'hasta las 4 semanas corregidas, la SENeo recomienda unas curvas especiales para prematuros (Fenton). Pide a su equipo que te las explique.'
+    : `en la <a href="/percentil.html" style="color:var(--terracota)">calculadora de percentiles</a>, pon ${mesesCumplidos} ${mesesCumplidos === 1 ? 'mes' : 'meses'}, no su edad real.`;
+  document.getElementById('context-note').innerHTML =
+    `<strong>Ten en cuenta:</strong> ${notes.find(n => corrMonths < n.hasta).text}<br><br><strong>Peso y talla:</strong> ${percentil}`;
+}
+
+render();
+</script>
+{% endraw %}{% endblock %}

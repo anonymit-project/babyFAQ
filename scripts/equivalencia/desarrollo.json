@@ -1,0 +1,54 @@
+{
+  "sustituciones": [],
+  "textosObligatorios": [
+    "Última revisión: 30 de diciembre de 2026",
+    "Fuentes consultadas",
+    "lo hacen 3 de cada 4 niños o más a esa edad",
+    "pasa a ser un signo de alerta a los 18 meses",
+    "En ese estudio, el 4,3 % no llegó a gatear",
+    "Hasta los 6 años, la AEP no recomienda ninguna pantalla"
+  ],
+  "retirados": [],
+  "portadas": [
+    "https://www.who.int",
+    "https://www.aap.org",
+    "https://www.aeped.es",
+    "https://www.familiaysalud.es"
+  ],
+  "enlacesObligatorios": [
+    "https://aepap.org/wp-content/uploads/2024/02/PSI-Supervision-del-desarrollo-psicomotor.pdf",
+    "https://aepap.org/wp-content/uploads/2024/02/PSI-2_meses_a_2_anos.pdf",
+    "https://aepap.org/wp-content/uploads/2024/02/PSI-prenatal-primer_mes.pdf",
+    "https://aepap.org/wp-content/uploads/2024/02/PSI-3_-_14_anos.pdf",
+    "https://www.aeped.es/enfamilia/salud-en-familia/bebe-prematuro-desarrollo-neurologico",
+    "https://www.aeped.es/enfamilia/salud-en-familia/bebe-un-mes",
+    "https://www.aeped.es/enfamilia/salud-en-familia/bebe-2-4-meses",
+    "https://www.aeped.es/enfamilia/salud-en-familia/lenguaje-en-nino",
+    "https://www.aeped.es/enfamilia/actualidad/nuevas-recomendaciones-sobre-pantallas-en-infancia-adolescencia",
+    "https://www.aeped.es/enfamilia/salud-en-familia/andadores",
+    "https://www.familiaysalud.es/el-desarrollo-psicomotor-normal-en-la-primera-infancia",
+    "https://www.familiaysalud.es/crecemos/del-mes-los-seis-meses/favoreciendo-un-desarrollo-psicomotor-optimo-de-nuestros-hijos-etapa",
+    "https://www.familiaysalud.es/crecemos/de-los-seis-los-doce-meses/conociendo-el-mundo-de-los-6-los-12-meses-como-podemos-ayudarle",
+    "https://www.familiaysalud.es/crecemos/el-segundo-ano/ayudando-aprender-como-hacerlo-en-el-segundo-ano-de-vida",
+    "https://www.familiaysalud.es/crecemos/el-preescolar-2-5-anos/desarrollo-psicomotor-en-el-preescolar-2-5-anos",
+    "https://www.who.int/tools/child-growth-standards/standards/motor-development-milestones",
+    "https://www.rti.org/publication/motor-development-study-windows-achievement-six-gross-motor-development-milestones",
+    "https://www.healthychildren.org/Spanish/ages-stages/baby/sleep/Paginas/The-Importance-of-Tummy-Time.aspx",
+    "https://www.cdc.gov/act-early/es/milestones/2-months.html",
+    "https://www.cdc.gov/act-early/es/milestones/4-months.html",
+    "https://www.cdc.gov/act-early/es/milestones/6-months.html",
+    "https://www.cdc.gov/act-early/es/milestones/9-months.html",
+    "https://www.cdc.gov/act-early/es/milestones/1-year.html",
+    "https://www.cdc.gov/act-early/es/milestones/15-months.html",
+    "https://www.cdc.gov/act-early/es/milestones/18-months.html",
+    "https://www.cdc.gov/act-early/es/milestones/2-years.html",
+    "https://www.cdc.gov/act-early/es/milestones/30-months.html",
+    "https://www.cdc.gov/act-early/es/milestones/3-years.html",
+    "https://www.familiaysalud.es${idea.f}"
+  ],
+  "metaSoloEnGenerado": [],
+  "cssExacto": false,
+  "cssSelectoresAdmitidos": [
+    "*"
+  ]
+}

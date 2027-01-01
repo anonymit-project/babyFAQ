@@ -3177,7 +3177,7 @@
         }
       ],
       "estado_verificacion": "verificado",
-      "notas_verificacion": "2026-12-30 (D79a–D79c): los 4 PDF de la AEPap y las 6 fichas de la AEP los leyó Claude en el original; los CDC, la OMS, Familia y Salud y la AAP, a través de resúmenes con citas. Las citas de los PDF, pendientes de pasada a mano. 2027-01-01 (D115a): citas en PDF cotejadas por Claude en los originales; aparecen todas. La tabla de la OMS coincide.",
+      "notas_verificacion": "Migrada a Eleventy 2027-01-01 (D125a; original en legacy/desarrollo.original.html): sin cambios de datos ni textos; «Última revisión» no cambia. 2026-12-30 (D79a–D79c): los 4 PDF de la AEPap y las 6 fichas de la AEP los leyó Claude en el original; los CDC, la OMS, Familia y Salud y la AAP, a través de resúmenes con citas. Las citas de los PDF, pendientes de pasada a mano. 2027-01-01 (D115a): citas en PDF cotejadas por Claude en los originales; aparecen todas. La tabla de la OMS coincide.",
       "ultima_revision": "2026-12-30",
       "relacionadas": [
         "percentil",
@@ -3404,7 +3404,7 @@
         }
       ],
       "estado_verificacion": "verificado",
-      "notas_verificacion": "2026-12-28 (D64a–D64d): vacunas por visita, iguales que en vacunas (calendario común 2027). Contenido de las visitas según el Programa de Salud Infantil de la AEPap (2009) y PrevInfad (2026). Los 4 PDF de la AEPap, leídos en el original y con sus 21 citas localizadas; el artículo de PrevInfad, a través de un resumen con citas. Al salir el calendario 2028, actualizar a la vez que vacunas. 2027-01-01 (D115a): citas en PDF cotejadas por Claude en los originales; aparecen todas.",
+      "notas_verificacion": "Migrada a Eleventy 2027-01-01 (D125a; original en legacy/revisiones-pediatra.original.html): sin cambios de datos ni textos; «Última revisión» no cambia. 2026-12-28 (D64a–D64d): vacunas por visita, iguales que en vacunas (calendario común 2027). Contenido de las visitas según el Programa de Salud Infantil de la AEPap (2009) y PrevInfad (2026). Los 4 PDF de la AEPap, leídos en el original y con sus 21 citas localizadas; el artículo de PrevInfad, a través de un resumen con citas. Al salir el calendario 2028, actualizar a la vez que vacunas. 2027-01-01 (D115a): citas en PDF cotejadas por Claude en los originales; aparecen todas.",
       "ultima_revision": "2026-12-28",
       "relacionadas": [
         "vacunas",
@@ -3638,7 +3638,7 @@
         }
       ],
       "estado_verificacion": "verificado",
-      "notas_verificacion": "2026-12-28 (D63a–D63d): auditada con el calendario común 2027 del Ministerio (PDF leído completo; la tabla, vista como imagen y transcrita en el test) y 18 páginas de la AEP. La página de la AAP se leyó a través de un resumen, no en el original: su cita la comprueba validate:sources. El protocolo «Lactante febril» no menciona la fiebre posvacunal; aplicarlo es criterio de babyFAQ. Al salir el calendario 2028, actualizar VISITS, el test, el título y las fechas. 2027-01-01 (D115a): citas en PDF cotejadas por Claude en los originales; aparecen todas. La tabla de la p. 1 coincide.",
+      "notas_verificacion": "Migrada a Eleventy 2027-01-01 (D125a; original en legacy/vacunas.original.html): sin cambios de datos ni textos; «Última revisión» no cambia. 2026-12-28 (D63a–D63d): auditada con el calendario común 2027 del Ministerio (PDF leído completo; la tabla, vista como imagen y transcrita en el test) y 18 páginas de la AEP. La página de la AAP se leyó a través de un resumen, no en el original: su cita la comprueba validate:sources. El protocolo «Lactante febril» no menciona la fiebre posvacunal; aplicarlo es criterio de babyFAQ. Al salir el calendario 2028, actualizar VISITS, el test, el título y las fechas. 2027-01-01 (D115a): citas en PDF cotejadas por Claude en los originales; aparecen todas. La tabla de la p. 1 coincide.",
       "ultima_revision": "2026-12-28",
       "relacionadas": [
         "revisiones-pediatra",
@@ -3914,7 +3914,7 @@
         }
       ],
       "estado_verificacion": "verificado",
-      "notas_verificacion": "2026-12-30 (D78a–D78c): las 3 fichas de la AEP (versión vigente, reescrita respecto a la antigua) y los 3 PDF (SENeo, AEPap y Ministerio) los leyó Claude en el original; la AAP y la OMS, a través de resúmenes con citas. 2027-01-01 (D115a): citas en PDF cotejadas por Claude en los originales; aparecen todas. Las tablas de la SENeo (p. 82) coinciden.",
+      "notas_verificacion": "Migrada a Eleventy 2027-01-01 (D125a; original en legacy/edad-corregida.original.html): sin cambios de datos ni textos; «Última revisión» no cambia. 2026-12-30 (D78a–D78c): las 3 fichas de la AEP (versión vigente, reescrita respecto a la antigua) y los 3 PDF (SENeo, AEPap y Ministerio) los leyó Claude en el original; la AAP y la OMS, a través de resúmenes con citas. 2027-01-01 (D115a): citas en PDF cotejadas por Claude en los originales; aparecen todas. Las tablas de la SENeo (p. 82) coinciden.",
       "ultima_revision": "2026-12-30",
       "relacionadas": [
         "percentil",
@@ -5226,7 +5226,7 @@
         }
       ],
       "estado_verificacion": "verificado",
-      "notas_verificacion": "2026-12-31 (D83a–D83c): PDF de la AEPap y ficha «Enuresis» de la AEP leídos por Claude en el original; el resto, a través de resúmenes con citas. El número de señales (3 y 5) es orientación de babyFAQ, con test. 2027-01-01 (D115a): citas en PDF cotejadas por Claude en los originales; aparecen todas.",
+      "notas_verificacion": "Migrada a Eleventy 2027-01-01 (D125a; original en legacy/control-esfinteres.original.html): sin cambios de datos ni textos; «Última revisión» no cambia. 2026-12-31 (D83a–D83c): PDF de la AEPap y ficha «Enuresis» de la AEP leídos por Claude en el original; el resto, a través de resúmenes con citas. El número de señales (3 y 5) es orientación de babyFAQ, con test. 2027-01-01 (D115a): citas en PDF cotejadas por Claude en los originales; aparecen todas.",
       "ultima_revision": "2026-12-31",
       "relacionadas": [
         "talla-panal",

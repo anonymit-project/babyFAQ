@@ -107,7 +107,7 @@
 </style>
 
 <script defer src="/contador.js"></script>
-<script defer src="/vigencia.js"></script>
+<script defer src="/vigencia.js"{% if calendario %} data-calendario="{{ calendario }}"{% endif %}></script>
 </head>
 <body>
 <div class="noise"></div>

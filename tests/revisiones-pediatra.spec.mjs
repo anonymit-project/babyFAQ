@@ -4,7 +4,7 @@ import path from 'node:path';
 
 const url = f => pathToFileURL(path.resolve(f)).href;
 
-async function open(page, f = 'revisiones-pediatra.html') {
+async function open(page, f = '_site/revisiones-pediatra.html') {
   // Bloquea Analytics y fuentes: los tests no deben contar como visitas en GA4.
   await page.route(/googletagmanager\.com|google-analytics\.com|fonts\.(googleapis|gstatic)\.com/, r => r.abort());
   await page.goto(url(f), { waitUntil: 'domcontentloaded' });
@@ -42,7 +42,7 @@ test('cada visita muestra las vacunas del calendario común 2027', async ({ page
 
 test('las vacunas de edad fija son las mismas que en vacunas.html', async ({ page }) => {
   const clave = s => ['VRS', 'Hepatitis B', 'Hexavalente', 'Meningococo B', 'Meningococo C', 'Neumococo', 'Rotavirus', 'Triple vírica', 'Varicela'].find(k => s.includes(k)) ?? (/DTPa|Difteria/.test(s) ? 'DTPa/VPI' : s);
-  await open(page, 'vacunas.html');
+  await open(page, '_site/vacunas.html');
   const oficial = {};
   for (const [edad] of VISITAS) {
     const b = page.getByRole('button', { name: `Ver vacunas: ${edad}`, exact: true });

@@ -1,0 +1,40 @@
+{
+  "sustituciones": [],
+  "cssSustituciones": [
+    [
+      ".faq-item { border-radius: 13px; border: 1.5px solid rgba(122,170,136,0.2); overflow: hidden; }",
+      ".faq-item { border-radius: 13px; border: 1.5px solid rgba(122,170,136,0.2); overflow: hidden; margin-bottom: 0; }"
+    ]
+  ],
+  "textosObligatorios": [
+    "Última revisión: 31 de diciembre de 2026",
+    "Fuentes consultadas",
+    "Orientación de babyFAQ, no oficial",
+    "no empezar antes de los 2 años",
+    "entre los 2 y los 3 años",
+    "Le duele o le escuece al hacer pis",
+    "a los 5 años le pasa a 1 de cada 6 niños"
+  ],
+  "retirados": [],
+  "portadas": [
+    "https://www.who.int",
+    "https://www.aap.org",
+    "https://www.aeped.es",
+    "https://www.familiaysalud.es"
+  ],
+  "enlacesObligatorios": [
+    "https://aepap.org/wp-content/uploads/2024/02/PSI-Consejo-anticipado.pdf",
+    "https://www.familiaysalud.es/podemos-prevenir/eventos-del-desarrollo/consejo-anticipado/controlando-esfinteres-como-lo-hago",
+    "https://www.familiaysalud.es/salud-y-escuela/educacion-infantil-0/educacion-para-la-salud/como-y-cuando-quitamos-el-panal-en-la",
+    "https://www.aeped.es/enfamilia/salud-en-familia/enuresis",
+    "https://medlineplus.gov/spanish/ency/patientinstructions/000944.htm",
+    "https://www.healthychildren.org/English/ages-stages/toddler/toilet-training/Pages/the-right-age-to-toilet-train.aspx",
+    "https://www.nhs.uk/best-start-in-life/toddler/potty-training-your-child/",
+    "https://www.aafp.org/pubs/afp/issues/2019/1015/p468.html"
+  ],
+  "metaSoloEnGenerado": [],
+  "cssExacto": false,
+  "cssSelectoresAdmitidos": [
+    "*"
+  ]
+}
