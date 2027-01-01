@@ -15,6 +15,26 @@
     [
       "Última revisión: 30 de noviembre de 2026",
       "Última revisión: {FECHA}"
+    ],
+    [
+      "señala que retrasar la introducción de ciertos alimentos más allá de los 6 meses no previene la alergia",
+      "señala que no hay evidencia de que retrasar la introducción de ciertos alimentos más allá de los 6 meses prevenga la alergia"
+    ],
+    [
+      "como la acelga, la espinaca y la borraja. Después y hasta los 3 años, como máximo una ración al día y sin que ocupen más del 20 % del plato.",
+      "como la acelga, la espinaca y la borraja; si se dan, que sean menos del 20 % del plato. Después y hasta los 3 años, como máximo una ración al día."
+    ],
+    [
+      "no en el primer año. Hasta los 3 años, una ración al día como máximo y menos del 20 % del plato.",
+      "evitarlas en el primer año; si se dan, menos del 20 % del plato. Después y hasta los 3 años, una ración al día como máximo."
+    ],
+    [
+      "De 1 a 3 años, 2 g al día.",
+      "De 1 a 3 años, 2 g al día como máximo. Después, menos de 5 g al día."
+    ],
+    [
+      "aconseja evitar los azúcares libres en menores de 2 años.",
+      "aconseja evitar los azúcares libres en menores de 2 años. Después, limitar las bebidas azucaradas y los zumos comerciales. Tampoco añadir edulcorantes a la comida del bebé."
     ]
   ],
   "cssPropsAdmitidas": {
@@ -54,6 +74,34 @@
     [
       "'Agua|R0'",
       "'Agua|R11'"
+    ],
+    [
+      "mk('info', 'La AEP da el límite de sal hasta los 3 años. Consulta con tu pediatra.')",
+      "mk('caution', 'Pasados los 3 años, el límite general que recoge la AEP es de menos de 5 g de sal al día en total.')"
+    ],
+    [
+      "'De 1 a 3 años, la AEP fija 2 g de sal al día en total.'",
+      "'De 1 a 3 años, la AEP fija un máximo de 2 g de sal al día en total.'"
+    ],
+    [
+      "'Hasta los 3 años, la AEP pide una ración al día como máximo y que no ocupe más del 20 % del plato.'",
+      "'Hasta los 3 años, la AEP aconseja no dar más de una ración al día.'"
+    ],
+    [
+      "mk('caution', 'La AEP recomienda ofrecer la fruta entera mejor que en zumo.', 6)",
+      "mk('caution', 'La AEP recomienda la fruta entera mejor que el zumo y no da una edad para empezar con los zumos.')"
+    ],
+    [
+      "mk('info', 'La AEP no da pauta para mayores de 2 años. Consulta con tu pediatra.') },",
+      "mk('caution', 'Desde los 2 años, la AEP recoge la recomendación de limitar las bebidas azucaradas y los zumos comerciales. Si dudas, consulta con tu pediatra.') },\n  R9e:  { first: 0,  v: a => a < 12 ? mk('no', 'La AEP aconseja no añadir edulcorantes a la comida del bebé.')\n                           : mk('info', 'La AEP aconseja no añadirlos a la comida del bebé y no da una edad para empezar. Consúltalo con tu pediatra.') },"
+    ],
+    [
+      "'Avena|R0'",
+      "'Avena'"
+    ],
+    [
+      "'Edulcorantes~stevia~sacarina|R0'",
+      "'Edulcorantes~stevia~sacarina|R9e'"
     ]
   ]
 }
