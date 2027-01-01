@@ -156,13 +156,15 @@ Actualizar al terminar cada sesión. Última actualización: 2027-01-01.
 - `calculadora-lactancia`: supuestos y Tabla 1 comprobados en el artículo de Koren (2027-01-01, D116a). Sin cambios en la página.
 - Tipos de letra propios en `fonts/`, sin Google Fonts (2027-01-01, D117a). La web se ve igual.
 - `calculadora-lactancia`: subtítulo nuevo, sin «puedes amamantar sin preocuparte» (2027-01-01, D118a). El cálculo y los datos no cambian, así que «Última revisión» tampoco.
+- Modo oscuro, fase 1: `registro-tomas` sigue el ajuste del móvil (2027-01-01, D119a). En claro e impreso, igual que antes.
 
 ## Siguiente
+- Modo oscuro de toda la web, por fases (D119a). Hecha la 1 (`registro-tomas`): esperar a que al autor le gusten los colores. Fase 2, las demás páginas con plantilla; fase 3, las 20 de Nivel 2, pasándolas a Eleventy a la vez.
 - Hacia el 2027-01-28, mirar si «48/50/60 semanas cuántos meses son» (puesto ~11) sube tras D94a. Medir «tabla alcohol lactancia» del 2027-01-28 al 2027-02-11.
 0. Recuperar utilidad (propuesta del repaso D70a; hechas la 1, `calculadora-lactancia`, la 2, agua y comidas al día, la 3, `contracciones`, la 4, `temperatura-habitacion`, la 5, `porteo`, y la 6, `masaje-bebe` y `ruido-bebe`): lista terminada.
    Las demás auditadas conservan su parte interactiva.
 1. Auditorías de Nivel 1 y 2 terminadas. Al tocar una, mirar cuáles van a la par: `hora-acostarse` y `sueno-bebe` van a la par (D77a): cambiar las dos a la vez. La edad de «no anda solo» (18 meses) va a la par en `desarrollo`, `edad-corregida` y `revisiones-pediatra`. Los trimestres (14 y 28) van a la par en `fecha-parto`, `tamano-bebe` y `semanas-a-meses` (un test las compara). Las edades de los dientes y la consulta a los 15–16 meses van a la par en `denticion` y `denticion-alivio` (un test las compara). Las señales de alarma van a la par en `llanto-bebe` y `colicos-bebe` (un test las compara). Los pescados con mercurio van a la par en `introduccion-solidos` y `alimentos-edad` (un test las compara). Los 89 cm de `cuna-a-cama` se comparan por test con las tablas de `percentil`.
-2. Nivel 1 migrado entero a Eleventy. Quedan sin migrar las 20 de Nivel 2 de `DEFAULT_FILES`: no corre prisa (la web se ve igual) y hace falta el visto bueno del autor.
+2. Nivel 1 migrado entero a Eleventy. Quedan sin migrar las 20 de Nivel 2 de `DEFAULT_FILES`: irán en la fase 3 del modo oscuro (D119a).
 3. Fase 4 (backlinks) en paralelo: 4 correos enviados por el autor el 2026-12-28 (textos en el proyecto de Claude). Revisar respuestas y enlaces hacia el 2027-01-25.
 4. Repaso de documentación (D21c): último completo el 2026-12-27; el siguiente, antes del 2027-01-27. Al cerrar cada tarea, repaso corto de lo tocado.
 

@@ -3,6 +3,7 @@
   "title": "Registro de tomas del bebé: pecho, biberón y pañales · babyFAQ",
   "description": "Apunta con un toque cada toma del bebé, qué pecho fue, los biberones y los pañales. Mira cuándo fue la última y de qué lado. Gratis y sin crear cuenta.",
   "ultimaRevision": "2027-01-01",
+  "oscuro": true,
   "faq": [
     {
       "q": "¿Dónde se guarda el registro de tomas?",

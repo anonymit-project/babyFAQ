@@ -249,3 +249,50 @@ test('el aviso de Safari sale solo en iPhone sin instalar', async ({ page, brows
     await c.close();
   }
 });
+
+// Modo oscuro (D119a): sigue el ajuste del móvil; en claro, todo como antes
+const fondo = page => page.evaluate(() => getComputedStyle(document.body).backgroundColor);
+
+// Contraste WCAG de cada texto contra el primer fondo opaco que tiene detrás
+const pocoContraste = (page, selectores) => page.evaluate(sels => {
+  const rgb = c => c.match(/[\d.]+/g).map(Number);
+  const lum = c => {
+    const [r, g, b] = rgb(c).map(v => (v /= 255) <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4);
+    return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+  };
+  const detras = el => {
+    for (; el; el = el.parentElement) {
+      const c = getComputedStyle(el).backgroundColor;
+      if (rgb(c)[3] !== 0) return c;
+    }
+  };
+  return sels.flatMap(s => [...document.querySelectorAll(s)].filter(e => e.checkVisibility()).map(e => {
+    const [a, b] = [lum(getComputedStyle(e).color), lum(detras(e))].sort((x, y) => y - x);
+    return { s, contraste: Math.round((a + 0.05) / (b + 0.05) * 10) / 10 };
+  })).filter(x => x.contraste < 4.5);
+}, selectores);
+
+test('en modo oscuro el fondo es oscuro y los textos se leen', async ({ page }) => {
+  await page.emulateMedia({ colorScheme: 'dark' });
+  await abrir(page, [linea('izq', 2 * HORA, { min: 15 }), linea('bib', 5 * HORA, { ml: 90 })]);
+  expect(await fondo(page)).toBe('rgb(28, 21, 18)');
+  // La barra del navegador, la primera etiqueta que encaja con el ajuste del móvil
+  const barra = await page.evaluate(() => [...document.querySelectorAll('meta[name="theme-color"]')].find(m => matchMedia(m.media).matches).content);
+  expect(barra).toBe('#1c1512');
+  await apuntar(page, 'biberón');
+  await expect(page.locator('#apuntado')).toHaveCSS('border-top-color', 'rgb(122, 170, 138)');
+  const textos = ['h1', 'h1 em', '.subtitle', '.badge', '.back-link', '.section-label', '#ultima-hace', '.ultima-mas',
+    '.pecho span', '.pecho strong', '.otro', '.apuntado-txt', '.fila-val', '.boton:not(:disabled)', '.resumen li', '.resumen span',
+    '.linea-que', '.linea-hora', '.dia', '.nota', '.compartir button', '.compartir a', '.seo-section p', '.seo-section a', '.disclaimer'];
+  expect(await pocoContraste(page, textos)).toEqual([]);
+  await page.locator('.linea').first().click();
+  expect(await pocoContraste(page, ['dialog h2', 'dialog label', 'dialog select', 'dialog input', 'dialog .boton'])).toEqual([]);
+});
+
+test('en modo claro y al imprimir, los colores de siempre', async ({ page }) => {
+  await page.emulateMedia({ colorScheme: 'light' });
+  await abrir(page);
+  expect(await fondo(page)).toBe('rgb(253, 246, 238)');
+  await page.emulateMedia({ colorScheme: 'dark', media: 'print' });
+  expect(await fondo(page)).toBe('rgb(253, 246, 238)');
+});
