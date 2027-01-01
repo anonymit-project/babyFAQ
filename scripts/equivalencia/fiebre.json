@@ -21,5 +21,14 @@
     "https://cima.aemps.es/cima/dochtml/ft/76028/FT_76028.html"
   ],
   "metaSoloEnGenerado": [],
-  "cssExacto": false
+  "cssExacto": false,
+  "jsSustituciones": [
+    [
+      "  const ageSub = ageMonths === 0 ? 'recién nacido'\n               : ageMonths === 1 ? 'mes'\n               : ageMonths < 24",
+      "  document.getElementById('age-u').textContent = ageMonths === 1 ? 'mes' : 'meses';\n  const ageSub = ageMonths === 0 ? 'recién nacido'\n               : ageMonths < 24"
+    ]
+  ],
+  "idsSoloEnGenerado": [
+    "age-u"
+  ]
 }
