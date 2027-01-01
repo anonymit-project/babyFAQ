@@ -282,7 +282,7 @@ test('convulsión febril: pasos y criterios de llamada de la AAP, atipicidad de 
   expect(await niv(page, 'amber')).toBe(1);
   expect(await niv(page, 'green')).toBe(0);
   const body = (await page.locator('body').innerText()).replace(/\s+/g, ' ');
-  expect(body).toContain('Última revisión: 31 de diciembre de 2026');
+  expect(body).toContain('Última revisión: 1 de enero de 2027');
   expect(body).toContain('una guía de la AAP (Estados Unidos)');
 });
 
