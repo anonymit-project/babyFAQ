@@ -1,0 +1,28 @@
+{
+  "permalink": "/fiebre.html",
+  "title": "Fiebre en bebés: desde qué temperatura y cuándo ir a urgencias · babyFAQ",
+  "description": "¿Tiene fiebre tu bebé? Comprueba si 38 °C o más es fiebre según la AEP y qué hacer según su edad. Conversor °C/°F y fuentes enlazadas incluidos.",
+  "ultimaRevision": "2027-01-01",
+  "faq": [
+    {
+      "q": "¿A partir de qué temperatura tiene fiebre un bebé?",
+      "a": "Según el protocolo «Lactante febril» de la AEP, se considera fiebre, en general, una temperatura de 38 °C o más, y el registro rectal es el más adecuado. El protocolo no da cifras distintas para el termómetro de axila, de oído o de frente: si dudas de la lectura, repítela con un termómetro rectal."
+    },
+    {
+      "q": "¿Cuándo hay que ir a urgencias con un bebé con fiebre?",
+      "a": "En menores de 3 meses con 38 °C o más, siempre: la AEP recomienda hacer pruebas a todos ellos y, hasta los 21 días, además administrar antibiótico e ingresar. En menores de 24 meses con mal aspecto, el protocolo indica considerar una sepsis hasta que se demuestre lo contrario, así que acude a urgencias. Con buen aspecto entre los 3 y los 24 meses, consulta con tu pediatra si la temperatura llega a 39 °C o más o si la fiebre dura más de 48 horas: en esas situaciones la AEP indica valorar un análisis de orina, según la edad y el sexo. Si tiene menos de 6 meses y la fiebre no tiene una causa clara, consulta aunque no llegue a 39 °C: la SEUP (2026) recomienda analizar la orina a todos. Haz lo mismo si tiene una enfermedad de los riñones o ya ha tenido una infección de orina: la AEP y la SEUP recomiendan analizarla también en esos casos. Si la fiebre es muy alta y no tiene una causa clara, el pediatra puede valorar además un análisis de sangre: depende de la edad, de la temperatura y de las vacunas, así que dile cuáles lleva."
+    },
+    {
+      "q": "¿Hay que bajar la fiebre siempre con medicación?",
+      "a": "Según la AEP, el objetivo del tratamiento antitérmico es mejorar el estado general y disminuir el malestar que genera la fiebre. En menores de 6 meses el protocolo indica paracetamol; a partir de esa edad, ibuprofeno o paracetamol según las preferencias del niño y la familia. No es recomendable alternarlos de forma rutinaria. La ficha técnica del paracetamol (AEMPS) indica usarlo en menores de 3 años solo por recomendación médica: consulta con tu pediatra y, para las dosis por peso, usa la calculadora de dosis de babyFAQ."
+    },
+    {
+      "q": "¿Por qué se da tanta importancia a la fiebre en los bebés más pequeños?",
+      "a": "La AEP explica que en menores de 90 días hay mayor riesgo de infección bacteriana potencialmente grave, por la inmadurez de su sistema inmune y por no haber recibido inmunizaciones. La prevalencia es de alrededor del 20 % y la infección de orina es la más frecuente. Aun así, en la mayoría de las ocasiones la causa es una infección viral que no requiere ningún tratamiento específico."
+    },
+    {
+      "q": "¿Cómo pasar de °C a °F?",
+      "a": "La fórmula es °F = (°C × 9/5) + 32. Por ejemplo, 37 °C son 98,6 °F; 38 °C, 100,4 °F; 39 °C, 102,2 °F y 40 °C, 104 °F. La herramienta de arriba hace la conversión automáticamente."
+    }
+  ]
+}

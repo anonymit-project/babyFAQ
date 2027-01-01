@@ -2,7 +2,7 @@ import { test, expect } from '@playwright/test';
 import { pathToFileURL } from 'node:url';
 import path from 'node:path';
 
-const URL_PAGE = pathToFileURL(path.resolve('fiebre.html')).href;
+const URL_PAGE = pathToFileURL(path.resolve('_site/fiebre.html')).href;
 const AEP = 'https://static.aeped.es/11_lactante_febril_4b1d3aeef7.pdf';
 const SEUP = 'https://seup.org/wp-content/uploads/2026/05/11_Lactante_febril_Versio%CC%81nactualizada2.0.pdf';
 const AEMPS = 'https://cima.aemps.es/cima/dochtml/ft/76028/FT_76028.html';

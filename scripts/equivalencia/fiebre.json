@@ -1,0 +1,25 @@
+{
+  "sustituciones": [],
+  "textosObligatorios": [
+    "Última revisión: 1 de enero de 2027",
+    "Fuentes consultadas",
+    "una temperatura de 38 °C o más",
+    "La SEUP (2026) recomienda analizar la orina a todos",
+    "Un análisis de sangre se valora con 40,5 °C o más",
+    "babyFAQ trata «3 meses» como menor de 3 meses",
+    "No sustituye"
+  ],
+  "retirados": [],
+  "portadas": [
+    "https://www.aeped.es",
+    "https://seup.org",
+    "https://cima.aemps.es"
+  ],
+  "enlacesObligatorios": [
+    "https://static.aeped.es/11_lactante_febril_4b1d3aeef7.pdf",
+    "https://seup.org/wp-content/uploads/2026/05/11_Lactante_febril_Versio%CC%81nactualizada2.0.pdf",
+    "https://cima.aemps.es/cima/dochtml/ft/76028/FT_76028.html"
+  ],
+  "metaSoloEnGenerado": [],
+  "cssExacto": false
+}

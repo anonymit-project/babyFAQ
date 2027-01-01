@@ -50,6 +50,7 @@ jobs:
           test -f _site/primeros-auxilios.html
           test -f _site/silla-coche.html
           test -f _site/dosis-fiebre.html
+          test -f _site/fiebre.html
           test -f _site/ruido-blanco.html
           test -f _site/como-verificamos.html
           test -f _site/privacidad.html
