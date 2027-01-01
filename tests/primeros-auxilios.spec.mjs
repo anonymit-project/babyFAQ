@@ -141,7 +141,7 @@ test('caída: más de 1 metro a cualquier edad, y las mismas señales que cuando
   const t = await protocolo(page, 'caida');
   expect(t).toMatch(/a cualquier edad, si ha caído desde más de 1 metro/);
   expect(t).not.toMatch(/1 metro en menores/);
-  const urg = readFileSync('cuando-urgencias.html', 'utf8');
+  const urg = readFileSync('_site/cuando-urgencias.html', 'utf8');
   expect(urg).toContain('caída de más de 1 metro de altura (AEP)');
   for (const s of ['accidente de tráfico', 'líquido claro', 'detrás de las orejas', 'movimientos extraños', 'cada 2–3 horas']) {
     expect(t, s).toContain(s);
@@ -177,5 +177,5 @@ test('atragantamiento: cita el ERC y la AEP, y dice cuándo valorar después', a
     expect(t, id).toContain('llévalo a urgencias aunque el objeto haya salido');
     expect(t, id).toContain('seguimiento médico urgente');
   }
-  expect(readFileSync('cuando-urgencias.html', 'utf8')).toContain('seguimiento médico urgente');
+  expect(readFileSync('_site/cuando-urgencias.html', 'utf8')).toContain('seguimiento médico urgente');
 });

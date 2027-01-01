@@ -83,7 +83,7 @@ test('menores de 6 meses con fiebre: consulta y orina a todos, aunque no llegue 
   await fijar(page, 6, 38.5);
   await expect(page.locator('#action-block')).toHaveClass(/action-watch/);
   expect(await txt(page, '#action-text')).not.toContain('analizar la orina a todos');
-  await page.goto(pathToFileURL(path.resolve('cuando-urgencias.html')).href, { waitUntil: 'domcontentloaded' });
+  await page.goto(pathToFileURL(path.resolve('_site/cuando-urgencias.html')).href, { waitUntil: 'domcontentloaded' });
   const nivel = await page.evaluate(() => SYMPTOMS.find(x => x.name === 'Fiebre entre los 3 y los 24 meses').levels.find(l => l.items.some(i => i.includes('Menor de 6 meses'))));
   expect(nivel.title).toBe('Consulta con tu pediatra');
   expect(nivel.items.join(' ')).toContain('la SEUP (2026) recomienda analizar la orina a todos, aunque no llegue a 39 °C');
@@ -103,7 +103,7 @@ test('enfermedad renal o infección de orina previa: consulta y orina aunque no 
     await fijar(page, meses, temp);
     expect(await txt(page, '#action-text'), `${meses} m, ${temp}`).not.toContain('riñones');
   }
-  await page.goto(pathToFileURL(path.resolve('cuando-urgencias.html')).href, { waitUntil: 'domcontentloaded' });
+  await page.goto(pathToFileURL(path.resolve('_site/cuando-urgencias.html')).href, { waitUntil: 'domcontentloaded' });
   const nivel = await page.evaluate(() => SYMPTOMS.find(x => x.name === 'Fiebre entre los 3 y los 24 meses').levels.find(l => l.items.some(i => i.includes('riñones'))));
   expect(nivel.title).toBe('Consulta con tu pediatra');
   const item = nivel.items.find(i => i.includes('riñones'));
@@ -136,7 +136,7 @@ test('análisis de sangre con fiebre muy alta: cada edad y temperatura con su pa
       for (const x of ['dile qué vacunas lleva', 'orina', 'Acude a urgencias si tiene mal aspecto', 'sepsis']) expect(t, x).toContain(x);
     }
   }
-  await page.goto(pathToFileURL(path.resolve('cuando-urgencias.html')).href, { waitUntil: 'domcontentloaded' });
+  await page.goto(pathToFileURL(path.resolve('_site/cuando-urgencias.html')).href, { waitUntil: 'domcontentloaded' });
   const nivel = await page.evaluate(() => SYMPTOMS.find(x => x.name === 'Fiebre entre los 3 y los 24 meses').levels.find(l => l.items.some(i => i.includes('análisis de sangre'))));
   expect(nivel.title).toBe('Consulta con tu pediatra');
   const item = nivel.items.find(i => i.includes('análisis de sangre'));
