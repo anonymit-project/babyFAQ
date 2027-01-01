@@ -352,6 +352,14 @@
     }
 {% endraw %}{% endblock %}
 
+{% block oscuro %}
+    /* Colores propios de esta página en modo oscuro (los comunes están en la plantilla) */
+    :root { --terra-bg: #38261e; --terra-border: #6b4636; --sage: #8fc4a0; --sage-bg: #203027; --sage-border: #3f5f49; --blue: #a9ccee; --blue-bg: #1f2e40; --blue-border: #3c5a7c; --amber: #e6b566; --amber-bg: #3a2c14; --amber-border: #6e5626; --purple: #c6b0ee; --purple-bg: #2e2640; --purple-border: #55467a; --red: #f0a29b; --red-bg: #3f201e; --red-border: #7a3a36; --green: #95cda4; --green-bg: #203027; --green-border: #3f5f49; }
+    .badge { background: var(--terra-bg); color: var(--terracota); }
+    .age-pill.active { color: var(--cream); }
+    .toy-chevron { color: var(--soft); }
+{% endblock %}
+
 {% block contenido %}
   <header>
     <span class="badge">🧸 Juego y estimulación</span>

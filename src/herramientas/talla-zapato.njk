@@ -80,6 +80,12 @@
   }
 {% endraw %}{% endblock %}
 
+{% block oscuro %}
+    /* Colores propios de esta página en modo oscuro (los comunes están en la plantilla) */
+    .size-block.primary { background: var(--sage-bg); border-color: #3f5f49; }
+    tbody tr.highlight { background: var(--sage-bg); }
+{% endblock %}
+
 {% block contenido %}
   <header>
     <span class="badge">Ropa y tallas</span>

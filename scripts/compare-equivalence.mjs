@@ -53,10 +53,11 @@ cmpList([tSust ? norm(tSust[1]) : titleOf(A)], [titleOf(B)], tSust ? 'title (1 s
 const metaExtra = (cfg.metaSoloEnGenerado || []).map(norm);
 const metaSust = (cfg.metaSustituciones || []).map(([de, a]) => [norm(de), norm(a)]);
 const sinInstalar = l => l.filter(t => !INSTALAR.includes(t));
+const metaOscuro = t => /name="color-scheme"|media="\(prefers-color-scheme: dark\)"/.test(t);
 const metaA = sinInstalar(tagsOf(A, 'meta'));
 for (const [de] of metaSust) if (!metaA.some(t => t.includes(de))) fail(`el meta del original ya no contiene el texto sustituido: "${de.slice(0, 60)}…"`);
 const metaAsust = metaA.map(t => metaSust.reduce((r, [de, a]) => r.split(de).join(a), t));
-cmpList([...metaAsust, ...metaExtra].sort(), sinInstalar(tagsOf(B, 'meta')), `meta tags (${metaExtra.length} añadida(s) y ${metaSust.length} sustitución(es) declarada(s))`);
+cmpList([...metaAsust, ...metaExtra].sort(), sinInstalar(tagsOf(B, 'meta')).filter(t => !metaOscuro(t)).map(t => t.replace(' media="(prefers-color-scheme: light)"', '')), `meta tags (${metaExtra.length} añadida(s) y ${metaSust.length} sustitución(es) declarada(s))`);
 // Los originales cargan los tipos de letra de Google y el generado, los ficheros propios de /fonts (D117a).
 // La hoja con «opsz» sigue siendo la de «opsz». Que no quede nada de Google lo comprueba tests/fuentes.spec.mjs.
 const letrasPropias = l => l
@@ -108,7 +109,16 @@ if (cfg.jsSinDatos) {
 
 // ── CSS ──
 const quitarComentarios = c => c.replace(/\/\*[\s\S]*?\*\//g, '');
-const css = h => quitarComentarios([...h.matchAll(/<style[^>]*>([\s\S]*?)<\/style>/gi)].map(m => m[1]).join('\n'));
+// El modo oscuro (D119a) es un añadido que ningún original tiene: se aparta su bloque @media y nada más.
+// Que en claro no cambia nada y que en oscuro se lee lo comprueba tests/modo-oscuro.spec.mjs.
+const sinOscuro = c => {
+  const i = c.indexOf('@media screen and (prefers-color-scheme: dark)');
+  if (i < 0) return c;
+  let j = c.indexOf('{', i), n = 1;
+  while (n && ++j < c.length) n += c[j] === '{' ? 1 : c[j] === '}' ? -1 : 0;
+  return c.slice(0, i) + sinOscuro(c.slice(j + 1));
+};
+const css = h => sinOscuro(quitarComentarios([...h.matchAll(/<style[^>]*>([\s\S]*?)<\/style>/gi)].map(m => m[1]).join('\n')));
 const reglas = c => [...c.matchAll(/([^{}]+)\{([^{}]*)\}/g)]
   .map(m => `${norm(m[1]).replace(/\s*,\s*/g, ',')}{${norm(m[2]).replace(/\s*([:;,])\s*/g, '$1').replace(/;$/, '')}}`).sort();
 const medias = c => [...new Set([...c.matchAll(/@media[^{]*/g)].map(m => norm(m[0])))].sort();

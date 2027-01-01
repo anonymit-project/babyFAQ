@@ -157,9 +157,10 @@ Actualizar al terminar cada sesión. Última actualización: 2027-01-01.
 - Tipos de letra propios en `fonts/`, sin Google Fonts (2027-01-01, D117a). La web se ve igual.
 - `calculadora-lactancia`: subtítulo nuevo, sin «puedes amamantar sin preocuparte» (2027-01-01, D118a). El cálculo y los datos no cambian, así que «Última revisión» tampoco.
 - Modo oscuro, fase 1: `registro-tomas` sigue el ajuste del móvil (2027-01-01, D119a). En claro e impreso, igual que antes.
+- Modo oscuro, fase 2a: las 9 páginas con plantilla que no son de salud (7 de Nivel 3, privacidad y cómo verificamos) (2027-01-01, D120a). En claro, idénticas píxel a píxel; contraste comprobado en `tests/modo-oscuro.spec.mjs`.
 
 ## Siguiente
-- Modo oscuro de toda la web, por fases (D119a). Hecha la 1 (`registro-tomas`): esperar a que al autor le gusten los colores. Fase 2, las demás páginas con plantilla; fase 3, las 20 de Nivel 2, pasándolas a Eleventy a la vez.
+- Modo oscuro de toda la web, por fases (D119a, D120a). Hechas la 1 (`registro-tomas`) y las páginas con plantilla que no son de salud. Siguen las de salud con plantilla (con capturas de los avisos rojos) y después la portada y las 20 de Nivel 2, migrándolas a la vez. Quedan con colores claros `vigencia.js`, el botón de instalar de la portada y el arranque de la app instalada.
 - Hacia el 2027-01-28, mirar si «48/50/60 semanas cuántos meses son» (puesto ~11) sube tras D94a. Medir «tabla alcohol lactancia» del 2027-01-28 al 2027-02-11.
 0. Recuperar utilidad (propuesta del repaso D70a; hechas la 1, `calculadora-lactancia`, la 2, agua y comidas al día, la 3, `contracciones`, la 4, `temperatura-habitacion`, la 5, `porteo`, y la 6, `masaje-bebe` y `ruido-bebe`): lista terminada.
    Las demás auditadas conservan su parte interactiva.

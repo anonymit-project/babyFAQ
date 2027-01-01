@@ -146,6 +146,13 @@
   .disclaimer { font-size: 11px; color: var(--soft); text-align: center; line-height: 1.6; margin-top: 24px; padding: 0 8px; }
 {% endraw %}{% endblock %}
 
+{% block oscuro %}
+    /* Colores propios de esta página en modo oscuro (los comunes están en la plantilla) */
+    :root { --blue-soft: #2e4a6e; --blue: #a9ccee; --green: #95cda4; --green-bg: #203027; --green-border: #3f5f49; --yellow: #dfcb6a; --yellow-bg: #35300f; --yellow-border: #665b20; --amber: #e6b566; --amber-bg: #3a2c14; --amber-border: #6e5626; --red: #f0a29b; --red-bg: #3f201e; --red-border: #7a3a36; }
+    .badge { background: #22354a; color: var(--blue); }
+    .filter-pill.active-all { background: #22354a; border-color: #3c5a7c; }
+{% endblock %}
+
 {% block contenido %}
   <header>
     <span class="badge">Compras</span>
