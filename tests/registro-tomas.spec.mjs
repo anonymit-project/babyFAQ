@@ -1,0 +1,204 @@
+import { test, expect } from '@playwright/test';
+import { pathToFileURL } from 'node:url';
+import path from 'node:path';
+
+// Registro de tomas (D111a–D111c). Lee _site: construir antes con Eleventy.
+const PAGINA = pathToFileURL(path.resolve('_site/registro-tomas.html')).href;
+const CLAVE = 'babyfaq_tomas_v1';
+const MIN = 60000, HORA = 60 * MIN;
+
+test.use({ viewport: { width: 360, height: 740 }, timezoneId: 'Europe/Madrid', locale: 'es-ES' });
+
+const reloj = new Date('2027-01-10T03:20:00+01:00').getTime();
+const linea = (tipo, hace, mas = {}) => ({ id: reloj - hace, tipo, hora: reloj - hace, ...mas });
+
+async function abrir(page, lineas) {
+  await page.route(/^https?:/, r => r.abort());
+  await page.clock.install({ time: reloj });
+  if (lineas) await page.addInitScript(([k, v]) => { if (!sessionStorage.puesto) { sessionStorage.puesto = 1; localStorage.setItem(k, v); } }, [CLAVE, JSON.stringify(lineas)]);
+  await page.goto(PAGINA, { waitUntil: 'domcontentloaded' });
+}
+const guardado = page => page.evaluate(k => JSON.parse(localStorage.getItem(k)), CLAVE);
+const apuntar = (page, nombre) => page.getByRole('button', { name: `Apuntar ${nombre}`, exact: true }).click();
+
+test('vacío: no guarda nada, lo explica y los botones de pecho se ven sin bajar', async ({ page }) => {
+  await abrir(page);
+  await expect(page.locator('#ultima-hace')).toHaveText('Sin apuntar');
+  await expect(page.locator('#registro')).toContainText('Aquí saldrá');
+  await expect(page.locator('#enviar')).toBeDisabled();
+  await expect(page.locator('#borrar-todo')).toBeHidden();
+  expect(await guardado(page)).toBeNull();
+  for (const b of await page.locator('[data-apuntar]').all()) await expect(b).toBeInViewport({ ratio: 1 });
+});
+
+test('un toque apunta la hora y el lado, y sigue ahí al volver', async ({ page }) => {
+  await abrir(page);
+  await apuntar(page, 'pecho izquierdo');
+  await expect(page.locator('#ultima-hace')).toHaveText('Ahora mismo');
+  await expect(page.locator('#ultima-que')).toHaveText('Pecho izquierdo · 03:20');
+  await page.clock.runFor(125.5 * MIN);
+  await expect(page.locator('#ultima-hace')).toHaveText('Hace 2 h 5 min');
+  await page.reload();
+  await expect(page.locator('#ultima-que')).toHaveText('Pecho izquierdo · 03:20');
+  await expect(page.locator('.pecho-izq')).toHaveClass(/es-ultimo/);
+  await expect(page.locator('.pecho-der')).not.toHaveClass(/es-ultimo/);
+});
+
+test('dos toques seguidos cuentan como uno; en otro botón, no', async ({ page }) => {
+  await abrir(page);
+  await page.getByRole('button', { name: 'Apuntar pecho derecho' }).dblclick();
+  expect(await guardado(page)).toHaveLength(1);
+  await apuntar(page, 'pecho izquierdo');
+  expect(await guardado(page)).toHaveLength(2);
+  await page.clock.runFor(3000);
+  await apuntar(page, 'pecho izquierdo');
+  expect(await guardado(page)).toHaveLength(3);
+});
+
+test('deshacer quita solo lo último y permite volver a apuntar al momento', async ({ page }) => {
+  await abrir(page, [linea('der', 3 * HORA)]);
+  await apuntar(page, 'pecho izquierdo');
+  await page.getByRole('button', { name: 'Deshacer' }).click();
+  await expect(page.locator('#ultima-que')).toHaveText('Pecho derecho · 00:20');
+  await expect(page.locator('#apuntado')).toBeHidden();
+  await apuntar(page, 'pecho izquierdo');
+  expect((await guardado(page)).map(l => l.tipo)).toEqual(['der', 'izq']);
+});
+
+test('la hora se puede atrasar, pero nunca queda en el futuro', async ({ page }) => {
+  await abrir(page);
+  await apuntar(page, 'pecho derecho');
+  await page.locator('#antes').click();
+  await page.locator('#antes').click();
+  await expect(page.locator('#apuntado-txt')).toContainText('03:10');
+  for (let i = 0; i < 4; i++) await page.locator('#despues').click();
+  await expect(page.locator('#apuntado-txt')).toContainText('03:20');
+});
+
+test('biberón: cantidad opcional, recupera la anterior y se puede mantener pulsado', async ({ page }) => {
+  await abrir(page, [linea('izq', HORA), linea('bib', 4 * HORA, { ml: 90 })]);
+  await apuntar(page, 'biberón');
+  await expect(page.locator('#ml-val')).toHaveText('Sin cantidad');
+  await expect(page.locator('#ultima-mas')).toContainText('Pecho izquierdo: hace 1 h');
+  await page.locator('#ml-mas').click();
+  await expect(page.locator('#ml-val')).toHaveText('90 ml');
+  await page.locator('#ml-mas').dispatchEvent('mousedown', { button: 0 });
+  await page.clock.runFor(1000);
+  await page.locator('#ml-mas').dispatchEvent('mouseup');
+  const ml = (await guardado(page)).at(-1).ml;
+  expect(ml).toBeGreaterThanOrEqual(120);
+  await page.clock.runFor(2000);
+  expect((await guardado(page)).at(-1).ml).toBe(ml);
+  await page.locator('#ml-menos').focus();
+  await page.keyboard.press('Enter');
+  expect((await guardado(page)).at(-1).ml).toBe(ml - 10);
+  // Con pecho o pañal no se pide cantidad
+  await apuntar(page, 'pañal con pis');
+  await expect(page.locator('#fila-ml')).toBeHidden();
+});
+
+test('últimas 24 horas: cuenta cada lado, los ml y los pañales, y deja fuera lo anterior', async ({ page }) => {
+  await abrir(page, [
+    linea('izq', 25 * HORA), linea('izq', 23 * HORA), linea('der', 20 * HORA), linea('izq', 5 * HORA),
+    linea('bib', 10 * HORA, { ml: 120 }), linea('bib', 8 * HORA), linea('pis', 9 * HORA), linea('caca', 7 * HORA), linea('ambos', 6 * HORA),
+  ]);
+  await expect(page.locator('#resumen li')).toHaveText(['Pecho izquierdo2', 'Pecho derecho1', 'Biberones2 (120 ml, 1 sin cantidad)', 'Pañales3 (2 con pis, 2 con caca)']);
+});
+
+test('enviar: comparte el resumen de 24 horas y, sin menú, lo copia', async ({ page }) => {
+  await page.addInitScript(() => {
+    Object.defineProperty(Navigator.prototype, 'share', { configurable: true, value: async d => { window.enviado = d; } });
+    Object.defineProperty(Navigator.prototype, 'clipboard', { get: () => ({ writeText: async t => { window.copiado = t; } }) });
+  });
+  await abrir(page, [linea('der', 30 * HORA), linea('izq', 5 * HORA), linea('bib', HORA, { ml: 60 })]);
+  await page.locator('#enviar').click();
+  const esperado = ['Registro de tomas, últimas 24 horas', 'Pecho izquierdo: 1', 'Pecho derecho: 0', 'Biberones: 1 (60 ml)', 'Pañales: 0',
+    '', 'sábado, 9 de enero', '22:20 Pecho izquierdo', '', 'domingo, 10 de enero', '02:20 Biberón, 60 ml'].join('\n');
+  expect(await page.evaluate(() => window.enviado)).toEqual({ text: esperado });
+  await page.evaluate(() => Object.defineProperty(Navigator.prototype, 'share', { value: undefined }));
+  await page.locator('#enviar').click();
+  await expect(page.locator('#enviar-estado')).toContainText('Resumen copiado');
+  expect(await page.evaluate(() => window.copiado)).toBe(esperado);
+});
+
+test('corregir una línea: lado, hora y cantidad; no admite horas futuras', async ({ page }) => {
+  await abrir(page, [linea('izq', 5 * HORA), linea('der', 2 * HORA)]);
+  await page.getByRole('button', { name: 'Corregir: Pecho derecho, 01:20' }).click();
+  await page.locator('#ed-hora').fill('2027-01-10T23:00');
+  await page.getByRole('button', { name: 'Guardar los cambios' }).click();
+  await expect(page.locator('#ed-error')).toContainText('aún no ha llegado');
+  await page.locator('#ed-tipo').selectOption('bib');
+  await page.locator('#ed-hora').fill('2027-01-09T21:00');
+  await page.locator('#ed-ml').fill('80');
+  await page.getByRole('button', { name: 'Guardar los cambios' }).click();
+  await expect(page.locator('#editor')).toBeHidden();
+  const g = await guardado(page);
+  expect(g.map(l => [l.tipo, l.ml])).toEqual([['bib', 80], ['izq', undefined]]);
+  await expect(page.locator('#ultima-que')).toHaveText('Pecho izquierdo · 22:20 del 9 de enero');
+});
+
+test('borrar una línea y borrar todo piden confirmación', async ({ page }) => {
+  await abrir(page, [linea('izq', 5 * HORA), linea('der', 2 * HORA)]);
+  let aceptar = false;
+  page.on('dialog', d => (aceptar ? d.accept() : d.dismiss()));
+  await page.locator('#borrar-todo').click();
+  expect(await guardado(page)).toHaveLength(2);
+  aceptar = true;
+  await page.getByRole('button', { name: /^Corregir: Pecho derecho/ }).click();
+  await page.getByRole('button', { name: 'Borrar esta línea' }).click();
+  expect((await guardado(page)).map(l => l.tipo)).toEqual(['izq']);
+  await page.locator('#borrar-todo').click();
+  expect(await guardado(page)).toEqual([]);
+});
+
+test('lo apuntado en otra pestaña no se pisa', async ({ page, context }) => {
+  await abrir(page);
+  const otra = await context.newPage();
+  await otra.route(/^https?:/, r => r.abort());
+  await otra.goto(PAGINA);
+  await apuntar(page, 'pecho izquierdo');
+  await apuntar(otra, 'pecho derecho');
+  expect((await guardado(page)).map(l => l.tipo).sort()).toEqual(['der', 'izq']);
+});
+
+test('si no se puede guardar, avisa y sigue funcionando', async ({ page }) => {
+  await page.addInitScript(() => { Storage.prototype.setItem = () => { throw new Error('lleno'); }; });
+  await abrir(page);
+  await apuntar(page, 'pecho izquierdo');
+  await apuntar(page, 'pañal con caca');
+  await expect(page.locator('#aviso-guardar')).toBeVisible();
+  await expect(page.locator('.linea')).toHaveCount(2);
+});
+
+test('datos dañados o ajenos no rompen la página', async ({ page }) => {
+  await abrir(page, [{ tipo: '<img src=x>', hora: 1, id: 1 }, null, { tipo: 'izq' }, linea('der', HORA)]);
+  await expect(page.locator('.linea')).toHaveCount(1);
+});
+
+test('muestra 3 días y los anteriores al pedirlos', async ({ page }) => {
+  await abrir(page, [0, 1, 2, 3, 4].map(d => linea('izq', d * 24 * HORA + HORA)));
+  await expect(page.locator('.dia')).toHaveCount(3);
+  await expect(page.locator('.dia').nth(0)).toHaveText('Hoy, domingo, 10 de enero');
+  await expect(page.locator('.dia').nth(1)).toHaveText('Ayer, sábado, 9 de enero');
+  await page.locator('#ver-mas').click();
+  await expect(page.locator('.dia')).toHaveCount(5);
+  await expect(page.locator('#ver-mas')).toBeHidden();
+});
+
+test('no da cifras de tomas o pañales ni consejos de salud (Nivel 3, D111a)', async ({ page }) => {
+  await abrir(page);
+  const t = (await page.locator('body').innerText()).toLowerCase();
+  expect(t).not.toMatch(/\d+\s*[–-]\s*\d+\s*(tomas|pañales|horas)|cada \d+ horas|según la (aap|oms|aep)/);
+  expect(t).toContain('no sustituye');
+});
+
+test('en un móvil de 320 px no se desborda, tampoco con todo relleno', async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 640 });
+  await abrir(page, [linea('bib', 3 * HORA, { ml: 120 }), linea('ambos', HORA)]);
+  await apuntar(page, 'biberón');
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(320);
+  await page.locator('.linea').first().click();
+  const caja = await page.locator('#editor').boundingBox();
+  expect(caja.x).toBeGreaterThanOrEqual(0);
+  expect(caja.x + caja.width).toBeLessThanOrEqual(320);
+});

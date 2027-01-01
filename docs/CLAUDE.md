@@ -1,6 +1,6 @@
 # babyFAQ — guía maestra (CLAUDE.md)
 
-Web de herramientas interactivas para padres primerizos en español (babyfaq.es). 42 herramientas en HTML/CSS/JS puro, GitHub Pages. Autor anónimo.
+Web de herramientas interactivas para padres primerizos en español (babyfaq.es). 43 herramientas en HTML/CSS/JS puro, GitHub Pages. Autor anónimo.
 Ubicación en el repo: `docs/CLAUDE.md` y `docs/ESTADO.md` (el resto de rutas son relativas a la raíz del repo).
 
 ## Reglas de oro
@@ -31,7 +31,7 @@ Ubicación en el repo: `docs/CLAUDE.md` y `docs/ESTADO.md` (el resto de rutas so
 | `docs/07-monetizacion.md` | Reglas de afiliados Amazon | Solo si se habla de ingresos |
 | `docs/08-agentes-y-flujos.md` | Cómo se automatiza y se migra a Eleventy | Eleventy, tests, monitor de fuentes, agentes |
 | `docs/09-decisiones.md` | Registro de decisiones y motivos | Para no repetir debates; se añade al final |
-| `data/inventario.json` | Ficha de las 42 herramientas (nivel, prioridad, métricas, relacionadas, fuentes). Pesado | Solo interlinking, priorizar, fuentes, informes |
+| `data/inventario.json` | Ficha de las 43 herramientas (nivel, prioridad, métricas, relacionadas, fuentes). Pesado | Solo interlinking, priorizar, fuentes, informes |
 | `contador.js` | Contador de visitas sin cookies (GoatCounter). La dirección de la cuenta está solo ahí | Cambiar la cuenta o medir algo nuevo |
 | `compartir.js` | Botón «Compartir esta herramienta»: va donde está su etiqueta `<script>` en cada página (debajo de la herramienta) y comparte solo el canonical | Cambiar el botón o añadirlo a una herramienta nueva |
 | `.github/workflows/pages.yml` | Define qué ficheros se publican en babyfaq.es | Al añadir ficheros públicos que no sean .html, o al migrar a Eleventy |

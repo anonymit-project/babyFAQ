@@ -1,0 +1,28 @@
+{
+  "permalink": "/registro-tomas.html",
+  "title": "Registro de tomas del bebé: pecho, biberón y pañales · babyFAQ",
+  "description": "Apunta con un toque cada toma del bebé, qué pecho fue, los biberones y los pañales. Mira cuándo fue la última y de qué lado. Gratis y sin crear cuenta.",
+  "ultimaRevision": "2027-01-01",
+  "faq": [
+    {
+      "q": "¿Dónde se guarda el registro de tomas?",
+      "a": "En el navegador del móvil donde lo apuntas. No hay que crear una cuenta y babyFAQ no recibe lo que escribes. Por eso mismo no podemos recuperarlo si se borra: se pierde al cambiar de móvil o al borrar los datos del navegador."
+    },
+    {
+      "q": "¿Podemos llevar el registro entre dos personas?",
+      "a": "Cada móvil guarda el suyo y no se sincronizan. Lo más práctico es apuntar siempre en el mismo. Si os turnáis, el botón «Enviar las últimas 24 horas» manda un resumen por WhatsApp o por la aplicación que elijas."
+    },
+    {
+      "q": "¿Qué hago si se me olvida apuntar una toma?",
+      "a": "Toca el botón cuando te acuerdes y usa «5 min antes» las veces que haga falta. Si fue hace más rato, toca la línea en el registro y cambia el día y la hora."
+    },
+    {
+      "q": "¿Funciona sin conexión?",
+      "a": "Sí, si ya has abierto babyFAQ antes con internet en ese navegador. Apuntar, corregir y consultar no necesitan conexión. Enviar el resumen, sí."
+    },
+    {
+      "q": "¿Cuántas tomas tiene que hacer mi bebé?",
+      "a": "El registro no lo valora: solo ordena lo que apuntas. Para orientarte por edad y peso tienes la herramienta <a href=\"/tomas-leche.html\">Tomas de leche</a>. Si te preocupa cuánto come o cuánto moja el pañal, consulta a tu pediatra o a tu matrona: el resumen te ayudará a contárselo."
+    }
+  ]
+}
