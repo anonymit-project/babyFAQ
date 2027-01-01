@@ -33,7 +33,7 @@ const PAGINAS = [
   ['dosis-fiebre.html', ['#kg-m', '#kg-p', '#age-p'], { '#kg-v': '8,0', '#para-ml': '1,2', '#para-daily': '4,8 mL', '#ibu-hi': '4,0', '#ibu-max-ml': '12,0 mL' }],
   ['fiebre.html', ['#temp-m', '#temp-p'], { '#temp-v': '38,0', '#disp-c': '38,0', '#disp-f': '100,4' }],
   ['_site/tomas-leche.html', ['#kg-minus', '#kg-plus'], { '#kg-val': '4,0' }],
-  ['calculadora-lactancia.html', ['#gm-beer', '#gp-wine'], { '#gv-beer': '5,5%', '#gv-wine': '13,0%' }],
+  ['_site/calculadora-lactancia.html', ['#gm-beer', '#gp-wine'], { '#gv-beer': '5,5%', '#gv-wine': '13,0%' }],
   ['_site/percentil.html', [], { '#wt-v': '7,9', '#ht-v': '67,5' }],
   ['_site/talla-panal.html', [], { '#kg-val': '7,0' }],
   ['_site/talla-zapato.html', [], { '#cm-value': '12,0' }],
