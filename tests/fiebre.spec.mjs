@@ -4,6 +4,7 @@ import path from 'node:path';
 
 const URL_PAGE = pathToFileURL(path.resolve('fiebre.html')).href;
 const AEP = 'https://static.aeped.es/11_lactante_febril_4b1d3aeef7.pdf';
+const SEUP = 'https://seup.org/wp-content/uploads/2026/05/11_Lactante_febril_Versio%CC%81nactualizada2.0.pdf';
 const AEMPS = 'https://cima.aemps.es/cima/dochtml/ft/76028/FT_76028.html';
 
 async function open(page) {
@@ -67,6 +68,27 @@ test('3–24 meses: 38,5 °C vigila; 39,0 °C consulta y orina; 48 horas y mal a
   expect(t).toContain('sepsis');
 });
 
+test('menores de 6 meses con fiebre: consulta y orina a todos, aunque no llegue a 39 °C (SEUP 2026), igual que en cuando-urgencias', async ({ page }) => {
+  await open(page);
+  for (const meses of [4, 5]) for (const temp of [38.0, 38.9, 39.5]) {
+    await fijar(page, meses, temp);
+    await expect(page.locator('#action-block'), `${meses} m, ${temp}`).toHaveClass(/action-call/);
+    await expect(page.locator('#action-title')).toHaveText('Consulta con tu pediatra');
+    const t = await txt(page, '#action-text');
+    for (const x of ['menores de 6 meses con fiebre sin causa clara', 'la SEUP (2026) recomienda analizar la orina a todos, aunque no llegue a 39 °C', 'mal aspecto', 'sepsis'])
+      expect(t, x).toContain(x);
+  }
+  await fijar(page, 4, 37.9);
+  await expect(page.locator('#action-title')).toHaveText('Por debajo del umbral');
+  await fijar(page, 6, 38.5);
+  await expect(page.locator('#action-block')).toHaveClass(/action-watch/);
+  expect(await txt(page, '#action-text')).not.toContain('SEUP');
+  await page.goto(pathToFileURL(path.resolve('cuando-urgencias.html')).href, { waitUntil: 'domcontentloaded' });
+  const nivel = await page.evaluate(() => SYMPTOMS.find(x => x.name === 'Fiebre entre los 3 y los 24 meses').levels.find(l => l.items.some(i => i.includes('Menor de 6 meses'))));
+  expect(nivel.title).toBe('Consulta con tu pediatra');
+  expect(nivel.items.join(' ')).toContain('la SEUP (2026) recomienda analizar la orina a todos, aunque no llegue a 39 °C');
+});
+
 test('más de 24 meses: la guía no da pautas y no se inventan umbrales', async ({ page }) => {
   await open(page);
   await fijar(page, 30, 40.5);
@@ -103,9 +125,10 @@ test('nota de medicación: paracetamol <6 meses y ficha AEMPS <3 años solo con 
 test('página: fuentes enlazadas, fecha de revisión, FAQ idéntica al JSON-LD y textos retirados', async ({ page }) => {
   await open(page);
   expect(await page.locator(`a[href="${AEP}"]`).count()).toBe(1);
+  expect(await page.locator(`a[href="${SEUP}"]`).count()).toBe(1);
   expect(await page.locator(`a[href="${AEMPS}"]`).count()).toBe(1);
   const body = (await page.locator('body').innerText()).replace(/\s+/g, ' ');
-  expect(body).toContain('Última revisión: 15 de noviembre de 2026');
+  expect(body).toContain('Última revisión: 1 de enero de 2027');
   expect(body).not.toMatch(/subfebril|37,5|40,5|39,5|daño cerebral|42 ?°C|petequias/i);
   expect(body).not.toMatch(/\bAAP\b|\bOMS\b/);
   await expect(page.locator('#btn-rectal')).toHaveCount(0);

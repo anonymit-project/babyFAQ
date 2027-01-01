@@ -3942,11 +3942,17 @@
         { "fuente_organismo": "AEP (protocolo «Lactante febril»)", "fuente_url": "https://static.aeped.es/11_lactante_febril_4b1d3aeef7.pdf", "fecha_consulta": "2026-11-15", "cita_literal_breve": "mejorar el estado general y disminuir la sensación de malestar" },
         { "fuente_organismo": "AEP (protocolo «Lactante febril»)", "fuente_url": "https://static.aeped.es/11_lactante_febril_4b1d3aeef7.pdf", "fecha_consulta": "2026-11-15", "cita_literal_breve": "En menores de 6 meses usaremos paracetamol" },
         { "fuente_organismo": "AEP (protocolo «Lactante febril»)", "fuente_url": "https://static.aeped.es/11_lactante_febril_4b1d3aeef7.pdf", "fecha_consulta": "2026-11-15", "cita_literal_breve": "No es recomendable alternar antitérmicos de manera rutinaria" },
-        { "fuente_organismo": "AEMPS (ficha técnica Apiretal 100 mg/mL)", "fuente_url": "https://cima.aemps.es/cima/dochtml/ft/76028/FT_76028.html", "fecha_consulta": "2026-11-15", "cita_literal_breve": "el paracetamol debe ser usado solo por recomendación médica" }
+        { "fuente_organismo": "AEMPS (ficha técnica Apiretal 100 mg/mL)", "fuente_url": "https://cima.aemps.es/cima/dochtml/ft/76028/FT_76028.html", "fecha_consulta": "2026-11-15", "cita_literal_breve": "el paracetamol debe ser usado solo por recomendación médica" },
+        {
+          "fuente_organismo": "SEUP (protocolo «Lactante febril», 4.ª edición, versión actualizada de 2026)",
+          "fuente_url": "https://seup.org/wp-content/uploads/2026/05/11_Lactante_febril_Versio%CC%81nactualizada2.0.pdf",
+          "fecha_consulta": "2027-01-01",
+          "cita_literal_breve": "< 6 meses: todos."
+        }
       ],
       "estado_verificacion": "verificado",
-      "notas_verificacion": "Auditoría cerrada 2026-11-15; aprobada por el autor el 2026-11-21 (lote 5, D23a). Fuente única para umbrales: protocolo AEP «Lactante febril» (PDF, 2020, cubre 0–24 meses; verificación manual de las 16 citas, pendiente de comprobar en el PDF: ver ESTADO, bloque 2). Un solo umbral de 38 °C (la AEP no da cifras por método; la ausencia de cifras por axila, oído o frente está por confirmar en el PDF); retirados selector de método, «subfebril», 37,5 °C axilar, 40,5 °C, bandas por edad >3 meses sin fuente, daño cerebral, y las portadas de AEP/AAP/OMS/Sanidad como fuentes. 3 meses se trata como menor de 3 meses (precaución). Pautas 3–24 meses solo con lo que dice la AEP (mal aspecto, ≥39 °C, >48 h). Paracetamol en <3 años solo por recomendación médica: ficha AEMPS de Apiretal. FAQPage generado idéntico al texto visible. Conflicto con dosis-fiebre resuelto el 2026-11-15 (D6a): ibuprofeno sin cálculo por debajo de 6 meses. Cubierto por validador de Capa 1 y tests Playwright.",
-      "ultima_revision": "2026-11-15",
+      "notas_verificacion": "2027-01-01 (D98a): añadida la orina a todos los menores de 6 meses con fiebre sin foco (SEUP 2026, p. 6, leída en el PDF original), a la par que cuando-urgencias. Lo que sigue es el historial. Auditoría cerrada 2026-11-15; aprobada por el autor el 2026-11-21 (lote 5, D23a). Fuente única para umbrales: protocolo AEP «Lactante febril» (PDF, 2020, cubre 0–24 meses; verificación manual de las 16 citas, pendiente de comprobar en el PDF: ver ESTADO, bloque 2). Un solo umbral de 38 °C (la AEP no da cifras por método; la ausencia de cifras por axila, oído o frente está por confirmar en el PDF); retirados selector de método, «subfebril», 37,5 °C axilar, 40,5 °C, bandas por edad >3 meses sin fuente, daño cerebral, y las portadas de AEP/AAP/OMS/Sanidad como fuentes. 3 meses se trata como menor de 3 meses (precaución). Pautas 3–24 meses solo con lo que dice la AEP (mal aspecto, ≥39 °C, >48 h). Paracetamol en <3 años solo por recomendación médica: ficha AEMPS de Apiretal. FAQPage generado idéntico al texto visible. Conflicto con dosis-fiebre resuelto el 2026-11-15 (D6a): ibuprofeno sin cálculo por debajo de 6 meses. Cubierto por validador de Capa 1 y tests Playwright.",
+      "ultima_revision": "2027-01-01",
       "relacionadas": ["dosis-fiebre", "cuando-urgencias", "temperatura-habitacion"],
       "afiliados_prioridad": false
     },
