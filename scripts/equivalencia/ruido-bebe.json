@@ -1,0 +1,46 @@
+{
+  "sustituciones": [],
+  "textosObligatorios": [
+    "Última revisión: 27 de diciembre de 2026",
+    "Fuentes consultadas",
+    "Llama al 112 si ves esto",
+    "Si tu bebé tiene 3 meses o menos y 38 °C o más, ve a urgencias",
+    "es un criterio prudente de babyFAQ",
+    "No sustituye"
+  ],
+  "retirados": [
+    "todavía no están revisados",
+    "70 veces",
+    "líquido amniótico",
+    "completamente normal",
+    "incorporado"
+  ],
+  "portadas": [],
+  "enlacesObligatorios": [
+    "https://static.aeped.es/capitulo_5_0_b962064ae5.pdf",
+    "https://seup.org/wp-content/uploads/2024/04/2_Estabilizacion_4ed.pdf",
+    "https://static.aeped.es/libro_blanco_muerte_subita_3ed_1382444701_7d7e1948cc.pdf",
+    "https://static.aeped.es/06_laringitis_83b51cb8d9.pdf",
+    "https://static.aeped.es/21_bronquiolitis_ucip_f17182eb30.pdf",
+    "https://static.aeped.es/11_lactante_febril_4b1d3aeef7.pdf",
+    "https://www.aeped.es/enfamilia/salud-en-familia/catarro-resfriado",
+    "https://static.aeped.es/07_trast_func_n_menor_9bc0857937.pdf",
+    "https://static.aeped.es/02_reflujo_ge_3edcdebbeb.pdf",
+    "https://www.aeped.es/enfamilia/salud-en-familia/reflujo-gastroesofagico-en-bebes",
+    "https://static.aeped.es/18_estrenimiento_35b09f1475.pdf",
+    "https://static.aeped.es/15_sindrome_apneas_hipopneas_0_3c5fcfd7c3.pdf",
+    "https://static.aeped.es/10_8d0b6d13d0.pdf",
+    "https://lactanciamaterna.aeped.es/contenido-app/llanto-colico-del-lactante/",
+    "https://www.healthychildren.org/Spanish/tips-tools/symptom-checker/Paginas/symptomviewer.aspx?symptom=Reflejos+y+comportamiento+del+reci%C3%A9n+nacido",
+    "https://www.healthychildren.org/Spanish/tips-tools/symptom-checker/Paginas/symptomviewer.aspx?symptom=Llanto+de+Ni%C3%B1os+Menores+de+3+Meses+de+Edad",
+    "https://www.healthychildren.org/Spanish/ages-stages/baby/feeding-nutrition/Paginas/why-babies-spit-up.aspx",
+    "https://www.aepap.org/sites/default/files/documento/archivos-adjuntos/congreso2020/451-462_problemas_en_la_lactancia.pdf"
+  ],
+  "metaSoloEnGenerado": [],
+  "cssExacto": false,
+  "cssPropsAdmitidas": {
+    ".faq-item h3": [
+      "margin-top"
+    ]
+  }
+}

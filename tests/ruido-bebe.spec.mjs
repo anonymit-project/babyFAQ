@@ -3,7 +3,7 @@ import { pathToFileURL } from 'node:url';
 import path from 'node:path';
 
 // Auditoría en dos partes: avisos y respiración (D52a–D52f); digestivo, sueño, general y textos (D54a–D54f).
-const URL_PAGE = pathToFileURL(path.resolve('ruido-bebe.html')).href;
+const URL_PAGE = pathToFileURL(path.resolve('_site/ruido-bebe.html')).href;
 const FUENTES = [
   'https://static.aeped.es/capitulo_5_0_b962064ae5.pdf',
   'https://seup.org/wp-content/uploads/2024/04/2_Estabilizacion_4ed.pdf',

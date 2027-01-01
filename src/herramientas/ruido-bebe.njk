@@ -1,0 +1,641 @@
+{% extends "layouts/herramienta.njk" %}
+
+{% block jsonld %}{% raw %}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "¿Es normal este ruido? · Sonidos del bebé",
+  "description": "Guía interactiva de sonidos del bebé: hipo, gruñidos, estridor, ronquidos y más. Aprende cuándo es normal y cuándo consultar al pediatra.",
+  "url": "https://babyfaq.es/ruido-bebe.html",
+  "applicationCategory": "HealthApplication",
+  "inLanguage": "es",
+  "publisher": {
+    "@type": "Organization",
+    "name": "babyFAQ"
+  }
+}
+</script>
+{% endraw %}{% endblock %}
+
+{% block css %}{% raw %}
+  :root {
+    --cream: #fdf6ee;
+    --warm-white: #fffcf8;
+    --terracota: #c97a5e;
+    --terra-soft: #e0b5a2;
+    --deep: #2d1a10;
+    --mid: #7a5040;
+    --soft: #c09080;
+    --terra-bg: #fdf0eb;
+    --terra-border: #e8c0b0;
+    /* Colores semánticos — no cambiar */
+    --green: #3a7a5a;
+    --green-soft: #b8d8c8;
+    --green-bg: #e8f5ee;
+    --green-border: #a8d8bc;
+    --amber: #b07020;
+    --amber-bg: #fdf3e0;
+    --amber-border: #f0cc8a;
+    --red: #a83030;
+    --red-bg: #fdf0f0;
+    --red-border: #f0a8a8;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: var(--cream); font-family: 'DM Sans', sans-serif; color: var(--deep); min-height: 100vh; }
+
+  /* ── Fondo decorativo ── */
+  .noise {
+    position: fixed; inset: 0; pointer-events: none; z-index: 0; opacity: 0.02;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+  }
+  .blob { position: fixed; border-radius: 50%; filter: blur(80px); pointer-events: none; z-index: 0; }
+  .blob-1 { width: 300px; height: 300px; background: #e8b4a0; top: -100px; right: -80px; opacity: 0.3; }
+  .blob-2 { width: 250px; height: 250px; background: #f0d4c4; bottom: -80px; left: -60px; opacity: 0.25; }
+
+  @media (min-width: 640px) {
+    .blob-1 { width: 420px; height: 420px; top: -160px; right: -140px; opacity: 0.2; }
+    .blob-2 { width: 360px; height: 360px; bottom: -130px; left: -110px; opacity: 0.18; }
+  }
+
+  /* ── Contenedor ── */
+  .container { position: relative; z-index: 1; max-width: 440px; margin: 0 auto; padding: 40px 24px 60px; }
+
+  @media (min-width: 640px) {
+    .container { max-width: 860px; padding: 48px 40px 80px; }
+  }
+
+  /* ── Back-link ── */
+  .back-link { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; color: var(--soft); text-decoration: none; margin-bottom: 32px; transition: color 0.2s; }
+  .back-link:hover { color: var(--terracota); }
+
+  /* ── Header ── */
+  header { text-align: center; margin-bottom: 28px; }
+  .badge { display: inline-block; background: var(--terra-bg); color: var(--terracota); font-size: 11px; font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase; padding: 5px 14px; border-radius: 20px; margin-bottom: 14px; }
+  h1 { font-family: 'Fraunces', serif; font-weight: 300; font-size: 28px; line-height: 1.2; color: var(--deep); margin-bottom: 8px; }
+  @media (min-width: 480px) { h1 { font-size: 34px; } }
+  @media (min-width: 640px) { h1 { font-size: 38px; } }
+  h1 em { font-style: italic; color: var(--terracota); }
+  .subtitle { font-size: 13px; color: var(--mid); line-height: 1.6; font-weight: 300; text-align: justify; }
+
+  /* Móvil: menos aire arriba para que el buscador salga en la primera pantalla */
+  @media (max-width: 639px) {
+    .container { padding-top: 24px; }
+    .back-link { margin-bottom: 16px; }
+    header { margin-bottom: 18px; }
+  }
+
+  /* ── Buscador ── */
+  .search-wrap { position: relative; margin-bottom: 12px; }
+  .search-icon { position: absolute; left: 14px; top: 50%; transform: translateY(-50%); font-size: 15px; opacity: 0.4; pointer-events: none; }
+  .search-input {
+    width: 100%; background: var(--warm-white);
+    border: 1.5px solid rgba(201,122,94,0.25); border-radius: 14px;
+    padding: 13px 14px 13px 42px; font-size: 15px; font-family: 'DM Sans', sans-serif;
+    color: var(--deep); outline: none; transition: border-color 0.2s;
+    box-shadow: 0 2px 10px rgba(45,26,16,0.05);
+  }
+  .search-input::placeholder { color: var(--soft); }
+  .search-input:focus { border-color: var(--terracota); }
+
+  /* ── Category pills ── */
+  .cat-pills { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 16px; }
+  .cat-pill {
+    padding: 5px 12px; border-radius: 20px;
+    border: 1.5px solid rgba(201,122,94,0.25); background: var(--warm-white);
+    font-size: 12px; font-weight: 500; color: var(--mid);
+    cursor: pointer; transition: all 0.15s; touch-action: manipulation;
+  }
+  .cat-pill.active { background: var(--terracota); border-color: var(--terracota); color: white; }
+
+  /* ── Sound card ── */
+  .sound-section { margin-bottom: 8px; }
+
+  .sound-header {
+    display: flex; align-items: center; gap: 11px; background: var(--warm-white);
+    border-radius: 14px; padding: 14px 16px; cursor: pointer;
+    border: 1px solid rgba(201,122,94,0.18);
+    box-shadow: 0 1px 6px rgba(45,26,16,0.05);
+    user-select: none; transition: border-color 0.15s;
+  }
+  .sound-header:hover { border-color: var(--terra-soft); }
+  .sound-header.open {
+    border-color: var(--terra-border);
+    border-bottom-left-radius: 0; border-bottom-right-radius: 0;
+    border-bottom-color: transparent;
+  }
+
+  .sound-emoji { font-size: 24px; flex-shrink: 0; }
+  .sound-info  { flex: 1; min-width: 0; }
+  .sound-name  { font-size: 14px; font-weight: 500; color: var(--deep); }
+  .sound-tag   { font-size: 11px; color: var(--soft); margin-top: 2px; }
+
+  .alarm-dots { display: flex; gap: 4px; flex-shrink: 0; align-items: center; }
+  .alarm-dot  { width: 8px; height: 8px; border-radius: 50%; }
+  .alarm-dot.green  { background: var(--green); }
+  .alarm-dot.amber  { background: var(--amber); }
+  .alarm-dot.red    { background: var(--red); }
+
+  .sound-chevron { font-size: 12px; color: var(--soft); transition: transform 0.2s; flex-shrink: 0; margin-left: 4px; }
+  .sound-header.open .sound-chevron { transform: rotate(90deg); }
+
+  /* ── Sound body ── */
+  .sound-body {
+    display: none; background: var(--warm-white);
+    border: 1px solid var(--terra-border); border-top: none;
+    border-bottom-left-radius: 14px; border-bottom-right-radius: 14px;
+    padding: 16px 16px 18px; margin-bottom: 2px;
+  }
+  .sound-body.open { display: block; }
+
+  .verdict-block { border-radius: 12px; padding: 13px 14px; margin-bottom: 12px; }
+  .verdict-block.normal { background: var(--green-bg);  border: 1px solid var(--green-border); }
+  .verdict-block.watch  { background: var(--amber-bg);  border: 1px solid var(--amber-border); }
+  .verdict-block.urgent { background: var(--red-bg);    border: 1px solid var(--red-border);   }
+
+  .verdict-label { font-size: 10px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; display: block; margin-bottom: 6px; }
+  .verdict-block.normal .verdict-label { color: var(--green); }
+  .verdict-block.watch  .verdict-label { color: var(--amber); }
+  .verdict-block.urgent .verdict-label { color: var(--red);   }
+
+  .verdict-items { display: flex; flex-direction: column; gap: 5px; }
+  .verdict-item  { font-size: 12px; line-height: 1.6; padding-left: 14px; position: relative; }
+  .verdict-block.normal .verdict-item { color: #1a4a2a; }
+  .verdict-block.watch  .verdict-item { color: #5a3a08; }
+  .verdict-block.urgent .verdict-item { color: #7a1a1a; }
+  .verdict-item::before { content: '·'; position: absolute; left: 4px; font-weight: 700; }
+
+  .sound-explain { font-size: 13px; color: var(--mid); line-height: 1.7; margin-bottom: 12px; text-align: justify; }
+  .sound-explain strong { color: var(--deep); font-weight: 500; }
+
+  .sound-tip { background: var(--cream); border-radius: 10px; padding: 10px 12px; font-size: 12px; color: var(--mid); line-height: 1.6; border: 1px solid rgba(201,122,94,0.2); }
+  .sound-tip strong { color: var(--deep); font-weight: 500; }
+
+  /* ── Sin resultados ── */
+  .no-results { text-align: center; padding: 40px 20px; color: var(--soft); font-size: 14px; }
+  .no-results-icon { font-size: 36px; display: block; margin-bottom: 10px; }
+
+  /* ── Alerta respiración ── */
+  .alert-card { background: var(--red-bg); border: 1.5px solid var(--red-border); border-radius: 16px; padding: 12px 14px; margin-bottom: 10px; }
+  .alert-title { font-size: 13px; font-weight: 600; color: var(--red); margin-bottom: 6px; display: flex; align-items: center; gap: 8px; }
+  .alert-items { display: flex; flex-direction: column; gap: 3px; }
+  .alert-item  { font-size: 12px; color: #7a1a1a; line-height: 1.45; padding-left: 14px; position: relative; }
+  .alert-item::before { content: '·'; position: absolute; left: 4px; font-weight: 700; }
+
+  /* ── Info sections ── */
+  .info-section {
+    background: var(--warm-white); border-radius: 20px; padding: 28px 22px;
+    margin-bottom: 14px; box-shadow: 0 2px 16px rgba(45,26,16,0.06);
+    border: 1px solid rgba(201,122,94,0.2);
+  }
+  .info-section h2 { font-family: 'Fraunces', serif; font-weight: 300; font-size: 20px; color: var(--deep); margin-bottom: 10px; line-height: 1.3; }
+  .info-section h2 em { font-style: italic; color: var(--terracota); }
+  .info-section p { font-size: 13px; color: var(--mid); line-height: 1.75; margin-bottom: 12px; text-align: justify; }
+  .info-section p:last-child { margin-bottom: 0; }
+  .info-section strong { color: var(--deep); font-weight: 500; }
+  .info-divider { height: 1px; background: rgba(201,122,94,0.15); margin: 20px 0; }
+
+  /* Desktop: grid 2 col para las info sections */
+  .info-grid { display: flex; flex-direction: column; gap: 0; }
+  @media (min-width: 640px) {
+    .info-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .info-grid .info-section { margin-bottom: 0; }
+    .info-grid .info-section-full { grid-column: 1 / -1; }
+  }
+
+  /* ── Preguntas frecuentes ── */
+  .faq-item { padding-bottom: 14px; margin-bottom: 14px; border-bottom: 1px solid rgba(201,122,94,0.15); }
+  .faq-item:last-child { border-bottom: none; padding-bottom: 0; margin-bottom: 0; }
+  .faq-item h3 { font-size: 14px; font-weight: 500; color: var(--deep); margin-bottom: 6px; line-height: 1.4; }
+
+  /* ── Fuentes consultadas ── */
+  .sources-section {
+    background: var(--warm-white); border-radius: 20px; padding: 24px 22px;
+    margin-bottom: 14px; border: 1px solid rgba(201,122,94,0.2);
+  }
+  .sources-section h2 { font-family: 'Fraunces', serif; font-weight: 300; font-size: 18px; color: var(--deep); margin-bottom: 14px; }
+  .sources-list { display: flex; flex-direction: column; gap: 9px; }
+  .source-item { font-size: 12px; color: var(--mid); display: flex; align-items: flex-start; gap: 8px; line-height: 1.5; }
+  .source-item a { color: var(--terracota); text-decoration: none; font-weight: 500; }
+  .source-item a:hover { text-decoration: underline; }
+
+  /* ── Disclaimer ── */
+  .disclaimer { font-size: 11px; color: var(--soft); text-align: center; line-height: 1.65; margin-top: 20px; padding: 0 8px; }
+
+  /* ── Animación fadeUp ── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(14px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  .container > * { animation: fadeUp 0.4s ease both; }
+  .container > *:nth-child(2) { animation-delay: 0.05s; }
+  .container > *:nth-child(3) { animation-delay: 0.10s; }
+  .container > *:nth-child(4) { animation-delay: 0.15s; }
+{% endraw %}{% endblock %}
+
+{% block contenido %}{% raw %}
+
+  <header>
+    <span class="badge">0–12 meses</span>
+    <h1>¿Es normal este <em>ruido</em>?</h1>
+    <p class="subtitle">Los bebés hacen sonidos que a los primerizos nos asustan. Muchos son habituales y otros hay que consultarlos. Aquí te contamos qué dicen las fuentes oficiales de cada uno.</p>
+  </header>
+
+  <!-- Alerta respiración -->
+  <div class="alert-card">
+    <div class="alert-title">🚨 Llama al 112 si ves esto</div>
+    <div class="alert-items">
+      <div class="alert-item">Respira con dificultad: se le hunden los espacios entre las costillas, por debajo de ellas o por encima del esternón (tiraje), o cabecea al respirar.</div>
+      <div class="alert-item">Respiración demasiado rápida o demasiado lenta, con esfuerzo.</div>
+      <div class="alert-item">Labios, uñas o cara con color azulado o grisáceo, o cara muy pálida.</div>
+      <div class="alert-item">Una pausa al respirar con cambio de color, o el bebé se queda flácido.</div>
+      <div class="alert-item">No puede toser ni llorar con fuerza, por ejemplo tras atragantarse, o no responde y no respira con normalidad: llama al 112 y sigue la guía de <a href="/primeros-auxilios.html" style="color:inherit;text-decoration:underline">primeros auxilios</a>.</div>
+    </div>
+  </div>
+
+  <!-- Alerta fiebre en menores de 3 meses -->
+  <div class="alert-card">
+    <div class="alert-title">🌡️ Fiebre en menores de 3 meses</div>
+    <div class="alert-items">
+      <div class="alert-item">Si tu bebé tiene 3 meses o menos y 38 °C o más, ve a urgencias. Más detalle en <a href="/fiebre.html" style="color:inherit;text-decoration:underline">¿Es fiebre?</a> (protocolo «Lactante febril» de la AEP).</div>
+    </div>
+  </div>  
+  
+  <!-- Buscador + filtros -->
+  <div class="search-wrap">
+    <span class="search-icon">🔍</span>
+    <input
+      class="search-input"
+      type="text"
+      id="search"
+      placeholder="Busca un sonido… hipo, ronquido, gruñido…"
+      oninput="applyFilters()"
+      aria-label="Buscar un sonido del bebé"
+    >
+  </div>
+  <div class="cat-pills" id="cat-pills"></div>
+
+  <!-- Lista de sonidos -->
+  <div id="sounds-output"></div>
+
+  <script defer src="/compartir.js"></script>
+
+  <!-- Secciones informativas -->
+  <div class="info-grid" style="margin-top: 8px;">
+
+    <div class="info-section">
+      <h2>Por qué los bebés hacen <em>tantos ruidos</em></h2>
+      <p>Los recién nacidos hacen muchos ruidos además de llorar. La Academia Americana de Pediatría (AAP) incluye entre los sonidos normales el hipo, los estornudos, los bostezos, los suspiros, los eructos, los gases y los gruñidos al hacer caca.</p>
+      <p>También explica de dónde vienen algunos: <strong>los de la garganta</strong>, del aire que pasa a través de la saliva o de la leche regurgitada; <strong>los de la nariz</strong>, del moco seco; y <strong>los de la tripa</strong>, del alimento que avanza por el intestino.</p>
+      <p>Que un ruido sea habitual no basta para quedarse tranquilo: mira siempre cómo respira, qué color tiene, cómo come y si está como siempre.</p>
+    </div>
+
+    <div class="info-section">
+      <h2>Cómo evaluar la <em>respiración</em> de tu bebé</h2>
+      <p>Más que el sonido, fíjate en tres cosas: <strong>cuántas veces respira por minuto, si le cuesta y de qué color está</strong>. La Sociedad Española de Urgencias de Pediatría (SEUP) da como frecuencia normal de 30 a 60 respiraciones por minuto hasta los 3 meses, y de 24 a 40 desde los 3 meses hasta los 2 años. Cuéntalas durante un minuto entero, con el bebé tranquilo.</p>
+      <p>Señales de que le cuesta respirar: <strong>tiraje</strong> (se le hunden los espacios entre las costillas, por debajo de ellas o por encima del esternón), <strong>aleteo nasal</strong> (se le abren mucho las aletas de la nariz), <strong>quejido</strong> al soltar el aire o <strong>cabeceo</strong> al respirar. Si respira con dificultad, la AEP indica avisar al 112.</p>
+      <p>El color también cuenta. Los labios azulados o grisáceos, las uñas azuladas o moradas y la palidez de la cara son signos de alarma para la AEP: llama al 112.</p>
+      <p>La AEP indica avisar al 112 si respira con dificultad o su piel tiene un color anormal (capítulo «Primeros auxilios»).</p>
+    </div>
+
+    <div class="info-section info-section-full">
+      <h2>Cuánto <em>duran</em> estos ruidos</h2>
+      <p>Las fuentes consultadas solo dan plazos para tres de ellos. El <strong>esfuerzo al hacer caca</strong> con heces blandas (disquecia) se describe en menores de 9 meses y se resuelve solo (AEP). La <strong>regurgitación</strong> tiene su pico a los 4–5 meses y suele resolverse sola a los 12–24 meses (AEP). El <strong>llanto del cólico</strong> suele desaparecer a los 3 meses y a veces a los 4 (AAP).</p>
+      <p>Para el resto de ruidos no hemos encontrado un plazo oficial. Si uno va a más o te preocupa, coméntalo con el pediatra.</p>
+
+      <div class="info-divider"></div>
+
+      <h2>Cuándo <em>consultar</em> al pediatra (resumen rápido)</h2>
+      <p>Si ves alguna señal del aviso rojo del principio, llama al 112. Si tu bebé tiene 3 meses o menos y 38 °C o más, ve a urgencias.</p>
+      <p>Sin esas señales, consulta con el pediatra si el ruido va a más, si le impide comer o dormir, si no gana peso o si notas a tu bebé distinto de lo habitual. Si algo no te cuadra, consúltalo.</p>
+    </div>
+
+    <div class="info-section info-section-full">
+      <h2>Preguntas <em>frecuentes</em></h2>{% endraw %}{%- for p in faq %}
+      <div class="faq-item">
+        <h3>{{ p.q }}</h3>
+        <p>{{ p.a | safe }}</p>
+      </div>
+{%- endfor %}{% raw %}
+    </div>
+
+  </div>
+
+  <!-- Fuentes consultadas -->
+  <div class="sources-section">
+    <h2>📚 Fuentes consultadas</h2>
+    <div class="sources-list">
+      <div class="source-item">📖 <span><a href="https://static.aeped.es/capitulo_5_0_b962064ae5.pdf" target="_blank" rel="noopener">AEP, capítulo «Primeros auxilios»</a> — Signos de dificultad para respirar y cuándo avisar al 112.</span></div>
+      <div class="source-item">📖 <span><a href="https://seup.org/wp-content/uploads/2024/04/2_Estabilizacion_4ed.pdf" target="_blank" rel="noopener">SEUP, «Triángulo de evaluación pediátrica. ABCDE» (4.ª edición, 2024)</a> — Respiraciones por minuto según la edad y ruidos respiratorios.</span></div>
+      <div class="source-item">📖 <span><a href="https://static.aeped.es/libro_blanco_muerte_subita_3ed_1382444701_7d7e1948cc.pdf" target="_blank" rel="noopener">AEP, «Libro blanco de la muerte súbita infantil» (3.ª edición, 2013), capítulo de apnea neonatal</a> — Pausas de unos segundos y de más de 20 segundos.</span></div>
+      <div class="source-item">📖 <span><a href="https://static.aeped.es/06_laringitis_83b51cb8d9.pdf" target="_blank" rel="noopener">AEP, protocolo «Diagnóstico y tratamiento de la laringitis en Urgencias» (2020)</a> — Causas de estridor y signos de gravedad.</span></div>
+      <div class="source-item">📖 <span><a href="https://static.aeped.es/21_bronquiolitis_ucip_f17182eb30.pdf" target="_blank" rel="noopener">AEP, protocolo «Manejo de la bronquiolitis aguda en la UCIP» (2021)</a> — Quejido, aleteo nasal, decaimiento y rechazo de las tomas.</span></div>
+      <div class="source-item">📖 <span><a href="https://static.aeped.es/11_lactante_febril_4b1d3aeef7.pdf" target="_blank" rel="noopener">AEP, protocolo «Lactante febril» (2020)</a> — Fiebre en los primeros meses.</span></div>
+      <div class="source-item">📖 <span><a href="https://www.aeped.es/enfamilia/salud-en-familia/catarro-resfriado" target="_blank" rel="noopener">AEP, En Familia: «Catarro o resfriado» (revisado en 2023)</a> — Mocos y lavados nasales.</span></div>
+      <div class="source-item">📖 <span><a href="https://static.aeped.es/07_trast_func_n_menor_9bc0857937.pdf" target="_blank" rel="noopener">AEP, protocolo «Trastornos funcionales gastrointestinales en el niño menor de cuatro años» (2023)</a> — Regurgitación y esfuerzo al hacer caca (disquecia).</span></div>
+      <div class="source-item">📖 <span><a href="https://static.aeped.es/02_reflujo_ge_3edcdebbeb.pdf" target="_blank" rel="noopener">AEP, protocolo «Reflujo gastroesofágico y esofagitis en niños»</a> — Evolución de la regurgitación, señales de alarma y medidas posturales.</span></div>
+      <div class="source-item">📖 <span><a href="https://www.aeped.es/enfamilia/salud-en-familia/reflujo-gastroesofagico-en-bebes" target="_blank" rel="noopener">AEP, En Familia: «Reflujo gastroesofágico en los bebés»</a> — Cuándo consultar.</span></div>
+      <div class="source-item">📖 <span><a href="https://static.aeped.es/18_estrenimiento_35b09f1475.pdf" target="_blank" rel="noopener">AEP, protocolo sobre estreñimiento</a> — Deposiciones habituales, disquecia y señales de alarma.</span></div>
+      <div class="source-item">📖 <span><a href="https://static.aeped.es/15_sindrome_apneas_hipopneas_0_3c5fcfd7c3.pdf" target="_blank" rel="noopener">AEP, protocolo sobre el síndrome de apneas-hipopneas durante el sueño</a> — Ronquido habitual, amígdalas y adenoides.</span></div>
+      <div class="source-item">📖 <span><a href="https://static.aeped.es/10_8d0b6d13d0.pdf" target="_blank" rel="noopener">AEP, protocolo «Trastornos de sueño en niños» (2022)</a> — Sueño activo del recién nacido.</span></div>
+      <div class="source-item">📖 <span><a href="https://lactanciamaterna.aeped.es/contenido-app/llanto-colico-del-lactante/" target="_blank" rel="noopener">AEP, Comité de Lactancia Materna: «Llanto. Cólico del lactante»</a> — Cómo responder al llanto y no sacudir al bebé.</span></div>
+      <div class="source-item">📖 <span><a href="https://www.healthychildren.org/Spanish/tips-tools/symptom-checker/Paginas/symptomviewer.aspx?symptom=Reflejos+y+comportamiento+del+reci%C3%A9n+nacido" target="_blank" rel="noopener">AAP (EE. UU.), «Reflejos y comportamiento del recién nacido»</a> — Sonidos normales del recién nacido y pausas de más de 10 segundos.</span></div>
+      <div class="source-item">📖 <span><a href="https://www.healthychildren.org/Spanish/tips-tools/symptom-checker/Paginas/symptomviewer.aspx?symptom=Llanto+de+Ni%C3%B1os+Menores+de+3+Meses+de+Edad" target="_blank" rel="noopener">AAP (EE. UU.), «Llanto de niños menores de 3 meses de edad»</a> — Horas de llanto y cuándo llamar al médico.</span></div>
+      <div class="source-item">📖 <span><a href="https://www.healthychildren.org/Spanish/ages-stages/baby/feeding-nutrition/Paginas/why-babies-spit-up.aspx" target="_blank" rel="noopener">AAP (EE. UU.), «Por qué escupen o regurgitan los bebés» (2022)</a> — Eructos y vómitos que hay que consultar de inmediato.</span></div>
+      <div class="source-item">📖 <span><a href="https://www.aepap.org/sites/default/files/documento/archivos-adjuntos/congreso2020/451-462_problemas_en_la_lactancia.pdf" target="_blank" rel="noopener">AEPap (asociación de pediatras de atención primaria), «Problemas en la lactancia» (2020)</a> — Fuente secundaria, solo para los chasquidos al mamar.</span></div>
+      <div class="source-item">🔎 <span>Cuando una ficha aconseja consultar sin nombrar una fuente, es un criterio prudente de babyFAQ.</span></div>
+    </div>
+  </div>
+
+  <p class="disclaimer">
+    Última revisión: {% endraw %}{{ ultimaRevision | fechaLarga }}{% raw %}<br><a href="/como-verificamos.html" style="color:var(--mid)">Cómo verificamos la información</a><br>
+    Información orientativa. No sustituye la valoración médica presencial.<br>
+    Si tienes dudas sobre la respiración de tu bebé, consulta siempre con tu pediatra.
+  </p>
+{% endraw %}{% endblock %}
+
+{% block script %}{% raw %}
+<script>
+const CATEGORIES = [
+  { id: 'all',          label: 'Todos' },
+  { id: 'respiracion',  label: '💨 Respiración' },
+  { id: 'digestivo',    label: '🫃 Digestivo' },
+  { id: 'sueno',        label: '😴 Durmiendo' },
+  { id: 'general',      label: '🔊 General' },
+];
+
+const SOUNDS = [
+  // ── RESPIRACIÓN ────────────────────────────────────────────────
+  {
+    cat: 'respiracion', emoji: '🌬️', name: 'Respiración ruidosa o irregular',
+    tag: 'Cuenta las respiraciones y mira si le cuesta',
+    tags: ['respirar','respiracion','respiración','ruidosa','irregular','ruido respirar'],
+    explain: 'La respiración de un recién nacido puede ser irregular. En la <strong>respiración periódica</strong> hace pausas de unos segundos que, según la AEP, no se consideran patológicas. Más que el ruido, fíjate en cuántas veces respira por minuto, si le cuesta y de qué color está.',
+    tip: '<strong>Respiraciones normales por minuto (SEUP):</strong> 30–60 hasta los 3 meses y 24–40 desde los 3 meses hasta los 2 años. Cuéntalas durante un minuto entero, con el bebé tranquilo.',
+    verdicts: [
+      { type: 'normal', label: '✅ Normal si se cumple todo…', items: ['En reposo respira dentro del rango de su edad: 30–60 por minuto hasta los 3 meses, o 24–40 desde los 3 meses hasta los 2 años (SEUP).', 'Respira sin esfuerzo.', 'Tiene buen color.', 'Come, llora y se mueve como siempre.'] },
+      { type: 'urgent', label: '🚨 Consulta urgente si…', items: ['En reposo respira más rápido que el rango de su edad: más de 60 por minuto hasta los 3 meses, o más de 40 desde los 3 meses. La SEUP da el rango normal; consultar con urgencia si lo supera es un criterio prudente de babyFAQ.', 'Respira con dificultad: se le hunden las costillas o la zona de encima del esternón, abre mucho las aletas de la nariz, se queja al soltar el aire o cabecea. Llama al 112.', 'Tiene los labios o las uñas azulados, o la cara muy pálida. Llama al 112.'] },
+    ],
+  },
+  {
+    cat: 'respiracion', emoji: '🔊', name: 'Estridor (ruido agudo al inspirar)',
+    tag: 'Que lo valore siempre el pediatra',
+    tags: ['estridor','pitido','silbido','inspirar','laringomalacia','ruido agudo','chirriido'],
+    explain: 'El estridor es un sonido agudo que se oye al coger aire. La SEUP lo incluye entre los ruidos que indican una obstrucción en la parte alta de la vía aérea. Entre las causas que recoge la AEP están la <strong>laringomalacia</strong> (una laringe más blanda de lo habitual), la laringitis y un objeto atascado. En casa no se puede saber cuál es por el sonido, así que tiene que valorarlo un médico.',
+    tip: '<strong>Si puedes, graba un vídeo corto</strong> cuando lo oigas y enséñaselo al pediatra. No lo hagas si el bebé respira con dificultad: llama al 112.',
+    verdicts: [
+      { type: 'watch', label: '⏰ Consulta al pediatra si…', items: ['Lo oyes por primera vez, aunque respire sin dificultad.', 'Ya lo ha valorado el pediatra, pero va a más, el bebé come mal o no gana peso bien.'] },
+      { type: 'urgent', label: '🚨 Urgente si…', items: ['Aparece de golpe, sobre todo si estaba comiendo o jugando con objetos pequeños. Si no puede toser ni llorar, llama al 112 y sigue la guía de <a href="/primeros-auxilios.html" style="color:inherit;text-decoration:underline">primeros auxilios</a>.', 'Se oye también en reposo y ningún médico lo ha valorado.', 'Respira con dificultad o tiene un color azulado o muy pálido. Llama al 112.'] },
+    ],
+  },
+  {
+    cat: 'respiracion', emoji: '😤', name: 'Congestión nasal',
+    tag: 'Nariz tapada o con mocos',
+    tags: ['congestion','congestión','nariz tapada','mocos','moco','respirar nariz','ronroneo nasal'],
+    explain: 'Los mocos en la nariz hacen ruido al respirar y pueden molestar al bebé al comer. En un catarro, el moco empieza siendo líquido y puede volverse amarillo o verdoso: según la AEP, ese cambio de color no es por sí solo un signo de complicación.',
+    tip: '<strong>Lavados nasales con suero fisiológico:</strong> la AEP los recomienda en los bebés sobre todo antes de las tomas y de acostarlos.',
+    verdicts: [
+      { type: 'normal', label: '✅ Cuidados en casa si se cumple todo…', items: ['Respira sin esfuerzo.', 'No tiene fiebre.', 'Come como siempre.'] },
+      { type: 'watch', label: '⏰ Consulta al pediatra si…', items: ['La congestión le impide mamar o tomar el biberón.', 'El moco espeso, amarillo o verdoso, dura más de 10 días (AEP).', 'Tiene más de 3 meses y la fiebre dura más de 3 días, o parece que le duele el oído (AEP).'] },
+      { type: 'urgent', label: '🚨 Urgente si…', items: ['Tiene 3 meses o menos y fiebre de 38 °C o más.', 'Está muy decaído o adormilado, o toma menos de la mitad de lo habitual. Mira la ficha «Bronquiolitis» en <a href="/cuando-urgencias.html" style="color:inherit;text-decoration:underline">¿Cuándo ir a urgencias?</a>', 'Respira con dificultad. Llama al 112.'] },
+    ],
+  },
+  {
+    cat: 'respiracion', emoji: '💨', name: 'Pausas cortas en la respiración',
+    tag: 'De unos segundos, en recién nacidos',
+    tags: ['apnea','pausa','deja de respirar','no respira','respira pausa'],
+    explain: 'Algunos recién nacidos hacen pausas de unos segundos al respirar. Se llama <strong>respiración periódica</strong> y la AEP no la considera patológica. En cambio, sí considera patológica (apnea) una pausa de más de 20 segundos, y también una más corta si afecta al pulso o al oxígeno.',
+    tip: '<strong>Cuenta los segundos y mira el color.</strong> Si la pausa pasa de 10 segundos, o si cambia de color o se queda flácido aunque dure menos, no esperes.',
+    verdicts: [
+      { type: 'normal', label: '✅ Normal en un recién nacido si se cumple todo…', items: ['La pausa dura solo unos segundos.', 'Vuelve a respirar solo.', 'Mantiene buen color durante la pausa.'] },
+      { type: 'watch', label: '⏰ Consulta al pediatra si…', items: ['Ya no es un recién nacido y sigue haciendo pausas cortas: la fuente de la AEP habla de recién nacidos.'] },
+      { type: 'urgent', label: '🚨 Urgente si…', items: ['Se pone pálido o azulado, o se queda flácido, dure lo que dure la pausa. Llama al 112.', 'La pausa dura más de 20 segundos: la AEP la considera patológica.', 'La pausa dura más de 10 segundos, aunque después respire con normalidad: la AAP indica llamar al médico de inmediato.', 'Tienes que estimularlo para que respire o las pausas van a más (criterio prudente de babyFAQ).', 'No responde y no respira con normalidad. Llama al 112 y sigue la guía de <a href="/primeros-auxilios.html" style="color:inherit;text-decoration:underline">primeros auxilios</a>.'] },
+    ],
+  },
+
+  // ── DIGESTIVO ──────────────────────────────────────────────────
+  {
+    cat: 'digestivo', emoji: '😮‍💨', name: 'Hipo',
+    tag: 'Entre los sonidos habituales del recién nacido',
+    tags: ['hipo','hipar','hipa'],
+    explain: 'La AAP incluye el hipo entre los sonidos normales del recién nacido y dice que suele aparecer cuando el bebé come en exceso.',
+    tip: '<strong>Mira al bebé, no solo el hipo.</strong> Si está tranquilo y come como siempre, basta con observarlo. No hemos encontrado una pauta oficial para pararlo.',
+    verdicts: [
+      { type: 'normal', label: '✅ Normal si se cumple todo…', items: ['Está tranquilo, o sigue dormido, mientras tiene hipo.', 'Come como siempre.'] },
+      { type: 'watch', label: '⏰ Consulta al pediatra si…', items: ['El hipo le impide comer o dormir.', 'Además regurgita y llora mucho, come mal o no gana peso.'] },
+    ],
+  },
+  {
+    cat: 'digestivo', emoji: '🫃', name: 'Gruñidos y esfuerzo al hacer caca',
+    tag: 'Con heces blandas, puede ser disquecia',
+    tags: ['gruñido','grune','grunido','grune','esfuerzo','caca','defecar','disquecia','estreñimiento'],
+    explain: 'El bebé se pone rojo, empuja, grita o llora y después hace una caca blanda. La AEP lo llama <strong>disquecia del lactante</strong>: aparece en lactantes sanos menores de 9 meses, en episodios de 10–20 minutos que pueden repetirse varias veces al día, y se resuelve sola. No es lo mismo que el estreñimiento, en el que las heces son duras.',
+    tip: '<strong>No le des laxantes ni hagas maniobras para que haga caca:</strong> la AEP dice que no están indicados en la disquecia. No uses supositorios si no te los ha indicado el pediatra.',
+    verdicts: [
+      { type: 'normal', label: '✅ Normal si se cumple todo…', items: ['Las heces salen blandas o líquidas.', 'Tiene menos de 9 meses y cada episodio no pasa de 20 minutos (la AEP habla de 10–20 minutos).', 'Come bien, gana peso y está bien entre un episodio y otro.'] },
+      { type: 'watch', label: '⏰ Consulta al pediatra si…', items: ['Las heces son duras o en forma de bolitas.', 'Lleva más de 5 días sin hacer caca. La AEP considera normal que un bebé con lactancia materna haga caca blanda cada 3–5 días y no da cifra para la fórmula; consultar a partir de ahí es un criterio prudente de babyFAQ.', 'Hay sangre en las heces, la tripa sigue hinchada o no gana peso: la AEP los incluye entre las señales de alarma.'] },
+      { type: 'urgent', label: '🚨 Urgente si…', items: ['Vomita de color verde (bilis): la AEP lo incluye entre las señales de alarma.', 'Tiene sangre en las heces y dolor de tipo cólico. Mira la ficha «Dolor abdominal» en <a href="/cuando-urgencias.html" style="color:inherit;text-decoration:underline">¿Cuándo ir a urgencias?</a>', 'Tiene 3 meses o menos y fiebre de 38 °C o más.'] },
+    ],
+  },
+  {
+    cat: 'digestivo', emoji: '💨', name: 'Gases y ruidos intestinales',
+    tag: 'Gorgoteos de la tripa y gases',
+    tags: ['gases','pedos','flatulencias','ruido barriga','borborigmos','intestino','tripas'],
+    explain: 'La AAP incluye entre los sonidos normales del recién nacido los gases y los gorgoteos de la tripa, que se deben al movimiento del alimento por el intestino.',
+    tip: '<strong>Hazle eructar durante la toma y también al terminar.</strong> La AAP lo aconseja en los bebés que regurgitan.',
+    verdicts: [
+      { type: 'normal', label: '✅ Normal si se cumple todo…', items: ['Come como siempre y gana peso.', 'Está tranquilo entre un episodio y otro.', 'La tripa no está hinchada ni dura.'] },
+      { type: 'watch', label: '⏰ Consulta al pediatra si…', items: ['La tripa sigue hinchada: la AEP incluye la hinchazón persistente entre las señales de alarma.', 'Hay sangre en las heces.', 'Llora más de 3 horas al día: mira la ficha «Llanto con diferentes tonos».'] },
+      { type: 'urgent', label: '🚨 Urgente si…', items: ['Vomita de color verde (bilis): la AEP lo incluye entre las señales de alarma.', 'Tiene sangre en las heces y dolor de tipo cólico. Mira la ficha «Dolor abdominal» en <a href="/cuando-urgencias.html" style="color:inherit;text-decoration:underline">¿Cuándo ir a urgencias?</a>', 'Tiene menos de 3 meses y llora sin parar más de 2 horas (AAP).'] },
+    ],
+  },
+  {
+    cat: 'digestivo', emoji: '🤮', name: 'Regurgitación y ruidos de reflujo',
+    tag: 'Muy frecuente en los primeros meses',
+    tags: ['regurgitacion','regurgitación','reflujo','devuelve','vomita','gorgoteo','eructo'],
+    explain: 'Según la AEP, alrededor del <strong>50 % de los menores de 3 meses</strong> regurgita al menos una vez al día. El pico está en los 4–5 meses, y suele resolverse sola entre los 12 y los 24 meses. Si el bebé está contento, come bien y no tiene otros síntomas, la AEP indica que no necesita tratamiento.',
+    tip: '<strong>Para dormir, siempre boca arriba,</strong> aunque regurgite. La AEP desaconseja las medidas posturales en los lactantes con reflujo, porque aumentan el riesgo de muerte súbita. Más sobre sueño seguro en <a href="/temperatura-habitacion.html" style="color:inherit;text-decoration:underline">temperatura de la habitación</a>.',
+    verdicts: [
+      { type: 'normal', label: '✅ Normal si se cumple todo…', items: ['La leche sale sin esfuerzo.', 'Come bien y gana peso.', 'Está contento y no tiene otros síntomas.'] },
+      { type: 'watch', label: '⏰ Consulta al pediatra si…', items: ['Vomita con esfuerzo (AEP).', 'Deja de comer, no gana peso o está muy irritable, sobre todo al comer o al acostarlo (AEP).', 'Empieza a regurgitar o a vomitar después de los 6 meses (AEP).'] },
+      { type: 'urgent', label: '🚨 Urgente si…', items: ['Vomita de color verde (bilis): la AEP lo incluye entre las señales de alarma.', 'Hay sangre en lo que regurgita o vomita: la AAP indica llamar al pediatra de inmediato.', 'Vomita con fuerza después de cada toma: la AAP indica llamar al pediatra de inmediato.', 'Tiene 3 meses o menos y fiebre de 38 °C o más.'] },
+    ],
+  },
+
+  // ── DURMIENDO ──────────────────────────────────────────────────
+  {
+    cat: 'sueno', emoji: '😴', name: 'Ronquidos suaves al dormir',
+    tag: 'Fíjate en si ronca también sin mocos',
+    tags: ['ronquido','roncar','ronca','ronquido','dormido','durmiendo'],
+    explain: 'Con la nariz tapada, un bebé puede hacer ruido al respirar dormido. Si ronca también sin estar resfriado, tiene que valorarlo el pediatra: la AEP llama <strong>ronquido habitual</strong> al que aparece más de 3–4 noches por semana, y señala las amígdalas y las adenoides grandes como la causa principal de las apneas del sueño en la mayoría de los niños. Su esquema de actuación es para niños de 2 a 18 años; para bebés no da una pauta propia.',
+    tip: '<strong>Graba un vídeo con sonido</strong> mientras duerme y enséñaselo al pediatra: la AEP lo recomienda para valorar el ronquido. No lo hagas si respira con dificultad: llama al 112.',
+    verdicts: [
+      { type: 'normal', label: '✅ Obsérvalo en casa si se cumple todo…', items: ['Solo ronca cuando está resfriado o tiene mocos.', 'Respira sin esfuerzo y no hace pausas.', 'Tiene buen color y come como siempre.'] },
+      { type: 'watch', label: '⏰ Consulta al pediatra si…', items: ['Ronca sin estar resfriado. Hazlo aunque sean pocas noches: es un criterio prudente de babyFAQ, porque la AEP no da pauta para bebés.', 'Hay pausas visibles en la respiración durante el sueño. Si pasan de 10 segundos o cambia de color, es urgente: mira la ficha «Pausas cortas en la respiración».', 'Respira por la boca sin estar resfriado (AEP: puede indicar amígdalas o adenoides grandes).'] },
+      { type: 'urgent', label: '🚨 Urgente si…', items: ['Respira con dificultad o tiene un color azulado o muy pálido. Llama al 112.'] },
+    ],
+  },
+  {
+    cat: 'sueno', emoji: '😮', name: 'Quejidos y gemidos dormido',
+    tag: 'Habituales durante el sueño',
+    tags: ['quejido','gemido','gemidos','quejidos','dormido','durmiendo','sueno activo','rem'],
+    explain: 'Según la AAP, durante el sueño es normal que los bebés emitan gemidos, gruñidos y otros ruidos extraños. En el recién nacido, la AEP describe además una fase de <strong>sueño activo</strong> en la que mueve los ojos con los párpados cerrados, sonríe y hace muecas.',
+    tip: '<strong>Distingue el gemido suelto del quejido al respirar.</strong> Si se queja cada vez que suelta el aire, puede ser una señal de que le cuesta respirar.',
+    verdicts: [
+      { type: 'normal', label: '✅ Normal si se cumple todo…', items: ['Son ruidos sueltos, no en cada respiración.', 'Respira sin esfuerzo y tiene buen color.', 'Despierto está como siempre y come bien.'] },
+      { type: 'watch', label: '⏰ Consulta al pediatra si…', items: ['Los quejidos no ceden y parece incómodo.', 'Se despierta muy a menudo con llanto intenso.', 'Tiene más de 3 meses y además fiebre.'] },
+      { type: 'urgent', label: '🚨 Urgente si…', items: ['Se queja cada vez que suelta el aire o respira con dificultad. Llama al 112.', 'No consigues despertarlo, no se mueve o está muy débil. Llama al 112.', 'Tiene 3 meses o menos y fiebre de 38 °C o más.'] },
+    ],
+  },
+  {
+    cat: 'sueno', emoji: '💨', name: 'Suspiros profundos al dormir',
+    tag: 'Sueltos, entre los sonidos habituales',
+    tags: ['suspiro','suspirar','suspira','dormido','durmiendo'],
+    explain: 'La AAP incluye entre los sonidos normales del recién nacido los bostezos y los suspiros de vez en cuando, que sirven para expandir los pulmones.',
+    tip: '<strong>Mira cómo respira después del suspiro.</strong> Lo habitual es que siga respirando como antes.',
+    verdicts: [
+      { type: 'normal', label: '✅ Normal si se cumple todo…', items: ['Es un suspiro suelto, de vez en cuando.', 'Después sigue respirando como antes, sin esfuerzo.', 'Tiene buen color.'] },
+      { type: 'urgent', label: '🚨 Urgente si…', items: ['Después del suspiro hace una pausa de más de 10 segundos: mira la ficha «Pausas cortas en la respiración».', 'Respira con dificultad o cambia de color. Llama al 112.'] },
+    ],
+  },
+
+  // ── GENERAL ────────────────────────────────────────────────────
+  {
+    cat: 'general', emoji: '🤧', name: 'Estornudos frecuentes',
+    tag: 'Ayudan a despejar la nariz',
+    tags: ['estornudo','estornudar','estornudos','alérgico','alergia'],
+    explain: 'La AAP incluye los estornudos entre los sonidos normales del recién nacido y explica que ayudan a despejar la nariz.',
+    tip: '<strong>Si además tiene mocos,</strong> mira la ficha «Congestión nasal».',
+    verdicts: [
+      { type: 'normal', label: '✅ Normal si se cumple todo…', items: ['Estornuda, pero no tiene fiebre ni otros síntomas.', 'Respira sin esfuerzo.', 'Come y duerme como siempre.'] },
+      { type: 'watch', label: '⏰ Consulta al pediatra si…', items: ['El moco espeso, amarillo o verdoso, dura más de 10 días (AEP).', 'Come peor o está más irritable de lo habitual.', 'Tiene más de 3 meses y además fiebre.'] },
+      { type: 'urgent', label: '🚨 Urgente si…', items: ['Tiene 3 meses o menos y fiebre de 38 °C o más.', 'Respira con dificultad. Llama al 112.'] },
+    ],
+  },
+  {
+    cat: 'general', emoji: '🔔', name: 'Chasquidos al mamar',
+    tag: 'Pueden indicar que el agarre no es bueno',
+    tags: ['chasquido','chasca','mamar','pecho','lactancia','agarre','ruido mamar'],
+    explain: 'La Asociación Española de Pediatría de Atención Primaria (AEPap) incluye los chasquidos y los ruidos de chupeteo entre los signos de que el bebé <strong>no está bien agarrado al pecho</strong>. También las mejillas hundidas y el dolor en el pecho o en el pezón.',
+    tip: '<strong>Pide que os vean durante una toma.</strong> La AEPap considera primordial observar una toma para detectar y corregir pronto los problemas de agarre. Puedes pedirlo a tu matrona o en el centro de salud.',
+    verdicts: [
+      { type: 'normal', label: '✅ Obsérvalo si se cumple todo…', items: ['Los oyes solo de vez en cuando.', 'No te duele al dar el pecho.', 'El bebé gana peso.'] },
+      { type: 'watch', label: '⏰ Consulta a la matrona si…', items: ['Los oyes en casi todas las tomas.', 'Te duele el pecho o el pezón.', 'Se le hunden las mejillas al mamar.', 'Parece que se queda con hambre o no gana peso: consulta también con el pediatra.'] },
+    ],
+  },
+  {
+    cat: 'general', emoji: '😢', name: 'Llanto con diferentes tonos',
+    tag: 'Es su forma de comunicarse',
+    tags: ['llanto','llora','llorando','queja','quejido','llanto agudo','llanto distinto'],
+    explain: 'El llanto es la forma de comunicarse de los bebés: indica una necesidad, pero no siempre es hambre (AEP). Según la AAP, un bebé puede llorar sin motivo aparente <strong>de 1 a 2 horas al día en total</strong>. Si pasa de 3 horas al día y está sano, lo llama <strong>cólico</strong>, y suele desaparecer a los 3 meses, a veces a los 4.',
+    tip: '<strong>Responde pronto y cógelo en brazos</strong> (AEP). <strong>Nunca lo sacudas:</strong> puede lesionarlo gravemente. Si no puedes más, déjalo boca arriba en su cuna, sal un momento y pide ayuda. Más ideas en <a href="/llanto-bebe.html" style="color:inherit;text-decoration:underline">¿Por qué llora mi bebé?</a>',
+    verdicts: [
+      { type: 'normal', label: '✅ Normal si se cumple todo…', items: ['Se calma cuando come, lo cambias o lo coges en brazos.', 'Entre un llanto y otro está contento.', 'Come como siempre.'] },
+      { type: 'watch', label: '⏰ Consulta al pediatra si…', items: ['Llora más de 3 horas al día en total, aunque se calme, y no lo ha valorado un médico.', 'No gana peso o parece que siempre tiene hambre.', 'El llanto suena distinto al habitual.', 'Estás al límite de tus fuerzas: la AAP también lo considera motivo para llamar.'] },
+      { type: 'urgent', label: '🚨 Urgente si…', items: ['Tiene menos de 3 meses y llora sin parar más de 2 horas (AAP).', 'Llora cuando lo tocas, lo mueves o lo coges en brazos (AAP).', 'Vomita, o lleva más de 8 horas sin querer beber o bebiendo muy poco (AAP).', 'Tiene un bulto o hinchazón en la ingle o en el escroto (AAP).', 'Tiene 3 meses o menos y fiebre de 38 °C o más.', 'Temes que alguien pueda hacerle daño o sacudirlo (AAP).', 'No se mueve, está muy débil o no consigues despertarlo. Llama al 112.'] },
+    ],
+  },
+];
+
+// ── State ──────────────────────────────────────────────────────────
+let activeCat = 'all';
+let searchQ   = '';
+const openSounds = new Set();
+
+// ── Build pills ────────────────────────────────────────────────────
+function buildPills() {
+  const wrap = document.getElementById('cat-pills');
+  CATEGORIES.forEach(c => {
+    const btn = document.createElement('button');
+    btn.className = 'cat-pill' + (c.id === activeCat ? ' active' : '');
+    btn.textContent = c.label;
+    btn.setAttribute('aria-label', 'Filtrar por categoría: ' + c.label);
+    btn.addEventListener('click', () => {
+      activeCat = c.id;
+      document.querySelectorAll('.cat-pill').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      applyFilters();
+    });
+    wrap.appendChild(btn);
+  });
+}
+
+// ── Render ─────────────────────────────────────────────────────────
+function applyFilters() {
+  searchQ = document.getElementById('search').value.toLowerCase().trim();
+  const out = document.getElementById('sounds-output');
+  out.innerHTML = '';
+
+  const matching = SOUNDS.filter(s => {
+    if (activeCat !== 'all' && s.cat !== activeCat) return false;
+    if (searchQ) {
+      const nm = s.name.toLowerCase().includes(searchQ);
+      const tg = (s.tags || []).some(t => t.includes(searchQ));
+      if (!nm && !tg) return false;
+    }
+    return true;
+  });
+
+  if (matching.length === 0) {
+    out.innerHTML = `<div class="no-results"><span class="no-results-icon">🤔</span>No hemos encontrado "${searchQ}".<br>Prueba con otra palabra o navega por categorías.</div>`;
+    return;
+  }
+
+  matching.forEach(s => {
+    const isOpen = openSounds.has(s.name);
+    const types = [...new Set(s.verdicts.map(v => v.type))];
+
+    const sec = document.createElement('div');
+    sec.className = 'sound-section';
+
+    const dotsHtml = types.map(t => {
+      const cls = t === 'normal' ? 'green' : t === 'watch' ? 'amber' : 'red';
+      return `<span class="alarm-dot ${cls}" aria-hidden="true"></span>`;
+    }).join('');
+
+    const headerDiv = document.createElement('div');
+    headerDiv.className = 'sound-header' + (isOpen ? ' open' : '');
+    headerDiv.setAttribute('role', 'button');
+    headerDiv.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+    headerDiv.setAttribute('aria-label', 'Ver información sobre: ' + s.name);
+    headerDiv.innerHTML = `
+      <span class="sound-emoji" aria-hidden="true">${s.emoji}</span>
+      <div class="sound-info">
+        <div class="sound-name">${s.name}</div>
+        <div class="sound-tag">${s.tag}</div>
+      </div>
+      <div class="alarm-dots" aria-hidden="true">${dotsHtml}</div>
+      <span class="sound-chevron" aria-hidden="true">›</span>`;
+
+    const bodyDiv = document.createElement('div');
+    bodyDiv.className = 'sound-body' + (isOpen ? ' open' : '');
+    bodyDiv.innerHTML = `
+      <p class="sound-explain">${s.explain}</p>
+      ${s.verdicts.map(v => `
+        <div class="verdict-block ${v.type}">
+          <span class="verdict-label">${v.label}</span>
+          <div class="verdict-items">
+            ${v.items.map(i => `<div class="verdict-item">${i}</div>`).join('')}
+          </div>
+        </div>`).join('')}
+      <div class="sound-tip">💡 ${s.tip}</div>`;
+
+    headerDiv.addEventListener('click', () => {
+      const nowOpen = bodyDiv.classList.toggle('open');
+      headerDiv.classList.toggle('open', nowOpen);
+      headerDiv.setAttribute('aria-expanded', nowOpen ? 'true' : 'false');
+      if (nowOpen) openSounds.add(s.name);
+      else openSounds.delete(s.name);
+    });
+
+    sec.appendChild(headerDiv);
+    sec.appendChild(bodyDiv);
+    out.appendChild(sec);
+  });
+}
+
+buildPills();
+applyFilters();
+</script>
+{% endraw %}{% endblock %}

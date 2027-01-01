@@ -1,0 +1,29 @@
+{
+  "permalink": "/ruido-bebe.html",
+  "title": "¿Es normal este ruido? · Sonidos del bebé · babyFAQ",
+  "description": "Guía de sonidos del bebé de 0 a 12 meses: hipo, gruñidos, ronquidos, regurgitación, llanto y más. Cuándo consultar al pediatra y cuándo ir a urgencias.",
+  "ogDescription": "Guía de sonidos del bebé: hipo, gruñidos, estridor, ronquidos y más. Aprende cuándo es normal y cuándo consultar al pediatra.",
+  "ultimaRevision": "2026-12-27",
+  "faq": [
+    {
+      "q": "¿Es normal que mi bebé haga ruidos al dormir?",
+      "a": "Sí, según la Academia Americana de Pediatría (AAP): durante el sueño es normal que los bebés emitan gemidos, gruñidos y otros ruidos extraños. Es distinto si se queja cada vez que suelta el aire o respira con dificultad: en ese caso, llama al 112."
+    },
+    {
+      "q": "¿Por qué mi bebé se pone rojo y gruñe para hacer caca, si luego es blanda?",
+      "a": "Puede ser compatible con la disquecia del lactante. La AEP la describe en lactantes sanos menores de 9 meses, con episodios de esfuerzo y llanto de 10–20 minutos, y dice que se resuelve sola. No aconseja laxantes ni maniobras. Si las heces son duras o tienen sangre, consulta con el pediatra."
+    },
+    {
+      "q": "¿Hasta cuándo regurgitan los bebés?",
+      "a": "La AEP indica que la regurgitación tiene su pico a los 4–5 meses y que suele resolverse sola entre los 12 y los 24 meses. Consulta con el pediatra si empieza después de los 6 meses, si tu bebé come mal o si no gana peso."
+    },
+    {
+      "q": "¿Tengo que incorporar a mi bebé para que no regurgite?",
+      "a": "La AEP desaconseja las medidas posturales en los lactantes con reflujo, porque aumentan el riesgo de muerte súbita. Para dormir, acuéstalo siempre boca arriba, en una superficie firme y plana, aunque regurgite."
+    },
+    {
+      "q": "¿Cuánto llanto es demasiado?",
+      "a": "La AAP considera habitual que un bebé llore de 1 a 2 horas al día en total, y llama cólico al llanto de más de 3 horas al día en un bebé sano. Si tiene menos de 3 meses y llora sin parar más de 2 horas, consulta con un médico de inmediato."
+    }
+  ]
+}
