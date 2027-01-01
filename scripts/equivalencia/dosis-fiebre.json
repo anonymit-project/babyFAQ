@@ -1,0 +1,41 @@
+{
+  "sustituciones": [],
+  "jsSustituciones": [
+    [
+      "if (!navigator.onLine) offBanner.classList.add('show');\n\nif ('serviceWorker' in navigator) {\n  window.addEventListener('load', () => {\n    navigator.serviceWorker.register('/sw.js').catch(() => {});\n  });\n}\n",
+      "if (!navigator.onLine) offBanner.classList.add('show');"
+    ]
+  ],
+  "textosObligatorios": [
+    "Última revisión: 31 de diciembre de 2026",
+    "Fuentes consultadas",
+    "15 mg/kg cada 6 horas",
+    "sin dejar nunca menos de 4 horas entre tomas",
+    "el protocolo de la AEP indica paracetamol",
+    "No se recomienda alternarlos de forma rutinaria",
+    "No sustituye"
+  ],
+  "retirados": [],
+  "portadas": [
+    "https://www.aeped.es",
+    "https://www.aemps.gob.es",
+    "https://cima.aemps.es",
+    "https://www.who.int"
+  ],
+  "enlacesObligatorios": [
+    "https://cima.aemps.es/cima/dochtml/ft/76028/FT_76028.html",
+    "https://cima.aemps.es/cima/dochtml/p/76028/P_76028.html",
+    "https://cima.aemps.es/cima/dochtml/ft/69726/FichaTecnica_69726.html",
+    "https://cima.aemps.es/cima/dochtml/ft/59166/FichaTecnica_59166.html",
+    "https://cima.aemps.es/cima/dochtml/ft/67875/FichaTecnica_67875.html",
+    "https://www.aepap.org/sites/default/files/documento/archivos-adjuntos/20120530_guia_pediatria.pdf",
+    "https://static.aeped.es/11_lactante_febril_4b1d3aeef7.pdf",
+    "https://cdn.who.int/media/docs/default-source/child-growth/child-growth-standards/indicators/weight-for-age/wfa-girls-0-5-percentiles.pdf?sfvrsn=1a008a84_11",
+    "https://cdn.who.int/media/docs/default-source/child-growth/child-growth-standards/indicators/weight-for-age/wfa-boys-0-5-percentiles.pdf?sfvrsn=488e74e6_11"
+  ],
+  "metaSoloEnGenerado": [],
+  "cssExacto": false,
+  "cssSelectoresAdmitidos": [
+    "*"
+  ]
+}

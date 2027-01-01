@@ -91,10 +91,10 @@
 <body>
 <div class="noise"></div>
 <div class="blob blob-1"></div>
-<div class="blob blob-2"></div>
+<div class="blob blob-2"></div>{% block aviso %}{% endblock %}
 
 <div class="container">
-  <a class="back-link" href="/">← Volver al inicio</a>
+{% block volver %}  <a class="back-link" href="/">← Volver al inicio</a>{% endblock %}
 {% block contenido %}{% endblock %}
 </div><!-- /container -->
 
