@@ -47,6 +47,7 @@ jobs:
           test -f _site/ruido-bebe.html
           test -f _site/tomas-leche.html
           test -f _site/calculadora-lactancia.html
+          test -f _site/primeros-auxilios.html
           test -f _site/ruido-blanco.html
           test -f _site/como-verificamos.html
           test -f _site/privacidad.html
