@@ -1,0 +1,1025 @@
+{% extends "layouts/herramienta.njk" %}
+
+{% block jsonld %}{% raw %}
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "¿Cuándo ir a urgencias con el bebé? Guía por síntoma",
+    "description": "Guía por síntoma para saber cuándo llevar al bebé a urgencias, cuándo llamar al pediatra y cuándo manejarlo en casa. Para niños de 0 a 6 años.",
+    "url": "https://babyfaq.es/cuando-urgencias.html",
+    "applicationCategory": "HealthApplication",
+    "operatingSystem": "Web",
+    "inLanguage": "es",
+    "isPartOf": { "@type": "WebSite", "url": "https://babyfaq.es" },
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "EUR" },
+    "publisher": { "@type": "Organization", "name": "babyFAQ", "url": "https://babyfaq.es" }
+  }
+  </script>
+{% endraw %}{% endblock %}
+
+{% block css %}{% raw %}
+    :root {
+      --cream: #fdf6ee;
+      --warm-white: #fffcf8;
+      --blush: #f2c4b0;
+      --terracota: #c97a5e;
+      --deep: #3d2b1f;
+      --mid: #7a5c4e;
+      --soft: #c4a898;
+      --red: #c03030;
+      --red-bg: #fdf0f0;
+      --red-border: #f0a8a8;
+      --red-dark: #8a1a1a;
+      --amber: #c07820;
+      --amber-bg: #fdf3e0;
+      --amber-border: #f0cc8a;
+      --amber-dark: #7a4a10;
+      --green: #3a7a4a;
+      --green-bg: #edf5f0;
+      --green-border: #a8d8b0;
+      --green-dark: #1f4a2a;
+      --blue: #2a5a9a;
+      --blue-bg: #eef3fc;
+      --blue-border: #a8c0e8;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background: var(--cream);
+      font-family: 'DM Sans', sans-serif;
+      color: var(--deep);
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* ── Noise + blobs ── */
+    .noise {
+      position: fixed; inset: 0; pointer-events: none; z-index: 0; opacity: 0.025;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+    }
+    .blob { position: fixed; border-radius: 50%; filter: blur(80px); pointer-events: none; z-index: 0; }
+    .blob-1 { width: 300px; height: 300px; background: #f7d5c4; top: -100px; right: -80px; opacity: 0.4; }
+    .blob-2 { width: 250px; height: 250px; background: #d4e8d8; bottom: -80px; left: -60px; opacity: 0.3; }
+
+    @media (min-width: 640px) {
+      .blob-1 { width: 400px; height: 400px; top: -120px; right: -60px; opacity: 0.28; }
+      .blob-2 { width: 320px; height: 320px; bottom: 100px; left: -80px; opacity: 0.2; }
+    }
+
+    /* ── Layout ── */
+    .container {
+      position: relative; z-index: 1;
+      max-width: 440px;
+      margin: 0 auto;
+      padding: 40px 24px 60px;
+    }
+
+    @media (min-width: 640px) {
+      .container { max-width: 860px; padding: 48px 40px 80px; }
+    }
+
+    /* ── Back link ── */
+    .back-link {
+      display: inline-flex; align-items: center; gap: 6px;
+      font-size: 13px; color: var(--soft);
+      text-decoration: none; margin-bottom: 32px;
+      transition: color 0.2s;
+    }
+    .back-link:hover { color: var(--terracota); }
+    .back-link svg { width: 14px; height: 14px; }
+
+    /* ── Header ── */
+    header { text-align: center; margin-bottom: 28px; }
+
+    .badge {
+      display: inline-block; background: var(--red-bg); color: var(--red);
+      font-size: 11px; font-weight: 500; letter-spacing: 0.12em;
+      text-transform: uppercase; padding: 5px 14px;
+      border-radius: 20px; margin-bottom: 14px;
+    }
+
+    h1 {
+      font-family: 'Fraunces', serif; font-weight: 300;
+      font-size: 28px; line-height: 1.2;
+      color: var(--deep); margin-bottom: 8px;
+    }
+    @media (min-width: 480px) { h1 { font-size: 34px; } }
+    @media (min-width: 640px) { h1 { font-size: 38px; } }
+    h1 em { font-style: italic; color: var(--terracota); }
+
+    .subtitle {
+      font-size: 13px; color: var(--mid); line-height: 1.6;
+      font-weight: 300; max-width: 380px; margin: 0 auto;
+      text-align: justify;
+    }
+    @media (min-width: 640px) { .subtitle { max-width: 560px; } }
+
+    /* ── Emergency banner ── */
+    .emergency-banner {
+      background: var(--red); border-radius: 16px;
+      padding: 16px 18px; margin-bottom: 16px;
+      display: flex; align-items: center; gap: 12px;
+    }
+    .emergency-icon { font-size: 28px; flex-shrink: 0; }
+    .emergency-body { flex: 1; }
+    .emergency-title { font-size: 13px; font-weight: 600; color: white; margin-bottom: 4px; }
+    .emergency-sub {
+      font-size: 12px; color: rgba(255,255,255,0.85);
+      line-height: 1.5; text-align: justify;
+    }
+    .emergency-num {
+      font-family: 'Fraunces', serif;
+      font-size: 28px; font-weight: 400;
+      color: white; flex-shrink: 0; text-decoration: none;
+    }
+
+    /* ── Legend ── */
+    .legend-card {
+      background: var(--warm-white); border-radius: 16px;
+      padding: 16px 18px; margin-bottom: 16px;
+      border: 1px solid rgba(196,168,152,0.2);
+      box-shadow: 0 2px 12px rgba(61,43,31,0.05);
+    }
+    .legend-row {
+      display: flex; flex-direction: column; gap: 8px;
+    }
+    @media (min-width: 640px) {
+      .legend-row { flex-direction: row; gap: 16px; }
+      .legend-item { flex: 1; }
+    }
+    .legend-item { display: flex; align-items: center; gap: 10px; }
+    .legend-dot {
+      width: 32px; height: 32px; border-radius: 10px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 15px; flex-shrink: 0;
+    }
+    .legend-dot.red   { background: var(--red-bg);   }
+    .legend-dot.amber { background: var(--amber-bg); }
+    .legend-dot.green { background: var(--green-bg); }
+    .legend-text { flex: 1; }
+    .legend-label { font-size: 12px; font-weight: 600; }
+    .legend-label.red   { color: var(--red);   }
+    .legend-label.amber { color: var(--amber); }
+    .legend-label.green { color: var(--green); }
+    .legend-desc { font-size: 11px; color: var(--soft); }
+
+    /* ── Desktop: search + filter side by side ── */
+    @media (min-width: 640px) {
+      .search-filter-row {
+        display: grid;
+        grid-template-columns: 1fr auto;
+        gap: 12px;
+        align-items: start;
+        margin-bottom: 16px;
+      }
+      .search-filter-row .search-wrap { margin-bottom: 0; }
+      .search-filter-row .cat-pills   { margin-bottom: 0; flex-wrap: wrap; align-content: flex-start; }
+    }
+
+    /* ── Search ── */
+    .search-wrap { position: relative; margin-bottom: 16px; }
+    .search-icon {
+      position: absolute; left: 14px; top: 50%;
+      transform: translateY(-50%); font-size: 15px;
+      opacity: 0.4; pointer-events: none;
+    }
+    .search-input {
+      width: 100%; background: var(--warm-white);
+      border: 1.5px solid rgba(196,168,152,0.35);
+      border-radius: 14px; padding: 13px 14px 13px 42px;
+      font-size: 15px; font-family: 'DM Sans', sans-serif;
+      color: var(--deep); outline: none; transition: border-color 0.2s;
+      box-shadow: 0 2px 10px rgba(61,43,31,0.05);
+    }
+    .search-input::placeholder { color: var(--soft); }
+    .search-input:focus { border-color: var(--terracota); }
+
+    /* ── Category pills ── */
+    .cat-pills { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 16px; }
+    .cat-pill {
+      padding: 5px 12px; border-radius: 20px;
+      border: 1.5px solid rgba(196,168,152,0.3);
+      background: var(--warm-white); font-size: 12px;
+      font-weight: 500; color: var(--mid);
+      cursor: pointer; transition: all 0.15s;
+      touch-action: manipulation;
+    }
+    .cat-pill.active { background: var(--terracota); border-color: var(--terracota); color: white; }
+
+    /* ── Desktop 2-col symptoms layout ── */
+    @media (min-width: 640px) {
+      #symptoms-output {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 8px;
+        align-items: start;
+      }
+      .symptom-section { margin-bottom: 0; }
+    }
+
+    /* ── Symptom section ── */
+    .symptom-section { margin-bottom: 8px; }
+    .symptom-header {
+      display: flex; align-items: center; gap: 10px;
+      background: var(--warm-white);
+      border-radius: 14px; padding: 14px 16px;
+      cursor: pointer; border: 1px solid rgba(196,168,152,0.18);
+      box-shadow: 0 1px 6px rgba(61,43,31,0.05);
+      transition: border-color 0.15s;
+      user-select: none;
+    }
+    .symptom-header:hover { border-color: var(--blush); }
+    .symptom-emoji { font-size: 22px; flex-shrink: 0; }
+    .symptom-name { font-size: 14px; font-weight: 500; color: var(--deep); flex: 1; }
+    .symptom-badges { display: flex; gap: 4px; flex-shrink: 0; }
+    .sev-dot { width: 8px; height: 8px; border-radius: 50%; }
+    .sev-dot.red   { background: var(--red); }
+    .sev-dot.amber { background: var(--amber); }
+    .sev-dot.green { background: var(--green); }
+    .symptom-chevron { font-size: 12px; color: var(--soft); transition: transform 0.2s; flex-shrink: 0; }
+    .symptom-header.open .symptom-chevron { transform: rotate(90deg); }
+
+    /* ── Symptom content ── */
+    .symptom-content { display: none; padding: 4px 0 8px; }
+    .symptom-content.open { display: block; }
+
+    .level-block {
+      border-radius: 13px; padding: 14px 15px;
+      margin-bottom: 6px; border: 1.5px solid transparent;
+    }
+    .level-block.red   { background: var(--red-bg);   border-color: var(--red-border); }
+    .level-block.amber { background: var(--amber-bg); border-color: var(--amber-border); }
+    .level-block.green { background: var(--green-bg); border-color: var(--green-border); }
+
+    .level-header { display: flex; align-items: center; gap: 8px; margin-bottom: 8px; }
+    .level-icon  { font-size: 16px; }
+    .level-title {
+      font-size: 11px; font-weight: 700;
+      letter-spacing: 0.08em; text-transform: uppercase;
+    }
+    .level-block.red   .level-title { color: var(--red); }
+    .level-block.amber .level-title { color: var(--amber); }
+    .level-block.green .level-title { color: var(--green); }
+
+    .level-items { display: flex; flex-direction: column; gap: 5px; }
+    .level-item {
+      font-size: 12px; line-height: 1.6;
+      padding-left: 14px; position: relative;
+      text-align: justify;
+    }
+    .level-block.red   .level-item { color: var(--red-dark); }
+    .level-block.amber .level-item { color: var(--amber-dark); }
+    .level-block.green .level-item { color: var(--green-dark); }
+    .level-item::before { content: '·'; position: absolute; left: 4px; font-weight: 700; }
+
+    /* ── No results ── */
+    .no-results { text-align: center; padding: 40px 20px; color: var(--soft); font-size: 14px; }
+    .no-results-icon { font-size: 36px; display: block; margin-bottom: 10px; }
+
+    /* ── Info sections ── */
+    .info-section {
+      background: var(--warm-white); border-radius: 20px;
+      padding: 28px 22px; margin-bottom: 14px;
+      box-shadow: 0 2px 16px rgba(61,43,31,0.06);
+      border: 1px solid rgba(196,168,152,0.2);
+    }
+    .info-section h2 {
+      font-family: 'Fraunces', serif; font-weight: 300;
+      font-size: 20px; color: var(--deep);
+      margin-bottom: 10px; line-height: 1.3;
+    }
+    .info-section h2 em { font-style: italic; color: var(--terracota); }
+    .info-section h3 {
+      font-size: 13px; font-weight: 600;
+      color: var(--deep); margin: 14px 0 6px;
+    }
+    .info-section p {
+      font-size: 13px; color: var(--mid);
+      line-height: 1.75; margin-bottom: 12px;
+      text-align: justify;
+    }
+    .info-section p:last-child { margin-bottom: 0; }
+    .info-section strong { color: var(--deep); font-weight: 500; }
+    .info-divider { height: 1px; background: rgba(196,168,152,0.2); margin: 20px 0; }
+
+    @media (min-width: 640px) {
+      .info-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 14px;
+      }
+      .info-grid .info-section { margin-bottom: 0; }
+      .info-wide { grid-column: 1 / -1; }
+    }
+
+    /* ── Alarm list ── */
+    .alarm-list { list-style: none; margin-top: 8px; }
+    .alarm-list li {
+      display: flex; gap: 10px; align-items: flex-start;
+      font-size: 12px; color: var(--mid); line-height: 1.65;
+      padding: 6px 0;
+      border-bottom: 1px solid rgba(196,168,152,0.15);
+      text-align: justify;
+    }
+    .alarm-list li:last-child { border-bottom: none; }
+    .alarm-list li span:first-child { flex-shrink: 0; }
+
+    /* ── Fuentes ── */
+    .fuentes-card {
+      background: var(--cream);
+      border-radius: 16px;
+      border: 1px solid rgba(196,168,152,0.25);
+      padding: 18px 20px;
+      margin-bottom: 14px;
+    }
+    .fuentes-card h3 {
+      font-size: 12px; font-weight: 600;
+      letter-spacing: 0.08em; text-transform: uppercase;
+      color: var(--soft); margin-bottom: 12px;
+    }
+    .fuentes-list { list-style: none; display: flex; flex-direction: column; gap: 6px; }
+    .fuentes-list li { font-size: 12px; color: var(--mid); }
+    .fuentes-list a { color: var(--terracota); text-decoration: none; transition: color 0.2s; }
+    .fuentes-list a:hover { color: var(--deep); text-decoration: underline; }
+
+    /* ── Disclaimer ── */
+    .disclaimer {
+      font-size: 11px; color: var(--soft); text-align: center;
+      line-height: 1.65; margin-top: 20px; padding: 0 8px;
+    }
+{% endraw %}{% endblock %}
+
+{% block volver %}{% raw %}
+  <a class="back-link" href="/">
+    <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M10 12L6 8l4-4"/>
+    </svg>
+    Volver al inicio
+  </a>
+{% endraw %}{% endblock %}
+
+{% block contenido %}{% raw %}
+
+  <header>
+    <span class="badge">🚨 Urgencias · Salud</span>
+    <h1>¿Voy a <em>urgencias</em>?</h1>
+    <p class="subtitle">Guía rápida por síntoma para saber si debes ir ya, esperar al pediatra o llamar al 112. Para bebés y niños de 0 a 6 años.</p>
+  </header>
+
+  <!-- 112 banner -->
+  <div class="emergency-banner" role="alert">
+    <span class="emergency-icon" aria-hidden="true">🚨</span>
+    <div class="emergency-body">
+      <div class="emergency-title">Emergencia vital: llama ya</div>
+      <div class="emergency-sub">No responde y no respira con normalidad, respira con dificultad, color anormal de la piel (AEP), o una convulsión que dura más de 5 minutos, es la primera o se repite sin recuperación entre medias (AAP)</div>
+    </div>
+    <a href="tel:112" class="emergency-num" aria-label="Llamar al 112 - Emergencias">112</a>
+  </div>
+
+  <!-- Legend -->
+  <div class="legend-card" aria-label="Leyenda de niveles de urgencia">
+    <div class="legend-row">
+      <div class="legend-item">
+        <div class="legend-dot red" aria-hidden="true">🚨</div>
+        <div class="legend-text">
+          <div class="legend-label red">Urgencias ahora</div>
+          <div class="legend-desc">Ve al servicio de urgencias sin esperar</div>
+        </div>
+      </div>
+      <div class="legend-item">
+        <div class="legend-dot amber" aria-hidden="true">⏰</div>
+        <div class="legend-text">
+          <div class="legend-label amber">Consulta con tu pediatra</div>
+          <div class="legend-desc">Las fuentes no fijan plazo; si dudas, consulta</div>
+        </div>
+      </div>
+      <div class="legend-item">
+        <div class="legend-dot green" aria-hidden="true">🏠</div>
+        <div class="legend-text">
+          <div class="legend-label green">Manejo en casa</div>
+          <div class="legend-desc">Puedes gestionarlo en casa con cuidados habituales</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Search & filter -->
+  <div class="search-filter-row">
+    <div class="search-wrap">
+      <span class="search-icon" aria-hidden="true">🔍</span>
+      <input
+        class="search-input"
+        type="search"
+        id="search"
+        placeholder="Busca un síntoma… fiebre, vómitos, caída…"
+        oninput="applyFilters()"
+        aria-label="Buscar síntoma"
+        autocomplete="off"
+      >
+    </div>
+    <div class="cat-pills" id="cat-pills" role="group" aria-label="Filtrar por categoría de síntoma"></div>
+  </div>
+
+  <!-- Symptoms list -->
+  <div id="symptoms-output" aria-live="polite" aria-label="Lista de síntomas"></div>
+
+
+  <script defer src="/compartir.js"></script>
+
+  <!-- ── SECCIONES INFORMATIVAS ── -->
+  <div class="info-grid" style="margin-top:20px;">
+
+    <div class="info-section">
+      <h2>Cómo usar esta <em>guía</em></h2>
+      <p>Esta herramienta es una referencia rápida basada en protocolos de la AEP y de la AEP/SEUP y, solo en la ficha de convulsiones, en una guía de la AAP (Estados Unidos), que tienes al final en «Fuentes consultadas». Solo recoge lo que esos documentos dicen: cuando no dan criterios para un caso, la ficha lo indica y te remite a tu pediatra. No sustituye la valoración médica de situaciones complejas o ambiguas.</p>      <p><strong>Si algo te preocupa, consulta.</strong> Aunque no puedas explicar exactamente qué no va bien, puedes llamar a tu pediatra o a tu centro de salud; si crees que es una emergencia, llama al 112.</p>
+    </div>
+
+    <div class="info-section">
+      <h2>Urgencias vs. <em>pediatra de cabecera</em></h2>
+      <p>Las urgencias hospitalarias están dimensionadas para situaciones que no pueden esperar. Usarlas para consultas que podrían resolverse en atención primaria satura el sistema y te hace esperar más horas de las necesarias.</p>
+      <p>Muchos centros de salud tienen <strong>consultas de urgencias</strong> o atención telefónica para el mismo día. Antes de ir al hospital, considera llamar a tu centro de salud: en muchos casos pueden orientarte y darte cita en pocas horas.</p>
+      <p>Si no sabes a dónde ir, el <strong>061</strong> o la línea de salud de tu comunidad autónoma pueden orientarte sin tener que desplazarte.</p>
+    </div>
+
+    <div class="info-section info-wide">
+      <h2>La <em>fiebre</em> en perspectiva</h2>
+      <p>Según el protocolo de la AEP «Lactante febril», lo que determina el manejo de un lactante con fiebre es su estado general, su edad y si hay o no otros síntomas, no solo el número del termómetro. Con buen aspecto, la AEP indica que en la mayoría de las ocasiones la causa es una infección viral que no requiere ningún tratamiento específico.</p>
+      <p>En menores de 3 meses (hasta los 90 días), la AEP recomienda hacer pruebas a todos los que tienen una temperatura de 38 °C o más. Hasta los 21 días hacen falta antibiótico, pruebas e ingreso; de 22 a 90 días, pruebas y observación en el hospital al menos durante unas horas. Los detalles están en la ficha «Fiebre en menores de 3 meses».</p>
+      <p>En un lactante con fiebre y mal aspecto, la AEP indica considerar una posible sepsis hasta que se demuestre lo contrario. Las fichas «Fiebre entre los 3 y los 24 meses» y «Manchas en la piel con fiebre» recogen los criterios con su fuente. Para mayores de 24 meses, el protocolo no da pautas: consulta con tu pediatra.</p>
+    </div>
+
+    <div class="info-section">
+      <h2>Señales de <em>alarma general</em></h2>
+      <p>Estas señales aparecen en varias fichas de esta guía. Si las ves, sigue la ficha que corresponda:</p>
+      <ul class="alarm-list">
+        <li><span>🔴</span><span><strong>Dificultad para respirar o color anormal de la piel:</strong> la AEP indica avisar al 112. Entre sus signos están que se le hundan los espacios entre las costillas, los silbidos al respirar y el tono azulado o grisáceo de los labios (ficha «Dificultad para respirar»).</span></li>
+        <li><span>🔴</span><span><strong>No responde y no respira con normalidad:</strong> llama al 112 y sigue la guía de <a href="/primeros-auxilios.html">primeros auxilios</a> (RCP).</span></li>
+        <li><span>🔴</span><span><strong>Fiebre con mal aspecto o con signos de mala circulación</strong> (extremidades frías o moteadas, piel pálida-sucia, estado mental alterado): la AEP indica sospechar una sepsis. Mira «Manchas en la piel con fiebre» y las fichas de fiebre según la edad.</span></li>
+        <li><span>🔴</span><span><strong>Signos de deshidratación:</strong> mira el apartado siguiente y la ficha «Vómitos».</span></li>
+        <li><span>🟡</span><span><strong>Ingesta de tóxicos:</strong> si crees que ha tomado o tocado un tóxico, aunque esté bien, llama al Instituto Nacional de Toxicología <strong>91 562 04 20</strong> o al 112 (AEP).</span></li>
+        <li><span>🟡</span><span><strong>Llanto inconsolable, decaimiento o rechazo de las tomas sin causa clara:</strong> las fuentes consultadas no dan horas ni edades para estos casos. Mira «Dificultad para despertar / apatía» y «Rechazo del alimento»; si dudas, consulta con tu pediatra.</span></li>
+      </ul>
+    </div>
+
+    <div class="info-section">
+      <h2>Deshidratación: <em>cómo reconocerla</em></h2>
+      <p>El protocolo AEP/SEUP «Deshidratación aguda» se centra en la deshidratación por gastroenteritis (vómitos y diarrea). Marca como signos de alarma el <strong>aspecto alterado, irritable o decaído</strong>, los <strong>ojos hundidos</strong>, la <strong>respiración o el pulso acelerados</strong> y la <strong>pérdida de turgencia de la piel</strong> (la piel pellizcada tarda en recuperarse). También recoge la <strong>boca y mucosas secas</strong>, <strong>menos orina</strong> y, cuando es grave, la <strong>ausencia de lágrimas</strong> y la <strong>fontanela hundida</strong> en los lactantes.</p>
+      <p>La AEP/SEUP no da un número de horas sin orinar ni cuántos signos bastan para ir a urgencias. En la ficha «Vómitos» tienes la lista completa y qué hacer en cada caso; si dudas, consulta con tu pediatra.</p>
+    </div>
+
+    <div class="info-section">
+      <h2>Preparación: <em>antes de la consulta de urgencias</em></h2>
+      <p>Llegar bien preparado a urgencias agiliza la atención y ayuda al médico a evaluar a tu hijo con más información. Antes de salir de casa, toma nota del momento en que empezaron los síntomas, la temperatura más alta registrada y cuándo, los medicamentos que le has dado y a qué hora, si ha comido o bebido algo en las últimas horas, y si ha tenido contacto reciente con alguien enfermo.</p>
+      <p>Lleva siempre la cartilla de salud del niño o el informe de su última visita al pediatra. Si tiene alguna enfermedad crónica o alergia conocida, anótalo en un papel para entregárselo al médico en el triaje. Esto es especialmente importante si el niño toma medicación habitual.</p>
+      <p>En el triaje te pedirán el nivel de urgencia: no dudes en describir todos los síntomas con detalle. Si ves que el estado de tu hijo empeora mientras esperas, comunícalo inmediatamente al personal de enfermería.</p>
+    </div>
+
+  </div><!-- /info-grid -->
+
+
+  <!-- Fuentes consultadas -->
+  <div class="fuentes-card">
+    <h3>📚 Fuentes consultadas</h3>
+    <ul class="fuentes-list">
+      <li>📖 <a href="https://static.aeped.es/capitulo_5_0_b962064ae5.pdf" target="_blank" rel="noopener">AEP, capítulo «Primeros auxilios»</a> — Traumatismo craneal, fracturas, quemaduras, electrocución, atragantamiento, dificultad para respirar, intoxicaciones, cáusticos y picaduras</li>
+      <li>📖 <a href="https://www.erc.edu/media/vatl54cg/01_gl2025_exec-summary_es_v10.pdf" target="_blank" rel="noopener">ERC, Guías 2025, resumen ejecutivo</a> — Seguimiento médico urgente tras un atragantamiento con maniobras</li>
+      <li>📖 <a href="https://static.aeped.es/25_intoxicaciones_9c258fb7c6.pdf" target="_blank" rel="noopener">AEP/SEUP, protocolo «Intoxicaciones»</a> — Riesgo, descontaminación de piel y ojos y sustancias mínimamente tóxicas</li>
+      <li>📖 <a href="https://static.aeped.es/11_lactante_febril_4b1d3aeef7.pdf" target="_blank" rel="noopener">AEP, protocolo «Lactante febril»</a> — Umbral de 38 °C, menores de 3 meses, mal aspecto y análisis de orina y de sangre (0–24 meses)</li>
+      <li>📖 <a href="https://seup.org/wp-content/uploads/2026/05/11_Lactante_febril_Versio%CC%81nactualizada2.0.pdf" target="_blank" rel="noopener">SEUP, protocolo «Lactante febril» (4.ª edición, versión actualizada de 2026)</a> — Pruebas hasta los 60 días y análisis de orina en menores de 6 meses y con enfermedad renal o infecciones de orina previas, y análisis de sangre con fiebre muy alta</li>
+      <li>📖 <a href="https://static.aeped.es/21_bronquiolitis_ucip_f17182eb30.pdf" target="_blank" rel="noopener">AEP, protocolo «Manejo de la bronquiolitis aguda en la UCIP»</a> — Criterios de ingreso y factores de riesgo en la bronquiolitis</li>
+      <li>📖 <a href="https://cima.aemps.es/cima/dochtml/ft/76028/FT_76028.html" target="_blank" rel="noopener">AEMPS, ficha técnica de Apiretal 100 mg/mL</a> — Paracetamol en menores de 3 años solo por recomendación médica</li>
+      <li>📖 <a href="https://static.aeped.es/17_deshidratacion_1a2da41a4c.pdf" target="_blank" rel="noopener">AEP/SEUP, protocolo «Deshidratación aguda»</a> — Signos de deshidratación y rehidratación oral en la gastroenteritis</li>
+      <li>📖 <a href="https://static.aeped.es/16_abdomen_agudo_52075d0563.pdf" target="_blank" rel="noopener">AEP/SEUP, protocolo «Dolor abdominal agudo (abdomen agudo)»</a> — Signos de alarma, apendicitis, invaginación y gastroenteritis</li>
+      <li>📖 <a href="https://static.aeped.es/02_reflujo_ge_3edcdebbeb.pdf" target="_blank" rel="noopener">AEP, protocolo «Reflujo gastroesofágico y esofagitis en niños»</a> — Vómitos biliosos como signo de alarma (tabla 1)</li>
+      <li>📖 <a href="https://static.aeped.es/12_sepsis_26c79d4497.pdf" target="_blank" rel="noopener">AEP, protocolo «Sepsis»</a> — Sospecha clínica, signos de mala circulación y exantema petequial</li>
+      <li>📖 <a href="https://static.aeped.es/07_anafilaxia_1d42a6f8fc.pdf" target="_blank" rel="noopener">AEP, protocolo «Anafilaxia en Urgencias»</a> — Criterios, signos, adrenalina y observación</li>
+      <li>📖 <a href="https://seup.org/wp-content/uploads/2024/04/7_Anafilaxia_4ed.pdf" target="_blank" rel="noopener">SEUP, protocolo «Anafilaxia» (4.ª edición, 2024)</a> — Horas de observación según el riesgo</li>
+      <li>📖 <a href="https://static.aeped.es/24_mordeduras_picaduras_407bef8de5.pdf" target="_blank" rel="noopener">AEP, protocolo «Mordeduras y picaduras de animales»</a> — Picaduras de abeja y avispa</li>
+      <li>📖 <a href="https://static.aeped.es/6_otitis_b893c53b12.pdf" target="_blank" rel="noopener">AEP, protocolo «Otitis media aguda y otitis externa. Mastoiditis»</a> — Signos de mastoiditis, criterios de ingreso, otorrea y otitis externa</li>
+      <li>📖 <a href="https://static.aeped.es/5_sinusitis_8fc49e4057.pdf" target="_blank" rel="noopener">AEP, protocolo «Sinusitis y sus complicaciones. Celulitis preseptal y orbitaria»</a> — Celulitis preseptal y orbitaria y criterios de ingreso por complicación</li>  
+      <li>📖 <a href="https://static.aeped.es/38_0_702f0d52ca.pdf" target="_blank" rel="noopener">AEP, protocolo «Convulsiones febriles»</a> — Convulsión febril típica y atípica, y cuándo plantear pruebas</li>
+      <li>📖 <a href="https://www.healthychildren.org/Spanish/health-issues/injuries-emergencies/Paginas/seizures.aspx" target="_blank" rel="noopener">AAP, «Primeros auxilios para convulsiones en los niños»</a> — Qué hacer durante una convulsión y cuándo llamar a emergencias. Fuente estadounidense, no normativa española: habla del 911</li>
+    </ul>
+  </div>
+  
+  <p class="disclaimer">Última revisión: {% endraw %}{{ ultimaRevision | fechaLarga }}{% raw %}<br><a href="/como-verificamos.html" style="color:var(--mid)">Cómo verificamos la información</a></p>
+  
+  <p class="disclaimer">
+    Información orientativa basada en protocolos de la AEP y la SEUP, en la ficha técnica de la AEMPS y, para las convulsiones, en una guía de la AAP (Estados Unidos). No sustituye la valoración clínica presencial. Ante cualquier duda, consulta con un profesional sanitario. En emergencias, llama al 112. babyFAQ no proporciona consejo médico.
+  </p>
+
+{% endraw %}{% endblock %}
+
+{% block script %}{% raw %}
+<script>
+const CATEGORIES = [
+  { id: 'all',         label: 'Todos' },
+  { id: 'fiebre',      label: '🌡️ Fiebre' },
+  { id: 'respiracion', label: '💨 Respiración' },
+  { id: 'digestivo',   label: '🤢 Digestivo' },
+  { id: 'traumatismo', label: '🤕 Golpes' },
+  { id: 'piel',        label: '🔴 Piel' },
+  { id: 'otros',       label: '➕ Otros' },
+];
+
+const SYMPTOMS = [
+
+  // ── FIEBRE ──────────────────────────────────────────────────
+  {
+    cat: 'fiebre', emoji: '🌡️', name: 'Fiebre en menores de 3 meses',
+    tags: ['fiebre','temperatura','caliente','recien nacido','recién nacido','bebé pequeño'],
+    levels: [
+      { sev: 'red', title: 'Urgencias ahora', items: [
+        'Temperatura ≥ 38 °C en menores de 3 meses (hasta los 90 días): la AEP recomienda hacer pruebas a todos.',
+        'Hasta los 21 días: antibiótico, pruebas e ingreso. De 22 a 90 días: pruebas y observación en el hospital al menos unas horas (AEP).',
+        'No esperes a ver cómo evoluciona.',
+        'La SEUP (2026) hace estas pruebas siempre hasta los 60 días y, a partir de ahí, según la edad, la temperatura y las vacunas. Aquí mantenemos el límite más prudente, los 90 días de la AEP.',
+      ]},
+      { sev: 'amber', title: 'Consulta con tu pediatra', items: [
+        'Temperatura < 38 °C pero con mal aspecto o con un estado general que te preocupa: consulta con tu pediatra o en urgencias. La AEP basa el manejo en el estado general, la edad y la presencia o no de otros síntomas.',
+        'Si dudas de la lectura, repite la medición con termómetro rectal, el registro más adecuado según la AEP.',
+      ]},
+    ],
+  },
+  {
+    cat: 'fiebre', emoji: '🌡️', name: 'Fiebre entre los 3 y los 24 meses',
+    tags: ['fiebre','temperatura','caliente','fiebre alta'],
+    levels: [
+      { sev: 'red', title: 'Urgencias ahora', items: [
+        'Fiebre con mal aspecto: la AEP indica considerar una posible sepsis hasta que se demuestre lo contrario.',
+        'Si además hay dificultad para respirar, convulsión o manchas en la piel, mira también esas fichas de esta guía.',
+      ]},
+      { sev: 'amber', title: 'Consulta con tu pediatra', items: [
+        'Temperatura ≥ 39 °C: en niñas menores de 24 meses y en niños menores de 12 meses la AEP indica valorar un análisis de orina.',
+        'Menor de 6 meses con fiebre sin causa clara: la SEUP (2026) recomienda analizar la orina a todos, aunque no llegue a 39 °C.',
+        'Fiebre sin causa clara si tiene una enfermedad de los riñones o ya ha tenido una infección de orina: la AEP y la SEUP (2026) recomiendan analizar la orina en esos casos. Consulta aunque no llegue a 39 °C.',
+        'Fiebre muy alta sin causa clara: la AEP y la SEUP (2026) valoran también un análisis de sangre con 40,5 °C o más, o desde 39 o 39,5 °C (según la guía) si lleva menos de dos dosis de la vacuna del neumococo. En menores de 6 meses, la SEUP lo valora desde 39 °C. Dile al pediatra qué vacunas lleva.',
+        'Fiebre de más de 48 horas: la AEP indica considerar un análisis de orina, sobre todo en niñas.',
+      ]},
+      { sev: 'green', title: 'Manejo en casa', items: [
+        'Con buen aspecto, en la mayoría de las ocasiones la causa es una infección viral que no requiere ningún tratamiento específico (AEP).',
+        'El antitérmico sirve para mejorar el estado general y el malestar (AEP). En menores de 3 años, la ficha técnica del paracetamol indica usarlo solo por recomendación médica: consulta con tu pediatra y mira la <a href="/dosis-fiebre.html">calculadora de dosis</a>.',
+      ]},
+    ],
+  },
+  {
+    cat: 'fiebre', emoji: '⚡', name: 'Convulsión febril',
+    tags: ['convulsion','convulsión','temblor','sacudidas','epilepsia','fiebre convulsion'],
+    levels: [
+      { sev: 'red', title: 'Urgencias ahora', items: [
+        'Durante la convulsión (AAP): quédate a su lado, acuéstalo en el suelo y ponlo de lado, aparta los objetos duros o afilados, no intentes sujetarlo ni le pongas nada en la boca y mide cuánto dura.',
+        'Llama al 112 si es la primera convulsión de tu hijo, si dura más de 5 minutos, si tiene una detrás de otra sin volver a la normalidad entre medias, si no se despierta después, si se lastima, si le cuesta respirar, si ocurre en el agua o si tiene diabetes u otra afección médica potencialmente mortal (AAP).',
+        'La AAP es una fuente estadounidense y habla del 911: en España el número de emergencias es el 112.',
+        'Convulsión con fiebre en un menor de 6 meses o en un mayor de 5 años: la AEP la clasifica como atípica, porque las convulsiones febriles típicas aparecen entre los 6 meses y los 5 años.',
+        'La AEP también clasifica como atípica la convulsión focal (por ejemplo, con desviación de los ojos o asimetrías en los movimientos), la que dura más de 15 minutos, la que se repite en las primeras 24 horas, la que aparece pasadas las primeras 24 horas de fiebre y la que deja una recuperación larga o una parálisis tras la crisis (parálisis de Todd). Ante cualquier signo de atipicidad, la AEP indica plantear análisis de sangre: ve a urgencias.',
+        'Convulsión con fiebre y signos de infección del sistema nervioso (la AEP cita los signos meníngeos y la fontanela abombada) o con una alteración prolongada del nivel de consciencia: la AEP recomienda hacer una punción lumbar. Ve a urgencias.',
+      ]},
+      { sev: 'amber', title: 'Consulta con tu pediatra', items: [
+        'Después de cualquier convulsión, aunque haya cedido y se recupere bien, la AAP indica que lo vea su médico para saber qué la causó, por ejemplo la fiebre alta. La AAP no fija plazo.',
+        'Según la AEP, una convulsión febril típica aparece en un niño de 6 meses a 5 años durante las primeras 24 horas de fiebre, afecta a todo el cuerpo, dura menos de 15 minutos y la recuperación posterior es corta.',
+        'La AEP indica que los antitérmicos no previenen que vuelva a haber convulsiones febriles, aunque ayudan a que el niño esté más cómodo.',
+        'El protocolo de la AEP está pensado para profesionales y no da criterios a las familias para decidir en casa si hace falta ir tras una convulsión ya resuelta. Si dudas, consulta con tu pediatra.',
+      ]},
+    ],
+  },
+
+  // ── RESPIRACIÓN ─────────────────────────────────────────────
+  {
+    cat: 'respiracion', emoji: '💨', name: 'Dificultad para respirar',
+    tags: ['respirar','respiracion','respiración','ahogo','asfixia','pecho','tiraje'],
+    levels: [
+      { sev: 'red', title: 'Urgencias ahora', items: [
+        'Si respira con dificultad o su piel tiene un color anormal, la AEP indica avisar al 112. También indica pedir ayuda si respira mal o le duele el pecho.',
+        'Estos son los signos de alarma de fallo respiratorio que recoge la AEP:',
+        'Ritmo: respiración demasiado rápida o demasiado lenta, muy superficial o excesivamente profunda.',
+        'Esfuerzo: se le hunden los espacios entre las costillas, por debajo de las costillas o por encima del esternón; casi no se le mueve el tórax; cabeceo al respirar.',
+        'Color: tono azulado o grisáceo de los labios, tono azulado o morado de las uñas, palidez de la cara u ojeras marcadas.',
+        'Ruidos: silbidos al entrar o salir el aire, tos continua, ronquidos, carraspeo o afonía.',
+        'Estado: inquietud, ansiedad o miedo a ahogarse o a que le falte el aire.',
+        'Si no responde y no respira con normalidad: llama al 112 y sigue la guía de <a href="/primeros-auxilios.html">primeros auxilios</a> (RCP).',
+      ]},
+      { sev: 'amber', title: 'Consulta con tu pediatra', items: [
+        'El capítulo de la AEP solo recoge signos de alarma y no da criterios para una dificultad leve. Si no estás seguro de si respira bien, consulta con tu pediatra.',
+      ]},
+    ],
+  },
+  {
+    cat: 'respiracion', emoji: '🤧', name: 'Bronquiolitis',
+    tags: ['bronquiolitis','pitos','silbidos','mocos','mucosidad','respirar','tos','vrs'],
+    levels: [
+      { sev: 'red', title: 'Urgencias ahora', items: [
+        'La AEP indica considerar el ingreso hospitalario en un lactante con bronquiolitis si hay alguno de estos signos:',
+        'Dificultad respiratoria moderada o grave: aleteo nasal, hundimiento de las costillas (retracciones), quejido, falta de aire, color azulado o más de 70 respiraciones por minuto.',
+        'Apnea (pausas en la respiración), sobre todo en menores de 2 meses.',
+        'Letargia (muy decaído o adormilado), deshidratación o afectación del estado general.',
+        'Dificultad para alimentarse: toma aproximadamente menos del 50 % de lo habitual.',
+        'Si hay cualquier signo de alarma respiratoria, mira también la ficha «Dificultad para respirar».',
+      ]},
+      { sev: 'amber', title: 'Consulta con tu pediatra', items: [
+        'Menor de 3 meses, prematuro (menos de 32 semanas) o con cardiopatía congénita, hipertensión pulmonar, enfermedad pulmonar crónica, inmunodeficiencia o enfermedad neuromuscular: la AEP indica que estos niños tienen más probabilidades de ingreso y de peor evolución.',
+        'El protocolo de la AEP está pensado para profesionales y no da criterios para los casos leves. Si dudas, consulta con tu pediatra.',
+      ]},
+    ],
+  },
+  {
+    cat: 'respiracion', emoji: '🦠', name: 'Atragantamiento',
+    tags: ['atragantamiento','asfixia','objeto','aspirar','aspiracion','atragantar','cuerpo extraño'],
+    levels: [
+      { sev: 'red', title: 'Urgencias ahora', items: [
+        'Si el niño puede toser, llora o habla: anímale a toser y no hagas ninguna otra maniobra. La AEP indica no darle golpes en la espalda ni sacarle el objeto de la boca a ciegas.',
+        'Si la tos es ineficaz o no puede hablar: llama al 112 y sigue los pasos de la guía de <a href="/primeros-auxilios.html">primeros auxilios</a> (lactante o niño).',
+        'Llama también al 112 si el atragantamiento no se soluciona y no para de toser o de dar arcadas, si la dificultad para respirar no mejora, si la tos es débil o casi no se oye, si está morado o si ha perdido el conocimiento (AEP).',
+        'Si has tenido que darle golpes en la espalda o hacerle compresiones, llévalo a urgencias aunque el objeto haya salido y parezca estar bien: el Consejo Europeo de Resucitación (ERC, 2025) pide un seguimiento médico urgente.',
+      ]},
+      { sev: 'amber', title: 'Consulta con tu pediatra', items: [
+        'La AEP no indica qué hacer cuando el objeto sale tosiendo, sin maniobras, y el niño se recupera. Por prudencia, consulta con tu pediatra.',
+      ]},
+    ],
+  },
+
+  // ── DIGESTIVO ────────────────────────────────────────────────
+  {
+    cat: 'digestivo', emoji: '🤮', name: 'Vómitos',
+    tags: ['vomitos','vómitos','vomitar','devolver','arcadas'],
+    levels: [
+      { sev: 'red', title: 'Urgencias ahora', items: [
+        'Vómito de color verde (bilis), aunque no sea abundante ni frecuente: la AEP incluye los vómitos biliosos entre los signos de alarma en su protocolo sobre el reflujo. Si además son progresivos, abundantes y frecuentes, indica que es más probable una patología orgánica importante, quirúrgica o no. Ir a urgencias siempre que el vómito sea verde es un criterio prudente de babyFAQ.',
+        'Signos de shock por deshidratación (AEP): piel pálida o moteada, extremidades frías o alteración del nivel de consciencia. El shock descompensado es una urgencia vital.',
+        'Signos de alarma de deshidratación que marca la AEP: aspecto alterado, irritable o decaído; ojos hundidos; respiración o pulso acelerados; pérdida de turgencia de la piel (la piel pellizcada tarda en recuperarse).',
+        'Otros signos de deshidratación que recoge la AEP: boca y mucosas secas, menos orina y, cuando es grave, ausencia de lágrimas y fontanela hundida en los lactantes.',
+        'Vómitos persistentes tras un golpe en la cabeza: mira la ficha «Golpe en la cabeza».',
+      ]},
+      { sev: 'amber', title: 'Consulta con tu pediatra', items: [
+        'Vómitos que no ceden y no tolera los líquidos: la AEP recoge los vómitos incoercibles como contraindicación relativa de la rehidratación oral, y la rehidratación intravenosa se plantea cuando esta fracasa.',
+        'La AEP no da cifras de número de vómitos ni de duración. Si dudas, consulta con tu pediatra.',
+      ]},
+      { sev: 'green', title: 'Manejo en casa', items: [
+        'Si el niño tiene aspecto normal, está alerta, orina con normalidad, no tiene los ojos hundidos y tiene la boca húmeda (no la valores justo después de beber), la AEP lo clasifica como deshidratación leve no detectable clínicamente. La rehidratación oral es el tratamiento de elección en la mayoría de los pacientes.',
+        'Con vómitos, la AEP indica ofrecer inicialmente 5 ml de solución de rehidratación oral cada 2–5 minutos y aumentar según tolerancia.',
+        'La lactancia materna no debe interrumpirse y la leche de fórmula nunca debe diluirse (AEP).',
+        'Las soluciones de rehidratación oral no deben usarse como alternativa a la alimentación en niños sin signos de deshidratación ni para preparar biberones (AEP).',
+      ]},
+    ],
+  },
+  {
+    cat: 'digestivo', emoji: '💩', name: 'Diarrea',
+    tags: ['diarrea','deposiciones','heces','caca blanda','gastroenteritis'],
+    levels: [
+      { sev: 'red', title: 'Urgencias ahora', items: [
+        'Signos de shock o de deshidratación (aspecto alterado o decaído, ojos hundidos, boca seca, ausencia de lágrimas, extremidades frías, piel pálida o moteada, alteración del nivel de consciencia): mira la lista completa de la ficha «Vómitos» (AEP).',
+        'Fiebre con mal aspecto: mira las fichas de fiebre según la edad.',
+        'Lactante con dolor abdominal de tipo cólico y sangre en las heces con aspecto de mermelada de grosella: mira la ficha «Dolor abdominal» (AEP: posible invaginación).',
+      ]},
+      { sev: 'amber', title: 'Consulta con tu pediatra', items: [
+        'Diarrea con sangre: la AEP indica recoger un coprocultivo si la diarrea es sanguinolenta. En la gastroenteritis la sangre suele ir mezclada con moco y heces.',
+        'Menor de 3 meses con diarrea: la AEP incluye a este grupo entre los que se estudian con coprocultivo y análisis de sangre.',
+        'Diarrea con dolor abdominal y vómitos: la causa más frecuente es la gastroenteritis, pero la AEP señala que también puede ser la forma de presentación de otras enfermedades, como una apendicitis.',
+        'La AEP no da cifras de número de deposiciones ni de duración de la diarrea. Si dudas, consulta con tu pediatra.',
+      ]},
+      { sev: 'green', title: 'Manejo en casa', items: [
+        'Sin signos de deshidratación, la AEP indica rehidratación oral y una dieta normal para la edad, sin restricciones salvo alimentos con azúcares de absorción rápida y con mucha grasa.',
+        'El reposo intestinal (dejar al niño sin comer) no está indicado en ninguna fase de la rehidratación oral, salvo vómitos reiterados (AEP).',
+        'No interrumpas la lactancia materna ni diluyas la leche de fórmula (AEP).',
+      ]},
+    ],
+  },
+  {
+    cat: 'digestivo', emoji: '🤰', name: 'Dolor abdominal',
+    tags: ['dolor barriga','dolor abdominal','tripa','barriga','cólico','colico','abdomen'],
+    levels: [
+      { sev: 'red', title: 'Urgencias ahora', items: [
+        'Dolor constante e intenso, de menos de 48–72 horas de evolución, que se acompaña con frecuencia de vómitos, afectación del estado general y dolor al palpar la tripa: es el «abdomen agudo» de la AEP, cuyo principal objetivo es diagnosticar los procesos que requieren tratamiento urgente, quirúrgico o no.',
+        'Dolor que dura más de 6 horas, va a más y está localizado y fijo en una zona del abdomen: la AEP indica que apunta a una causa quirúrgica (apendicitis, torsión ovárica o testicular, invaginación intestinal).',
+        'Dolor que se traslada a la parte baja derecha de la tripa, o que aumenta al toser, saltar o presionar esa zona: son signos que la AEP puntúa en la escala de apendicitis, causa frecuente de abdomen agudo en el niño mayor de 5 años. En menores de 5 años puede presentarse de forma menos característica y progresar más rápido.',
+        'Lactante con dolor de tipo cólico y sangre en las heces (aspecto de mermelada de grosella): la AEP indica que obliga a buscar una invaginación intestinal. Es un signo tardío: solo aparece en el 15–20 % de los casos.',
+        'En lactantes, la invaginación también puede manifestarse con letargia, hipotonía, debilidad aguda, alteración brusca del nivel de consciencia o episodios paroxísticos, aunque no haya ninguno de los signos clásicos (AEP).',
+        'Golpe en el abdomen con moretones, dolor, hinchazón de la tripa o sangre en la orina: la AEP los considera signos muy sugestivos de lesión intraabdominal.',
+        'Dolor con vómitos biliosos (verdes), aunque no sean abundantes ni frecuentes: mira la ficha «Vómitos».',
+      ]},
+      { sev: 'amber', title: 'Consulta con tu pediatra', items: [
+        'Dolor persistente de más de 6 horas e intensidad creciente que no está localizado en una zona fija: la AEP indica que orienta hacia una patología orgánica.',
+        'La AEP describe el dolor abdominal inespecífico como habitualmente leve, alrededor del ombligo y de tipo cólico, y señala que el dolor de tipo cólico suele deberse a causas no quirúrgicas, con excepciones como la obstrucción y la invaginación intestinal.',
+        'La AEP no da criterios para manejar el dolor abdominal en casa: si dudas, consulta con tu pediatra.',
+      ]},
+    ],
+  },
+
+  // ── TRAUMATISMOS ─────────────────────────────────────────────
+  {
+    cat: 'traumatismo', emoji: '🤕', name: 'Golpe en la cabeza',
+    tags: ['golpe cabeza','caída','caida','traumatismo craneal','cabeza','chichon','chichón'],
+    levels: [
+      { sev: 'red', title: 'Urgencias ahora', items: [
+        'Lactante menor de 1 año con un golpe en la cabeza (AEP).',
+        'Golpe de alto impacto: accidente de tráfico o caída de más de 1 metro de altura (AEP).',
+        'Pierde el conocimiento, está muy adormilado o cuesta despertarlo.',
+        'Convulsiones o movimientos extraños.',
+        'Vómitos o dolor de cabeza persistentes, o irritabilidad (en los más pequeños, llanto continuo).',
+        'Sale sangre o un líquido claro por la nariz o el oído, o hay un hematoma bajo ambos ojos o detrás de las orejas.',
+        'Pupilas de distinto tamaño, confusión, alteración del habla, de la vista o del equilibrio, o no mueve bien un brazo o una pierna.',
+        'Hematoma muy grande, zona hundida en la cabeza o amnesia (no recuerda el golpe ni lo que pasó después).',
+        'Su estado general empeora, está «raro» o hay cualquier signo que te preocupe (AEP).',
+      ]},
+      { sev: 'green', title: 'Manejo en casa', items: [
+        'Si no se da ninguno de los supuestos anteriores, la AEP indica que puede observarse en casa: un adulto que conozca al niño debe acompañarle y vigilar los signos de alarma durante 24–48 horas.',
+        'Si el golpe ha sido importante, revísalo cada 2–3 horas. Puede dormir, pero conviene despertarlo un par de veces por la noche para comprobar su estado general (AEP).',
+        'Chichón pequeño sin herida: si va a más, se hace largo o blando, acude cuanto antes a un centro sanitario (AEP).',
+        'Los detalles están en la guía de <a href="/primeros-auxilios.html">primeros auxilios</a>.',
+      ]},
+    ],
+  },
+  {
+    cat: 'traumatismo', emoji: '🦴', name: 'Golpe en extremidades',
+    tags: ['golpe brazo','golpe pierna','fractura','hueso','torcedura','esguince','codo','tobillo'],
+    levels: [
+      { sev: 'red', title: 'Urgencias ahora', items: [
+        'El hueso asoma por la piel o hay una herida sobre la zona golpeada (fractura abierta, AEP).',
+        'El miembro ha perdido su alineación o parece más corto (AEP).',
+        'Palidez o frialdad en los dedos, no puede moverlos o tiene hormigueos o calambres (AEP).',
+        'Sospecha de lesión en cabeza, pelvis, muslo o columna vertebral: no muevas al niño y avisa al 112. La AEP indica limitarse a vigilar la respiración y la circulación.',
+        'Dolor que aumenta al mover el miembro, hinchazón o deformidad, o dificultad para moverlo con normalidad: ante la sospecha de fractura, la AEP indica acudir al centro sanitario u hospital más cercano.',
+        'No intentes colocar el hueso en su sitio ni le des de comer ni de beber, por si necesita operación (AEP).',
+      ]},
+      { sev: 'amber', title: 'Consulta con tu pediatra', items: [
+        'La guía de la AEP no da criterios para golpes leves en los que no sospechas fractura. Si no estás seguro de si hay lesión, consulta con tu pediatra.',
+      ]},
+    ],
+  },
+  {
+    cat: 'traumatismo', emoji: '🔥', name: 'Quemaduras',
+    tags: ['quemadura','quemado','fuego','caliente','escaldadura','agua caliente'],
+    levels: [
+      { sev: 'red', title: 'Urgencias ahora', items: [
+        'Quemadura en cara o cuello: llama siempre al 112 (riesgo para la vía aérea, AEP).',
+        'Quemadura por fuego, humo o gases, o con signos de afectación de la vía aérea: ruidos raros al respirar, cambios en la voz, dificultad para respirar, tos, pelos de la nariz o cejas chamuscados.',
+        'Quemadura profunda, extensa o que no duele (3.er grado: piel muy blanca o carbonizada): necesita siempre valoración médica (AEP).',
+        'Quemadura en zonas de especial riesgo (manos, pies, pliegues como axilas e ingles, articulaciones, genitales, palmas, plantas, boca, ojos o nariz): necesita siempre valoración médica (AEP).',
+        'Si afecta a manos, pies o pliegues, la AEP indica trasladar al niño al centro hospitalario más cercano.',
+        'Quemadura eléctrica: avisa siempre al 112/061, aunque los síntomas parezcan leves, y lleva siempre a un centro médico al niño consciente (AEP).',
+        'Si el niño está inconsciente o no respira con normalidad: llama al 112 y sigue la guía de <a href="/primeros-auxilios.html">primeros auxilios</a> (RCP).',
+        'Mientras tanto, enfría la zona con agua fría durante 10–20 minutos (en una quemadura química, mínimo 20 minutos). No rompas las ampollas ni despegues la ropa pegada a la piel (AEP).',
+      ]},
+      { sev: 'amber', title: 'Consulta con tu pediatra', items: [
+        'Quemadura con ampollas (2.º grado): la AEP indica acudir a valoración en un servicio médico.',
+        'Si dudas de la gravedad, consulta al 112/061 y sigue sus instrucciones (AEP). Los más pequeños son los más vulnerables.',
+      ]},
+      { sev: 'green', title: 'Manejo en casa', items: [
+        'Solo piel roja, sin ampollas (1.er grado, como una quemadura solar): crema hidratante y observación por si aparecen ampollas. Si aparecen, ya es de 2.º grado: valoración médica (AEP).',
+      ]},
+    ],
+  },
+
+  // ── PIEL ──────────────────────────────────────────────────────
+  {
+    cat: 'piel', emoji: '🔴', name: 'Manchas en la piel con fiebre',
+    tags: ['manchas','sarpullido','erupcion','erupción','puntitos','petequias','meningitis','morados'],
+    levels: [
+      { sev: 'red', title: 'Urgencias ahora', items: [
+        'Fiebre con petequias o púrpura (puntitos o manchas rojas o moradas en la piel): la AEP señala que pueden orientar a N. meningitidis (meningococo) como causa de la sepsis.',
+        'No esperes a ver cómo evoluciona: la AEP indica que un retraso en el diagnóstico de la sepsis se relaciona con un peor pronóstico.',
+        'Fiebre con mal aspecto o con signos de mala circulación: la AEP indica sospechar una sepsis en todo niño con fiebre y alteración del aspecto o de la circulación. Entre los signos que recoge: extremidades frías o moteadas, coloración pálida-sucia de la piel, respiración muy rápida, muy lenta o con pausas, y estado mental alterado.',
+        'La AEP señala que al principio los signos son más sutiles cuanto menor es el niño y que, si el proceso es de corta evolución, puede tener buen aspecto al principio.',
+        'Mira también las fichas de fiebre según la edad.',
+      ]},
+      { sev: 'amber', title: 'Consulta con tu pediatra', items: [
+        'Sarpullido con fiebre, sin petequias ni púrpura y sin ninguno de los signos anteriores: el protocolo de sepsis de la AEP no da criterios para este caso. El protocolo tampoco describe cómo distinguir las petequias de otro sarpullido en casa: si dudas, consulta con tu pediatra.',
+      ]},
+    ],
+  },
+  {
+    cat: 'piel', emoji: '🐝', name: 'Reacción alérgica',
+    tags: ['alergia','alergica','alérgica','picadura','hinchazón','anafilaxia','picor','ronchas'],
+    levels: [
+      { sev: 'red', title: 'Urgencias ahora', items: [
+        'Si tras exponerse a un posible alérgeno (alimento, picadura de insecto o medicamento) aparece de forma rápida una afectación de la piel o las mucosas junto con síntomas respiratorios o circulatorios, la AEP lo recoge como criterio de anafilaxia, una reacción alérgica grave y de inicio rápido.',
+        'Piel o mucosas: urticaria generalizada, picor, enrojecimiento, hinchazón de labios, úvula o lengua.',
+        'Respiratorios: dificultad para respirar, silbidos (sibilancias), opresión en el pecho o en la garganta, tos o parada respiratoria. Mira también la ficha «Dificultad para respirar».',
+        'Circulatorios y generales: mareo, palidez, desmayo, flacidez o menos alerta.',
+        'Digestivos: vómitos, dolor abdominal o cólico persistentes. La AEP también recoge como criterio dos o más de estos grupos de síntomas tras la exposición a un alérgeno (por ejemplo, piel y digestivos persistentes).',
+        'Si tiene un autoinyector de adrenalina prescrito, úsalo y llama al 112: la AEP indica que la adrenalina nunca debe retrasarse ante la sospecha de anafilaxia. Los antihistamínicos y los corticoides no la sustituyen ni deben retrasarla.',
+        'Si no responde y no respira con normalidad: llama al 112 y sigue la guía de <a href="/primeros-auxilios.html">primeros auxilios</a> (RCP).',
+        'La anafilaxia puede darse sin lesiones en la piel y es más difícil de reconocer en lactantes; los criterios son útiles, pero no reemplazan al juicio clínico (AEP).',
+        'Tras una picadura, la AEP pide atención también al picor en ojos, palmas o plantas, al enrojecimiento de todo el cuerpo y a las náuseas o los vómitos. Con una reacción grave, ve de inmediato al centro médico más cercano.',
+        'Tras una picadura de abeja o avispa, los síntomas aparecen muy rápido y dependen de la hipersensibilidad, no de la cantidad de veneno (AEP).',
+        'Aunque los síntomas se controlen, tiene que quedarse en observación en el hospital, porque pueden reaparecer (reacción bifásica: la mayoría en las primeras 6–8 horas y descrita hasta 24 horas después). La AEP (2020) indica un mínimo de 6 horas. La SEUP (2024) lo ajusta al riesgo: desde 2 horas, si todo se resuelve con una sola dosis, hasta un mínimo de 12 en los casos graves. Lo decide el equipo médico.',
+      ]},
+      { sev: 'amber', title: 'Consulta con tu pediatra', items: [
+        'Urticaria, picor o hinchazón sin ninguno de los síntomas anteriores: el protocolo de anafilaxia de la AEP no da criterios para estos casos. Si dudas, consulta con tu pediatra.',
+        'Si ya ha habido una anafilaxia: la AEP indica informar de qué alérgeno se sospecha, disponer de autoinyectores de adrenalina con entrenamiento en su uso y derivar a Alergología Infantil para un estudio completo.',
+      ]},
+      { sev: 'green', title: 'Manejo en casa', items: [
+        'Picadura de abeja, avispa o mosquito con solo reacción local (dolor o picor y una roncha en la zona): lava con agua y jabón, desinfecta con un producto que no tiña (tipo clorhexidina) y pon frío local (AEP).',
+        'Si es de abeja y el aguijón se ve bien, sácalo con unas pinzas lo antes posible. No hurgues, frotes ni rasques la zona, ni pongas calor o pomadas (AEP).',
+        'Vigílalo, sobre todo si hay varias picaduras o son en la cara, el cuello o dentro de la boca (AEP). Si aparece alguno de los síntomas de la lista roja, sigue ese apartado.',
+      ]},
+    ],
+  },
+
+  // ── OTROS ────────────────────────────────────────────────────
+  {
+    cat: 'otros', emoji: '👁️', name: 'Problemas en los ojos',
+    tags: ['ojo','ojos','lagañas','conjuntivitis','rojo','legaña','hinchado','párpado','párpado hinchado','celulitis'],
+    levels: [
+      { sev: 'red', title: 'Urgencias ahora', items: [
+        'Producto químico en los ojos: lava con un chorro suave de agua fría durante 20 minutos, con el ojo abierto, y ve al hospital (es lo que indica la AEP para los cáusticos; la SEUP indica 15 minutos para el resto). Llama también al Instituto Nacional de Toxicología (91 562 04 20) o al 112 y sigue sus indicaciones. Mira la ficha «Ingesta de tóxicos».',
+        'Párpado hinchado o enrojecido que tapa más de la mitad del ojo, visión doble, dificultad para mover el ojo o menos visión: la AEP los recoge entre los criterios de ingreso por sospecha de complicación de una sinusitis, como la celulitis orbitaria.',
+        'Dolor al mover el ojo u ojo que sobresale: la AEP los asocia a la celulitis orbitaria, que requiere hospitalización.',
+        'Párpado hinchado con afectación del estado general, alteración del nivel de consciencia o síntomas neurológicos: la AEP indica ingreso.',
+        'Lactante menor de 1 año con el párpado hinchado y enrojecido: la AEP indica ingreso y tratamiento intravenoso inicial en la celulitis preseptal.',
+      ]},
+      { sev: 'amber', title: 'Consulta con tu pediatra', items: [
+        'Párpado hinchado y enrojecido sin ninguno de los signos anteriores: la AEP indica que las celulitis preseptal y orbitaria cursan ambas con inflamación del párpado y que distinguirlas al principio puede ser complicado. Consulta con tu pediatra.',
+        'Los protocolos de la AEP consultados no dan criterios para conjuntivitis, legañas, lagrimeo, orzuelo, objeto en el ojo ni golpe en el ojo. Si dudas, consulta con tu pediatra.',
+      ]},
+    ],
+  },
+  {
+    cat: 'otros', emoji: '👂', name: 'Dolor de oídos',
+    tags: ['oído','oido','oreja','otitis','dolor oído','dolor oido','mastoiditis'],
+    levels: [
+      { sev: 'red', title: 'Urgencias ahora', items: [
+        'Menor de 2 meses con sospecha de otitis: la AEP indica ingreso hospitalario.',
+        'Dolor de oído con dos o más de estos signos: pabellón de la oreja desplazado, enrojecimiento detrás de la oreja, hinchazón que borra el pliegue detrás de la oreja, dolor al presionar el hueso de detrás de la oreja o hinchazón fluctuante. La AEP indica sospechar una mastoiditis, que requiere ingreso hospitalario.',
+        'Mal estado general o vómitos que impiden tolerar líquidos: la AEP los recoge entre los criterios de ingreso en la otitis media aguda.',
+      ]},
+      { sev: 'amber', title: 'Consulta con tu pediatra', items: [
+        'Dolor de oído que sigue pasados 3 días o que empeora de forma significativa en cualquier momento: la AEP indica antibiótico en esos casos y lo decide tu pediatra.',
+        'Secreción espontánea por el oído (otorrea): la AEP la considera factor de mala evolución y recomienda antibiótico.',
+        'Menor de 6 meses, o menor de 2 años con otitis en los dos oídos: la AEP recomienda antibiótico.',
+        'La AEP considera síntomas de gravedad la afectación del estado general, el dolor de oído intenso y la fiebre ≥ 39 °C. Si hay fiebre, mira también las fichas de fiebre según la edad.',
+        'En lactantes los síntomas son inespecíficos (irritabilidad o llanto, insomnio, rechazo de tomas, vómitos, diarrea) y el diagnóstico exige otoscopia. La AEP consultada no da criterios para manejar el dolor de oído en casa: si dudas, consulta con tu pediatra.',
+        'No introduzcas bastoncillos en el canal auditivo: la AEP los cita entre los traumatismos locales que favorecen la otitis externa y recomienda evitar la limpieza enérgica del conducto.',
+      ]},
+    ],
+  },
+  {
+    cat: 'otros', emoji: '😴', name: 'Dificultad para despertar / apatía',
+    tags: ['dormir mucho','no despierta','apatia','apatía','apagado','decaido','decaído','somnoliento','letargia'],
+    levels: [
+      { sev: 'red', title: 'Urgencias ahora', items: [
+        'Si no responde y no respira con normalidad: llama al 112 y sigue la guía de <a href="/primeros-auxilios.html">primeros auxilios</a> (RCP).',
+        'Alteración del nivel de consciencia: la AEP la recoge como criterio de ingreso por sospecha de complicación de una sinusitis y como signo de shock en la deshidratación (mira la ficha «Vómitos»).',
+        'Letargia (muy decaído o adormilado) en un lactante con bronquiolitis: criterio de ingreso de la AEP. Mira la ficha «Bronquiolitis».',
+        'Fiebre con estado mental alterado, extremidades frías o moteadas o coloración pálida-sucia de la piel: la AEP los recoge como signos de mala circulación en la sepsis. Mira la ficha «Manchas en la piel con fiebre» y las de fiebre según la edad.',
+      ]},
+      { sev: 'amber', title: 'Consulta con tu pediatra', items: [
+        'La AEP consultada no da criterios para una somnolencia o un decaimiento leves sin fiebre ni otros síntomas. Si está más decaído de lo habitual y no sabes por qué, consulta con tu pediatra.',
+      ]},
+    ],
+  },
+  {
+    cat: 'otros', emoji: '🍼', name: 'Rechazo del alimento',
+    tags: ['no come','rechaza','pecho','biberón','biberon','come poco','no quiere comer','rechazo de tomas'],
+    levels: [
+      { sev: 'red', title: 'Urgencias ahora', items: [
+        'Signos de deshidratación (aspecto decaído, ojos hundidos, boca seca, ausencia de lágrimas, fontanela hundida en los lactantes, menos orina): mira la lista completa de la ficha «Vómitos» (AEP).',
+        'Fiebre con mal aspecto: mira las fichas de fiebre según la edad.',
+        'Lactante con bronquiolitis que toma aproximadamente menos del 50 % de lo habitual: criterio de ingreso de la AEP. Mira la ficha «Bronquiolitis».',
+      ]},
+      { sev: 'amber', title: 'Consulta con tu pediatra', items: [
+        'Vómitos que no ceden y no tolera los líquidos: mira la ficha «Vómitos».',
+        'En lactantes, el rechazo de tomas puede ser un síntoma inespecífico de otitis, junto con irritabilidad, llanto, insomnio, vómitos o diarrea (AEP). Mira la ficha «Dolor de oídos».',
+        'Si rechaza las tomas y no sabes por qué, consulta con tu pediatra: fuera de la bronquiolitis, los protocolos de la AEP consultados no dan horas sin comer ni cantidades mínimas.',
+        'En la gastroenteritis, la AEP indica que la lactancia materna no debe interrumpirse y que la leche de fórmula nunca debe diluirse.',
+      ]},
+    ],
+  },
+  {
+    cat: 'otros', emoji: '🧪', name: 'Ingesta de tóxicos',
+    tags: ['veneno','tóxico','toxico','medicamento','pastilla','planta','producto limpieza','lejia','lejía'],
+    levels: [
+      { sev: 'red', title: 'Urgencias ahora', items: [
+        'Si el niño está inconsciente o no respira con normalidad: llama al 112 y sigue la guía de <a href="/primeros-auxilios.html">primeros auxilios</a> (RCP). La AEP indica abrir la vía aérea y, si respira, ponerlo en posición de seguridad.',
+        'Si tiene síntomas tras la posible ingesta, la AEP indica llevarlo a un centro sanitario cuanto antes y vigilar su nivel de consciencia. Entre los síntomas que recoge: vómitos continuos, dolor abdominal o diarrea; mucho sueño, dificultad para despertarlo o comportamiento anormal; dificultad para respirar o respiración muy rápida o muy lenta; convulsiones; movimientos descoordinados o dificultad para caminar; alucinaciones; palpitaciones; color azulado de labios o uñas; dolor de cabeza; babeo y dolor en la boca o la garganta.',
+        'Si ha tragado un producto que quema (cáustico: por ejemplo, detergente de lavavajillas, limpiahornos, disolvente o tinte del pelo): la AEP indica consulta urgente en el hospital. No le des nada de beber, ni agua ni leche, ni le provoques el vómito. No hace falta que tenga heridas en la boca: la AEP avisa de que eso no indica si la lesión de dentro es grave.',
+      ]},
+      { sev: 'amber', title: 'Llama a Toxicología o al 112', items: [
+        'Si crees que ha tomado o ha tocado un tóxico, aunque esté bien, llama al Instituto Nacional de Toxicología (91 562 04 20) o al 112 y sigue sus indicaciones (AEP). Con medicamentos y plantas, la AEP señala que al principio lo habitual es que no haya síntomas: aparecen en las horas siguientes.',
+        'Llama también si no sabes qué ha tomado o cuánto: la SEUP considera de riesgo al niño que ha ingerido una sustancia que no se puede identificar o a dosis desconocida. Algunas sustancias pueden ser graves en un niño incluso a dosis pequeñas (SEUP).',
+        'Ten a mano la edad y el peso del niño, el nombre completo del producto (mejor con el envase), la cantidad máxima que pudo tomar, el tiempo transcurrido, si ha vomitado y qué se le ha dado (AEP). Si es una planta, intenta identificarla y saber si comió hojas, flores o semillas.',
+        'Mientras tanto: retírale de las manos y de la boca los restos del producto (mirándole la boca), no lo dejes solo, vigílalo en todo momento y no intentes provocar el vómito (AEP). Tampoco le des de comer ni de beber, salvo que te lo indiquen en Toxicología (AEP).',
+        'Si el contacto ha sido por la piel o los ojos: lava con agua abundante. La SEUP indica 15 minutos; si es un cáustico, la AEP indica 20 minutos con un chorro suave de agua fría, quitar la ropa mojada e ir al hospital. Si es piel con un insecticida o similar, quita la ropa y lava con agua y jabón, con guantes para protegerte (AEP).',
+        'Lleva al centro sanitario los envases o los restos de planta implicados (AEP).',
+      ]},
+      { sev: 'green', title: 'Manejo en casa', items: [
+        'La AEP señala que en muchas ocasiones el producto ingerido no es tóxico, por ejemplo muchos tipos de pinturas y rotuladores de uso infantil, plastilinas, tizas, jabones de higiene personal, maquillaje o el agua del retrete. La SEUP añade que son mínimamente tóxicos salvo ingesta de gran cantidad, paso a la vía respiratoria o alergia. Si no estás seguro del producto, llama a Toxicología.',
+        'Ten el teléfono de Toxicología (91 562 04 20) a la vista junto al teléfono de casa o guardado en una tecla del móvil (AEP).',
+      ]},
+    ],
+  },
+];
+
+// ── State ──────────────────────────────────────────────────────────
+let activecat = 'all';
+let searchQ   = '';
+const openSections = new Set();
+
+// ── Build cat pills ────────────────────────────────────────────────
+function buildPills() {
+  const wrap = document.getElementById('cat-pills');
+  CATEGORIES.forEach(c => {
+    const btn = document.createElement('button');
+    btn.className = 'cat-pill' + (c.id === activecat ? ' active' : '');
+    btn.textContent = c.label;
+    btn.setAttribute('aria-label', `Filtrar por ${c.label}`);
+    btn.setAttribute('aria-pressed', c.id === activecat ? 'true' : 'false');
+    btn.addEventListener('click', () => {
+      activecat = c.id;
+      document.querySelectorAll('.cat-pill').forEach(b => {
+        b.classList.remove('active');
+        b.setAttribute('aria-pressed', 'false');
+      });
+      btn.classList.add('active');
+      btn.setAttribute('aria-pressed', 'true');
+      applyFilters();
+    });
+    wrap.appendChild(btn);
+  });
+}
+
+// ── Determine severity dots ────────────────────────────────────────
+function getSeverities(s) {
+  return s.levels.map(l => l.sev);
+}
+
+// ── Render ─────────────────────────────────────────────────────────
+function applyFilters() {
+  searchQ = document.getElementById('search').value.toLowerCase().trim();
+
+  const matching = SYMPTOMS.filter(s => {
+    if (activecat !== 'all' && s.cat !== activecat) return false;
+    if (searchQ) {
+      const nm = s.name.toLowerCase().includes(searchQ);
+      const tg = s.tags.some(t => t.includes(searchQ));
+      if (!nm && !tg) return false;
+    }
+    return true;
+  });
+
+  const output = document.getElementById('symptoms-output');
+  output.innerHTML = '';
+
+  if (matching.length === 0) {
+    output.innerHTML = `<div class="no-results" style="grid-column:1/-1"><span class="no-results-icon">🤔</span>No hemos encontrado «${searchQ}».<br>Prueba con otro término o navega por categorías.</div>`;
+    return;
+  }
+
+  matching.forEach(s => {
+    const isOpen = openSections.has(s.name);
+    const sevs   = getSeverities(s);
+
+    const section = document.createElement('div');
+    section.className = 'symptom-section';
+
+    const header = document.createElement('div');
+    header.className = 'symptom-header' + (isOpen ? ' open' : '');
+    header.setAttribute('role', 'button');
+    header.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+    header.setAttribute('aria-label', `Ver información sobre ${s.name}`);
+    header.setAttribute('tabindex', '0');
+    header.innerHTML = `
+      <span class="symptom-emoji" aria-hidden="true">${s.emoji}</span>
+      <span class="symptom-name">${s.name}</span>
+      <span class="symptom-badges" aria-hidden="true">
+        ${sevs.map(sv => `<span class="sev-dot ${sv}"></span>`).join('')}
+      </span>
+      <span class="symptom-chevron" aria-hidden="true">›</span>`;
+
+    const content = document.createElement('div');
+    content.className = 'symptom-content' + (isOpen ? ' open' : '');
+    content.innerHTML = s.levels.map(l => `
+      <div class="level-block ${l.sev}">
+        <div class="level-header">
+          <span class="level-icon" aria-hidden="true">${l.sev === 'red' ? '🚨' : l.sev === 'amber' ? '⏰' : '🏠'}</span>
+          <span class="level-title">${l.title}</span>
+        </div>
+        <div class="level-items">
+          ${l.items.map(i => `<div class="level-item">${i}</div>`).join('')}
+        </div>
+      </div>`).join('');
+
+    const toggle = () => {
+      const nowOpen = content.classList.toggle('open');
+      header.classList.toggle('open', nowOpen);
+      header.setAttribute('aria-expanded', nowOpen ? 'true' : 'false');
+      if (nowOpen) openSections.add(s.name);
+      else openSections.delete(s.name);
+    };
+    header.addEventListener('click', toggle);
+    header.addEventListener('keydown', e => { if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); toggle(); } });
+
+    section.appendChild(header);
+    section.appendChild(content);
+    output.appendChild(section);
+  });
+}
+
+buildPills();
+applyFilters();
+</script>
+{% endraw %}{% endblock %}

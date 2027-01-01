@@ -1,0 +1,46 @@
+{
+  "sustituciones": [],
+  "textosObligatorios": [
+    "Última revisión: 1 de enero de 2027",
+    "Fuentes consultadas",
+    "¿Voy a",
+    "Emergencia vital: llama ya",
+    "una convulsión que dura más de 5 minutos",
+    "La AEP/SEUP no da un número de horas sin orinar",
+    "No sustituye"
+  ],
+  "retirados": [],
+  "portadas": [
+    "https://www.aeped.es",
+    "https://seup.org",
+    "https://www.seup.org",
+    "https://www.mscbs.gob.es",
+    "https://www.aap.org",
+    "https://cima.aemps.es"
+  ],
+  "enlacesObligatorios": [
+    "https://static.aeped.es/capitulo_5_0_b962064ae5.pdf",
+    "https://www.erc.edu/media/vatl54cg/01_gl2025_exec-summary_es_v10.pdf",
+    "https://static.aeped.es/25_intoxicaciones_9c258fb7c6.pdf",
+    "https://static.aeped.es/11_lactante_febril_4b1d3aeef7.pdf",
+    "https://seup.org/wp-content/uploads/2026/05/11_Lactante_febril_Versio%CC%81nactualizada2.0.pdf",
+    "https://static.aeped.es/21_bronquiolitis_ucip_f17182eb30.pdf",
+    "https://cima.aemps.es/cima/dochtml/ft/76028/FT_76028.html",
+    "https://static.aeped.es/17_deshidratacion_1a2da41a4c.pdf",
+    "https://static.aeped.es/16_abdomen_agudo_52075d0563.pdf",
+    "https://static.aeped.es/02_reflujo_ge_3edcdebbeb.pdf",
+    "https://static.aeped.es/12_sepsis_26c79d4497.pdf",
+    "https://static.aeped.es/07_anafilaxia_1d42a6f8fc.pdf",
+    "https://seup.org/wp-content/uploads/2024/04/7_Anafilaxia_4ed.pdf",
+    "https://static.aeped.es/24_mordeduras_picaduras_407bef8de5.pdf",
+    "https://static.aeped.es/6_otitis_b893c53b12.pdf",
+    "https://static.aeped.es/5_sinusitis_8fc49e4057.pdf",
+    "https://static.aeped.es/38_0_702f0d52ca.pdf",
+    "https://www.healthychildren.org/Spanish/health-issues/injuries-emergencies/Paginas/seizures.aspx"
+  ],
+  "metaSoloEnGenerado": [],
+  "cssExacto": false,
+  "cssSelectoresAdmitidos": [
+    "*"
+  ]
+}

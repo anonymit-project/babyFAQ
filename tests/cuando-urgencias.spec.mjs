@@ -2,7 +2,7 @@ import { test, expect } from '@playwright/test';
 import { pathToFileURL } from 'node:url';
 import path from 'node:path';
 
-const URL_PAGE = pathToFileURL(path.resolve('cuando-urgencias.html')).href;
+const URL_PAGE = pathToFileURL(path.resolve('_site/cuando-urgencias.html')).href;
 const AEP = 'https://static.aeped.es/capitulo_5_0_b962064ae5.pdf';
 
 async function open(page) {
