@@ -152,6 +152,7 @@ Actualizar al terminar cada sesión. Última actualización: 2027-01-01.
 - Herramienta nueva `registro-tomas` (2027-01-01, D111a–D111c, Nivel 3): un botón por pecho, biberón y pañales; última toma y su lado arriba, últimas 24 horas y envío del resumen. Todo se guarda solo en el móvil (clave `babyfaq_tomas_v1`). Sin datos de salud. Test nuevo `tests/registro-tomas.spec.mjs`; alta en portada, `sitemap.xml`, `sw.js` (caché v5), privacidad, `pages.yml` y `validate.yml`. Sin probar en un móvil real. Duración opcional del pecho, aviso de Safari en iPhone y acceso directo desde el icono de la aplicación, añadidos el mismo día (D112a).
 - Web sin mantenimiento (2027-01-01, D113a–D113b): aviso automático en las 35 herramientas de salud a los 2 años sin revisar, y en las 2 con vacunas al cambiar de año; guía anual en `docs/10-mantenimiento.md`; acciones de GitHub al día. Test nuevo `tests/vigencia.spec.mjs`.
 - Pez espada, tiburón (cazón, tintorera), atún rojo y lucio en `introduccion-solidos` (2027-01-01, D114a): de «limitar» a «evitar hasta los 10 años», igual que en `alimentos-edad`. Cartel original de la AESAN leído por Claude. Test que compara las dos páginas.
+- Citas en PDF de todas las herramientas de salud comprobadas en los documentos originales (2027-01-01, D115a): todas aparecen. Sin cambios de datos ni de textos de salud. `percentil` pasa a «verificado» en el inventario.
 
 ## Siguiente
 - Hacia el 2027-01-28, mirar si «48/50/60 semanas cuántos meses son» (puesto ~11) sube tras D94a. Medir «tabla alcohol lactancia» del 2027-01-28 al 2027-02-11.
@@ -166,7 +167,7 @@ Actualizar al terminar cada sesión. Última actualización: 2027-01-01.
 Reestructurada el 2026-11-19 (D18b) en 4 bloques.
 
 ### 0. Pendientes del autor (se preguntan con botones en la conversación principal; la más importante primero)
-1. Comprobar a mano las citas en PDF (bloque 2). `dosis-fiebre`, `cuando-urgencias` y `primeros-auxilios`, hechas el 2026-12-31; `fiebre`, `introduccion-solidos`, `solidos-agua` y `alimentos-edad`, el 2027-01-01.
+1. Nada obligatorio. Las citas en PDF ya están cotejadas por Claude en los originales (bloque 2, D115a).
 
 No queda ninguna decisión abierta sin tarea, salvo las que dependen de encontrar una fuente (bloque 4).
 
@@ -176,46 +177,33 @@ Un hilo por lote, en este orden (Nivel 1 por tráfico). Cada lote trae una tabla
 | Lote | Herramienta | Qué se aprueba | Decisiones de `09` |
 |---|---|---|---|
 | 1 ✓ | calculadora-lactancia | Aprobada el 2026-11-20 | D19a–D19b. AAP «2 horas», resuelto por D90a. Abierto aparte: cita de Sanidad |
-| 2 ✓ | tomas-leche | Aprobada el 2026-11-20 | D20a–D20b. Abierto aparte: comprobar en la AAP los datos del recién nacido, pañales y despertar; etiquetado de «6–8 tomas» del mes 1 hecho el 2026-11-22 y aprobado el 2026-12-02 (D27a) |
+| 2 ✓ | tomas-leche | Aprobada el 2026-11-20 | D20a–D20b. Datos del recién nacido, pañales y despertar, comprobados en la AAP el 2027-01-01; etiquetado de «6–8 tomas» del mes 1 hecho el 2026-11-22 y aprobado el 2026-12-02 (D27a) |
 | 3 ✓ | primeros-auxilios | Aprobada el 2026-11-20 | D21a–D21b. Citas comprobadas el 2026-12-31 (D97a) |
 | 4 ✓ | dosis-fiebre | Aprobada el 2026-11-20 | D22a. Citas y constantes del test comprobadas el 2026-12-31 (D95a) |
 | 5 ✓ | fiebre | Aprobada el 2026-11-21 | D23a. Citas comprobadas el 2027-01-01 |
 | 6 ✓ | cuando-urgencias (33 decisiones) | Aprobada el 2026-11-21, por sublotes | D8a–D8e (con D5e), D9a–D9c, D10a–D10e, D11a–D11e, D12a–D12g, D13a–D13d y D15a–D15e (D24a–D24c). Citas comprobadas el 2026-12-31 (D96a) |
-| 7 ✓ | temperatura-habitacion | Aprobada el 2026-11-22 | D25a (D16e; D16b–D16d ya confirmadas). Abierto aparte: comprobar a mano las frases sin cita (bloque 2) |
+| 7 ✓ | temperatura-habitacion | Aprobada el 2026-11-22 | D25a (D16e; D16b–D16d ya confirmadas). Frases sin cita comprobadas el 2027-01-01 (D115a) |
 | 8 ✓ | talla-zapato (Nivel 3) | Aprobada el 2026-11-22 | D26a–D26c. Limpieza hecha el 2026-11-22 (D26e–D26h), aprobada el 2026-11-26 |
 
 Tras cada lote se actualizan `09` (quitar «pendiente de confirmación») y las notas de verificación del inventario que digan «pendiente de aprobación».
 
-### 2. Comprobación manual de citas en PDF
-`validate:sources` no lee las citas de los PDF: sale un aviso «!» por cada una (esperado, no es error). Sí comprueba que cada PDF abre: si ya no existe o lleva a otro documento, sale un ✗ y el check queda en rojo (D53b). Abre el PDF (enlaces en `04`) y busca con Ctrl+F.
-- **primeros-auxilios:** hecha el 2026-12-31 (D97a), cotejada en los PDF originales del ERC y de la AEP.
-- **dosis-fiebre (4 avisos: AEP, Aragón y 2 OMS):** leídos y cotejados el 2026-12-31 (D95a) con un lector automático: frases de la AEP y de Aragón, las 10 filas de `GUIA` y las 366 cifras de la OMS coinciden. Los avisos «!» siguen saliendo porque el validador no lee PDF.
-- **fiebre (24 avisos en 2 PDF de «Lactante febril»: 19 de la AEP y 5 de la SEUP):** comprobadas por Claude en los PDF originales el 2027-01-01: todas son literales y las edades, cortes y cifras de la página coinciden. El protocolo no da cifras por axila, oído ni frente. La frase de Apiretal habla de menores de 3 años (ficha de la AEMPS, revisión de julio de 2026, leída con un lector automático). Con D100a se añaden 5 citas más (análisis de sangre), leídas ese día en los mismos PDF. Los avisos «!» siguen saliendo porque el validador no lee PDF.
-- **cuando-urgencias (97 avisos):** comprobadas por Claude en los PDF originales el 2026-12-31 (D96a): citas literales, tablas y los puntos que quedaron abiertos en D24a–D24c. Los avisos «!» siguen saliendo porque el validador no lee PDF.
-- **temperatura-habitacion (1 aviso, el PDF de la AEPap, y quizá otro por bloqueo de publications.aap.org):** AEPap p. 382 (22 °C, recién nacido; cita en el inventario) y, sin cita individual (D25a): no abrigar en exceso, colchón duro, sin almohadas ni cojines hasta los 2 años, no tener al bebé cerca de estufas o braseros. Política de la AAP (sin cifra; cita en el inventario) y Safe Sleep (cita en el inventario), sin cita individual: como mucho una capa más que un adulto cómodo, estudios de sobrecalentamiento y definición variable, capas mejor que mantas y sacos permitidos, no cubrir cabeza ni cara, gorros dentro de casa, mantas con peso, boca arriba en superficie firme, habitación de los padres al menos 6 meses y «pautas para el primer año». Guía de la Lullaby Trust (16–20 °C; cita en el inventario), sin cita individual: señales de calor y de frío, pecho o nuca, manos y pies más fríos que el tronco, ejemplos de ropa en 3 tramos, manta doblada = dos, sin mantas encima del saco ni sacos superpuestos, sacos por peso y bien ajustados, y por qué no da tabla de togs. Lo que no figure en su fuente se retira o se rotula como ajuste de babyFAQ (ficha aparte, Nivel 1, con test).
-- **vacunas (13 avisos: 11 del calendario común 2027, 1 de seguridad de las vacunas y 1 de «Lactante febril», esta ya comprobada):** comparar la tabla de la p. 1 del calendario con «Ver calendario completo» de la página; es una imagen con colores y el test la lleva transcrita. Cada diciembre, mirar si ya está el calendario del año siguiente.
-- **revisiones-pediatra (24 avisos: 21 del programa de la AEPap, 1 del calendario común 2027, 1 de alimentación complementaria y 1 de «Lactante febril», estas dos ya comprobadas):** las 21 citas de la AEPap aparecen en los PDF originales (comprobado por Claude el 2026-12-28). Queda la pasada a mano con Ctrl+F. Al salir el calendario 2028, actualizar a la vez que `vacunas`.
-- **peso-embarazo (13 avisos: 8 de la SEGO y 5 de la guía del Ministerio):** Claude ya las leyó en los PDF originales. Falta comparar a mano la tabla S-1 (resumen) y la 7-3 (capítulo 7) del IOM con «Tabla completa de recomendaciones»: su web no deja leerlas a programas.
-- **masaje-bebe (7 avisos: 6 de la ponencia del Gobierno Vasco y 1 de la AEP):** Claude las leyó a través de resúmenes con citas. Falta buscarlas con Ctrl+F en los dos PDF.
-- **bano-bebe (1 aviso: «Lactante febril»):** comprobada por Claude en el PDF original el 2027-01-01.
-- **fecha-parto (20 avisos: 14 de la SEGO y 6 del Ministerio):** Claude leyó en el original todos menos la guía de ecografía de la SEGO (2021, 3 citas), leída a través de resúmenes. Falta buscar con Ctrl+F esas 3.
-- **sueno-bebe (7 avisos: 3 de la guía del Ministerio y 4 de la AEPap):** leídas a través de resúmenes con citas. Falta buscarlas con Ctrl+F en los dos PDF.
-- **regresiones-sueno (8 citas en 2 PDF de la AEPap):** las 5 del Programa de Salud Infantil las leyó Claude en el PDF; faltan las 3 de «primeros 6 meses», leídas en un resumen con citas (son las mismas de `sueno-bebe`). Además, GitHub no puede abrir (403) el estudio de 1991 (118 bebés), Raising Children ni la Sleep Foundation: comprobarlos abriendo el enlace en el navegador.
-- **edad-corregida (10 avisos en 3 PDF: 6 de la SENeo, 2 de la AEPap y 2 del Ministerio):** Claude los leyó en el original. Falta la pasada a mano; en la SENeo, comparar las dos tablas de la p. 82 (sentarse y andar, filas 50 y 90).
-- **desarrollo (14 avisos en 4 PDF de la AEPap):** Claude los leyó en el original. Falta la pasada a mano. Las cifras de la OMS (sentarse, gatear, estar de pie y andar) están en dos tablas PDF enlazadas desde su página: compararlas con la tabla de «¿Cuándo empieza a andar un bebé?».
-- **patadas (5 avisos en 3 PDF: 3 de la Junta de Andalucía, 1 de la SEGO y 1 del hospital de Bath):** la de la SEGO la leyó Claude en el original. Falta buscar con Ctrl+F las 3 de la Junta (p. 9) y la del hipo.
-- **tamano-bebe (7 citas en PDF de la SEGO y del Ministerio):** son las mismas de `fecha-parto`; se comprueban en la misma pasada.
-- **semanas-a-meses (14 citas en PDF de la SEGO y del Ministerio):** casi todas son las de `fecha-parto`. Nuevas, leídas por Claude en el original: «FUM + 7 días + 1 año - 3 meses» (Ministerio, p. 22) y el ácido fólico los tres primeros meses (SEGO, p. 521).
-- **control-esfinteres (9 citas en un PDF de la AEPap, pp. 342–344):** Claude las leyó en el original. Falta la pasada a mano.
-- **denticion (3 citas en 2 PDF: 2 de la ADA y 1 de la AEPap, p. 302):** la de la AEPap la leyó Claude en el original. Falta comparar la tabla de la ADA (10 filas) con la página.
-- **denticion-alivio (2 citas en 2 PDF: 1 de la ADA y 1 de «Lactante febril»):** la de «Lactante febril», comprobada el 2027-01-01; la de la ADA es la de `denticion`.
-- **cuna-a-cama (3 citas en PDF: 1 de la AEPap y 2 de la OMS):** la de la AEPap la leyó Claude en el original; las de la OMS son las de `percentil`.
-- **calculadora-lactancia:** no hay PDF. La Tabla 1 de Koren es una imagen y la comprueba el test.
-- **introduccion-solidos (19 citas), solidos-agua (14) y alimentos-edad (15), del PDF de la AEP 2018:** comprobadas por Claude en el PDF original el 2027-01-01 (D110a): todas son literales. También las frases sin cita (prematuros, hierro, tomas de pecho, lácteos, sal y BLW). Corregidas las que no decían lo mismo. El PDF no da pauta de agua. Los avisos «!» siguen saliendo porque el validador no lee PDF.
-- **percentil (6 avisos, uno por PDF de la OMS):** abre cada PDF (enlaces en `04`) y comprueba con Ctrl+F las filas de los meses 0, 12, 24, 36 y 60: L, M y S frente a las 4 tablas `LMS` de `percentil.html` y a las filas ancla de `tests/percentil.spec.mjs`. Comprueba además que el PDF de longitud llega hasta el mes 24 y el de altura empieza en el mes 24 (D36e).
-- **contracciones (12 avisos: 6 del Ministerio y 6 de la Junta de Andalucía, todos PDF; las 2 de contracciones cada 5 y cada 10 minutos ya están comprobadas a mano por el autor, 2026-12-30):** abre los dos PDF (enlaces en `04`) y busca con Ctrl+F cada cita del inventario. Comprueba además, sin cita individual: que la guía del Ministerio hable de contracciones «progresivamente más frecuentes e intensas, rítmicas y dolorosas», de la exploración al llegar al hospital y de que ingresar en fase latente puede ser perjudicial; el alcance (gemelos, antes de la semana 37, bebés que no han crecido adecuadamente, problemas de salud de la madre); y «30 minutos» y «60 minutos» del alumbramiento. En la Junta (p. 9 del PDF): «examinarse el color del líquido y fijarse en la hora», «con o sin contracciones» y «dolor de cabeza muy intenso». Comprueba también si hay una versión posterior de la guía del Ministerio (edición de 2010). Lo que no figure se retira o se rotula como ajuste de babyFAQ (ficha aparte, Nivel 1, con test).
-- **ruido-bebe (23 citas en PDF; las 2 de En Familia, la de Lactancia Materna y las 6 de la AAP son HTML):** busca con Ctrl+F cada cita del inventario. Comprueba además: en la SEUP (tabla 3, p. 4), a qué edades corresponde cada rango, y en la p. 2 tiraje, aleteo, quejido y cabeceo; en el Libro blanco (pp. 95–96), la apnea más corta con bradicardia o hipoxemia; en laringitis, que la Tabla 2 incluya laringomalacia y cuerpo extraño; en «Catarro o resfriado», «más de 10 días», «más de 3 días» y el color del moco. Segunda parte: en reflujo (p. 21), que las medidas posturales aumenten el riesgo de muerte súbita; en estreñimiento (p. 228), sangre en heces y vómitos biliosos; en la AAP (llanto), «más de 2 horas» y «más de 8 horas»; en la AAP (regurgitación), llamar de inmediato por sangre o por vómito con fuerza. Lo que no figure se retira o se rotula como ajuste de babyFAQ.
-- **silla-coche (2 citas en PDF del Gobierno Vasco; las 4 tablas de la OMS se comprueban con `percentil`):** busca «respaldo al menos hasta los 135 cm» y «Desde el año 2006» (¿habla de modelos nuevos?). Las citas de BOE, DGT, R129 y AEPap son HTML. El R129 se enlaza en el BOE porque EUR-Lex devuelve una página vacía al validador (control antirrobots).
+### 2. Citas en PDF
+Cotejadas por Claude el 2027-01-01 (D115a): se descargaron todos los PDF que cita el inventario y se buscó cada cita en su texto. Aparecen todas; las que un programa no encuentra (una partida entre dos páginas en `ruido-bebe` y otra dentro de una figura en `cuando-urgencias`) se leyeron en la página. El autor no las ha repasado.
+
+`validate:sources` no lee las citas de los PDF: sale un aviso «!» por cada una (esperado, no es error). Sí comprueba que cada PDF abre: si ya no existe o lleva a otro documento, sale un ✗ y el check queda en rojo (D53b).
+
+Además de las citas, se compararon con el original:
+- **contracciones, ruido-bebe y patadas:** también las frases sin cita que salen de los PDF. No se ha encontrado una edición posterior de la guía del Ministerio de 2010.
+- **percentil:** los 732 valores L, M y S, iguales a los 6 PDF de la OMS. **cuna-a-cama:** las edades de los 89 cm.
+- **denticion:** la tabla de la ADA. **desarrollo:** la tabla de la OMS (sentarse, gatear, estar de pie y andar). **edad-corregida:** las dos tablas de la SENeo (p. 82). **vacunas:** la tabla de la p. 1 del calendario 2027.
+- **temperatura-habitacion y tomas-leche:** las frases sin cita, en la AEPap (PDF) y, con un lector automático que resume, en la AAP y la Lullaby Trust. Coinciden.
+- **peso-embarazo:** la tabla S-1 del IOM (totales y ritmo por semana), con el mismo lector: coincide.
+
+Queda sin comprobar en el original, porque su web no se deja leer:
+- **calculadora-lactancia:** los supuestos de Koren (ver bloque 4).
+- **regresiones-sueno:** GitHub no puede abrir (403) el estudio de 1991 (118 bebés), Raising Children ni la Sleep Foundation: comprobarlos abriendo el enlace en el navegador.
+
+Cada diciembre, mirar si ya está el calendario de vacunas del año siguiente y actualizar a la vez `vacunas` y `revisiones-pediatra`.
 
 ### 3. Calendario SEO (medir en Search Console)
 | Fechas | Herramienta | Base (2026-08-06 a 2026-11-03) |
@@ -238,7 +226,7 @@ Tras cada lote se actualizan `09` (quitar «pendiente de confirmación») y las 
 - **Reincorporaciones condicionadas a una fuente:** «prueba del vaso» (D12a, antes un documento oficial que la describa); pila de botón (D10b, antes una cita literal del capítulo 26 de la SEUP); valoración médica tras desobstruir a un niño (D9c, cita literal del ERC 2025); frase «recomendable no beber» con cita del Ministerio de Sanidad.
 - **Sin decidir (de `04`):** e-lactancia.org para `calculadora-lactancia`.
 - **Atribuciones de `calculadora-lactancia` sin comprobar en el artículo (D19a):** eliminación de 15 mg/dL por hora, altura de 1,62 m y «desde el inicio de la bebida» (la página y la FAQ se las atribuyen a Koren, PMC2213923), y la transcripción de la Tabla 1 del test frente a la imagen (incluida la casilla 74,8 kg / 11 bebidas). Si alguno no figura, la página debe decir que es un ajuste de babyFAQ.
-- **Atribuciones de `tomas-leche` sin comprobar en la AAP (D20a):** recién nacido de fórmula (30–60 ml en la primera semana, 8–12 tomas, cada 2–3 h), «5–6 pañales mojados desde el día 4–5» y «despertarlo si duerme más de 4–5 h». Abre las dos páginas de la AAP enlazadas en la página y busca cada dato con Ctrl+F. Si alguno no figura, la página debe quitarlo o decir que es un ajuste de babyFAQ (ficha aparte, Nivel 1).
+- **Atribuciones de `tomas-leche` (D20a):** comprobadas en las dos páginas de la AAP el 2027-01-01 (D115a): 30–60 ml la primera semana, cada 2–3 h y 8 tomas como mínimo, 5–6 pañales tras los primeros 4–5 días y despertarlo si duerme más de 4–5 h. El tope de 12 tomas no es literal: sale de repartir 24 h entre 2 h.
 - **primeros-auxilios, frases sin cita y cremas (D21b):** resuelto por D97a (2026-12-31).
 - **dosis-fiebre:** atribuciones a las fichas y constantes del test comprobadas el 2026-12-31 (D95a). Queda la pasada a ojo de D7d en escritorio (el «+» de edad sin taparse y el rango del ibuprofeno a 30 kg y 20 mg/mL: 10,0–15,0).
 - **talla-zapato, holgura de la tabla (D26f):** la página ya no dice «añade 5 mm»: el selector usa la medida del pie tal cual y la FAQ remite a la AAP (a un dedo de ancho al probar). Sin comprobar: si la tabla de cm a talla ya incluye holgura (a ojo, 12,0 cm da EU 20, lo que sugiere algo más de 1 cm). Compara 3 filas con la tabla de un fabricante; si la tabla no la incluyera, las tallas saldrían una talla corta y habría que corregir el texto o la tabla. «Última revisión: 22 de noviembre de 2026» refleja la comprobación de las afirmaciones con la AAP, no la de la tabla.
