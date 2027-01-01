@@ -385,6 +385,20 @@
     }
 {% endraw %}{% endblock %}
 
+{% block oscuro %}
+    /* Colores propios de esta página en modo oscuro (los comunes están en la plantilla) */
+    :root { --red: #ff968c; --red-bg: #431d1c; --amber: #e6b566; --amber-bg: #3a2c14; --green-bg: #203027; --para: #e29b7f; --para-dk: #f0c0ab; --para-bg: #38261e; --para-border: #6b4636; --ibu: #c6b0ee; --ibu-dk: #dccdf6; --ibu-bg: #2e2640; --ibu-border: #55467a; }
+    .badge { background: var(--blush); color: var(--terracota); }
+    .oms-warn, .mini-warn { border-color: #6e5626; color: #e6b566; }
+    .conc-btn, .info-block { background: rgba(255,255,255,0.06); }
+    .conc-btn .cb-brand, .info-lbl { color: var(--mid); }
+    .para-card .conc-btn.active, .ibu-card .conc-btn.active { color: var(--cream); }
+    .para-card .conc-btn.active .cb-brand, .ibu-card .conc-btn.active .cb-brand { color: rgba(28,21,18,0.85); }
+    .warnings { border-color: #a8443f; }
+    .warn-title { color: var(--red); }
+    .warn-item, .warn-item a { color: #f9cfca; }
+{% endblock %}
+
 {% block aviso %}{% raw %}
 <div id="offline-banner" class="offline-banner" role="alert">📴 Sin conexión — mostrando datos guardados</div>
 {% endraw %}{% endblock %}

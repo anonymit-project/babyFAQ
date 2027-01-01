@@ -184,6 +184,17 @@
   }
 {% endraw %}{% endblock %}
 
+{% block oscuro %}
+    /* Colores propios de esta página en modo oscuro (los comunes están en la plantilla) */
+    :root { --red: #ff968c; --red-bg: #431d1c; --red-border: #a8443f; --amber: #e6b566; --amber-bg: #3a2c14; --amber-border: #6e5626; --green: #95cda4; --green-bg: #203027; --green-border: #3f5f49; --blue: #a9ccee; --blue-bg: #1f2e40; --blue-border: #3c5a7c; --red-soft: #a8605b; --red-dark: #f9cfca; }
+    .badge { background: var(--red-bg); color: var(--red); }
+    /* El cartel del 112 y la cabecera de cada protocolo siguen en rojo vivo con letra blanca */
+    .emergency-banner, .protocol-header, .step-num { background: #c62f2f; }
+    .emergency-sub, .protocol-age { color: white; }
+    .training-note { color: #f0dcb4; }
+    .after-note { color: #cfe6d5; }
+{% endblock %}
+
 {% block contenido %}{% raw %}
   <header>
     <span class="badge">Emergencias · 0–12 meses</span>

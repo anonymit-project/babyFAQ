@@ -80,6 +80,14 @@
   }
 {% endraw %}{% endblock %}
 
+{% block oscuro %}
+    /* Colores propios de esta página en modo oscuro (los comunes están en la plantilla) */
+    :root { --blush: #4a3b70; --accent: #c6b0ee; --accent-bg: #2e2640; --line: rgba(203,181,168,0.2); --hot: #ff968c; --hot-bg: #431d1c; --cold: #a9ccee; --cold-bg: #1f2e40; }
+    .badge { background: var(--accent-bg); color: var(--accent); }
+    .sign-block.hot { color: #f9cfca; }
+    .sign-block.cold { color: #cfe0f2; }
+{% endblock %}
+
 {% block contenido %}{% raw %}
 
   <header>

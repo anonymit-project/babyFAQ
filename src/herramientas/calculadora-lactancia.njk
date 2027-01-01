@@ -190,6 +190,20 @@
   .disclaimer { font-size: 11px; color: var(--soft); text-align: center; line-height: 1.6; margin-top: 24px; padding: 0 8px; }
 {% endraw %}{% endblock %}
 
+{% block oscuro %}
+    /* Colores propios de esta página en modo oscuro (los comunes están en la plantilla) */
+    :root { --amber: #e6b566; --amber-bg: #3a2c14; --red-bg: #431d1c; --green-bg: #203027; --green-safe: #95cda4; --red-warn: #ff968c; }
+    .badge { background: var(--blush); color: var(--terracota); }
+    .drink-row.active { background: #38261e; }
+    .qty-btn { border-color: #8a5a48; }
+    .cta-btn { color: var(--cream); }
+    .cta-btn:hover { background: #edb199; }
+    .source-item a:hover { color: #edb199; }
+    .result.safe { border-color: #3f5f49; }
+    .result.wait { border-color: #6e5626; }
+    .result.careful { border-color: #a8443f; }
+{% endblock %}
+
 {% block contenido %}{% raw %}
   <header>
     <span class="badge">Lactancia &amp; alcohol</span>

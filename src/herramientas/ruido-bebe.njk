@@ -234,6 +234,19 @@
   .container > *:nth-child(4) { animation-delay: 0.15s; }
 {% endraw %}{% endblock %}
 
+{% block oscuro %}
+    /* Colores propios de esta página en modo oscuro (los comunes están en la plantilla) */
+    :root { --red: #ff968c; --red-bg: #431d1c; --red-border: #a8443f; --amber: #e6b566; --amber-bg: #3a2c14; --amber-border: #6e5626; --green: #95cda4; --green-bg: #203027; --green-border: #3f5f49; --terra-soft: #8a5a48; --terra-bg: #38261e; --terra-border: #6b4636; --green-soft: #3f5f49; }
+    .badge { background: var(--terra-bg); color: var(--terracota); }
+    .cat-pill.active { color: var(--cream); }
+    .alarm-dot.red { background: #f0524a; }
+    .alarm-dot.amber { background: #e8a930; }
+    .alarm-dot.green { background: #5fb07a; }
+    .verdict-block.normal .verdict-item { color: #cfe6d5; }
+    .verdict-block.watch .verdict-item { color: #f0dcb4; }
+    .verdict-block.urgent .verdict-item, .alert-item { color: #f9cfca; }
+{% endblock %}
+
 {% block contenido %}{% raw %}
 
   <header>

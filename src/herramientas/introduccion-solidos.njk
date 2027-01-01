@@ -188,6 +188,15 @@
   .disclaimer { font-size: 11px; color: var(--soft); text-align: center; line-height: 1.65; margin-top: 20px; padding: 0 8px; }
 {% endraw %}{% endblock %}
 
+{% block oscuro %}
+    /* Colores propios de esta página en modo oscuro (los comunes están en la plantilla) */
+    :root { --red: #ff968c; --red-bg: #431d1c; --red-border: #a8443f; --amber: #e6b566; --amber-bg: #3a2c14; --amber-border: #6e5626; --green: #95cda4; --green-bg: #203027; --green-border: #3f5f49; --blue: #a9ccee; --blue-bg: #1f2e40; --blue-border: #3c5a7c; --purple: #c6b0ee; --purple-bg: #2e2640; --purple-border: #55467a; --green-soft: #3f5f49; --peach-bg: #38261e; --peach-border: #6b4636; }
+    .badge { background: var(--green-bg); color: var(--green); }
+    .age-btn.active { color: var(--cream); }
+    .milk-note { color: #cfe0f2; }
+    .texture-note { color: #cfe6d5; }
+{% endblock %}
+
 {% block contenido %}
   <header>
     <span class="badge">Alimentación · 6–12 meses</span>
