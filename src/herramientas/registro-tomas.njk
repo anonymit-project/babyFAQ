@@ -1,0 +1,500 @@
+{% extends "layouts/herramienta.njk" %}
+
+{% block jsonld %}{% raw %}
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Registro de tomas del bebé",
+  "description": "Apunta con un toque las tomas de pecho, los biberones y los pañales, y consulta cuándo fue la última toma y de qué lado.",
+  "url": "https://babyfaq.es/registro-tomas.html",
+  "applicationCategory": "LifestyleApplication",
+  "operatingSystem": "Web",
+  "inLanguage": "es",
+  "isPartOf": { "@type": "WebSite", "url": "https://babyfaq.es" },
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "EUR" },
+  "publisher": { "@type": "Organization", "name": "babyFAQ", "url": "https://babyfaq.es" }
+}
+</script>
+{% endraw %}{% endblock %}
+
+{% block css %}{% raw %}
+  [hidden] { display: none !important; }
+  .container { padding-top: 24px; }
+  .back-link { margin-bottom: 16px; }
+  header { margin-bottom: 16px; }
+  h1 { margin-bottom: 6px; }
+  .subtitle { text-align: center; }
+  .card { padding: 18px; margin-bottom: 12px; }
+  .section-label { color: var(--mid); margin-bottom: 10px; }
+  button, select, input { font: inherit; color: inherit; }
+  button { cursor: pointer; touch-action: manipulation; }
+  button:focus-visible, select:focus-visible, input:focus-visible { outline: 3px solid var(--terracota); outline-offset: 2px; }
+
+  /* Última toma */
+  .ultima { text-align: center; }
+  .ultima .section-label { margin-bottom: 4px; }
+  .ultima-hace { font-family: 'Fraunces', serif; font-weight: 300; font-size: 32px; line-height: 1.2; }
+  .ultima-que { font-size: 17px; font-weight: 500; margin-top: 2px; }
+  .ultima-mas { font-size: 13px; color: var(--mid); margin-top: 6px; line-height: 1.5; min-height: 3em; white-space: pre-line; } /* dos líneas siempre: los botones no se mueven */
+
+  /* Botones de apuntar */
+  .pechos { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 12px; }
+  .pecho { min-height: 124px; border-radius: 24px; border: 2px solid transparent; line-height: 1.3; }
+  .pecho span { display: block; font-size: 14px; }
+  .pecho strong { display: block; font-family: 'Fraunces', serif; font-weight: 400; font-size: 26px; }
+  .pecho-izq { background: var(--blush); }
+  .pecho-der { background: #c5ddcc; }
+  .pecho:active, .otro:active { filter: brightness(0.93); }
+  .pecho.es-ultimo { border-color: var(--deep); }
+  .otros { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-bottom: 12px; }
+  .otro { min-height: 72px; padding: 6px 2px; border-radius: 16px; border: 1px solid var(--soft); background: var(--warm-white); font-size: 13px; line-height: 1.25; }
+  .otro span { display: block; font-size: 22px; line-height: 1.3; }
+
+  /* Lo que se acaba de apuntar */
+  .apuntado { border: 2px solid var(--sage); }
+  .apuntado-txt { font-size: 15px; font-weight: 500; text-align: center; margin-bottom: 12px; }
+  .fila { display: flex; align-items: center; justify-content: center; gap: 8px; margin-bottom: 10px; }
+  .fila-val { flex: 1; text-align: center; font-size: 17px; }
+  .boton { min-height: 48px; padding: 6px 14px; border-radius: 14px; border: 1px solid var(--soft); background: var(--cream); font-size: 14px; user-select: none; -webkit-user-select: none; }
+  .boton:active, .boton.pressing { background: var(--blush); }
+  .boton:disabled { opacity: 0.45; cursor: default; }
+  .boton-ancho { width: 100%; }
+  .boton-principal { background: var(--deep); border-color: var(--deep); color: var(--warm-white); }
+  .boton-principal:active { background: var(--mid); }
+
+  .aviso-guardar { background: #fdecea; color: #8f1919; border-radius: 14px; padding: 12px 14px; font-size: 14px; line-height: 1.5; margin-bottom: 12px; }
+
+  /* Últimas 24 horas y registro */
+  .resumen { list-style: none; font-size: 15px; line-height: 1.5; margin-bottom: 14px; }
+  .resumen li { display: flex; justify-content: space-between; gap: 12px; padding: 6px 0; border-bottom: 1px solid rgba(196,168,152,0.25); }
+  .resumen span { text-align: right; }
+  .vacio, .nota { font-size: 14px; color: var(--mid); line-height: 1.5; }
+  .nota { font-size: 13px; margin-top: 10px; }
+  .estado { font-size: 13px; color: var(--mid); text-align: center; margin-top: 8px; }
+  .estado textarea { width: 100%; height: 120px; margin-top: 6px; font: inherit; padding: 8px; border: 1px solid var(--soft); border-radius: 8px; }
+  .dia { font-family: 'DM Sans', sans-serif; font-size: 14px; font-weight: 500; margin: 14px 0 4px; }
+  .dia:first-child { margin-top: 0; }
+  .lineas { list-style: none; }
+  .linea { width: 100%; min-height: 46px; display: flex; align-items: center; gap: 12px; text-align: left; background: none; border: none; border-bottom: 1px solid rgba(196,168,152,0.25); font-size: 15px; padding: 6px 2px; }
+  .linea-hora { font-variant-numeric: tabular-nums; color: var(--mid); min-width: 44px; }
+  .linea-que { flex: 1; }
+  .linea-editar { font-size: 13px; color: var(--mid); text-decoration: underline; }
+  .registro-pie { display: flex; flex-direction: column; gap: 8px; margin-top: 14px; }
+
+  dialog { margin: auto auto 0; width: 100%; max-width: 440px; border: none; border-radius: 24px 24px 0 0; padding: 22px 20px 28px; background: var(--warm-white); color: var(--deep); }
+  dialog::backdrop { background: rgba(61,43,31,0.5); }
+  dialog h2 { font-family: 'Fraunces', serif; font-weight: 400; font-size: 22px; margin-bottom: 14px; }
+  dialog label { display: block; font-size: 14px; color: var(--mid); margin-bottom: 12px; }
+  dialog select, dialog input { display: block; width: 100%; min-width: 0; min-height: 48px; font-size: 16px; color: var(--deep); margin-top: 4px; padding: 8px 12px; border: 1px solid var(--soft); border-radius: 12px; background: var(--cream); }
+  dialog .boton { margin-top: 8px; }
+
+  .seo-section h2:not(:first-child) { margin-top: 32px; }
+  .seo-section a { color: var(--terracota); }
+
+  @media (min-width: 640px) {
+    .container { padding-top: 40px; }
+    .columnas { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; align-items: start; }
+    dialog { margin: auto; border-radius: 24px; }
+  }
+{% endraw %}{% endblock %}
+
+{% block contenido %}
+  <header>
+    <h1>Registro de <em>tomas</em></h1>
+    <p class="subtitle">Un toque y queda apuntada la hora.</p>
+  </header>
+
+  <div class="columnas">
+    <div>
+      <div class="card ultima" id="ultima">
+        <div class="section-label">Última toma</div>
+        <p class="ultima-hace" id="ultima-hace">Sin apuntar</p>
+        <p class="ultima-que" id="ultima-que">Toca un botón cuando empiece la toma</p>
+        <p class="ultima-mas" id="ultima-mas"></p>
+      </div>
+
+      <p class="aviso-guardar" id="aviso-guardar" role="alert" hidden>Este navegador no deja guardar el registro: se perderá al cerrar la página. Suele pasar en modo privado o con la memoria llena.</p>
+
+      <div class="pechos">
+        <button type="button" class="pecho pecho-izq" data-apuntar="izq" aria-label="Apuntar pecho izquierdo"><span>Pecho</span><strong>Izquierdo</strong></button>
+        <button type="button" class="pecho pecho-der" data-apuntar="der" aria-label="Apuntar pecho derecho"><span>Pecho</span><strong>Derecho</strong></button>
+      </div>
+      <div class="otros">
+        <button type="button" class="otro" data-apuntar="bib" aria-label="Apuntar biberón"><span aria-hidden="true">🍼</span>Biberón</button>
+        <button type="button" class="otro" data-apuntar="pis" aria-label="Apuntar pañal con pis"><span aria-hidden="true">💧</span>Pis</button>
+        <button type="button" class="otro" data-apuntar="caca" aria-label="Apuntar pañal con caca"><span aria-hidden="true">💩</span>Caca</button>
+        <button type="button" class="otro" data-apuntar="ambos" aria-label="Apuntar pañal con pis y caca"><span aria-hidden="true">💧💩</span>Las dos</button>
+      </div>
+
+      <div class="card apuntado" id="apuntado" hidden>
+        <p class="apuntado-txt" id="apuntado-txt" role="status"></p>
+        <div class="fila" id="fila-ml">
+          <button type="button" class="boton hold-btn" id="ml-menos" aria-label="Quitar 10 ml">− 10</button>
+          <span class="fila-val" id="ml-val">Sin cantidad</span>
+          <button type="button" class="boton hold-btn" id="ml-mas" aria-label="Añadir 10 ml">+ 10</button>
+        </div>
+        <div class="fila">
+          <button type="button" class="boton hold-btn" id="antes" aria-label="Poner la hora 5 minutos antes" style="flex:1">5 min antes</button>
+          <button type="button" class="boton hold-btn" id="despues" aria-label="Poner la hora 5 minutos después" style="flex:1">5 min después</button>
+        </div>
+        <button type="button" class="boton boton-ancho" id="deshacer" aria-label="Deshacer lo último apuntado">Deshacer</button>
+      </div>
+    </div>
+
+    <div>
+      <div class="card">
+        <div class="section-label">Últimas 24 horas</div>
+        <ul class="resumen" id="resumen"></ul>
+        <button type="button" class="boton boton-ancho boton-principal" id="enviar" aria-label="Enviar las últimas 24 horas" disabled>Enviar las últimas 24 horas</button>
+        <div class="estado" id="enviar-estado" role="status"></div>
+      </div>
+
+      <div class="card">
+        <div class="section-label">Registro</div>
+        <div id="registro"></div>
+        <div class="registro-pie">
+          <button type="button" class="boton" id="ver-mas" aria-label="Ver días anteriores" hidden>Ver días anteriores</button>
+          <button type="button" class="boton" id="borrar-todo" aria-label="Borrar todo el registro" hidden>Borrar todo</button>
+        </div>
+        <p class="nota">Se guarda solo en este móvil. Si cambias de móvil o borras los datos del navegador, se pierde.</p>
+      </div>
+    </div>
+  </div>
+
+  <dialog id="editor" aria-labelledby="editor-titulo">
+    <form id="editor-form" novalidate>
+      <h2 id="editor-titulo">Corregir</h2>
+      <label>Qué fue
+        <select id="ed-tipo">
+          <option value="izq">Pecho izquierdo</option>
+          <option value="der">Pecho derecho</option>
+          <option value="bib">Biberón</option>
+          <option value="pis">Pañal con pis</option>
+          <option value="caca">Pañal con caca</option>
+          <option value="ambos">Pañal con pis y caca</option>
+        </select>
+      </label>
+      <label>Día y hora <input type="datetime-local" id="ed-hora"></label>
+      <label id="ed-ml-fila">Cantidad en ml (opcional) <input type="number" id="ed-ml" inputmode="numeric" min="0" max="500"></label>
+      <p class="estado" id="ed-error" role="alert"></p>
+      <button type="submit" class="boton boton-ancho boton-principal" aria-label="Guardar los cambios">Guardar</button>
+      <button type="button" class="boton boton-ancho" id="ed-borrar" aria-label="Borrar esta línea">Borrar esta línea</button>
+      <button type="button" class="boton boton-ancho" id="ed-cancelar" aria-label="Cancelar">Cancelar</button>
+    </form>
+  </dialog>
+
+  <script defer src="/compartir.js"></script>
+
+  <div class="seo-section">
+    <h2>¿Cómo se usa el registro de tomas?</h2>
+    <p>Está pensado para usarlo con una mano y de madrugada. Cuando el bebé empiece a mamar, toca <strong>Izquierdo</strong> o <strong>Derecho</strong>, contando desde quien da el pecho. La hora se apunta sola. Si en la misma toma mama de los dos lados, toca también el otro botón cuando cambies.</p>
+    <p>Arriba verás siempre cuánto hace de la última toma, a qué hora empezó y de qué lado fue. El botón de ese lado queda marcado con un borde oscuro, para que lo encuentres de un vistazo.</p>
+    <p>Con el biberón puedes añadir los mililitros: deja pulsado el botón para ir más rápido. La cantidad es opcional. El primer toque recupera la del último biberón. Los pañales tienen tres botones, según lo que lleven.</p>
+
+    <h2>¿Y si me equivoco de botón?</h2>
+    <p>Toca <strong>Deshacer</strong>, justo debajo de los botones. Para corregir algo más antiguo, toca su línea en el registro: puedes cambiar el lado, el día, la hora o la cantidad, o borrarla. Si tocas dos veces seguidas el mismo botón sin querer, solo se apunta una.</p>
+
+    <h2>¿Para qué sirve apuntar las tomas?</h2>
+    <p>Con poco sueño es fácil olvidar a qué hora fue la última toma o con qué pecho. Apuntarlo te quita esa cuenta de la cabeza y ayuda a que quien tome el relevo sepa cómo ha ido la noche.</p>
+    <p>También sirve para la consulta: si te preguntan cada cuánto come o cuántos pañales moja, tienes las últimas 24 horas resumidas. El resumen cuenta cada pecho por separado, así que una toma de los dos lados suma uno en cada uno.</p>
+    <p>No es una obligación. Si apuntar te agobia más de lo que te ayuda, puedes dejarlo cuando quieras.</p>
+
+    <h2>¿Cómo evito perder el registro?</h2>
+    <p>Lo apuntado vive en el navegador de este móvil. Se pierde si borras sus datos, si usas el modo privado o si cambias de teléfono. En iPhone, además, Safari puede borrar lo que guarda una web si pasas siete días usando el navegador sin entrar en ella.</p>
+    <p>Lo más práctico es instalar babyFAQ en la pantalla de inicio desde la <a href="/">portada</a>. En iPhone, hazlo antes de empezar a apuntar: la web instalada guarda su propio registro, aparte del de Safari. Y si algo te importa conservarlo, envíate el resumen de vez en cuando.</p>
+
+    <h2>Preguntas frecuentes</h2>
+{% for item in faq %}
+    <div class="faq-item">
+      <h3>{{ item.q }}</h3>
+      <p>{{ item.a | safe }}</p>
+    </div>
+{% endfor %}
+  </div>
+
+  <p class="disclaimer">Última revisión: {{ ultimaRevision | fechaLarga }}<br>Esta herramienta solo ordena lo que apuntas. No valora si tu bebé come lo suficiente y no sustituye a tu pediatra ni a tu matrona.</p>
+{% endblock %}
+
+{% block script %}{% raw %}
+<script>
+const CLAVE = 'babyfaq_tomas_v1';
+const TIPOS = {
+  izq: 'Pecho izquierdo', der: 'Pecho derecho', bib: 'Biberón',
+  pis: 'Pañal con pis', caca: 'Pañal con caca', ambos: 'Pañal con pis y caca'
+};
+const TOMAS = ['izq', 'der', 'bib'];
+const MIN = 60000, DIA = 24 * 60 * MIN;
+const ML_MAX = 500;
+const DOBLE_TOQUE = 2000;
+const $ = id => document.getElementById(id);
+
+let lineas = [];          // { id, tipo, hora (ms), ml? }, de la más antigua a la más nueva
+let reciente = null;      // id de lo último apuntado en esta visita
+let ultimoToque = { tipo: null, cuando: 0 };
+let diasVistos = 3;
+let editando = null;
+
+// ── Guardar y leer ──
+const orden = (a, b) => a.hora - b.hora || a.id - b.id;
+function leer() {
+  let v;
+  try { v = JSON.parse(localStorage.getItem(CLAVE)); } catch { return; }
+  lineas = (Array.isArray(v) ? v : []).filter(l => l && TIPOS[l.tipo] && Number.isFinite(l.hora) && Number.isFinite(l.id)).sort(orden);
+}
+function guardar() {
+  lineas.sort(orden);
+  let bien = true;
+  try { localStorage.setItem(CLAVE, JSON.stringify(lineas)); } catch { bien = false; }
+  $('aviso-guardar').hidden = bien;
+  pintar();
+}
+// Si no se puede guardar, lo que manda es lo que hay en pantalla
+function releer() { if ($('aviso-guardar').hidden) leer(); }
+const buscar = id => lineas.find(l => l.id === id);
+
+// ── Textos ──
+const hhmm = ms => new Date(ms).toLocaleTimeString('es-ES', { hour: '2-digit', minute: '2-digit' });
+const claveDia = ms => new Date(ms).toDateString();
+function nombreDia(ms) {
+  const ayer = new Date(); ayer.setDate(ayer.getDate() - 1);
+  const fecha = new Date(ms).toLocaleDateString('es-ES', { weekday: 'long', day: 'numeric', month: 'long' });
+  if (claveDia(ms) === claveDia(Date.now())) return `Hoy, ${fecha}`;
+  if (claveDia(ms) === ayer.toDateString()) return `Ayer, ${fecha}`;
+  return fecha[0].toUpperCase() + fecha.slice(1);
+}
+function hace(ms) {
+  const m = Math.floor((Date.now() - ms) / MIN);
+  if (m < 1) return 'Ahora mismo';
+  if (m < 60) return `Hace ${m} min`;
+  const h = Math.floor(m / 60);
+  if (h < 24) return `Hace ${h} h${m % 60 ? ` ${m % 60} min` : ''}`;
+  const d = Math.floor(h / 24);
+  return d === 1 ? 'Hace 1 día' : `Hace ${d} días`;
+}
+const texto = l => TIPOS[l.tipo] + (l.tipo === 'bib' && l.ml ? `, ${l.ml} ml` : '');
+
+function resumen24() {
+  const ult = lineas.filter(l => l.hora > Date.now() - DIA);
+  const n = (...t) => ult.filter(l => t.includes(l.tipo)).length;
+  const ml = ult.reduce((s, l) => s + (l.tipo === 'bib' && l.ml || 0), 0);
+  const sinMl = ult.filter(l => l.tipo === 'bib' && !l.ml).length;
+  const panales = n('pis', 'caca', 'ambos');
+  return {
+    ult,
+    filas: [
+      ['Pecho izquierdo', String(n('izq'))],
+      ['Pecho derecho', String(n('der'))],
+      ['Biberones', `${n('bib')}${ml ? ` (${ml} ml${sinMl ? `, ${sinMl} sin cantidad` : ''})` : ''}`],
+      ['Pañales', `${panales}${panales ? ` (${n('pis', 'ambos')} con pis, ${n('caca', 'ambos')} con caca)` : ''}`]
+    ]
+  };
+}
+
+// ── Pantalla ──
+function pintarArriba() {
+  const ultimaDe = tipos => lineas.filter(l => tipos.includes(l.tipo)).pop();
+  const toma = ultimaDe(TOMAS), pecho = ultimaDe(['izq', 'der']), panal = ultimaDe(['pis', 'caca', 'ambos']);
+  const cuando = l => claveDia(l.hora) === claveDia(Date.now()) ? hhmm(l.hora)
+    : `${hhmm(l.hora)} del ${new Date(l.hora).toLocaleDateString('es-ES', { day: 'numeric', month: 'long' })}`;
+  $('ultima-hace').textContent = toma ? hace(toma.hora) : 'Sin apuntar';
+  $('ultima-que').textContent = toma ? `${texto(toma)} · ${cuando(toma)}` : 'Toca un botón cuando empiece la toma';
+  const mas = [];
+  if (pecho && pecho !== toma) mas.push(`${TIPOS[pecho.tipo]}: ${hace(pecho.hora).toLowerCase()}`);
+  if (panal) mas.push(`Último pañal: ${hace(panal.hora).toLowerCase()}`);
+  $('ultima-mas').textContent = mas.join('\n');
+  for (const t of ['izq', 'der']) document.querySelector(`[data-apuntar="${t}"]`).classList.toggle('es-ultimo', !!pecho && pecho.tipo === t);
+
+  const r = resumen24();
+  $('resumen').innerHTML = r.filas.map(([a, b]) => `<li>${a}<span>${b}</span></li>`).join('');
+  $('enviar').disabled = !r.ult.length;
+}
+function pintarReciente() {
+  const l = buscar(reciente);
+  $('apuntado').hidden = !l;
+  if (!l) return;
+  $('apuntado-txt').textContent = `✓ ${TIPOS[l.tipo]}, a las ${hhmm(l.hora)}`;
+  $('fila-ml').hidden = l.tipo !== 'bib';
+  $('ml-val').textContent = l.ml ? `${l.ml} ml` : 'Sin cantidad';
+}
+function pintarRegistro() {
+  const dias = new Map();
+  for (const l of [...lineas].reverse()) {
+    const d = claveDia(l.hora);
+    dias.set(d, [...(dias.get(d) || []), l]);
+  }
+  $('registro').innerHTML = [...dias.values()].slice(0, diasVistos).map(ls => `
+    <h2 class="dia">${nombreDia(ls[0].hora)}</h2>
+    <ul class="lineas">${ls.map(l => `
+      <li><button type="button" class="linea" data-id="${l.id}" aria-label="Corregir: ${texto(l)}, ${hhmm(l.hora)}">
+        <span class="linea-hora">${hhmm(l.hora)}</span><span class="linea-que">${texto(l)}</span><span class="linea-editar">Corregir</span>
+      </button></li>`).join('')}</ul>`).join('') || '<p class="vacio">Aquí saldrá todo lo que apuntes, por días.</p>';
+  $('ver-mas').hidden = dias.size <= diasVistos;
+  $('borrar-todo').hidden = !lineas.length;
+}
+function pintar() { pintarArriba(); pintarReciente(); pintarRegistro(); }
+
+// ── Apuntar y retocar lo último ──
+function apuntar(tipo) {
+  const ahora = Date.now();
+  if (ultimoToque.tipo === tipo && ahora - ultimoToque.cuando < DOBLE_TOQUE) return;
+  ultimoToque = { tipo, cuando: ahora };
+  releer();
+  reciente = Math.max(ahora, ...lineas.map(l => l.id + 1));
+  lineas.push({ id: reciente, tipo, hora: ahora });
+  guardar();
+}
+function retocar(cambio) {
+  releer();
+  const l = buscar(reciente);
+  if (!l) return pintar();
+  cambio(l);
+  guardar();
+}
+const moverHora = min => retocar(l => { l.hora = Math.min(l.hora + min * MIN, Date.now()); });
+const moverMl = paso => retocar(l => {
+  if (l.ml) l.ml = Math.min(ML_MAX, Math.max(0, l.ml + paso));
+  else {
+    const anterior = lineas.filter(o => o.tipo === 'bib' && o.ml && o.id !== l.id).pop();
+    l.ml = anterior ? anterior.ml : paso > 0 ? paso : 0;
+  }
+});
+
+document.querySelectorAll('[data-apuntar]').forEach(b => b.addEventListener('click', () => apuntar(b.dataset.apuntar)));
+$('deshacer').addEventListener('click', () => {
+  releer();
+  lineas = lineas.filter(l => l.id !== reciente);
+  reciente = null;
+  ultimoToque = { tipo: null, cuando: 0 };
+  guardar();
+});
+
+// Mantener pulsado para repetir, cada vez más rápido
+function mantener(el, accion) {
+  let espera = null, repite = null, veces = 0;
+  function empezar() {
+    parar();
+    el.classList.add('pressing');
+    accion(); veces = 1;
+    espera = setTimeout(() => {
+      repite = setInterval(() => {
+        accion();
+        if (++veces === 10) { clearInterval(repite); repite = setInterval(accion, 80); }
+      }, 180);
+    }, 400);
+  }
+  function parar() { clearTimeout(espera); clearInterval(repite); el.classList.remove('pressing'); }
+  el.addEventListener('touchstart', e => { e.preventDefault(); empezar(); }, { passive: false });
+  el.addEventListener('touchend', parar);
+  el.addEventListener('touchcancel', parar);
+  el.addEventListener('mousedown', e => { if (e.button === 0) empezar(); });
+  el.addEventListener('mouseup', parar);
+  el.addEventListener('mouseleave', parar);
+  // Con teclado o lector de pantalla llega un clic sin ratón
+  el.addEventListener('click', e => { if (e.detail === 0) accion(); });
+}
+mantener($('antes'), () => moverHora(-5));
+mantener($('despues'), () => moverHora(5));
+mantener($('ml-menos'), () => moverMl(-10));
+mantener($('ml-mas'), () => moverMl(10));
+
+// ── Corregir una línea ──
+const paraCampo = ms => {
+  const d = new Date(ms), p = n => String(n).padStart(2, '0');
+  return `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())}T${p(d.getHours())}:${p(d.getMinutes())}`;
+};
+const verMl = () => { $('ed-ml-fila').hidden = $('ed-tipo').value !== 'bib'; };
+$('ed-tipo').addEventListener('change', verMl);
+$('registro').addEventListener('click', e => {
+  const b = e.target.closest('[data-id]');
+  const l = b && buscar(Number(b.dataset.id));
+  if (!l) return;
+  editando = l.id;
+  $('ed-tipo').value = l.tipo;
+  $('ed-hora').value = paraCampo(l.hora);
+  $('ed-hora').max = paraCampo(Date.now());
+  $('ed-ml').value = l.ml || '';
+  $('ed-error').textContent = '';
+  verMl();
+  $('editor').showModal();
+});
+$('editor-form').addEventListener('submit', e => {
+  e.preventDefault();
+  releer();
+  const l = buscar(editando);
+  if (!l) { $('editor').close(); return pintar(); }
+  const campo = $('ed-hora').value;
+  const hora = new Date(campo).getTime();
+  const ml = Math.round(Number($('ed-ml').value));
+  if (!Number.isFinite(hora)) { $('ed-error').textContent = 'Pon el día y la hora.'; return; }
+  if (hora > Date.now()) { $('ed-error').textContent = 'Esa hora aún no ha llegado. Revisa el día.'; return; }
+  if ($('ed-tipo').value === 'bib' && !(ml >= 0 && ml <= ML_MAX)) { $('ed-error').textContent = `Pon una cantidad entre 0 y ${ML_MAX} ml.`; return; }
+  l.tipo = $('ed-tipo').value;
+  // Sin tocar la hora se conservan los segundos, para no cambiar el orden
+  if (campo !== paraCampo(l.hora)) l.hora = hora;
+  if (l.tipo === 'bib' && ml) l.ml = ml; else delete l.ml;
+  $('editor').close();
+  guardar();
+});
+$('ed-borrar').addEventListener('click', () => {
+  if (!confirm('¿Borrar esta línea? No se puede deshacer.')) return;
+  releer();
+  lineas = lineas.filter(l => l.id !== editando);
+  $('editor').close();
+  guardar();
+});
+$('ed-cancelar').addEventListener('click', () => $('editor').close());
+
+$('ver-mas').addEventListener('click', () => { diasVistos += 7; pintarRegistro(); });
+$('borrar-todo').addEventListener('click', () => {
+  if (!confirm('¿Borrar todo el registro? No se puede deshacer.')) return;
+  lineas = []; reciente = null; diasVistos = 3;
+  guardar();
+});
+
+// ── Enviar el resumen ──
+function textoResumen() {
+  const r = resumen24();
+  const partes = ['Registro de tomas, últimas 24 horas', ...r.filas.map(([a, b]) => `${a}: ${b}`)];
+  let dia = '';
+  for (const l of r.ult) {
+    if (claveDia(l.hora) !== dia) { dia = claveDia(l.hora); partes.push('', nombreDia(l.hora).replace(/^(Hoy|Ayer), /, '')); }
+    partes.push(`${hhmm(l.hora)} ${texto(l)}`);
+  }
+  return partes.join('\n');
+}
+$('enviar').addEventListener('click', async () => {
+  const estado = $('enviar-estado');
+  const text = textoResumen();
+  estado.textContent = '';
+  if (navigator.share) {
+    try { await navigator.share({ text }); return; }
+    catch (e) { if (e.name === 'AbortError' || e.name === 'InvalidStateError') return; }
+  }
+  try {
+    await navigator.clipboard.writeText(text);
+    estado.textContent = 'Resumen copiado. Ya puedes pegarlo en un chat.';
+  } catch {
+    estado.textContent = 'Copia este resumen:';
+    const campo = document.createElement('textarea');
+    campo.readOnly = true;
+    campo.value = text;
+    campo.setAttribute('aria-label', 'Resumen de las últimas 24 horas');
+    estado.append(campo);
+    campo.select();
+  }
+});
+
+// Al volver a la página o si se apunta desde otra pestaña, ponerse al día
+function alDia() { releer(); pintar(); }
+document.addEventListener('visibilitychange', () => { if (!document.hidden) alDia(); });
+window.addEventListener('pageshow', e => { if (e.persisted) alDia(); });
+window.addEventListener('storage', e => { if (e.key === CLAVE || e.key === null) alDia(); });
+setInterval(pintarArriba, 20000);
+
+leer();
+pintar();
+</script>
+{% endraw %}{% endblock %}

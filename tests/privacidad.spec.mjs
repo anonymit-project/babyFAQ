@@ -29,7 +29,7 @@ test('si una página nueva guarda datos en el móvil, hay que contarlo aquí', (
     ...readdirSync('src/herramientas').filter(f => f.endsWith('.njk')).map(f => `src/herramientas/${f}`),
   ].filter(f => readFileSync(f, 'utf8').includes('localStorage'))
     .map(f => path.basename(f).replace(/\.(html|njk)$/, ''));
-  expect(conGuardado.sort()).toEqual(['bolsa-hospital', 'contracciones', 'patadas']);
+  expect(conGuardado.sort()).toEqual(['bolsa-hospital', 'contracciones', 'patadas', 'registro-tomas']);
   const html = readFileSync('_site/privacidad.html', 'utf8');
   for (const s of conGuardado) expect(html, s).toContain(`href="/${s}.html"`);
 });

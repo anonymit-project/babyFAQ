@@ -2,7 +2,7 @@
 // Con internet: siempre la versión nueva. Sin conexión, o si la red
 // tarda más de 5 segundos: la copia guardada (D55f, D56b)
 
-const CACHE_NAME = 'babyfaq-v4';
+const CACHE_NAME = 'babyfaq-v5';
 const NETWORK_TIMEOUT_MS = 5000;
 
 // Páginas y assets a precachear en la instalación
@@ -14,6 +14,7 @@ const PRECACHE_URLS = [
   '/fiebre.html',
   '/dosis-fiebre.html',
   '/tomas-leche.html',
+  '/registro-tomas.html',
   '/alimentos-edad.html',
   '/percentil.html',
   '/talla-zapato.html',

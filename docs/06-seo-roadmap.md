@@ -7,9 +7,9 @@ Base real: 27 sesiones en 90 días (ver `ESTADO.md`). El cuello de botella es la
 Verificar en Search Console a las 4–6 semanas si mejora el CTR (p. ej. "calculadora alcohol lactancia", posición 4,3 sin clics en el periodo medido).
 Meta de calculadora-lactancia reescrita 2026-11-10 (sin “con total seguridad”); medir del 8 al 22 de dic. (Calendario completo de mediciones: `ESTADO.md`, bloque 3.)
 - **Fase 2 — Texto en la página de inicio:** 300–400 palabras con keywords naturales por categoría, sin cambiar la estructura visual.
-- **Fase 3 — Interlinking sistemático:** usar `relacionadas` de `data/inventario.json`; bloque "Herramientas relacionadas" consistente en las 42.
+- **Fase 3 — Interlinking sistemático:** usar `relacionadas` de `data/inventario.json`; bloque "Herramientas relacionadas" consistente en las 43.
 - **Fase 4 — Autoridad externa (backlinks):** ahora es la palanca más importante. Primera ronda el 2026-12-28: el autor envió un correo a cada uno de estos: Microsiervos, Bebés y Más, WWWhat's New y El Club de los Padres Primerizos (reserva sin usar: Primerizalia). Revisar respuestas y enlaces hacia el 2027-01-25. Descartados: Menéame (sus condiciones prohíben usarlo solo para promocionar una web) y Reddit r/padres (es el foro de un equipo de béisbol). Sin comprobar sus normas: BabyCenter, ForoBebé, Crianza Natural, ForoCoches y Madresfera. Sin enlaces pagados ni intercambios. Se envía una vez por sitio, desde un correo sin el nombre del autor.
-- **Fase 5 — Nuevas herramientas (gaps):** crisis-lactancia, alimentacion-embarazo, costras-cabeza, reflujo-bebe, hitos-habla, papillas-bebe. Hecha: ruido-blanco (2026-12-28, D57a). Las de salud entran con Nivel y fuentes desde el primer día.
+- **Fase 5 — Nuevas herramientas (gaps):** crisis-lactancia, alimentacion-embarazo, costras-cabeza, reflujo-bebe, hitos-habla, papillas-bebe. Hechas: ruido-blanco (2026-12-28, D57a) y registro-tomas (2027-01-01, D111a). Las de salud entran con Nivel y fuentes desde el primer día.
 - **Fase 6 — Monetización:** aplazada; ver `07-monetizacion.md`.
 
 ## Visibilidad en asistentes de IA

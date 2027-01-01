@@ -149,6 +149,8 @@ Actualizar al terminar cada sesión. Última actualización: 2027-01-01.
 - Migración de `cuando-urgencias` a Eleventy (2027-01-01, D109a): se ve y funciona igual; textos, datos y JS idénticos al original. Novena y última de las 9: no queda ninguna de Nivel 1 sin migrar.
 - Citas de `introduccion-solidos`, `solidos-agua` y `alimentos-edad` comprobadas en el PDF de la AEP 2018 (2027-01-01, D110a): todas literales. Corregidas las frases que no coincidían: manzana y zanahoria crudas, nitratos, sal desde los 3 años, bebidas azucaradas, zumos, edulcorantes, avena y alergias.
 
+- Herramienta nueva `registro-tomas` (2027-01-01, D111a–D111c, Nivel 3): un botón por pecho, biberón y pañales; última toma y su lado arriba, últimas 24 horas y envío del resumen. Todo se guarda solo en el móvil (clave `babyfaq_tomas_v1`). Sin datos de salud. Test nuevo `tests/registro-tomas.spec.mjs`; alta en portada, `sitemap.xml`, `sw.js` (caché v5), privacidad, `pages.yml` y `validate.yml`. Sin probar en un móvil real. Sin contestar por el autor: si quiere apuntar también la duración.
+
 ## Siguiente
 - Hacia el 2027-01-28, mirar si «48/50/60 semanas cuántos meses son» (puesto ~11) sube tras D94a. Medir «tabla alcohol lactancia» del 2027-01-28 al 2027-02-11.
 0. Recuperar utilidad (propuesta del repaso D70a; hechas la 1, `calculadora-lactancia`, la 2, agua y comidas al día, la 3, `contracciones`, la 4, `temperatura-habitacion`, la 5, `porteo`, y la 6, `masaje-bebe` y `ruido-bebe`): lista terminada.
