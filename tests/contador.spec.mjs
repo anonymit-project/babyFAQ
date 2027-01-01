@@ -58,7 +58,7 @@ test('al abrir cada página se envía una visita y no se guarda nada en el naveg
   }
   expect(await context.cookies()).toEqual([]);
   expect(errores).toEqual([]);
-  expect(ajenos.filter(h => !/^fonts\.(googleapis|gstatic)\.com$/.test(h))).toEqual([]);
+  expect(ajenos).toEqual([]);
 });
 
 test('el contador no usa cookies y solo guarda algo si se pide no contar', () => {

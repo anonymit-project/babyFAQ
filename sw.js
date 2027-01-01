@@ -2,7 +2,7 @@
 // Con internet: siempre la versión nueva. Sin conexión, o si la red
 // tarda más de 5 segundos: la copia guardada (D55f, D56b)
 
-const CACHE_NAME = 'babyfaq-v6';
+const CACHE_NAME = 'babyfaq-v7';
 const NETWORK_TIMEOUT_MS = 5000;
 
 // Páginas y assets a precachear en la instalación
@@ -26,6 +26,13 @@ const PRECACHE_URLS = [
   '/vigencia.js',
   '/favicon.svg',
   '/manifest.json',
+  '/fonts/letras.css',
+  '/fonts/letras-opsz.css',
+  '/fonts/dm-sans-latin.woff2',
+  '/fonts/fraunces-latin.woff2',
+  '/fonts/fraunces-italica-latin.woff2',
+  '/fonts/fraunces-opsz-latin.woff2',
+  '/fonts/fraunces-italica-opsz-latin.woff2',
 ];
 
 // ── Install: precachear todo ──────────────────────────────────────
@@ -62,13 +69,11 @@ self.addEventListener('fetch', event => {
 
   const url = new URL(event.request.url);
   const isSameOrigin  = url.origin === self.location.origin;
-  const isGoogleFont  = url.hostname.includes('fonts.googleapis.com') ||
-                        url.hostname.includes('fonts.gstatic.com');
 
-  // Solo interceptar mismo origen + fuentes Google (el contador de visitas va directo a la red)
-  if (!isSameOrigin && !isGoogleFont) return;
+  // Solo interceptar mismo origen (el contador de visitas va directo a la red)
+  if (!isSameOrigin) return;
 
-  event.respondWith(isSameOrigin ? networkFirst(event) : cacheFirst(event));
+  event.respondWith(url.pathname.startsWith('/fonts/') ? cacheFirst(event) : networkFirst(event));
 });
 
 // Páginas y ficheros de babyfaq.es: la copia guardada solo se usa si la red falla o tarda
@@ -106,7 +111,7 @@ async function networkFirst(event) {
   return new Response('', { status: 408, statusText: 'Sin conexión' });
 }
 
-// Fuentes de Google: copia guardada al momento y actualización en background
+// Tipos de letra: copia guardada al momento y actualización en background
 async function cacheFirst(event) {
   const { request } = event;
   const cache = await caches.open(CACHE_NAME);

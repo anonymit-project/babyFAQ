@@ -10,7 +10,7 @@ La web son páginas fijas en GitHub: funciona sin suscripciones, sin servidor y 
 ## Lo que se cuida solo
 - **Datos de salud antiguos:** `vigencia.js` pone un aviso arriba de cada herramienta de salud cuando pasan 2 años desde su «Última revisión».
 - **Vacunas:** `vacunas` y `revisiones-pediatra` avisan desde el 1 de enero siguiente al año de su calendario y enlazan al oficial.
-- **Servicios externos:** si falla GoatCounter, solo se dejan de contar visitas; si falla Google Fonts, la letra es otra; si falla Formspree, solo deja de funcionar el formulario de sugerencias. Las herramientas siguen igual.
+- **Servicios externos:** si falla GoatCounter, solo se dejan de contar visitas; si falla Formspree, solo deja de funcionar el formulario de sugerencias. Las herramientas siguen igual.
 
 No hacer nada es una opción válida: la web sigue en pie y dice de cuándo son sus datos.
 

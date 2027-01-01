@@ -3,7 +3,7 @@
   "title": "Contador de contracciones del parto · babyFAQ",
   "description": "Cronometra la duración y el intervalo de tus contracciones con un toque y mira cuándo acudir al hospital según fuentes oficiales. Gratis y desde el móvil.",
   "ogDescription": "Mide la duración y el intervalo de tus contracciones y consulta qué dicen el Ministerio de Sanidad y la Junta de Andalucía sobre cuándo ir al hospital.",
-  "fontsHref": "https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;1,9..144,300&family=DM+Sans:wght@400;500;600&display=swap",
+  "fontsHref": "/fonts/letras-opsz.css",
   "ultimaRevision": "2026-12-30",
   "faq": [
     {

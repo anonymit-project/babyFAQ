@@ -57,7 +57,12 @@ const metaA = sinInstalar(tagsOf(A, 'meta'));
 for (const [de] of metaSust) if (!metaA.some(t => t.includes(de))) fail(`el meta del original ya no contiene el texto sustituido: "${de.slice(0, 60)}…"`);
 const metaAsust = metaA.map(t => metaSust.reduce((r, [de, a]) => r.split(de).join(a), t));
 cmpList([...metaAsust, ...metaExtra].sort(), sinInstalar(tagsOf(B, 'meta')), `meta tags (${metaExtra.length} añadida(s) y ${metaSust.length} sustitución(es) declarada(s))`);
-cmpList(sinInstalar(tagsOf(A, 'link')), sinInstalar(tagsOf(B, 'link')), 'link tags');
+// Los originales cargan los tipos de letra de Google y el generado, los ficheros propios de /fonts (D117a).
+// La hoja con «opsz» sigue siendo la de «opsz». Que no quede nada de Google lo comprueba tests/fuentes.spec.mjs.
+const letrasPropias = l => l
+  .filter(t => !/rel="preconnect" href="https:\/\/fonts\.(googleapis|gstatic)\.com"/.test(t))
+  .map(t => t.replace(/https:\/\/fonts\.googleapis\.com\/css2\?[^"]*/, u => u.includes('opsz') ? '/fonts/letras-opsz.css' : '/fonts/letras.css'));
+cmpList(letrasPropias(sinInstalar(tagsOf(A, 'link'))).sort(), sinInstalar(tagsOf(B, 'link')), 'link tags');
 
 // ── JSON-LD (salvo FAQPage) y scripts en línea ──
 const scripts = h => [...h.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/gi)].map(m => ({ attrs: m[1], code: m[2] }));
