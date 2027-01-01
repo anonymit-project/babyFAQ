@@ -16,6 +16,13 @@
   ],
   "shortcuts": [
     {
+      "name": "Registro de tomas",
+      "short_name": "Apuntar toma",
+      "description": "Apuntar pecho, biberón y pañales",
+      "url": "/registro-tomas.html",
+      "icons": [{ "src": "/icons/icon-96x96.png", "sizes": "96x96", "type": "image/png" }]
+    },
+    {
       "name": "Dosis paracetamol e ibuprofeno",
       "short_name": "Dosis fiebre",
       "description": "Calcular la dosis exacta por peso",
