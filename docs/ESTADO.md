@@ -1,6 +1,6 @@
 # Estado actual — babyFAQ
 
-Actualizar al terminar cada sesión. Última actualización: 2026-12-31.
+Actualizar al terminar cada sesión. Última actualización: 2027-01-01.
 
 ## Línea base real (Search Console, 2026-09-30 a 2026-12-29; GA4, 2026-10-02 a 2026-12-30)
 
@@ -134,10 +134,10 @@ Actualizar al terminar cada sesión. Última actualización: 2026-12-31.
 - Citas de `dosis-fiebre` comprobadas (2026-12-31, D95a): las cifras coinciden con las fichas, la guía de Aragón y la OMS. 18 citas más en el inventario y tres textos ajustados: 4 horas entre tomas de ibuprofeno, cuándo dejar el tratamiento y consultar, y la edad como dato aproximado.
 - Citas de `cuando-urgencias` comprobadas en los PDF originales (2026-12-31, D96a): las 72 aparecen literales. Añadido lo que en noviembre no se leyó del capítulo de la AEP (cáusticos y picaduras) y las ediciones nuevas de la SEUP (anafilaxia 2024, lactante febril 2026); precisados los signos de alarma de deshidratación. 15 citas más y 1 test nuevo.
 - `primeros-auxilios`, repaso de citas (2026-12-31, D97a): todas las frases cotejadas en los PDF del ERC 2025 y de la AEP. Caída de más de 1 metro a cualquier edad, señales a la par que `cuando-urgencias`, quemaduras en el orden de la AEP, tres avisos nuevos en la RCP y urgencias tras un atragantamiento con maniobras (también en `cuando-urgencias`). Test ampliado.
+- `fiebre` (2027-01-01, D98a): con menos de 6 meses y 38 °C o más aconseja consultar al pediatra, porque la SEUP (2026) analiza la orina a todos. A la par que `cuando-urgencias` (un test las compara).
 
 ## Siguiente
-- Hallazgo de D96a sin tocar: `fiebre` no recoge que la SEUP (2026) analiza la orina a todos los menores de 6 meses con fiebre sin foco. Es lo siguiente a proponer.
-- Después: migrar a Eleventy las 9 de Nivel 1. Hacia el 2027-01-28, mirar si «48/50/60 semanas cuántos meses son» (puesto ~11) sube tras D94a. Medir «tabla alcohol lactancia» del 2027-01-28 al 2027-02-11.
+- Migrar a Eleventy las 9 de Nivel 1. Hacia el 2027-01-28, mirar si «48/50/60 semanas cuántos meses son» (puesto ~11) sube tras D94a. Medir «tabla alcohol lactancia» del 2027-01-28 al 2027-02-11.
 0. Recuperar utilidad (propuesta del repaso D70a; hechas la 1, `calculadora-lactancia`, la 2, agua y comidas al día, la 3, `contracciones`, la 4, `temperatura-habitacion`, la 5, `porteo`, y la 6, `masaje-bebe` y `ruido-bebe`): lista terminada.
    Las demás auditadas conservan su parte interactiva.
 1. Auditorías de Nivel 1 y 2 terminadas. Al tocar una, mirar cuáles van a la par: `hora-acostarse` y `sueno-bebe` van a la par (D77a): cambiar las dos a la vez. La edad de «no anda solo» (18 meses) va a la par en `desarrollo`, `edad-corregida` y `revisiones-pediatra`. Los trimestres (14 y 28) van a la par en `fecha-parto`, `tamano-bebe` y `semanas-a-meses` (un test las compara). Las edades de los dientes y la consulta a los 15–16 meses van a la par en `denticion` y `denticion-alivio` (un test las compara). Las señales de alarma van a la par en `llanto-bebe` y `colicos-bebe` (un test las compara). Los 89 cm de `cuna-a-cama` se comparan por test con las tablas de `percentil`.
@@ -177,7 +177,7 @@ Tras cada lote se actualizan `09` (quitar «pendiente de confirmación») y las 
 - **fiebre (16 avisos, uno por cada cita del PDF «Lactante febril»; la de Apiretal es HTML y la comprueba el validador):**
   - Umbral: que «≥38 °C» y «rectal» estén tal cual, y buscar «axil», «timpán», «oído» y «frente» para confirmar que el protocolo no da cifras distintas por método (D5a; la página lo afirma).
   - Cortes de edad: si es «≤21» o «<21» días (la tabla de la página dice «menos de 22 días»), el grupo de 22–90 días, y a qué grupo se refieren «pruebas en todos estos pacientes», «administrar antibiótico, realizar pruebas e ingresar» y «observación hospitalaria».
-  - Orina: «Niñas <24 meses con FSF ≥39 °C» y «Niños <12 meses con FSF ≥39 °C», y si llevan condiciones que la página omite (circuncisión, antecedentes). «Patología renal o FSF >48 horas» está citada a mitad de frase: ver a qué grupos aplica, porque la página la presenta como criterio general de 3–24 meses.
+  - Orina: «Niñas <24 meses con FSF ≥39 °C» y «Niños <12 meses con FSF ≥39 °C», y si llevan condiciones que la página omite (circuncisión, antecedentes). «Patología renal o FSF >48 horas» está citada a mitad de frase: ver a qué grupos aplica, porque la página la presenta como criterio general de 3–24 meses. Leído el 2027-01-01 en el PDF: las cifras coinciden y las 48 horas valen para 3–24 meses con menos de 39 °C; la AEP y la SEUP piden además la orina si hay enfermedad renal o infecciones de orina previas, y ni `fiebre` ni `cuando-urgencias` lo dicen (sin tocar).
   - Sepsis: si «considerar que presenta una sepsis…» se limita a menores de 24 meses; «acude a urgencias» es deducción de babyFAQ, no literal.
   - Contexto: a qué edad se refieren la prevalencia del 20 % y la inmadurez inmunitaria, y que «la infección de orina es la más frecuente» y «en la mayoría de las ocasiones» figuren en el texto.
   - Antitérmicos: la frase que sigue a «En menores de 6 meses usaremos paracetamol» (la página añade «a partir de esa edad, ibuprofeno o paracetamol según las preferencias del niño y la familia» sin cita) y «No es recomendable alternar…».
