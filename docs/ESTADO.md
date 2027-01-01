@@ -135,6 +135,7 @@ Actualizar al terminar cada sesión. Última actualización: 2027-01-01.
 - Citas de `cuando-urgencias` comprobadas en los PDF originales (2026-12-31, D96a): las 72 aparecen literales. Añadido lo que en noviembre no se leyó del capítulo de la AEP (cáusticos y picaduras) y las ediciones nuevas de la SEUP (anafilaxia 2024, lactante febril 2026); precisados los signos de alarma de deshidratación. 15 citas más y 1 test nuevo.
 - `primeros-auxilios`, repaso de citas (2026-12-31, D97a): todas las frases cotejadas en los PDF del ERC 2025 y de la AEP. Caída de más de 1 metro a cualquier edad, señales a la par que `cuando-urgencias`, quemaduras en el orden de la AEP, tres avisos nuevos en la RCP y urgencias tras un atragantamiento con maniobras (también en `cuando-urgencias`). Test ampliado.
 - `fiebre` (2027-01-01, D98a): con menos de 6 meses y 38 °C o más aconseja consultar al pediatra, porque la SEUP (2026) analiza la orina a todos. A la par que `cuando-urgencias` (un test las compara).
+- `fiebre` y `cuando-urgencias` (2027-01-01, D99a): con fiebre sin causa clara, consultar aunque no llegue a 39 °C si hay enfermedad renal o infecciones de orina previas (AEP y SEUP). Un test compara las dos.
 
 ## Siguiente
 - Migrar a Eleventy las 9 de Nivel 1. Hacia el 2027-01-28, mirar si «48/50/60 semanas cuántos meses son» (puesto ~11) sube tras D94a. Medir «tabla alcohol lactancia» del 2027-01-28 al 2027-02-11.

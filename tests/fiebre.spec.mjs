@@ -82,11 +82,33 @@ test('menores de 6 meses con fiebre: consulta y orina a todos, aunque no llegue 
   await expect(page.locator('#action-title')).toHaveText('Por debajo del umbral');
   await fijar(page, 6, 38.5);
   await expect(page.locator('#action-block')).toHaveClass(/action-watch/);
-  expect(await txt(page, '#action-text')).not.toContain('SEUP');
+  expect(await txt(page, '#action-text')).not.toContain('analizar la orina a todos');
   await page.goto(pathToFileURL(path.resolve('cuando-urgencias.html')).href, { waitUntil: 'domcontentloaded' });
   const nivel = await page.evaluate(() => SYMPTOMS.find(x => x.name === 'Fiebre entre los 3 y los 24 meses').levels.find(l => l.items.some(i => i.includes('Menor de 6 meses'))));
   expect(nivel.title).toBe('Consulta con tu pediatra');
   expect(nivel.items.join(' ')).toContain('la SEUP (2026) recomienda analizar la orina a todos, aunque no llegue a 39 °C');
+});
+
+test('enfermedad renal o infección de orina previa: consulta y orina aunque no llegue a 39 °C (AEP y SEUP), igual que en cuando-urgencias', async ({ page }) => {
+  const caso = 'si tiene una enfermedad de los riñones o ya ha tenido una infección de orina';
+  await open(page);
+  for (const meses of [6, 12, 24]) for (const temp of [38.0, 38.9, 39.0]) {
+    await fijar(page, meses, temp);
+    const t = await txt(page, '#action-text');
+    expect(t, `${meses} m, ${temp}`).toContain(caso);
+    expect(t, `${meses} m, ${temp}`).toContain('AEP y la SEUP (2026) recomiendan');
+    if (temp < 39) expect(t).toContain('aunque no llegue a 39 °C, ' + caso);
+  }
+  for (const [meses, temp] of [[12, 37.9], [30, 39]]) {
+    await fijar(page, meses, temp);
+    expect(await txt(page, '#action-text'), `${meses} m, ${temp}`).not.toContain('riñones');
+  }
+  await page.goto(pathToFileURL(path.resolve('cuando-urgencias.html')).href, { waitUntil: 'domcontentloaded' });
+  const nivel = await page.evaluate(() => SYMPTOMS.find(x => x.name === 'Fiebre entre los 3 y los 24 meses').levels.find(l => l.items.some(i => i.includes('riñones'))));
+  expect(nivel.title).toBe('Consulta con tu pediatra');
+  const item = nivel.items.find(i => i.includes('riñones'));
+  expect(item).toContain(caso);
+  expect(item).toContain('Consulta aunque no llegue a 39 °C');
 });
 
 test('más de 24 meses: la guía no da pautas y no se inventan umbrales', async ({ page }) => {
