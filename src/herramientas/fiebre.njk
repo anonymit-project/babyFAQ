@@ -197,7 +197,7 @@
       <button class="hold-btn" id="age-m" data-dir="-1" aria-label="Reducir edad en un mes">−</button>
       <div class="hold-center">
         <span class="hold-val" id="age-v">6</span>
-        <span class="hold-unit">meses</span>
+        <span class="hold-unit" id="age-u">meses</span>
         <span class="hold-sub" id="age-sub"></span>
       </div>
       <button class="hold-btn" id="age-p" data-dir="1" aria-label="Aumentar edad en un mes">+</button>
@@ -443,8 +443,8 @@ function render() {
 
   // Edad
   document.getElementById('age-v').textContent = ageMonths;
+  document.getElementById('age-u').textContent = ageMonths === 1 ? 'mes' : 'meses';
   const ageSub = ageMonths === 0 ? 'recién nacido'
-               : ageMonths === 1 ? 'mes'
                : ageMonths < 24  ? ''
                : ageMonths === 24 ? '2 años'
                : `${Math.floor(ageMonths/12)}a ${ageMonths%12}m`;
