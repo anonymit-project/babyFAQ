@@ -160,6 +160,14 @@
   .disclaimer { font-size: 11px; color: var(--soft); text-align: center; line-height: 1.6; margin-top: 22px; padding: 0 8px; }
 {% endraw %}{% endblock %}
 
+{% block oscuro %}
+    /* Colores propios de esta página en modo oscuro (los comunes están en la plantilla) */
+    :root { --sage: #8fc4a0; --sage-bg: #203027; --sage-border: #3f5f49; --amber: #e6b566; --amber-bg: #3a2c14; --amber-border: #6e5626; }
+    .badge { background: var(--amber-bg); color: var(--amber); }
+    .size-chip.adjacent { background: var(--amber-bg); }
+    .change-signal.next { background: #2e2640; border-color: #55467a; color: #c6b0ee; }
+{% endblock %}
+
 {% block contenido %}
   <header>
     <span class="badge">Higiene · Pañales</span>

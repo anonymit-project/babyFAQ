@@ -173,6 +173,15 @@
   .disclaimer { font-size: 11px; color: var(--soft); text-align: center; line-height: 1.6; margin-top: 22px; padding: 0 8px; }
 {% endraw %}{% endblock %}
 
+{% block oscuro %}
+    /* Colores propios de esta página en modo oscuro (los comunes están en la plantilla) */
+    :root { --rose: #eb9cba; --rose-bg: #3f222e; --rose-border: #74405a; --sage: #8fc4a0; --sage-bg: #203027; --sage-border: #3f5f49; --blue: #a9ccee; --blue-bg: #1f2e40; --blue-border: #3c5a7c; --amber: #e6b566; --amber-bg: #3a2c14; --amber-border: #6e5626; --purple: #c6b0ee; --purple-bg: #2e2640; --purple-border: #55467a; --green: #95cda4; }
+    .badge { background: var(--rose-bg); color: var(--rose); }
+    .filter-tab.active, .check-tick { color: var(--cream); }
+    .filter-tab.active .tab-count { background: rgba(0,0,0,0.12); }
+    .filter-tab:not(.active) .tab-count { color: var(--mid); }
+{% endblock %}
+
 {% block contenido %}
   <header>
     <span class="badge">Embarazo · Parto</span>
