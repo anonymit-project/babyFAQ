@@ -4,6 +4,7 @@ import path from 'node:path';
 
 const URL_PAGE = pathToFileURL(path.resolve('_site/introduccion-solidos.html')).href;
 const AEP = 'https://static.aeped.es/recomendaciones_aep_sobre_alimentacio_n_complementaria_nov2018_v3_final_0d83dbbd5a.pdf';
+const AESAN = 'https://www.aesan.gob.es/dam/jcr:37655af5-1ba6-4a9e-a756-79a51810aac7/RECOMENDACIONES_consumo_pescado_MERCURIO_AESAN_WEB.pdf';
 
 async function open(page) {
   // Bloquea Analytics y fuentes: los tests no deben contar como visitas en GA4.
@@ -37,6 +38,22 @@ test('yogur y queso: no a los 7–8 meses y sí a los 9–11 (coherente con alim
 test('manzana y zanahoria crudas: no en ninguna etapa (AEP, pp. 7 y 18)', async ({ page }) => {
   await open(page);
   for (const id of ['6m', '7-8m', '9-11m', '12m']) expect(await chip(page, id, 'Manzana y zanahoria crudas'), id).toBe('no');
+});
+
+test('pescados con mercurio: evitar hasta los 10 años en todas las etapas, igual que en alimentos-edad (AESAN 2019)', async ({ page, context }) => {
+  await open(page);
+  for (const id of ['6m', '7-8m', '9-11m', '12m']) {
+    const c = await page.evaluate(i => STAGES.find(s => s.id === i).foods.filter(f => /pez espada/i.test(f.name)), id);
+    expect(c, id).toEqual([{ name: 'Pez espada, tiburón (cazón, tintorera), atún rojo y lucio: evitar hasta los 10 años', type: 'no' }]);
+  }
+  expect(await chip(page, '6m', 'Atún: limitar')).toBe('caution');
+  await expect(page.locator(`a[href="${AESAN}"]`)).toHaveCount(1);
+  const otra = await context.newPage();
+  await otra.route(/googletagmanager\.com|google-analytics\.com|fonts\.(googleapis|gstatic)\.com/, r => r.abort());
+  await otra.goto(pathToFileURL(path.resolve('_site/alimentos-edad.html')).href, { waitUntil: 'domcontentloaded' });
+  for (const n of ['Pez espada', 'Tiburón', 'Atún rojo', 'Lucio']) for (const m of [6, 9, 12, 36])
+    expect(await otra.evaluate(([x, e]) => verdict(FOODS.find(f => f.n === x), e).st, [n, m]), `${n} a ${m} meses`).toBe('no');
+  expect(await otra.evaluate(() => verdict(FOODS.find(f => f.n === 'Atún en lata'), 6).st)).toBe('caution');
 });
 
 test('selector de etapa y de método cambian el contenido', async ({ page }) => {

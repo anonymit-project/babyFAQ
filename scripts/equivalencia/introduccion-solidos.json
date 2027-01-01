@@ -6,11 +6,11 @@
     ],
     [
       "noviembre de 2018) : fuente de todo el contenido de esta página.",
-      "noviembre de 2018) : fuente de todo el contenido, salvo las comidas y el agua al día. 📖 OMS, «Alimentación del lactante y del niño pequeño» (4 de agosto de 2026) : número de comidas y tentempiés al día. 📖 AAP, «Bebidas recomendadas para niños de 0 a 5 años» (2023; fuente estadounidense, no normativa española) : cantidad de agua al día."
+      "noviembre de 2018) : fuente de todo el contenido, salvo las comidas y el agua al día, y los pescados que hay que evitar. 📖 OMS, «Alimentación del lactante y del niño pequeño» (4 de agosto de 2026) : número de comidas y tentempiés al día. 📖 AAP, «Bebidas recomendadas para niños de 0 a 5 años» (2023; fuente estadounidense, no normativa española) : cantidad de agua al día. 📖 AESAN, «Recomendaciones de consumo de pescado por presencia de mercurio» (2019) : pescados que hay que evitar hasta los 10 años."
     ],
     [
       "Información orientativa basada en las recomendaciones de la AEP.",
-      "Cómo verificamos la información Información orientativa basada en las recomendaciones de la AEP, la OMS y la AAP."
+      "Cómo verificamos la información Información orientativa basada en las recomendaciones de la AEP, la OMS, la AAP y la AESAN."
     ],
     [
       "La AEP no fija cantidades. Indica que las porciones empiezan siendo pequeñas y aumentan poco a poco, que la leche sigue siendo el alimento principal y que el bebé decide cuánto come, mientras que los padres deciden dónde, cuándo y qué se ofrece. Si te preocupa lo que come tu bebé, consúltalo con tu pediatra.",
@@ -51,11 +51,16 @@
   "enlacesObligatorios": [
     "https://static.aeped.es/recomendaciones_aep_sobre_alimentacio_n_complementaria_nov2018_v3_final_0d83dbbd5a.pdf",
     "https://www.who.int/es/news-room/fact-sheets/detail/infant-and-young-child-feeding",
-    "https://www.healthychildren.org/Spanish/healthy-living/nutrition/Paginas/Recommended-Drinks-for-Young-Children-Ages-0-5.aspx"
+    "https://www.healthychildren.org/Spanish/healthy-living/nutrition/Paginas/Recommended-Drinks-for-Young-Children-Ages-0-5.aspx",
+    "https://www.aesan.gob.es/dam/jcr:37655af5-1ba6-4a9e-a756-79a51810aac7/RECOMENDACIONES_consumo_pescado_MERCURIO_AESAN_WEB.pdf"
   ],
   "metaSoloEnGenerado": [],
   "cssExacto": false,
   "jsSustituciones": [
+    [
+      "{ name: 'Pez espada, cazón, tintorera y atún: limitar'",
+      "{ name: 'Atún: limitar'"
+    ],
     [
       "sub: 'El primer bocado',",
       "sub: 'El primer bocado',\n    dia: '<strong>2–3 comidas al día</strong>, además de la leche, empezando con poca cantidad (OMS).<br><strong>120–240 ml de agua al día</strong>, entre medio vaso y un vaso (AAP, EE. UU.). <a href=\"/solidos-agua.html\">Más sobre el agua, mes a mes</a>.',"
@@ -82,19 +87,19 @@
     ],
     [
       "],\n    tip: '<strong>Introduce los alimentos de uno en uno, c",
-      "{ name: 'Manzana y zanahoria crudas', type: 'no' }, ],\n    tip: '<strong>Introduce los alimentos de uno en uno, c"
+      "{ name: 'Manzana y zanahoria crudas', type: 'no' }, { name: 'Pez espada, tiburón (cazón, tintorera), atún rojo y lucio: evitar hasta los 10 años', type: 'no' }, ],\n    tip: '<strong>Introduce los alimentos de uno en uno, c"
     ],
     [
       "],\n    tip: '<strong>Alimentos ricos en hierro:",
-      "{ name: 'Manzana y zanahoria crudas', type: 'no' }, ],\n    tip: '<strong>Alimentos ricos en hierro:"
+      "{ name: 'Manzana y zanahoria crudas', type: 'no' }, { name: 'Pez espada, tiburón (cazón, tintorera), atún rojo y lucio: evitar hasta los 10 años', type: 'no' }, ],\n    tip: '<strong>Alimentos ricos en hierro:"
     ],
     [
       "],\n    tip: '<strong>Yogur y queso:",
-      "{ name: 'Manzana y zanahoria crudas', type: 'no' }, ],\n    tip: '<strong>Yogur y queso:"
+      "{ name: 'Manzana y zanahoria crudas', type: 'no' }, { name: 'Pez espada, tiburón (cazón, tintorera), atún rojo y lucio: evitar hasta los 10 años', type: 'no' }, ],\n    tip: '<strong>Yogur y queso:"
     ],
     [
       "],\n    tip: '<strong>Sal y azúcar:",
-      "{ name: 'Manzana y zanahoria crudas', type: 'no' }, ],\n    tip: '<strong>Sal y azúcar:"
+      "{ name: 'Manzana y zanahoria crudas', type: 'no' }, { name: 'Pez espada, tiburón (cazón, tintorera), atún rojo y lucio: evitar hasta los 10 años', type: 'no' }, ],\n    tip: '<strong>Sal y azúcar:"
     ]
   ],
   "cssSustituciones": [

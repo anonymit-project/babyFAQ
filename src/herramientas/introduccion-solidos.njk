@@ -319,15 +319,16 @@
   <div class="sources-section">
     <h2>📚 Fuentes consultadas</h2>
     <div class="sources-list">
-      <div class="source-item">📖 <a href="https://static.aeped.es/recomendaciones_aep_sobre_alimentacio_n_complementaria_nov2018_v3_final_0d83dbbd5a.pdf" target="_blank" rel="noopener">AEP, Comité de Nutrición y Lactancia Materna, «Recomendaciones sobre la alimentación complementaria» (9 de noviembre de 2018)</a>: fuente de todo el contenido, salvo las comidas y el agua al día.</div>
+      <div class="source-item">📖 <a href="https://static.aeped.es/recomendaciones_aep_sobre_alimentacio_n_complementaria_nov2018_v3_final_0d83dbbd5a.pdf" target="_blank" rel="noopener">AEP, Comité de Nutrición y Lactancia Materna, «Recomendaciones sobre la alimentación complementaria» (9 de noviembre de 2018)</a>: fuente de todo el contenido, salvo las comidas y el agua al día, y los pescados que hay que evitar.</div>
       <div class="source-item">📖 <a href="https://www.who.int/es/news-room/fact-sheets/detail/infant-and-young-child-feeding" target="_blank" rel="noopener">OMS, «Alimentación del lactante y del niño pequeño» (4 de agosto de 2026)</a>: número de comidas y tentempiés al día.</div>
       <div class="source-item">📖 <a href="https://www.healthychildren.org/Spanish/healthy-living/nutrition/Paginas/Recommended-Drinks-for-Young-Children-Ages-0-5.aspx" target="_blank" rel="noopener">AAP, «Bebidas recomendadas para niños de 0 a 5 años» (2023; fuente estadounidense, no normativa española)</a>: cantidad de agua al día.</div>
+      <div class="source-item">📖 <a href="https://www.aesan.gob.es/dam/jcr:37655af5-1ba6-4a9e-a756-79a51810aac7/RECOMENDACIONES_consumo_pescado_MERCURIO_AESAN_WEB.pdf" target="_blank" rel="noopener">AESAN, «Recomendaciones de consumo de pescado por presencia de mercurio» (2019)</a>: pescados que hay que evitar hasta los 10 años.</div>
     </div>
   </div>
 
   <p class="disclaimer">
     Última revisión: {{ ultimaRevision | fechaLarga }}<br><a href="/como-verificamos.html" style="color:var(--mid)">Cómo verificamos la información</a><br>
-    Información orientativa basada en las recomendaciones de la AEP, la OMS y la AAP. No sustituye la valoración de un profesional sanitario. Cada bebé es diferente: ante alergias, enfermedades, prematuridad o dudas, consulta siempre con tu pediatra.
+    Información orientativa basada en las recomendaciones de la AEP, la OMS, la AAP y la AESAN. No sustituye la valoración de un profesional sanitario. Cada bebé es diferente: ante alergias, enfermedades, prematuridad o dudas, consulta siempre con tu pediatra.
   </p>
 {% endblock %}
 
@@ -391,7 +392,7 @@ const STAGES = [
       { name: 'Huevo', type: 'ok' },
       { name: 'Legumbres', type: 'ok' },
       { name: 'Aceite de oliva', type: 'ok' },
-      { name: 'Pez espada, cazón, tintorera y atún: limitar', type: 'caution' },
+      { name: 'Atún: limitar', type: 'caution' },
       { name: 'Zumos: mejor la fruta entera', type: 'caution' },
       { name: 'Acelga, espinaca y borraja (primer año)', type: 'no' },
       { name: 'Sal, azúcar y edulcorantes', type: 'no' },
@@ -399,6 +400,7 @@ const STAGES = [
       { name: 'Leche de vaca como bebida (12 meses)', type: 'no' },
       { name: 'Frutos secos enteros, palomitas, uvas enteras', type: 'no' },
       { name: 'Manzana y zanahoria crudas', type: 'no' },
+      { name: 'Pez espada, tiburón (cazón, tintorera), atún rojo y lucio: evitar hasta los 10 años', type: 'no' },
     ],
     tip: '<strong>Introduce los alimentos de uno en uno, con intervalos de unos días.</strong> No hay alimentos mejores que otros para empezar, aunque la AEP recomienda ofrecer de forma prioritaria los ricos en hierro y zinc. Si rechaza uno nuevo, sigue ofreciéndolo sin presionar.',
   },
@@ -418,6 +420,7 @@ const STAGES = [
       { name: 'Sal, azúcar y edulcorantes', type: 'no' },
       { name: 'Frutos secos enteros, palomitas, uvas enteras', type: 'no' },
       { name: 'Manzana y zanahoria crudas', type: 'no' },
+      { name: 'Pez espada, tiburón (cazón, tintorera), atún rojo y lucio: evitar hasta los 10 años', type: 'no' },
     ],
     tip: '<strong>Alimentos ricos en hierro:</strong> según la AEP, la carne roja es una fuente principal; también la yema de huevo y los cereales enriquecidos con hierro. Guisantes, lentejas, alubias, brócoli y algunos tipos de pan aportan hierro de absorción más difícil, pero también deben formar parte de la dieta.',
   },
@@ -438,6 +441,7 @@ const STAGES = [
       { name: 'Sal añadida', type: 'no' },
       { name: 'Frutos secos enteros, palomitas, uvas enteras', type: 'no' },
       { name: 'Manzana y zanahoria crudas', type: 'no' },
+      { name: 'Pez espada, tiburón (cazón, tintorera), atún rojo y lucio: evitar hasta los 10 años', type: 'no' },
     ],
     tip: '<strong>Yogur y queso:</strong> la AEP los sitúa desde los 9 meses en su texto y habla de 9 o 10 meses en su tabla orientativa. Si dudas, puedes esperar a los 10.',
   },
@@ -458,6 +462,7 @@ const STAGES = [
       { name: 'Sal añadida', type: 'no' },
       { name: 'Frutos secos enteros, palomitas, uvas enteras', type: 'no' },
       { name: 'Manzana y zanahoria crudas', type: 'no' },
+      { name: 'Pez espada, tiburón (cazón, tintorera), atún rojo y lucio: evitar hasta los 10 años', type: 'no' },
     ],
     tip: '<strong>Sal y azúcar:</strong> la AEP orienta menos de 1 g de sal al día hasta los 12 meses y 2 g al día de 1 a 3 años, y recomienda evitar los azúcares libres en los menores de 2 años.',
   },
