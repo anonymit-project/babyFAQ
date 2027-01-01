@@ -3,7 +3,7 @@ import { pathToFileURL } from 'node:url';
 import path from 'node:path';
 import { readFileSync } from 'node:fs';
 
-const URL_PAGE = pathToFileURL(path.resolve('primeros-auxilios.html')).href;
+const URL_PAGE = pathToFileURL(path.resolve('_site/primeros-auxilios.html')).href;
 const ERC = 'https://www.erc.edu/media/vatl54cg/01_gl2025_exec-summary_es_v10.pdf';
 const AEP = 'https://static.aeped.es/capitulo_5_0_b962064ae5.pdf';
 const TABS = { 'atragan-bebe': 0, 'atragan-nino': 1, 'rcp-bebe': 2, 'rcp-nino': 3, quemadura: 4, caida: 5 };
