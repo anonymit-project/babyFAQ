@@ -145,13 +145,14 @@ Actualizar al terminar cada sesión. Última actualización: 2027-01-01.
 - Migración de `primeros-auxilios` a Eleventy (2027-01-01, D105a): se ve y funciona igual; textos, datos y JS idénticos al original. Quinta de las 9.
 - Migración de `silla-coche` a Eleventy (2027-01-01, D106a): se ve y funciona igual; textos, datos y JS idénticos al original. Sexta de las 9.
 - Migración de `dosis-fiebre` a Eleventy (2027-01-01, D107a): se ve y funciona igual; textos, datos y cálculo de dosis idénticos al original. Séptima de las 9.
+- Migración de `fiebre` a Eleventy (2027-01-01, D108a): se ve y funciona igual; textos, datos y JS idénticos al original. Octava de las 9.
 
 ## Siguiente
-- Migrar a Eleventy las 2 de Nivel 1 que quedan. Hacia el 2027-01-28, mirar si «48/50/60 semanas cuántos meses son» (puesto ~11) sube tras D94a. Medir «tabla alcohol lactancia» del 2027-01-28 al 2027-02-11.
+- Migrar a Eleventy `cuando-urgencias`, la última de Nivel 1. Hacia el 2027-01-28, mirar si «48/50/60 semanas cuántos meses son» (puesto ~11) sube tras D94a. Medir «tabla alcohol lactancia» del 2027-01-28 al 2027-02-11.
 0. Recuperar utilidad (propuesta del repaso D70a; hechas la 1, `calculadora-lactancia`, la 2, agua y comidas al día, la 3, `contracciones`, la 4, `temperatura-habitacion`, la 5, `porteo`, y la 6, `masaje-bebe` y `ruido-bebe`): lista terminada.
    Las demás auditadas conservan su parte interactiva.
 1. Auditorías de Nivel 1 y 2 terminadas. Al tocar una, mirar cuáles van a la par: `hora-acostarse` y `sueno-bebe` van a la par (D77a): cambiar las dos a la vez. La edad de «no anda solo» (18 meses) va a la par en `desarrollo`, `edad-corregida` y `revisiones-pediatra`. Los trimestres (14 y 28) van a la par en `fecha-parto`, `tamano-bebe` y `semanas-a-meses` (un test las compara). Las edades de los dientes y la consulta a los 15–16 meses van a la par en `denticion` y `denticion-alivio` (un test las compara). Las señales de alarma van a la par en `llanto-bebe` y `colicos-bebe` (un test las compara). Los 89 cm de `cuna-a-cama` se comparan por test con las tablas de `percentil`.
-2. Migrar a Eleventy las 2 de Nivel 1 que quedan en `DEFAULT_FILES`, una por hilo: `fiebre` y `cuando-urgencias`. El autor ya dio el visto bueno a todas seguidas.
+2. Migrar a Eleventy `cuando-urgencias`, la única de Nivel 1 que queda en `DEFAULT_FILES`. El autor ya dio el visto bueno.
 3. Fase 4 (backlinks) en paralelo: 4 correos enviados por el autor el 2026-12-28 (textos en el proyecto de Claude). Revisar respuestas y enlaces hacia el 2027-01-25.
 4. Repaso de documentación (D21c): último completo el 2026-12-27; el siguiente, antes del 2027-01-27. Al cerrar cada tarea, repaso corto de lo tocado.
 
