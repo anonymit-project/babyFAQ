@@ -111,6 +111,39 @@ test('enfermedad renal o infección de orina previa: consulta y orina aunque no 
   expect(item).toContain('Consulta aunque no llegue a 39 °C');
 });
 
+test('análisis de sangre con fiebre muy alta: cada edad y temperatura con su pauta (AEP y SEUP), igual que en cuando-urgencias', async ({ page }) => {
+  await open(page);
+  const casos = [
+    // meses, °C, debe decir, no debe decir
+    [4, 38.9, null, 'análisis de sangre'],
+    [5, 39.0, 'un análisis de sangre con 39 °C o más', 'neumococo'],
+    [5, 41.0, 'un análisis de sangre con 39 °C o más', 'neumococo'],
+    [6, 38.9, null, 'análisis de sangre'],
+    [6, 39.0, 'menos de dos dosis de la vacuna del neumococo, también valoran un análisis de sangre, desde 39 o 39,5 °C', '40,5'],
+    [24, 40.4, 'menos de dos dosis de la vacuna del neumococo, también valoran un análisis de sangre, desde 39 o 39,5 °C', '40,5'],
+    [6, 40.5, 'Con 40,5 °C o más y sin una causa clara, la AEP y la SEUP (2026) valoran un análisis de sangre', 'dos dosis'],
+    [24, 42.0, 'Con 40,5 °C o más y sin una causa clara, la AEP y la SEUP (2026) valoran un análisis de sangre', 'dos dosis'],
+    [3, 41.0, 'Acude a urgencias', 'neumococo'],
+    [30, 41.0, 'hasta los 24 meses', 'análisis de sangre'],
+  ];
+  for (const [meses, temp, si, no] of casos) {
+    await fijar(page, meses, temp);
+    const t = await txt(page, '#action-text');
+    if (si) expect(t, `${meses} m, ${temp}`).toContain(si);
+    expect(t, `${meses} m, ${temp}`).not.toContain(no);
+    if (t.includes('análisis de sangre')) {
+      await expect(page.locator('#action-title')).toHaveText('Consulta con tu pediatra');
+      for (const x of ['dile qué vacunas lleva', 'orina', 'Acude a urgencias si tiene mal aspecto', 'sepsis']) expect(t, x).toContain(x);
+    }
+  }
+  await page.goto(pathToFileURL(path.resolve('cuando-urgencias.html')).href, { waitUntil: 'domcontentloaded' });
+  const nivel = await page.evaluate(() => SYMPTOMS.find(x => x.name === 'Fiebre entre los 3 y los 24 meses').levels.find(l => l.items.some(i => i.includes('análisis de sangre'))));
+  expect(nivel.title).toBe('Consulta con tu pediatra');
+  const item = nivel.items.find(i => i.includes('análisis de sangre'));
+  for (const x of ['40,5 °C o más', 'desde 39 o 39,5 °C (según la guía) si lleva menos de dos dosis de la vacuna del neumococo', 'En menores de 6 meses, la SEUP lo valora desde 39 °C', 'qué vacunas lleva'])
+    expect(item, x).toContain(x);
+});
+
 test('más de 24 meses: la guía no da pautas y no se inventan umbrales', async ({ page }) => {
   await open(page);
   await fijar(page, 30, 40.5);
@@ -151,7 +184,7 @@ test('página: fuentes enlazadas, fecha de revisión, FAQ idéntica al JSON-LD y
   expect(await page.locator(`a[href="${AEMPS}"]`).count()).toBe(1);
   const body = (await page.locator('body').innerText()).replace(/\s+/g, ' ');
   expect(body).toContain('Última revisión: 1 de enero de 2027');
-  expect(body).not.toMatch(/subfebril|37,5|40,5|39,5|daño cerebral|42 ?°C|petequias/i);
+  expect(body).not.toMatch(/subfebril|37,5|daño cerebral|42 ?°C|petequias/i);
   expect(body).not.toMatch(/\bAAP\b|\bOMS\b/);
   await expect(page.locator('#btn-rectal')).toHaveCount(0);
   const faq = await page.evaluate(() => {
