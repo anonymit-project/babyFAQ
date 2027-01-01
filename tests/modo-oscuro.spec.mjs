@@ -2,8 +2,9 @@ import { test, expect } from '@playwright/test';
 import { pathToFileURL } from 'node:url';
 import path from 'node:path';
 
-// Modo oscuro de las páginas que no son de salud (D119a). Lee _site: construir antes con Eleventy.
-const PAGINAS = ['talla-panal', 'talla-zapato', 'tallas-ropa', 'bolsa-hospital', 'juguetes-edad', 'porteo', 'checker-productos', 'privacidad', 'como-verificamos'];
+// Modo oscuro de las páginas con plantilla (D119a). Lee _site: construir antes con Eleventy.
+const SALUD = ['alimentos-edad', 'calculadora-lactancia', 'contracciones', 'cuando-urgencias', 'dosis-fiebre', 'fiebre', 'introduccion-solidos', 'percentil', 'primeros-auxilios', 'ruido-bebe', 'ruido-blanco', 'silla-coche', 'solidos-agua', 'temperatura-habitacion', 'tomas-leche'];
+const PAGINAS = [...SALUD, 'talla-panal', 'talla-zapato', 'tallas-ropa', 'bolsa-hospital', 'juguetes-edad', 'porteo', 'checker-productos', 'privacidad', 'como-verificamos'];
 
 test.use({ viewport: { width: 360, height: 740 } });
 
@@ -22,7 +23,7 @@ const desplegar = page => page.evaluate(() => {
 });
 
 // Contraste WCAG de cada texto visible contra lo que tiene detrás (mezclando los fondos transparentes)
-const pocoContraste = page => page.evaluate(() => {
+const medir = () => {
   const leer = c => { const [r, g, b, a = 1] = c.match(/[\d.]+/g).map(Number); return [r, g, b, a]; };
   const mezcla = (arriba, abajo) => [0, 1, 2].map(i => arriba[i] * arriba[3] + abajo[i] * (1 - arriba[3]));
   const lum = c => {
@@ -45,7 +46,8 @@ const pocoContraste = page => page.evaluate(() => {
     if (contraste < 4.5) malos.push(`${e.tagName.toLowerCase()}.${e.className} «${texto.slice(0, 30)}» ${contraste}`);
   }
   return malos;
-});
+};
+const pocoContraste = page => page.evaluate(medir);
 
 for (const slug of PAGINAS) {
   test(`${slug}: en modo oscuro el fondo es oscuro y los textos se leen`, async ({ page }) => {
@@ -66,3 +68,77 @@ for (const slug of PAGINAS) {
     expect(await fondo(page)).toBe(claro);
   });
 }
+
+// Salud: se recorre la herramienta entera (cada botón, cada edad, peso o temperatura) y se mide en cada paso
+const recorrer = page => page.evaluate(async medirTexto => {
+  const medir = new Function(`return (${medirTexto})()`);
+  document.head.insertAdjacentHTML('beforeend', '<style>*{transition:none!important;animation:none!important}</style>');
+  const malos = new Set();
+  let pasos = 0;
+  const mirar = () => { pasos++; medir().forEach(m => malos.add(m)); };
+
+  const botones = '.age-pill, .cat-pill, .age-btn, .method-tab, .conc-btn, .toggle-btn, .parto-btn, .main-btn, .opcion, .emergency-tab, .symptom-header, .sound-header, .timeline-item, .tl-item, .oms-btn';
+  for (let i = 0; i < document.querySelectorAll(botones).length; i++) { document.querySelectorAll(botones)[i].click(); mirar(); }
+  for (const b of document.querySelectorAll('.hold-btn')) {
+    for (let i = 0; i < 25 && b.checkVisibility(); i++) {
+      b.dispatchEvent(new MouseEvent('mousedown', { bubbles: true }));
+      if (!i) mirar(); // con el botón pulsado
+      b.dispatchEvent(new MouseEvent('mouseup', { bubbles: true }));
+      mirar();
+    }
+  }
+  // Resultados y avisos que solo salen en casos concretos
+  const caja = document.querySelector('.result');
+  if (caja) {
+    document.getElementById('weight').value = 60;
+    document.querySelector('.qty-btn[id^="qp-"]').click();
+    document.querySelector('.cta-btn').click();
+    for (const c of ['safe', 'wait', 'careful', 'nocalc']) { caja.className = `result ${c}`; mirar(); }
+  }
+  document.querySelector('.offline-banner')?.classList.add('show');
+  document.querySelector('.hint-card')?.insertAdjacentHTML('afterend', '<div class="aviso-card"><h2>Aviso</h2><p>Texto</p></div>');
+  mirar();
+  return { malos: [...malos], pasos };
+}, medir.toString());
+
+for (const slug of SALUD) {
+  test(`${slug}: en modo oscuro se lee en todos los resultados`, async ({ page }) => {
+    await abrir(page, slug, { colorScheme: 'dark' });
+    const { malos, pasos } = await recorrer(page);
+    expect(malos).toEqual([]);
+    expect(pasos).toBeGreaterThan(3);
+  });
+}
+
+// Los niveles no pueden confundirse: el rojo es rojo, el verde es verde y el cartel del 112 destaca del fondo
+const rgb = (page, sel, prop) => page.locator(sel).first().evaluate((e, p) => getComputedStyle(e)[p].match(/[\d.]+/g).slice(0, 3).map(Number), prop);
+
+for (const slug of ['cuando-urgencias', 'primeros-auxilios']) {
+  test(`${slug}: el cartel del 112 sigue en rojo vivo con letra blanca`, async ({ page }) => {
+    await abrir(page, slug, { colorScheme: 'dark' });
+    expect(await rgb(page, '.emergency-banner', 'backgroundColor')).toEqual([198, 47, 47]);
+    expect(await rgb(page, '.emergency-num', 'color')).toEqual([255, 255, 255]);
+  });
+}
+
+test('cuando-urgencias: rojo, ámbar y verde se distinguen en oscuro', async ({ page }) => {
+  await abrir(page, 'cuando-urgencias', { colorScheme: 'dark' });
+  for (const [sel, prop] of [['.level-block.$', 'backgroundColor'], ['.level-block.$', 'borderTopColor'], ['.sev-dot.$', 'backgroundColor'], ['.level-block.$ .level-title', 'color']]) {
+    const [rojo, ambar, verde] = await Promise.all(['red', 'amber', 'green'].map(n => rgb(page, sel.replace('$', n), prop)));
+    expect(rojo[0], sel).toBeGreaterThan(rojo[1] * 1.5);      // domina el rojo, sin amarillo
+    expect(ambar[0], sel).toBeGreaterThan(ambar[2] * 1.5);    // rojo y verde sin azul: ámbar
+    expect(ambar[1], sel).toBeGreaterThan(ambar[2] * 1.2);
+    expect(verde[1], sel).toBeGreaterThan(verde[0]);          // domina el verde
+  }
+});
+
+test('el aviso de página antigua se lee en oscuro y no cambia en claro', async ({ page }) => {
+  await page.clock.setFixedTime(new Date(2040, 0, 1));
+  await abrir(page, 'fiebre', { colorScheme: 'dark' });
+  await page.addScriptTag({ path: 'vigencia.js' }); // con file:// la etiqueta «/vigencia.js» no carga
+  await expect(page.locator('.vigencia')).toBeVisible();
+  expect(await rgb(page, '.vigencia', 'backgroundColor')).toEqual([58, 44, 20]);
+  expect(await pocoContraste(page)).toEqual([]);
+  await page.emulateMedia({ colorScheme: 'light' });
+  expect(await rgb(page, '.vigencia', 'backgroundColor')).toEqual([253, 241, 220]);
+});

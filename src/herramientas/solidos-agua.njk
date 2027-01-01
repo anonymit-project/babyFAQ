@@ -189,6 +189,23 @@
   }
 {% endraw %}{% endblock %}
 
+{% block oscuro %}
+    /* Colores propios de esta página en modo oscuro (los comunes están en la plantilla) */
+    :root { --stage-0: #d4b896; --stage-6: #8fc4a0; --stage-7: #8fc0d0; --stage-8: #c6a8d6; --stage-10: #e29b7f; --stage-12: #a5cf8c; --stage-0-bg: #33291f; --stage-6-bg: #203027; --stage-7-bg: #1d2f36; --stage-8-bg: #30263a; --stage-10-bg: #38261e; --stage-12-bg: #273120; }
+    .badge, .block-new, .oms-banner { background: #203027; }
+    .badge, .block-new .info-block-label, .info-section a, .source-item a { color: #95cda4; }
+    .pill-new { background: #35573f; color: #d8eedd; }
+    .block-water { background: #1f2e40; }
+    .block-water .info-block-label { color: #a9ccee; }
+    .block-allergen { background: #2e2640; }
+    .block-allergen .info-block-label { color: #c6b0ee; }
+    .block-warn { background: #3a2c14; }
+    .block-warn .info-block-label { color: #e6b566; }
+    .oms-banner { border-color: #3f5f49; }
+    .oms-text { color: #cfe6d5; }
+    .oms-text strong { color: var(--deep); }
+{% endblock %}
+
 {% block contenido %}
   <header>
     <span class="badge">Alimentación complementaria</span>

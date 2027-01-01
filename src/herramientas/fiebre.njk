@@ -171,6 +171,12 @@
   }
 {% endraw %}{% endblock %}
 
+{% block oscuro %}
+    /* Colores propios de esta página en modo oscuro (los comunes están en la plantilla) */
+    :root { --red: #ff968c; --red-bg: #431d1c; --red-border: #a8443f; --amber: #e6c96a; --amber-bg: #35300f; --amber-border: #665b20; --green: #95cda4; --green-bg: #203027; --green-border: #3f5f49; --orange: #f5ab62; --orange-bg: #40260f; --orange-border: #8f5626; }
+    .badge { background: var(--amber-bg); color: var(--amber); }
+{% endblock %}
+
 {% block volver %}{% raw %}
   <a class="back-link" href="/" aria-label="Volver al inicio de babyFAQ">← Volver al inicio</a>
 {% endraw %}{% endblock %}

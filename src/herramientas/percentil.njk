@@ -116,6 +116,14 @@
   }
 {% endraw %}{% endblock %}
 
+{% block oscuro %}
+    /* Colores propios de esta página en modo oscuro (los comunes están en la plantilla) */
+    :root { --amber: #e6b566; --amber-bg: #3a2c14; --red: #ff968c; --red-bg: #431d1c; --green: #95cda4; --green-bg: #203027; --green-border: #3f5f49; --mint: #35573f; }
+    .badge { background: var(--green-bg); color: var(--green); }
+    .gauge-track { background: #4b5a50; }
+    .gauge-marker { background: var(--cream); }
+{% endblock %}
+
 {% block contenido %}
   <header>
     <span class="badge">Crecimiento · OMS</span>

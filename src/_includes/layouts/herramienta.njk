@@ -101,6 +101,8 @@
     /* compartir.js trae sus colores claros: «body» delante para ganarles */
     body .compartir { color: var(--mid); }
     body .compartir button, body .compartir input { background: var(--warm-white); border-color: var(--soft); }
+    /* vigencia.js pone sus colores claros en el propio elemento: solo !important les gana */
+    .vigencia { background: #3a2c14 !important; border-color: #d9a548 !important; color: var(--deep) !important; }
 {% block oscuro %}{% endblock %}  }{% endif %}
 </style>
 

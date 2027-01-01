@@ -403,6 +403,15 @@
     }
 {% endraw %}{% endblock %}
 
+{% block oscuro %}
+    /* Colores propios de esta página en modo oscuro (los comunes están en la plantilla) */
+    :root { --plum: #cfaeea; --plum-light: #33253f; --plum-dark: #e2ccf5; --alert-bg: #431d1c; --alert: #ff968c; }
+    .badge { background: var(--plum-light); color: var(--plum); }
+    .alert-card { border-color: #a8443f; }
+    .main-btn.active-contraction .btn-label, .btn-live-timer, .parto-btn[aria-pressed="true"] { color: var(--cream); }
+    .main-btn.active-contraction .btn-sub { color: rgba(28,21,18,0.85); }
+{% endblock %}
+
 {% block contenido %}
     <header>
       <div class="badge">🏥 Parto · Contracciones</div>

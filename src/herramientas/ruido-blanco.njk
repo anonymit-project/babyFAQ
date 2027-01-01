@@ -43,6 +43,13 @@
   }
 {% endraw %}{% endblock %}
 
+{% block oscuro %}
+    /* Colores propios de esta página en modo oscuro (los comunes están en la plantilla) */
+    .opcion[aria-pressed="true"] { background: #22354a; border-color: #a9ccee; }
+    .res-item.ajustar { background: #3a2c14; border-color: #6e5626; }
+    .res-item.coincide { border-color: #3f5f49; }
+{% endblock %}
+
 {% block contenido %}
   <header>
     <span class="badge">Sueño</span>
