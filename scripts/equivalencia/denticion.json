@@ -1,0 +1,40 @@
+{
+  "sustituciones": [],
+  "textosObligatorios": [
+    "Última revisión: 31 de diciembre de 2026",
+    "Fuentes consultadas",
+    "No tiene ningún diente a los 15–16 meses.",
+    "Suelen empezar a salir alrededor de los 6 meses",
+    "Si llega a los 18 meses sin ninguno",
+    "hasta los 3 años, de 1.000 ppm"
+  ],
+  "retirados": [],
+  "portadas": [
+    "https://www.who.int",
+    "https://www.aap.org",
+    "https://www.aeped.es",
+    "https://www.familiaysalud.es"
+  ],
+  "enlacesObligatorios": [
+    "https://www.mouthhealthy.org/-/media/project/ada-organization/ada/mouthhealthy/files/activity-sheets/adaprimarytoothdev_eng.pdf",
+    "https://aepap.org/sites/default/files/erupciondentaria.pdf",
+    "https://www.familiaysalud.es/vivimos-sanos/higiene/salud-bucodental/denticion-del-bebe-que-es-normal-y-que-alteracion",
+    "https://www.familiaysalud.es/vivimos-sanos/higiene/salud-bucodental/no-le-salen-los-dientes-mi-bebe-le-faltara-alguna-vitamina",
+    "https://www.familiaysalud.es/vivimos-sanos/higiene/salud-bucodental/los-dientes-de-leche-por-que-son-tan-importantes",
+    "https://www.familiaysalud.es/vivimos-sanos/higiene/salud-bucodental/como-se-cuidan-los-dientes-de-un-nino-menor-de-2-anos",
+    "https://www.aeped.es/enfamilia/salud-en-familia/le-estan-saliendo-dientes-mi-bebe",
+    "https://www.aeped.es/enfamilia/salud-en-familia/fluor-previene-caries-como-aplicarlo-quien",
+    "https://www.aeped.es/enfamilia/actualidad/10-recomendaciones-sobre-cuidado-dientes-ninos",
+    "https://www.aeped.es/enfamilia/salud-en-familia/caries-en-ninos-como-prevenirlas",
+    "https://www.aeped.es/enfamilia/salud-en-familia/dientes-bebe-hay-que-limpiar-ya-primer-diente-bebe",
+    "https://www.aeped.es/enfamilia/salud-en-familia/por-que-tenemos-dientes",
+    "https://www.aeped.es/enfamilia/salud-en-familia/golpes-en-dientes-0",
+    "https://www.healthychildren.org/English/healthy-living/oral-health/Pages/When-Children-Begin-to-Lose-their-Baby-Teeth.aspx",
+    "https://www.healthychildren.org/English/ages-stages/baby/teething-tooth-care/Pages/Teething-4-to-7-Months.aspx"
+  ],
+  "metaSoloEnGenerado": [],
+  "cssExacto": false,
+  "cssSelectoresAdmitidos": [
+    "*"
+  ]
+}

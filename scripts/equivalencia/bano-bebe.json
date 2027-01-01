@@ -1,0 +1,46 @@
+{
+  "sustituciones": [],
+  "cssSustituciones": [
+    [
+      ".subtitle { font-size: 13px; color: var(--mid); line-height: 1.6; font-weight: 300; }",
+      ".subtitle { font-size: 13px; color: var(--mid); line-height: 1.6; font-weight: 300; text-align: center; }"
+    ]
+  ],
+  "textosObligatorios": [
+    "Última revisión: 29 de diciembre de 2026",
+    "Fuentes consultadas",
+    "Nunca lo dejes solo en el agua",
+    "2 o 3 baños por semana",
+    "con agua y jabón neutro, y secarla bien",
+    "entre los 7 y los 15 días",
+    "5 cm según la AAP y de 8 a 10 cm según el NHS"
+  ],
+  "retirados": [],
+  "portadas": [
+    "https://www.who.int",
+    "https://www.aap.org",
+    "https://www.aeped.es",
+    "https://www.familiaysalud.es"
+  ],
+  "enlacesObligatorios": [
+    "https://www.aeped.es/enfamilia/salud-en-familia/aseo-en-recien-nacido",
+    "https://www.aeped.es/enfamilia/salud-en-familia/bano-en-ninos",
+    "https://www.aeped.es/enfamilia/salud-en-familia/cuidados-cordon-umbilical",
+    "https://www.aeped.es/enfamilia/salud-en-familia/asientos-anillos-bano",
+    "https://www.aeped.es/enfamilia/salud-en-familia/escaldaduras",
+    "https://static.aeped.es/11_lactante_febril_4b1d3aeef7.pdf",
+    "https://www.healthychildren.org/Spanish/ages-stages/baby/bathing-skin-care/Paginas/Bathing-Your-Newborn.aspx",
+    "https://www.healthychildren.org/Spanish/ages-stages/baby/bathing-skin-care/Paginas/Umbilical-Cord-Care.aspx",
+    "https://www.healthychildren.org/Spanish/safety-prevention/at-home/Paginas/Bathroom-Safety.aspx",
+    "https://www.healthychildren.org/Spanish/ages-stages/baby/bathing-skin-care/Paginas/cradle-cap.aspx",
+    "https://www.healthychildren.org/spanish/ages-stages/baby/paginas/the-benefits-of-baby-massage.aspx",
+    "https://www.nhs.uk/best-start-in-life/baby/baby-basics/caring-for-your-baby/bathing-your-baby/",
+    "https://www.nhs.uk/conditions/cradle-cap/",
+    "https://www.nhs.uk/baby/caring-for-a-newborn/helping-your-baby-to-sleep/"
+  ],
+  "metaSoloEnGenerado": [],
+  "cssExacto": false,
+  "cssSelectoresAdmitidos": [
+    "*"
+  ]
+}

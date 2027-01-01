@@ -1,0 +1,768 @@
+{% extends "layouts/herramienta.njk" %}
+
+{% block jsonld %}{% raw %}
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Aliviar el dolor de la dentición del bebé · Síntomas y remedios",
+    "description": "Guía interactiva sobre cómo aliviar el dolor de la dentición del bebé: qué molestias son de los dientes, técnicas con temporizador y productos que evitar.",
+    "url": "https://babyfaq.es/denticion-alivio.html",
+    "applicationCategory": "HealthApplication",
+    "operatingSystem": "Web",
+    "inLanguage": "es",
+    "isPartOf": { "@type": "WebSite", "url": "https://babyfaq.es" },
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "EUR" },
+    "publisher": { "@type": "Organization", "name": "babyFAQ", "url": "https://babyfaq.es" }
+  }
+  </script>
+{% endraw %}{% endblock %}
+
+{% block css %}{% raw %}
+    :root {
+      --cream: #fdf8f0;
+      --warm-white: #fffdf8;
+      --amber: #c08020;
+      --amber-soft: #f0d090;
+      --deep: #2d2010;
+      --mid: #6a5030;
+      --soft: #c4a870;
+      --amber-bg: #fdf3e0;
+      --amber-border: #f0cc8a;
+      --amber-dark: #7a4a10;
+      --green: #3a7a4a;
+      --green-bg: #edf5f0;
+      --green-border: #a8d8b0;
+      --red: #a83030;
+      --red-bg: #fdf0f0;
+      --red-border: #f0a8a8;
+      --blue: #3a6aaa;
+      --blue-bg: #eef3fc;
+      --blue-border: #a8c0e8;
+      --terracota: #c97a5e;
+      --blush: #f2c4b0;
+      --peach-bg: #fdf0e8;
+      --peach-border: #e8c4a8;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background: var(--cream);
+      font-family: 'DM Sans', sans-serif;
+      color: var(--deep);
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* ── Noise + blobs ── */
+    .noise {
+      position: fixed; inset: 0; pointer-events: none; z-index: 0; opacity: 0.025;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+    }
+    .blob { position: fixed; border-radius: 50%; filter: blur(80px); pointer-events: none; z-index: 0; }
+    .blob-1 { width: 300px; height: 300px; background: #f7d8a0; top: -100px; right: -80px; opacity: 0.4; }
+    .blob-2 { width: 250px; height: 250px; background: #d4e8d8; bottom: -80px; left: -60px; opacity: 0.3; }
+
+    @media (min-width: 640px) {
+      .blob-1 { width: 400px; height: 400px; top: -120px; right: -60px; opacity: 0.28; }
+      .blob-2 { width: 320px; height: 320px; bottom: 120px; left: -80px; opacity: 0.22; }
+    }
+
+    /* ── Layout ── */
+    .container {
+      position: relative; z-index: 1;
+      max-width: 440px;
+      margin: 0 auto;
+      padding: 40px 24px 60px;
+    }
+
+    @media (min-width: 640px) {
+      .container { max-width: 860px; padding: 48px 40px 80px; }
+    }
+
+    /* ── Back link ── */
+    .back-link {
+      display: inline-flex; align-items: center; gap: 6px;
+      font-size: 13px; color: var(--soft);
+      text-decoration: none; margin-bottom: 32px;
+      transition: color 0.2s;
+    }
+    .back-link:hover { color: var(--terracota); }
+    .back-link svg { width: 14px; height: 14px; }
+
+    /* ── Header ── */
+    header { text-align: center; margin-bottom: 28px; }
+
+    .badge {
+      display: inline-block; background: var(--amber-bg); color: var(--amber);
+      font-size: 11px; font-weight: 500; letter-spacing: 0.12em;
+      text-transform: uppercase; padding: 5px 14px;
+      border-radius: 20px; margin-bottom: 14px;
+    }
+
+    h1 {
+      font-family: 'Fraunces', serif; font-weight: 300;
+      font-size: 28px; line-height: 1.2;
+      color: var(--deep); margin-bottom: 8px;
+    }
+    @media (min-width: 480px) { h1 { font-size: 34px; } }
+    @media (min-width: 640px) { h1 { font-size: 38px; } }
+    h1 em { font-style: italic; color: var(--amber); }
+
+    .subtitle {
+      font-size: 13px; color: var(--mid); line-height: 1.6;
+      font-weight: 300; max-width: 380px; margin: 0 auto;
+      text-align: justify;
+    }
+    @media (min-width: 640px) { .subtitle { max-width: 560px; } }
+
+    /* ── Card ── */
+    .card {
+      background: var(--warm-white);
+      border-radius: 20px;
+      padding: 22px 18px;
+      margin-bottom: 14px;
+      box-shadow: 0 2px 16px rgba(45,32,16,0.07);
+      border: 1px solid rgba(196,168,112,0.22);
+    }
+
+    .section-label {
+      font-size: 11px; font-weight: 500;
+      letter-spacing: 0.1em; text-transform: uppercase;
+      color: var(--soft); margin-bottom: 12px;
+    }
+
+    /* ── Desktop grids ── */
+    @media (min-width: 640px) {
+      .top-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 14px;
+        align-items: start;
+        margin-bottom: 14px;
+      }
+      .top-grid .card { margin-bottom: 0; }
+    }
+
+    /* ── Cuándo empieza ── */
+    .when-row { display: flex; gap: 8px; }
+    .when-block {
+      flex: 1; background: var(--amber-bg);
+      border: 1.5px solid var(--amber-border);
+      border-radius: 14px; padding: 14px 10px; text-align: center;
+    }
+    .when-val { font-family: 'Fraunces', serif; font-size: 24px; white-space: nowrap; font-weight: 300; color: var(--amber); display: block; line-height: 1; }
+    .when-label { font-size: 10px; font-weight: 500; letter-spacing: 0.07em; text-transform: uppercase; color: var(--mid); display: block; margin-top: 5px; }
+    .when-sub { font-size: 11px; color: var(--soft); display: block; margin-top: 3px; }
+    .when-note { font-size: 11px; color: var(--mid); text-align: justify; margin-top: 10px; line-height: 1.6; font-style: italic; }
+
+    /* ── Síntomas reales vs mitos ── */
+    .symptoms-row { display: flex; gap: 8px; margin-bottom: 6px; }
+    .sym-block { flex: 1; border-radius: 13px; padding: 13px 11px; }
+    .sym-block.real { background: var(--green-bg); border: 1px solid var(--green-border); }
+    .sym-block.myth { background: var(--red-bg);   border: 1px solid var(--red-border); }
+    .sym-title { font-size: 10px; font-weight: 700; letter-spacing: 0.07em; text-transform: uppercase; display: block; margin-bottom: 8px; }
+    .sym-block.real .sym-title { color: var(--green); }
+    .sym-block.myth .sym-title { color: var(--red); }
+    .sym-items { display: flex; flex-direction: column; gap: 5px; }
+    .sym-item { font-size: 12px; line-height: 1.5; padding-left: 12px; position: relative; }
+    .sym-block.real .sym-item { color: #1a4a2a; }
+    .sym-block.myth .sym-item { color: #7a1a1a; }
+    .sym-item::before { content: '·'; position: absolute; left: 3px; font-weight: 700; }
+    .sym-note {
+      font-size: 11px; color: var(--mid); margin-top: 10px; line-height: 1.6;
+      background: var(--cream); border-radius: 10px;
+      padding: 9px 12px; border: 1px solid rgba(196,168,112,0.2);
+      text-align: justify;
+    }
+
+    /* ── Técnicas: 2 columnas en desktop ── */
+    @media (min-width: 640px) {
+      .technique-list {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 10px;
+      }
+    }
+
+    .technique-list { display: flex; flex-direction: column; gap: 8px; }
+    @media (min-width: 640px) { .technique-list { display: grid; } }
+
+    .technique {
+      border-radius: 16px; border: 2px solid transparent;
+      overflow: hidden; cursor: pointer;
+      background: var(--warm-white);
+      box-shadow: 0 1px 8px rgba(45,32,16,0.06);
+    }
+    .technique.active { border-color: var(--amber); }
+
+    .tech-header {
+      display: flex; align-items: center; gap: 12px;
+      padding: 14px 16px; background: var(--warm-white);
+      user-select: none; touch-action: manipulation;
+    }
+    .technique.active .tech-header { background: var(--amber-bg); }
+    .tech-emoji   { font-size: 24px; flex-shrink: 0; }
+    .tech-info    { flex: 1; }
+    .tech-name    { font-size: 14px; font-weight: 500; color: var(--deep); }
+    .tech-tag     { font-size: 11px; color: var(--soft); margin-top: 2px; }
+    .tech-chevron { font-size: 12px; color: var(--soft); transition: transform 0.2s; flex-shrink: 0; }
+    .technique.active .tech-chevron { transform: rotate(90deg); }
+
+    .tech-body { display: none; padding: 16px 16px 18px; background: var(--warm-white); }
+    .technique.active .tech-body { display: block; }
+
+    /* Timer */
+    .timer-wrap { text-align: center; margin-bottom: 16px; }
+    .timer-circle {
+      width: 110px; height: 110px; border-radius: 50%;
+      border: 4px solid var(--amber-soft);
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      margin: 0 auto 12px; background: var(--amber-bg);
+      transition: border-color 0.3s, background 0.3s;
+    }
+    .timer-circle.running { border-color: var(--amber); }
+    .timer-circle.done    { border-color: var(--green); background: var(--green-bg); }
+    .timer-time { font-family: 'Fraunces', serif; font-size: 30px; font-weight: 300; color: var(--deep); line-height: 1; }
+    .timer-unit { font-size: 10px; color: var(--soft); font-weight: 500; letter-spacing: 0.06em; margin-top: 3px; }
+    .timer-circle.done .timer-time { color: var(--green); font-size: 26px; }
+    .timer-btns { display: flex; gap: 8px; justify-content: center; }
+    .timer-btn {
+      padding: 10px 20px; border-radius: 12px; border: none;
+      font-family: 'DM Sans', sans-serif; font-size: 13px; font-weight: 500;
+      cursor: pointer; touch-action: manipulation;
+      transition: background 0.15s, transform 0.1s;
+    }
+    .timer-btn:active { transform: scale(0.97); }
+    .timer-btn.start { background: var(--amber); color: white; }
+    .timer-btn.start:hover { background: #a06818; }
+    .timer-btn.reset { background: var(--cream); color: var(--mid); border: 1.5px solid rgba(196,168,112,0.4); }
+
+    .timer-note { font-size: 11px; color: var(--mid); margin-top: 10px; }
+    .no-oficial {
+      display: inline-block; font-size: 11px; font-weight: 500; color: var(--mid);
+      background: var(--cream); border: 1px solid rgba(196,168,112,0.4);
+      border-radius: 10px; padding: 3px 9px;
+    }
+    .card a, .info-section a { color: var(--amber-dark); }
+
+    /* Steps */
+    .steps-list { display: flex; flex-direction: column; gap: 7px; margin-bottom: 12px; }
+    .step { display: flex; align-items: flex-start; gap: 10px; font-size: 13px; color: var(--mid); line-height: 1.6; text-align: justify; }
+    .step-num {
+      width: 22px; height: 22px; border-radius: 50%;
+      background: var(--amber-bg); color: var(--amber);
+      font-size: 11px; font-weight: 700; flex-shrink: 0;
+      display: flex; align-items: center; justify-content: center;
+      margin-top: 1px; border: 1px solid var(--amber-border);
+    }
+
+    /* Tip chip */
+    .tip-chip {
+      background: var(--peach-bg); border: 1px solid var(--peach-border);
+      border-radius: 10px; padding: 10px 12px;
+      font-size: 12px; color: #7a3a20; line-height: 1.6;
+      text-align: justify;
+    }
+    .tip-chip strong { color: var(--deep); font-weight: 500; }
+
+    /* ── Lo que NO funciona ── */
+    .nope-list { display: flex; flex-direction: column; gap: 8px; }
+    @media (min-width: 640px) {
+      .nope-list {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 10px;
+      }
+    }
+    .nope-row {
+      display: flex; align-items: flex-start; gap: 10px;
+      font-size: 13px; color: var(--mid); line-height: 1.55;
+      text-align: justify;
+    }
+    .nope-badge {
+      font-size: 10px; font-weight: 700; letter-spacing: 0.06em;
+      text-transform: uppercase; padding: 2px 7px; border-radius: 10px;
+      flex-shrink: 0; margin-top: 2px;
+      background: var(--red-bg); color: var(--red); border: 1px solid var(--red-border);
+    }
+
+    /* ── Info sections ── */
+    .info-section {
+      background: var(--warm-white); border-radius: 20px;
+      padding: 22px 18px; margin-bottom: 14px;
+      box-shadow: 0 2px 16px rgba(45,32,16,0.06);
+      border: 1px solid rgba(196,168,112,0.2);
+    }
+    .info-section h2 {
+      font-family: 'Fraunces', serif; font-weight: 300;
+      font-size: 20px; color: var(--deep);
+      margin-bottom: 10px; line-height: 1.3;
+    }
+    .info-section h2 em { font-style: italic; color: var(--amber); }
+    .info-section h3 { font-size: 13px; font-weight: 500; color: var(--deep); margin: 14px 0 6px; }
+    .info-section p {
+      font-size: 13px; color: var(--mid);
+      line-height: 1.75; margin-bottom: 12px;
+      text-align: justify;
+    }
+    .info-section p:last-child { margin-bottom: 0; }
+    .info-section strong { color: var(--deep); font-weight: 500; }
+    .info-divider { height: 1px; background: rgba(196,168,112,0.2); margin: 20px 0; }
+
+    @media (min-width: 640px) {
+      .info-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 14px;
+      }
+      .info-grid .info-section { margin-bottom: 0; }
+      .info-wide { grid-column: 1 / -1; }
+    }
+
+    /* ── Tips list inside info ── */
+    .info-tips { list-style: none; margin-top: 8px; }
+    .info-tips li {
+      display: flex; gap: 10px; align-items: flex-start;
+      font-size: 12px; color: var(--mid); line-height: 1.6;
+      padding: 6px 0;
+      border-bottom: 1px solid rgba(196,168,112,0.15);
+      text-align: justify;
+    }
+    .info-tips li:last-child { border-bottom: none; }
+    .info-tips li span:first-child { flex-shrink: 0; }
+
+    /* ── Fuentes ── */
+    .fuentes-card {
+      background: var(--cream);
+      border-radius: 16px;
+      border: 1px solid rgba(196,168,112,0.25);
+      padding: 18px 20px;
+      margin-bottom: 14px;
+    }
+    .fuentes-card h3 {
+      font-size: 12px; font-weight: 600;
+      letter-spacing: 0.08em; text-transform: uppercase;
+      color: var(--soft); margin-bottom: 12px;
+    }
+    .fuentes-list { list-style: none; display: flex; flex-direction: column; gap: 6px; }
+    .fuentes-list li { font-size: 12px; color: var(--mid); }
+    .fuentes-list a { color: var(--amber); text-decoration: none; transition: color 0.2s; }
+    .fuentes-list a:hover { color: var(--deep); text-decoration: underline; }
+
+    /* ── Disclaimer ── */
+    .disclaimer {
+      font-size: 11px; color: var(--soft);
+      text-align: center; line-height: 1.65;
+      margin-top: 20px; padding: 0 8px;
+    }
+{% endraw %}{% endblock %}
+
+{% block oscuro %}
+    /* Colores propios de esta página en modo oscuro (los comunes están en la plantilla) */
+    :root { --amber-soft: #6e5626; --amber-dark: #e6b566; --amber: #e6b566; --amber-bg: #3a2c14; --amber-border: #6e5626; --green: #95cda4; --green-bg: #203027; --green-border: #3f5f49; --red: #ff968c; --red-bg: #431d1c; --red-border: #a8443f; --blue: #a9ccee; --blue-bg: #1f2e40; --blue-border: #3c5a7c; --peach-bg: #38261e; --peach-border: #6b4636; }
+    .blob-1 { background: #5a4420; }
+    .blob-2 { background: #2c4d38; }
+    .badge { background: var(--amber-bg); color: var(--amber); }
+    .sym-block.real .sym-item { color: #cfe6d5; }
+    .sym-block.myth .sym-item { color: #f6cfcb; }
+    .timer-btn.start { color: var(--cream); }
+    .timer-btn.start:hover { background: #d4a350; }
+    .tip-chip { color: #f0cdb8; }
+{% endblock %}
+
+{% block volver %}{% raw %}
+  <a class="back-link" href="/">
+    <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M10 12L6 8l4-4"/>
+    </svg>
+    Volver al inicio
+  </a>
+{% endraw %}{% endblock %}
+
+{% block contenido %}{% raw %}
+  <header>
+    <span class="badge">🦷 6–33 meses</span>
+    <h1>Le están saliendo los <em>dientes</em></h1>
+    <p class="subtitle">Qué puedes hacer para aliviarle, qué molestias son de los dientes y cuáles no, y qué productos conviene evitar.</p>
+  </header>
+
+  <!-- Desktop: cuando empieza + síntomas en 2 columnas -->
+  <div class="top-grid">
+
+    <!-- Cuándo empieza -->
+    <div class="card">
+      <div class="section-label">Cuándo esperar cada etapa</div>
+      <div class="when-row">
+        <div class="when-block">
+          <span class="when-val">6–12</span>
+          <span class="when-label">Primer diente</span>
+          <span class="when-sub">meses</span>
+        </div>
+        <div class="when-block">
+          <span class="when-val">15–16</span>
+          <span class="when-label">Sin ningún diente: al pediatra</span>
+          <span class="when-sub">meses</span>
+        </div>
+        <div class="when-block">
+          <span class="when-val">23–33</span>
+          <span class="when-label">Últimas muelas</span>
+          <span class="when-sub">meses</span>
+        </div>
+      </div>
+      <p class="when-note">Son márgenes, no fechas exactas. Hay bebés que nacen con un diente y otros que no tienen ninguno hasta los 12–13 meses. Mira qué dientes tocan a su edad en el <a href="/denticion.html">calendario de dentición</a>.</p>
+    </div>
+
+    <!-- Síntomas reales vs mitos -->
+    <div class="card">
+      <div class="section-label">Qué es de los dientes y qué no</div>
+      <div class="symptoms-row">
+        <div class="sym-block real">
+          <span class="sym-title">✅ Puede ser de los dientes</span>
+          <div class="sym-items">
+            <div class="sym-item">Encía hinchada o algo enrojecida</div>
+            <div class="sym-item">Un bultito morado en la encía</div>
+            <div class="sym-item">Más babas</div>
+            <div class="sym-item">Ganas de morderlo todo</div>
+            <div class="sym-item">Más inquieto o llorón</div>
+            <div class="sym-item">Piel irritada alrededor de la boca (por las babas)</div>
+          </div>
+        </div>
+        <div class="sym-block myth">
+          <span class="sym-title">❌ Busca otra causa</span>
+          <div class="sym-items">
+            <div class="sym-item">Fiebre</div>
+            <div class="sym-item">Diarrea</div>
+            <div class="sym-item">Vómitos</div>
+            <div class="sym-item">Está decaído o parece enfermo</div>
+            <div class="sym-item">Mucho malestar</div>
+          </div>
+        </div>
+      </div>
+      <p class="sym-note">⚠️ <strong>Si tiene fiebre o lo notas enfermo o decaído, llévalo al pediatra</strong>: según la AEP, eso no es de los dientes. Mira también qué hacer <a href="/fiebre.html">según su edad y su temperatura</a>.</p>
+    </div>
+
+  </div><!-- /top-grid -->
+
+  <!-- Técnicas con temporizador -->
+  <div class="card">
+    <div class="section-label">Técnicas para aliviar · toca una para empezar</div>
+    <div class="technique-list" id="techniques" role="list"></div>
+    <p class="sym-note"><span class="no-oficial">Orientación de babyFAQ, no oficial</span> Los minutos de los temporizadores son solo una ayuda: las guías recomiendan frío y presión, pero no dicen cuánto tiempo. Si no le gusta, para antes.</p>
+  </div>
+
+  <!-- Lo que NO funciona -->
+  <div class="card">
+    <div class="section-label">Lo que NO debes usar</div>
+    <div class="nope-list">
+      <div class="nope-row">
+        <span class="nope-badge">❌ Evitar</span>
+        <span><strong>Geles y cremas para las encías:</strong> con benzocaína pueden causar una enfermedad de la sangre (metahemoglobinemia), y con lidocaína, convulsiones y problemas de corazón. Lo advierten la AEP y la FDA, la agencia de medicamentos de EE. UU.</span>
+      </div>
+      <div class="nope-row">
+        <span class="nope-badge">❌ Evitar</span>
+        <span><strong>Productos homeopáticos para la dentición:</strong> la AAP (pediatras de EE. UU.) avisa de que pueden ser peligrosos, sobre todo los que llevan belladona. La AEP recuerda que «natural» no quiere decir que no sea tóxico.</span>
+      </div>
+      <div class="nope-row">
+        <span class="nope-badge">❌ Evitar</span>
+        <span><strong>Collares de ámbar o de dentición:</strong> no alivian y pueden estrangular o, si se rompen, atragantar. Tampoco le ates el mordedor al cuello.</span>
+      </div>
+      <div class="nope-row">
+        <span class="nope-badge">❌ Evitar</span>
+        <span><strong>Alcohol en las encías:</strong> pasa rápido a la sangre y puede causar convulsiones, según la AAP.</span>
+      </div>
+      <div class="nope-row">
+        <span class="nope-badge">❌ Evitar</span>
+        <span><strong>Mordedores rellenos de líquido:</strong> pueden romperse, y el líquido puede llevar bacterias. Mejor uno firme, de goma.</span>
+      </div>
+      <div class="nope-row">
+        <span class="nope-badge">❌ Evitar</span>
+        <span><strong>Cosas congeladas o que suelten trozos:</strong> lo congelado está tan duro que puede dañar la encía. Y con una zanahoria cruda, por ejemplo, puede atragantarse.</span>
+      </div>
+    </div>
+  </div>
+
+
+  <script defer src="/compartir.js"></script>
+
+  <!-- ── SECCIONES INFORMATIVAS ── -->
+  <div class="info-grid">
+
+    <div class="info-section">
+      <h2>¿Duelen los dientes <em>al salir</em>?</h2>
+      <p>No está claro, y los pediatras no lo cuentan todos igual. Según la AEP, muchos bebés no notan nada, y otros están más inquietos y llorones cuando la encía está hinchada y el diente a punto de asomar. Una ficha de la AEPap va más allá: dice que los dientes no duelen al salir, aunque a veces haya alguna molestia.</p>
+      <p>Coinciden en lo práctico: es algo pasajero y leve, no hace falta tratarlo siempre, y <strong>un llanto intenso no se explica por los dientes</strong>. Si está muy molesto, busca otra causa y consulta con el pediatra.</p>
+    </div>
+
+    <div class="info-section">
+      <h2>Las babas: <em>¿son por los dientes?</em></h2>
+      <p>No siempre. Es común que los bebés babeen desde los 2–3 meses, mucho antes del primer diente, porque aún no tragan bien la saliva. Por eso las babas, solas, no avisan de que vaya a salir uno. Tampoco que se lleve las manos a la boca a los 3 meses: así explora.</p>
+      <p>Suele pasarse hacia los 15–18 meses, aunque puede durar hasta los 3 años. Sécale la cara con suavidad para que no se le irrite la piel.</p>
+      <p><strong>Consulta con el pediatra</strong> si empieza a babear de golpe y tiene fiebre, le duele al tragar o respira con dificultad. También si sigue babeando después de los 4 años.</p>
+    </div>
+
+    <div class="info-section">
+      <h2>La higiene, desde el <em>primer diente</em></h2>
+      <p>La caries puede aparecer en cuanto sale el primer diente. Cepíllaselo dos veces al día, una de ellas antes de dormir, con un cepillo del tamaño de su boca.</p>
+      <p>Usa <strong>pasta con flúor</strong> desde el principio: hasta los 3 años, de 1.000 ppm (lo pone en el tubo) y como un grano de arroz. De los 3 a los 6, de 1.000 a 1.450 ppm y como un guisante.</p>
+    </div>
+
+    <div class="info-section">
+      <h2>Cuándo consultar con el <em>dentista o el pediatra</em></h2>
+      <ul class="info-tips">
+        <li><span>📅</span><span><strong>No tiene ningún diente a los 15–16 meses.</strong> Coméntalo con el pediatra. Si llega a los 18 meses sin ninguno, debe verlo un dentista.</span></li>
+        <li><span>↔️</span><span><strong>Ha salido un diente en un lado y no en el otro</strong> después de más de 6 meses.</span></li>
+        <li><span>🎨</span><span><strong>Un diente cambia de color o tiene manchas.</strong> Que lo mire un profesional.</span></li>
+        <li><span>🦷</span><span><strong>Primera revisión:</strong> la AEP la recomienda con un odontopediatra desde el primer año de vida.</span></li>
+      </ul>
+    </div>
+
+    <div class="info-section info-wide">
+      <h2>En qué orden <em>suelen salir</em></h2>
+      <ul class="info-tips">
+        <li><span>🦷</span><span><strong>6–10 meses:</strong> incisivos centrales de abajo, casi siempre los primeros.</span></li>
+        <li><span>🦷</span><span><strong>8–12 meses:</strong> incisivos centrales de arriba.</span></li>
+        <li><span>🦷</span><span><strong>9–16 meses:</strong> incisivos laterales, los de arriba (9–13) y los de abajo (10–16).</span></li>
+        <li><span>🦷</span><span><strong>13–19 meses:</strong> primeras muelas.</span></li>
+        <li><span>🦷</span><span><strong>16–23 meses:</strong> colmillos.</span></li>
+        <li><span>🦷</span><span><strong>23–33 meses:</strong> segundas muelas. Con ellas se completan los 20 dientes de leche.</span></li>
+      </ul>
+      <p style="margin-top:10px">Son los márgenes de la ADA (dentistas de EE. UU.), los mismos que usa nuestro <a href="/denticion.html">calendario de dentición</a>, donde puedes ver los que tocan a la edad de tu bebé.</p>
+    </div>
+
+  </div><!-- /info-grid -->
+
+
+  <!-- Fuentes consultadas -->
+  <div class="fuentes-card">
+    <h3>📚 Fuentes consultadas</h3>
+    <ul class="fuentes-list">
+      <li>📖 <a href="https://www.aeped.es/enfamilia/salud-en-familia/le-estan-saliendo-dientes-mi-bebe" target="_blank" rel="noopener">AEP, En Familia: Le están saliendo los dientes a mi bebé</a> — molestias, frío y presión, analgésicos, geles, collares y fiebre</li>
+      <li>📖 <a href="https://www.familiaysalud.es/vivimos-sanos/higiene/salud-bucodental/le-duele-cuando-salen-los-dientes" target="_blank" rel="noopener">AEPap, Familia y Salud: ¿Le duele cuando salen los dientes?</a> — si duelen o no</li>
+      <li>📖 <a href="https://www.familiaysalud.es/vivimos-sanos/higiene/salud-bucodental/denticion-del-bebe-que-es-normal-y-que-alteracion" target="_blank" rel="noopener">AEPap, Familia y Salud: Dentición del bebé, ¿qué es normal y qué alteración?</a> — molestias leves, retraso, asimetría y color</li>
+      <li>📖 <a href="https://www.familiaysalud.es/vivimos-sanos/higiene/salud-bucodental/no-le-salen-los-dientes-mi-bebe-le-faltara-alguna-vitamina" target="_blank" rel="noopener">AEPap, Familia y Salud: No le salen los dientes a mi bebé</a> — consulta a los 18 meses</li>
+      <li>📖 <a href="https://www.familiaysalud.es/vivimos-sanos/higiene/salud-bucodental/mi-hijo-babea" target="_blank" rel="noopener">AEPap, Familia y Salud: Mi hijo babea</a> — babas y cuándo consultar</li>
+      <li>📖 <a href="https://www.familiaysalud.es/podemos-prevenir/prevencion-de-accidentes/como-prevenir/los-collares-de-ambar-inutiles-y-peligrosos" target="_blank" rel="noopener">AEPap, Familia y Salud: Los collares de ámbar, inútiles y peligrosos</a> — collares</li>
+      <li>📖 <a href="https://www.healthychildren.org/Spanish/ages-stages/baby/teething-tooth-care/Paginas/Teething-Pain.aspx" target="_blank" rel="noopener">AAP, EE. UU.: dolor de dentición (en español)</a> — masaje, paño frío, alcohol, homeopáticos, mordedores con líquido y piel irritada</li>
+      <li>📖 <a href="https://www.fda.gov/consumers/consumer-updates/safely-soothing-teething-pain-infants-and-children" target="_blank" rel="noopener">FDA, EE. UU.: Safely Soothing Teething Pain (en inglés)</a> — benzocaína, lidocaína y mordedor firme sin congelar</li>
+      <li>📖 <a href="https://www.nhs.uk/baby/babys-development/teething/tips-for-helping-your-teething-baby/" target="_blank" rel="noopener">NHS, Reino Unido: Tips for helping your teething baby (en inglés)</a> — mordedor en la nevera, fruta blanda y secar las babas</li>
+      <li>📖 <a href="https://cima.aemps.es/cima/dochtml/ft/76028/FT_76028.html" target="_blank" rel="noopener">AEMPS: ficha técnica de Apiretal</a> — paracetamol en menores de 3 años</li>
+      <li>📖 <a href="https://static.aeped.es/11_lactante_febril_4b1d3aeef7.pdf" target="_blank" rel="noopener">AEP: Lactante febril (2020, PDF)</a> — paracetamol antes de los 6 meses</li>
+      <li>📖 <a href="https://www.aeped.es/enfamilia/salud-en-familia/fluor-previene-caries-como-aplicarlo-quien" target="_blank" rel="noopener">AEP, En Familia: Flúor y prevención de la caries</a> — pasta y cantidad</li>
+      <li>📖 <a href="https://www.aeped.es/enfamilia/salud-en-familia/dientes-bebe-hay-que-limpiar-ya-primer-diente-bebe" target="_blank" rel="noopener">AEP, En Familia: ¿Hay que limpiar ya el primer diente del bebé?</a> — caries desde el primer diente</li>
+      <li>📖 <a href="https://www.aeped.es/enfamilia/actualidad/10-recomendaciones-sobre-cuidado-dientes-ninos" target="_blank" rel="noopener">AEP, En Familia: 10 recomendaciones sobre el cuidado de los dientes</a> — primera revisión</li>
+      <li>📖 <a href="https://www.mouthhealthy.org/-/media/project/ada-organization/ada/mouthhealthy/files/activity-sheets/adaprimarytoothdev_eng.pdf" target="_blank" rel="noopener">ADA, dentistas de EE. UU.: Baby Teeth Eruption Chart (2012, PDF en inglés)</a> — edad a la que sale cada diente</li>
+    </ul>
+  </div>
+
+  <p class="disclaimer">
+    Última revisión: {% endraw %}{{ ultimaRevision | fechaLarga }}{% raw %}<br><a href="/como-verificamos.html" style="color:var(--mid)">Cómo verificamos la información</a><br>
+    Información orientativa basada en la AEP, la AEPap, la AAP, la FDA y el NHS. No sustituye la valoración de un profesional sanitario. Ante cualquier duda, consulta con tu pediatra o con un odontopediatra.
+  </p>
+
+{% endraw %}{% endblock %}
+
+{% block script %}{% raw %}
+<script>
+const TECHNIQUES = [
+  {
+    emoji: '🧊',
+    name: 'Paño o cucharilla fríos',
+    tag: 'Frío y presión suave',
+    duration: 2 * 60,
+    durationLabel: '2 min',
+    steps: [
+      'Moja un paño limpio en agua y mételo en la nevera hasta que esté frío. También vale una cucharilla.',
+      'Lávate las manos.',
+      'Frótale la encía con suavidad donde esté hinchada.',
+    ],
+    tip: '<strong>En la nevera, no en el congelador.</strong> Algo congelado puede dañarle la encía.',
+  },
+  {
+    emoji: '🦷',
+    name: 'Mordedor frío',
+    tag: 'Que muerda a su ritmo',
+    duration: 10 * 60,
+    durationLabel: '10 min',
+    steps: [
+      'Enfría el mordedor en la nevera, si el fabricante lo permite. Nunca en el congelador.',
+      'Dáselo y deja que lo muerda como quiera.',
+      'Quédate con él mientras lo usa, para evitar que se atragante.',
+    ],
+    tip: '<strong>Elige uno firme, de goma y sin líquido dentro.</strong> No se lo ates nunca al cuello.',
+  },
+  {
+    emoji: '🤲',
+    name: 'Masaje de encías',
+    tag: 'Solo necesitas un dedo limpio',
+    duration: 3 * 60,
+    durationLabel: '3 min',
+    steps: [
+      'Lávate bien las manos.',
+      'Busca la zona de la encía que esté hinchada o enrojecida.',
+      'Masajéala con el dedo, con suavidad.',
+    ],
+    tip: '<strong>Lo que calma es la presión, no el producto.</strong> Según la AEP, por eso no hacen falta geles.',
+  },
+  {
+    emoji: '🍈',
+    name: 'Fruta blanda y fría',
+    tag: 'Desde los 6 meses, si ya come sólidos',
+    duration: 5 * 60,
+    durationLabel: '5 min',
+    steps: [
+      'Enfría en la nevera una fruta blanda, como el melón maduro.',
+      'Dásela sentado y como se la sueles dar.',
+      'No lo dejes solo mientras come, por si se atraganta.',
+    ],
+    tip: '<strong>Nada duro que suelte trozos</strong>, como la zanahoria cruda: puede atragantarse. Mira <a href="/alimentos-edad.html">qué puede comer a su edad</a>.',
+  },
+  {
+    emoji: '🍼',
+    name: 'Chupete frío',
+    tag: 'Si ya usa chupete',
+    duration: 2 * 60,
+    durationLabel: '2 min',
+    steps: [
+      'Mete el chupete limpio en la nevera hasta que esté frío.',
+      'Dáselo para que lo muerda.',
+      'Cuando se temple, puedes volver a enfriarlo.',
+    ],
+    tip: '<strong>No lo mojes en nada dulce</strong>, para no favorecer la caries, ni lo metas en el congelador.',
+  },
+  {
+    emoji: '💊',
+    name: 'Paracetamol o ibuprofeno',
+    tag: 'Solo si está muy molesto por la noche',
+    duration: 0,
+    durationLabel: '',
+    steps: [
+      'Prueba antes el frío y la presión. La AEP deja el jarabe para algún caso: cuando la molestia no le deja dormir.',
+      'Consulta antes con el pediatra. En menores de 3 años, el paracetamol se da solo por recomendación médica. Antes de los 6 meses, no le des ibuprofeno.',
+      'La dosis va por su peso: mírala en la <a href="/dosis-fiebre.html">calculadora de dosis</a>.',
+    ],
+    tip: '<strong>No se lo des todo el día ni se lo apliques en la encía.</strong> Si tiene fiebre o está decaído, no es de los dientes: llévalo al pediatra.',
+  },
+];
+
+const timerState = {};
+TECHNIQUES.forEach((t, i) => {
+  timerState[i] = { remaining: t.duration, running: false, interval: null };
+});
+
+function buildTechniques() {
+  const list = document.getElementById('techniques');
+  TECHNIQUES.forEach((t, i) => {
+    const div = document.createElement('div');
+    div.className = 'technique';
+    div.id = 'tech-' + i;
+    div.setAttribute('role', 'listitem');
+
+    const hasTimer = t.duration > 0;
+    const timerHTML = hasTimer ? `
+      <div class="timer-wrap">
+        <div class="timer-circle" id="circle-${i}" aria-label="Temporizador de ${t.durationLabel}">
+          <span class="timer-time" id="time-${i}">${fmtTime(t.duration)}</span>
+          <span class="timer-unit" id="tunit-${i}">${t.durationLabel}</span>
+        </div>
+        <div class="timer-btns">
+          <button class="timer-btn start" id="startbtn-${i}" onclick="toggleTimer(${i})" aria-label="Iniciar temporizador de ${t.name}">▶ Iniciar</button>
+          <button class="timer-btn reset" onclick="resetTimer(${i})" aria-label="Reiniciar temporizador de ${t.name}">↩ Reiniciar</button>
+        </div>
+        <div class="timer-note">Tiempo orientativo de babyFAQ, no oficial</div>
+      </div>` : '';
+
+    div.innerHTML = `
+      <div class="tech-header" onclick="toggleTech(${i})" role="button" aria-expanded="false" aria-label="Ver técnica: ${t.name}" tabindex="0">
+        <span class="tech-emoji" aria-hidden="true">${t.emoji}</span>
+        <div class="tech-info">
+          <div class="tech-name">${t.name}</div>
+          <div class="tech-tag">${t.tag}</div>
+        </div>
+        <span class="tech-chevron" aria-hidden="true">›</span>
+      </div>
+      <div class="tech-body">
+        ${timerHTML}
+        <div class="steps-list">
+          ${t.steps.map((s, n) => `
+            <div class="step">
+              <div class="step-num">${n + 1}</div>
+              <span>${s}</span>
+            </div>`).join('')}
+        </div>
+        <div class="tip-chip">💡 ${t.tip}</div>
+      </div>`;
+
+    // Keyboard support
+    div.querySelector('.tech-header').addEventListener('keydown', e => {
+      if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); toggleTech(i); }
+    });
+
+    list.appendChild(div);
+  });
+}
+
+function toggleTech(i) {
+  const el = document.getElementById('tech-' + i);
+  const isOpen = el.classList.contains('active');
+  document.querySelectorAll('.technique').forEach(t => {
+    t.classList.remove('active');
+    const hdr = t.querySelector('.tech-header');
+    if (hdr) hdr.setAttribute('aria-expanded', 'false');
+  });
+  if (!isOpen) {
+    el.classList.add('active');
+    el.querySelector('.tech-header').setAttribute('aria-expanded', 'true');
+  }
+}
+
+function fmtTime(s) {
+  return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`;
+}
+
+function toggleTimer(i) {
+  const ts = timerState[i];
+  if (ts.running) {
+    clearInterval(ts.interval);
+    ts.running = false;
+    document.getElementById('startbtn-' + i).textContent = '▶ Continuar';
+  } else {
+    if (ts.remaining <= 0) resetTimer(i);
+    ts.running = true;
+    document.getElementById('startbtn-' + i).textContent = '⏸ Pausar';
+    document.getElementById('circle-' + i).classList.add('running');
+    document.getElementById('circle-' + i).classList.remove('done');
+    ts.interval = setInterval(() => {
+      ts.remaining--;
+      document.getElementById('time-' + i).textContent = fmtTime(ts.remaining);
+      if (ts.remaining <= 0) {
+        clearInterval(ts.interval);
+        ts.running = false;
+        document.getElementById('circle-' + i).classList.remove('running');
+        document.getElementById('circle-' + i).classList.add('done');
+        document.getElementById('time-' + i).textContent  = '✓';
+        document.getElementById('tunit-' + i).textContent = '¡Listo!';
+        document.getElementById('startbtn-' + i).textContent = '▶ Iniciar';
+      }
+    }, 1000);
+  }
+}
+
+function resetTimer(i) {
+  const ts = timerState[i];
+  clearInterval(ts.interval);
+  ts.running   = false;
+  ts.remaining = TECHNIQUES[i].duration;
+  const c = document.getElementById('circle-' + i);
+  if (c) {
+    c.classList.remove('running', 'done');
+    document.getElementById('time-' + i).textContent  = fmtTime(ts.remaining);
+    document.getElementById('tunit-' + i).textContent = TECHNIQUES[i].durationLabel;
+    document.getElementById('startbtn-' + i).textContent = '▶ Iniciar';
+  }
+}
+
+buildTechniques();
+</script>
+{% endraw %}{% endblock %}

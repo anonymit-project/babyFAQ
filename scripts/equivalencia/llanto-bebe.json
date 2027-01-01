@@ -1,0 +1,56 @@
+{
+  "sustituciones": [],
+  "textosObligatorios": [
+    "Última revisión: 31 de diciembre de 2026",
+    "Fuentes consultadas",
+    "Llama al 112 si…",
+    "Que lo vea un médico cuanto antes si…",
+    "Orientación de babyFAQ, no oficial",
+    "entre 1 y 4 horas al día",
+    "unos 10 minutos"
+  ],
+  "retirados": [],
+  "portadas": [
+    "https://www.who.int",
+    "https://www.aap.org",
+    "https://www.aeped.es",
+    "https://www.familiaysalud.es"
+  ],
+  "enlacesObligatorios": [
+    "https://www.aeped.es/enfamilia/salud-en-familia/colicos-lactante",
+    "https://lactanciamaterna.aeped.es/contenido-app/llanto-colico-del-lactante/",
+    "https://www.aeped.es/enfamilia/salud-en-familia/sindrome-nino-zarandeado",
+    "https://www.aeped.es/enfamilia/salud-en-familia/invaginacion-intestinal",
+    "https://static.aeped.es/16_abdomen_agudo_52075d0563.pdf",
+    "https://www.aeped.es/enfamilia/salud-en-familia/fiebre-en-la-infancia",
+    "https://static.aeped.es/11_lactante_febril_4b1d3aeef7.pdf",
+    "https://www.aeped.es/enfamilia/salud-en-familia/le-estan-saliendo-dientes-mi-bebe",
+    "https://www.aeped.es/enfamilia/salud-en-familia/otitis-media-aguda",
+    "https://www.aeped.es/enfamilia/salud-en-familia/chupete",
+    "https://www.aeped.es/enfamilia/salud-en-familia/rabietas-comprender-para-poder-acompanar",
+    "https://aepap.org/wp-content/uploads/2024/02/PSI-Consejo-anticipado.pdf",
+    "https://www.familiaysalud.es/vivimos-sanos/lactancia-materna/los-inicios-son-importantes/como-se-que-mi-bebe-tiene-hambre",
+    "https://www.familiaysalud.es/vivimos-sanos/salud-emocional/en-el-lactante-y-nino-pequeno/la-importancia-del-contacto-fisico",
+    "https://www.familiaysalud.es/vivimos-sanos/sueno/higiene-del-sueno/y-ahora-dormir-la-siesta-es-necesario-hasta-cuando",
+    "https://www.familiaysalud.es/podemos-prevenir/prevencion-de-accidentes/como-prevenir/sindrome-del-nino-zarandeado-lo-que-todos",
+    "https://www.healthychildren.org/Spanish/ages-stages/baby/crying-colic/Paginas/responding-to-your-babys-cries.aspx",
+    "https://www.healthychildren.org/Spanish/ages-stages/baby/crying-colic/Paginas/calming-a-fussy-baby.aspx",
+    "https://www.healthychildren.org/Spanish/tips-tools/symptom-checker/Paginas/symptomviewer.aspx?symptom=Llanto+de+Ni%C3%B1os+Menores+de+3+Meses+de+Edad",
+    "https://www.healthychildren.org/English/tips-tools/symptom-checker/Pages/symptomviewer.aspx?symptom=Crying+Child+-+3+Months+and+Older",
+    "https://www.healthychildren.org/English/tips-tools/symptom-checker/Pages/symptomviewer.aspx?symptom=Ear+-+Pulling+At+or+Rubbing",
+    "https://www.healthychildren.org/English/ages-stages/baby/diapers-clothing/Pages/Swaddling-Is-it-Safe.aspx",
+    "https://www.healthychildren.org/Spanish/ages-stages/baby/diapers-clothing/Paginas/Breaking-Up-Gas.aspx",
+    "https://www.healthychildren.org/English/ages-stages/baby/pages/Emotional-and-Social-Development-8-12-Months.aspx",
+    "https://www.healthychildren.org/English/ages-stages/toddler/Pages/Soothing-Your-Childs-Separation-Anxiety.aspx",
+    "https://www.nhs.uk/baby/caring-for-a-newborn/soothing-a-crying-baby/",
+    "https://www.hey.nhs.uk/patient-leaflet/prolonged-purple-crying-in-babies-information-for-parents-and-carers/",
+    "https://www.alderhey.nhs.uk/conditions/symptoms-checker/crying-baby/",
+    "https://raisingchildren.net.au/babies/sleep/understanding-sleep/tired-signs",
+    "https://www.lullabytrust.org.uk/baby-safety/baby-product-information/dress-your-baby-for-sleep/"
+  ],
+  "metaSoloEnGenerado": [],
+  "cssExacto": false,
+  "cssSelectoresAdmitidos": [
+    "*"
+  ]
+}

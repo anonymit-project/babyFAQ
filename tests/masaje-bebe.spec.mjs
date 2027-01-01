@@ -5,7 +5,7 @@ import path from 'node:path';
 async function open(page) {
   // Bloquea Analytics y fuentes: los tests no deben contar como visitas en GA4.
   await page.route(/googletagmanager\.com|google-analytics\.com|fonts\.(googleapis|gstatic)\.com/, r => r.abort());
-  await page.goto(pathToFileURL(path.resolve('masaje-bebe.html')).href, { waitUntil: 'domcontentloaded' });
+  await page.goto(pathToFileURL(path.resolve('_site/masaje-bebe.html')).href, { waitUntil: 'domcontentloaded' });
 }
 const zona = (page, z) => page.locator('.zone-tab', { hasText: z }).click();
 const abrir = (page, nombre) => page.locator('.tech-header', { hasText: nombre }).click();

@@ -1,0 +1,839 @@
+{% extends "layouts/herramienta.njk" %}
+
+{% block jsonld %}{% raw %}
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Dentición de leche: cuándo salen los dientes del bebé",
+    "description": "Diagrama interactivo de los 20 dientes de leche. Pon la edad de tu bebé y mira cuáles suelen haber salido, cuáles tocan ahora y cuándo se caen.",
+    "url": "https://babyfaq.es/denticion.html",
+    "applicationCategory": "HealthApplication",
+    "operatingSystem": "Web",
+    "inLanguage": "es",
+    "isPartOf": { "@type": "WebSite", "url": "https://babyfaq.es" },
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "EUR" },
+    "publisher": { "@type": "Organization", "name": "babyFAQ", "url": "https://babyfaq.es" }
+  }
+  </script>
+{% endraw %}{% endblock %}
+
+{% block css %}{% raw %}
+    :root {
+      --cream: #f2f7fb;
+      --warm-white: #fafcff;
+      --terracota: #c97a5e;
+      --teal: #3a8aaa;
+      --teal-bg: #d8eef8;
+      --teal-border: #8ac4de;
+      --deep: #1a2d3a;
+      --mid: #3a5060;
+      --soft: #7aaabb;
+      --gum: #f5b4b4;
+      --tooth-none-fill: #c8dde8;
+      --tooth-none-stroke: #9abdd0;
+      --tooth-erupting-fill: #f5c842;
+      --tooth-erupting-stroke: #d4a020;
+      --tooth-erupted-fill: #f0f8ff;
+      --tooth-erupted-stroke: #9ac0d4;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background: var(--cream);
+      font-family: 'DM Sans', sans-serif;
+      color: var(--deep);
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* ── Noise + blobs ── */
+    .noise {
+      position: fixed; inset: 0; pointer-events: none; z-index: 0; opacity: 0.02;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+    }
+    .blob { position: fixed; border-radius: 50%; filter: blur(80px); pointer-events: none; z-index: 0; }
+    .blob-1 { width: 320px; height: 320px; background: #a0ccec; top: -120px; right: -80px; opacity: 0.28; }
+    .blob-2 { width: 260px; height: 260px; background: #a0dcc0; bottom: -80px; left: -60px; opacity: 0.22; }
+
+    @media (min-width: 640px) {
+      .blob-1 { width: 420px; height: 420px; top: -140px; right: -60px; opacity: 0.2; }
+      .blob-2 { width: 340px; height: 340px; bottom: 120px; left: -80px; opacity: 0.16; }
+    }
+
+    /* ── Layout ── */
+    .container {
+      position: relative; z-index: 1;
+      max-width: 440px; margin: 0 auto;
+      padding: 40px 20px 64px;
+    }
+
+    @media (min-width: 640px) {
+      .container { max-width: 860px; padding: 48px 40px 80px; }
+    }
+
+    /* ── Back link ── */
+    .back-link {
+      display: inline-flex; align-items: center; gap: 6px;
+      font-size: 13px; color: var(--soft); text-decoration: none;
+      margin-bottom: 28px; transition: color 0.2s;
+    }
+    .back-link:hover { color: var(--terracota); }
+    .back-link svg { width: 14px; height: 14px; }
+
+    /* ── Header ── */
+    header { text-align: center; margin-bottom: 32px; }
+
+    .badge {
+      display: inline-block; background: var(--teal-bg); color: var(--teal);
+      font-size: 11px; font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase;
+      padding: 5px 14px; border-radius: 20px; margin-bottom: 14px;
+    }
+
+    h1 {
+      font-family: 'Fraunces', serif; font-weight: 300;
+      font-size: 28px; line-height: 1.2;
+      color: var(--deep); margin-bottom: 10px;
+    }
+    @media (min-width: 480px) { h1 { font-size: 34px; } }
+    @media (min-width: 640px) { h1 { font-size: 38px; } }
+    h1 em { font-style: italic; color: var(--teal); }
+
+    .subtitle {
+      font-size: 13px; color: var(--mid); line-height: 1.5;
+      font-weight: 300; max-width: 340px; margin: 0 auto;
+      text-align: justify;
+    }
+    @media (min-width: 480px) { .subtitle { font-size: 14px; } }
+    @media (min-width: 640px) { .subtitle { max-width: 560px; } }
+
+    /* ── Cards ── */
+    .card {
+      background: var(--warm-white); border-radius: 20px;
+      padding: 22px 18px; margin-bottom: 14px;
+      box-shadow: 0 2px 16px rgba(26,45,58,0.07);
+      border: 1px solid rgba(138,196,222,0.22);
+    }
+
+    .section-label {
+      font-size: 11px; font-weight: 500; letter-spacing: 0.1em;
+      text-transform: uppercase; color: var(--soft); margin-bottom: 14px;
+    }
+
+    /* ── Desktop grids ── */
+    @media (min-width: 640px) {
+      .main-grid {
+        display: grid;
+        grid-template-columns: 220px 1fr;
+        gap: 14px;
+        align-items: start;
+        margin-bottom: 14px;
+      }
+      .main-grid .card { margin-bottom: 0; }
+
+      .results-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 14px;
+        align-items: start;
+        margin-bottom: 14px;
+      }
+      .results-grid .card { margin-bottom: 0; }
+    }
+
+    /* ── Age selector ── */
+    .age-selector {
+      background: var(--cream); border-radius: 14px;
+      border: 1.5px solid rgba(138,196,222,0.38);
+      display: flex; align-items: center; height: 72px; padding: 0 6px;
+    }
+    .hold-btn {
+      width: 48px; height: 54px; flex-shrink: 0;
+      border-radius: 12px; border: none; background: transparent;
+      color: var(--teal); font-size: 26px; font-weight: 300;
+      cursor: pointer; display: flex; align-items: center; justify-content: center;
+      touch-action: manipulation; user-select: none; -webkit-user-select: none;
+      transition: background 0.1s; line-height: 1;
+    }
+    .hold-btn:active, .hold-btn.pressing { background: var(--teal-bg); }
+
+    .age-display { flex: 1; text-align: center; }
+    .age-value { font-family: 'Fraunces', serif; font-size: 44px; font-weight: 300; color: var(--deep); line-height: 1; display: block; }
+    .age-unit  { font-size: 13px; color: var(--soft); }
+    .age-sub   { font-size: 11px; color: var(--soft); font-style: italic; display: block; margin-top: 2px; }
+
+    /* ── Dental chart ── */
+    .jaw-tag {
+      font-size: 9px; font-weight: 500; letter-spacing: 0.1em;
+      text-transform: uppercase; color: var(--teal); opacity: 0.7;
+      text-align: center; display: block;
+    }
+    .jaw-tag.upper { margin-bottom: 3px; }
+    .jaw-tag.lower { margin-top: 3px; }
+
+    #dental-svg { width: 100%; height: auto; display: block; }
+
+    @keyframes pulse-tooth {
+      0%, 100% { opacity: 1; }
+      50%       { opacity: 0.6; }
+    }
+    .tooth-erupting { animation: pulse-tooth 1.5s ease-in-out infinite; }
+
+    /* ── Selected tooth panel ── */
+    .sel-panel {
+      display: none; background: var(--teal-bg);
+      border-radius: 13px; padding: 12px 14px;
+      margin-top: 12px; border: 1.5px solid var(--teal-border);
+    }
+    .sel-panel.visible { display: block; animation: fadeUp 0.22s ease; }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(5px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    .sel-name  { font-size: 13px; font-weight: 500; color: var(--deep); margin-bottom: 9px; }
+    .sel-stats { display: flex; gap: 7px; }
+    .sel-stat  {
+      flex: 1; background: var(--warm-white); border-radius: 10px;
+      padding: 8px 6px; text-align: center;
+    }
+    .sel-stat-label  {
+      font-size: 9px; font-weight: 500; letter-spacing: 0.08em;
+      text-transform: uppercase; color: var(--soft);
+      display: block; margin-bottom: 3px;
+    }
+    .sel-stat-value { font-family: 'Fraunces', serif; font-size: 13px; font-weight: 400; color: var(--deep); }
+
+    /* ── Legend ── */
+    .legend { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 11px; }
+    .legend-item { display: flex; align-items: center; gap: 5px; font-size: 11px; color: var(--mid); }
+    .legend-dot  { width: 12px; height: 12px; border-radius: 3px; flex-shrink: 0; }
+
+    /* ── Count block ── */
+    .count-block { text-align: center; padding: 8px 0 14px; }
+    .count-big   { font-family: 'Fraunces', serif; font-size: 54px; font-weight: 300; color: var(--teal); line-height: 1; }
+    .count-denom { font-family: 'Fraunces', serif; font-size: 28px; font-weight: 300; color: var(--soft); }
+    .count-label { font-size: 12px; color: var(--soft); display: block; margin-top: 4px; }
+
+    /* ── Result sections ── */
+    .sub-section { margin-bottom: 13px; }
+    .sub-title   {
+      font-size: 10px; font-weight: 500; letter-spacing: 0.09em;
+      text-transform: uppercase; color: var(--soft); margin-bottom: 7px;
+    }
+    .tooth-pill {
+      display: flex; align-items: center; gap: 8px;
+      padding: 7px 10px; background: var(--cream); border-radius: 10px;
+      margin-bottom: 5px; font-size: 13px; color: var(--deep);
+    }
+    .pill-dot   { width: 10px; height: 10px; border-radius: 2px; flex-shrink: 0; }
+    .pill-range { font-size: 11px; color: var(--soft); margin-left: auto; white-space: nowrap; }
+
+    /* ── Context note ── */
+    .context-note {
+      background: var(--cream); border-radius: 12px;
+      padding: 12px 14px; font-size: 12px; color: var(--mid);
+      line-height: 1.6; border: 1px solid rgba(138,196,222,0.22);
+      text-align: justify;
+    }
+    .context-note strong { color: var(--deep); font-weight: 500; }
+
+    /* ── Timeline ── */
+    .timeline-list { display: flex; flex-direction: column; gap: 6px; }
+    .tl-item {
+      display: flex; align-items: center; gap: 9px;
+      padding: 9px 11px; border-radius: 12px;
+      background: var(--cream); border: 1.5px solid transparent;
+      transition: border-color 0.2s, background 0.2s;
+    }
+    .tl-item.tl-active { background: var(--teal-bg); border-color: var(--teal-border); }
+    .tl-status-icon { font-size: 15px; flex-shrink: 0; }
+    .tl-info  { flex: 1; min-width: 0; }
+    .tl-name  { font-size: 12px; font-weight: 500; color: var(--deep); }
+    .tl-sub   { font-size: 10px; color: var(--soft); }
+    .tl-range { font-size: 11px; color: var(--mid); flex-shrink: 0; white-space: nowrap; }
+
+    /* ── Info sections ── */
+    .info-section {
+      background: var(--warm-white); border-radius: 20px;
+      padding: 22px 18px; margin-bottom: 14px;
+      box-shadow: 0 2px 16px rgba(26,45,58,0.07);
+      border: 1px solid rgba(138,196,222,0.22);
+    }
+    .info-section h2 {
+      font-family: 'Fraunces', serif; font-weight: 400;
+      font-size: 18px; color: var(--deep);
+      margin-bottom: 12px; line-height: 1.3;
+    }
+    .info-section h2 em { font-style: italic; color: var(--teal); }
+    .info-section h3 { font-size: 13px; font-weight: 500; color: var(--deep); margin: 14px 0 6px; }
+    .info-section p {
+      font-size: 13px; color: var(--mid);
+      line-height: 1.7; margin-bottom: 10px;
+      text-align: justify;
+    }
+    .info-section p:last-child { margin-bottom: 0; }
+    .info-section strong { color: var(--deep); font-weight: 500; }
+
+    @media (min-width: 640px) {
+      .info-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 14px;
+      }
+      .info-grid .info-section { margin-bottom: 0; }
+      .info-wide { grid-column: 1 / -1; }
+    }
+
+    /* ── Tips list ── */
+    .info-tips { list-style: none; margin-top: 8px; }
+    .info-tips li {
+      display: flex; gap: 10px; align-items: flex-start;
+      font-size: 12px; color: var(--mid); line-height: 1.6;
+      padding: 6px 0;
+      border-bottom: 1px solid rgba(138,196,222,0.15);
+      text-align: justify;
+    }
+    .info-tips li:last-child { border-bottom: none; }
+    .info-tips li span:first-child { flex-shrink: 0; }
+
+    /* ── Fuentes ── */
+    .fuentes-card {
+      background: var(--cream);
+      border-radius: 16px;
+      border: 1px solid rgba(138,196,222,0.25);
+      padding: 18px 20px;
+      margin-bottom: 14px;
+    }
+    .fuentes-card h3 {
+      font-size: 12px; font-weight: 600;
+      letter-spacing: 0.08em; text-transform: uppercase;
+      color: var(--soft); margin-bottom: 12px;
+    }
+    .fuentes-list { list-style: none; display: flex; flex-direction: column; gap: 6px; }
+    .fuentes-list li { font-size: 12px; color: var(--mid); }
+    .fuentes-list a { color: var(--teal); text-decoration: none; transition: color 0.2s; }
+    .fuentes-list a:hover { color: var(--deep); text-decoration: underline; }
+
+    /* ── Disclaimer ── */
+    .disclaimer {
+      font-size: 11px; color: var(--soft); text-align: center;
+      line-height: 1.6; margin-top: 8px; padding: 0 8px;
+    }
+{% endraw %}{% endblock %}
+
+{% block oscuro %}
+    /* Colores propios de esta página en modo oscuro (los comunes están en la plantilla) */
+    :root { --teal: #a9ccee; --teal-bg: #1f2e40; --teal-border: #3c5a7c; }
+    .blob-1 { background: #2e4a6e; }
+    .blob-2 { background: #2c4d38; }
+    .badge { background: var(--teal-bg); color: var(--teal); }
+    /* El JS pinta los dientes, la encía y los puntos de la leyenda con sus colores claros: se cambian aquí por su valor */
+    #dental-svg rect[fill="#f5b4b4"] { fill: #8a5050; }
+    #dental-svg line { stroke: rgba(241,230,220,0.12); }
+    #dental-svg rect[fill="#c8dde8"] { fill: #33424b; stroke: #6d8a9a; }
+    #dental-svg text[fill="#7a9aaa"] { fill: #b4cbd8; }
+    #dental-svg text[fill="#8a6010"] { fill: #3a2c14; }
+    #dental-svg text[fill="#7aaabb"] { fill: #2b4450; }
+    .legend-dot[style*="#c8dde8"], .pill-dot[style*="#c8dde8"] { background: #33424b !important; border-color: #6d8a9a !important; }
+{% endblock %}
+
+{% block volver %}{% raw %}
+  <a class="back-link" href="/">
+    <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M10 12L6 8l4-4"/>
+    </svg>
+    Volver al inicio
+  </a>
+{% endraw %}{% endblock %}
+
+{% block contenido %}{% raw %}
+  <header>
+    <span class="badge">🦷 Salud · Dentición</span>
+    <h1>¿Cuándo le salen los <em>dientes</em>?</h1>
+    <p class="subtitle">Diagrama interactivo de los 20 dientes de leche. Ajusta la edad de tu bebé para ver qué dientes suelen haber salido, cuáles tocan ahora y cuáles faltan.</p>
+  </header>
+
+  <!-- Desktop: selector + diagrama en 2 columnas -->
+  <div class="main-grid">
+
+    <!-- Columna izquierda: selector de edad -->
+    <div class="card">
+      <div class="section-label">Edad del bebé</div>
+      <div class="age-selector">
+        <button class="hold-btn" id="age-minus" data-dir="-1" aria-label="Reducir edad un mes">−</button>
+        <div class="age-display">
+          <span class="age-value" id="age-val">8</span>
+          <span class="age-unit"  id="age-unit">meses</span>
+          <span class="age-sub"   id="age-sub"></span>
+        </div>
+        <button class="hold-btn" id="age-plus" data-dir="1" aria-label="Aumentar edad un mes">+</button>
+      </div>
+    </div>
+
+    <!-- Columna derecha: diagrama dental -->
+    <div class="card">
+      <div class="section-label">Diagrama de dentición de leche</div>
+      <span class="jaw-tag upper">↑ Maxilar superior</span>
+      <svg id="dental-svg" viewBox="0 0 270 120" xmlns="http://www.w3.org/2000/svg"
+           role="img" aria-label="Diagrama interactivo de dientes de leche — toca un diente para ver su información"></svg>
+      <span class="jaw-tag lower">↓ Mandíbula inferior</span>
+
+      <!-- Selected tooth info -->
+      <div class="sel-panel" id="sel-panel" aria-live="polite">
+        <div class="sel-name" id="sel-name">—</div>
+        <div class="sel-stats">
+          <div class="sel-stat">
+            <span class="sel-stat-label">Sale</span>
+            <span class="sel-stat-value" id="sel-erupt">—</span>
+          </div>
+          <div class="sel-stat">
+            <span class="sel-stat-label">Se cae</span>
+            <span class="sel-stat-value" id="sel-fall">—</span>
+          </div>
+          <div class="sel-stat">
+            <span class="sel-stat-label">Estado</span>
+            <span class="sel-stat-value" id="sel-status">—</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="legend">
+        <div class="legend-item">
+          <div class="legend-dot" style="background:#c8dde8;border:1.5px solid #9abdd0"></div>Aún no toca
+        </div>
+        <div class="legend-item">
+          <div class="legend-dot" style="background:#f5c842;border:1.5px solid #d4a020"></div>Toca ahora
+        </div>
+        <div class="legend-item">
+          <div class="legend-dot" style="background:#f0f8ff;border:1.5px solid #9ac0d4"></div>Suele haber salido
+        </div>
+      </div>
+    </div>
+
+  </div><!-- /main-grid -->
+
+  <!-- Resumen + línea de tiempo en 2 columnas -->
+  <div class="results-grid">
+
+    <!-- Resumen -->
+    <div class="card">
+      <div class="section-label">Resumen</div>
+      <div class="count-block">
+        <span class="count-big" id="count-num">0</span><span class="count-denom"> / 20</span>
+        <span class="count-label">dientes de leche suelen haber salido a esta edad</span>
+      </div>
+      <div class="sub-section" id="erupting-sec">
+        <div class="sub-title">🟡 Toca ahora</div>
+        <div id="erupting-list"></div>
+      </div>
+      <div class="sub-section" id="next-sec">
+        <div class="sub-title">⬜ Próximos en llegar</div>
+        <div id="next-list"></div>
+      </div>
+      <div class="context-note" id="context-note"></div>
+      <div class="context-note" id="late-note" style="margin-top:8px"></div>
+    </div>
+
+    <!-- Línea de tiempo completa -->
+    <div class="card">
+      <div class="section-label">Orden completo de erupción</div>
+      <div class="timeline-list" id="timeline-list"></div>
+    </div>
+
+  </div><!-- /results-grid -->
+
+
+  <script defer src="/compartir.js"></script>
+
+  <!-- ── SECCIONES INFORMATIVAS ── -->
+  <div class="info-grid">
+
+    <div class="info-section">
+      <h2>Qué son los <em>dientes de leche</em></h2>
+      <p>Son los primeros dientes del bebé. Hay 20: 8 incisivos, 4 caninos (los colmillos) y 8 molares (las muelas), repartidos entre arriba y abajo. Suelen empezar a salir alrededor de los 6 meses y completarse antes de los 3 años.</p>
+      <p>Aunque se vayan a caer, conviene cuidarlos: sirven para masticar, ayudan al desarrollo del lenguaje y guardan el sitio a los definitivos. Los últimos aguantan hasta los 10–12 años.</p>
+    </div>
+
+    <div class="info-section">
+      <h2>Cada bebé lleva <em>su ritmo</em></h2>
+      <p>Las edades de esta herramienta son márgenes, no fechas exactas. «Suele haber salido» quiere decir que el margen de ese diente ya ha terminado, no que a tu bebé le falte algo si aún no lo tiene. Hay bebés que nacen con un diente y otros que no tienen ninguno hasta los 12–13 meses.</p>
+      <p>Influye la herencia, y a las niñas les suelen salir antes que a los niños. Si a tu bebé le salen tarde, es normal que también cambie tarde los dientes de leche por los definitivos.</p>
+    </div>
+
+    <div class="info-section info-wide">
+      <h2>Higiene dental desde el <em>primer diente</em></h2>
+      <p>La caries puede aparecer en cuanto sale el primer diente, así que la limpieza empieza ese mismo día.</p>
+      <ul class="info-tips">
+        <li><span>🪥</span><span><strong>Antes del primer diente:</strong> limpiar las encías con una gasa o un dedal de silicona es opcional. No está demostrado que reduzca la caries.</span></li>
+        <li><span>🪥</span><span><strong>Con el primer diente:</strong> dos veces al día, una de ellas antes de dormir, con un cepillo del tamaño de su boca. Lo hace un adulto hasta los 7–8 años.</span></li>
+        <li><span>🦷</span><span><strong>Pasta con flúor desde el principio:</strong> hasta los 3 años, de 1.000 ppm (lo pone en el tubo) y como un grano de arroz. De los 3 a los 6, de 1.000 a 1.450 ppm y como un guisante.</span></li>
+        <li><span>🦷</span><span><strong>Primera visita al odontopediatra:</strong> se recomienda desde el primer año de vida.</span></li>
+        <li><span>⚠️</span><span><strong>Nada de biberón en la cama, salvo con agua:</strong> si se duerme con leche o zumo, el azúcar se queda horas sobre los dientes. Tampoco mojes el chupete en nada dulce.</span></li>
+      </ul>
+    </div>
+
+    <div class="info-section">
+      <h2>Los dientes de leche <em>se caen</em>: cuándo y cómo</h2>
+      <p>Los primeros en caerse suelen ser los incisivos centrales, hacia los 6–7 años. Después van los laterales (7–8 años) y, entre los 9 y los 12, los colmillos y las muelas. Toca un diente del diagrama para ver su margen.</p>
+      <p>Cuando un diente se mueve, lo normal es que el propio niño lo vaya aflojando con la lengua o los dedos. Si no termina de soltarse, pregunta al dentista.</p>
+      <p><strong>Si se le sale un diente de leche por un golpe, no intentes volver a colocarlo:</strong> puedes dañar el definitivo que se está formando debajo. Todos los golpes en los dientes los debe valorar después un dentista.</p>
+    </div>
+
+    <div class="info-section">
+      <h2>Cuándo consultar con el <em>dentista o el pediatra</em></h2>
+      <ul class="info-tips">
+        <li><span>📅</span><span><strong>No tiene ningún diente a los 15–16 meses.</strong> Coméntalo con el pediatra. Si llega a los 18 meses sin ninguno, debe verlo un dentista.</span></li>
+        <li><span>↔️</span><span><strong>Ha salido un diente en un lado y no en el otro</strong> después de más de 6 meses.</span></li>
+        <li><span>🎨</span><span><strong>Un diente cambia de color o tiene manchas.</strong> Puede ser caries, un defecto del esmalte (blanco tiza o amarillo-marrón), un golpe anterior (gris) o el hierro que toma (oscuro). Que lo mire un profesional.</span></li>
+        <li><span>🌡️</span><span><strong>Tiene fiebre o está decaído.</strong> No es por los dientes: consulta con el pediatra.</span></li>
+      </ul>
+    </div>
+
+  </div><!-- /info-grid -->
+
+
+  <!-- Fuentes consultadas -->
+  <div class="fuentes-card">
+    <h3>📚 Fuentes consultadas</h3>
+    <ul class="fuentes-list">
+      <li>📖 <a href="https://www.mouthhealthy.org/-/media/project/ada-organization/ada/mouthhealthy/files/activity-sheets/adaprimarytoothdev_eng.pdf" target="_blank" rel="noopener">ADA, dentistas de EE. UU.: Baby Teeth Eruption Chart (2012, PDF en inglés)</a> — edad a la que sale y se cae cada diente</li>
+      <li>📖 <a href="https://aepap.org/sites/default/files/erupciondentaria.pdf" target="_blank" rel="noopener">AEPap: trastornos de la erupción dentaria (2005, PDF, p. 302)</a> — edad media de cada diente; todas caen dentro de los márgenes de la ADA</li>
+      <li>📖 <a href="https://www.familiaysalud.es/vivimos-sanos/higiene/salud-bucodental/denticion-del-bebe-que-es-normal-y-que-alteracion" target="_blank" rel="noopener">AEPap, Familia y Salud: Dentición del bebé, ¿qué es normal y qué alteración?</a> — retraso, asimetría y color</li>
+      <li>📖 <a href="https://www.familiaysalud.es/vivimos-sanos/higiene/salud-bucodental/no-le-salen-los-dientes-mi-bebe-le-faltara-alguna-vitamina" target="_blank" rel="noopener">AEPap, Familia y Salud: No le salen los dientes a mi bebé</a> — consulta a los 18 meses, niñas y niños</li>
+      <li>📖 <a href="https://www.familiaysalud.es/vivimos-sanos/higiene/salud-bucodental/los-dientes-de-leche-por-que-son-tan-importantes" target="_blank" rel="noopener">AEPap, Familia y Salud: Los dientes de leche, ¿por qué son tan importantes?</a> — para qué sirven</li>
+      <li>📖 <a href="https://www.familiaysalud.es/vivimos-sanos/higiene/salud-bucodental/como-se-cuidan-los-dientes-de-un-nino-menor-de-2-anos" target="_blank" rel="noopener">AEPap, Familia y Salud: ¿Cómo se cuidan los dientes de un niño menor de 2 años?</a> — encías antes del primer diente</li>
+      <li>📖 <a href="https://www.aeped.es/enfamilia/salud-en-familia/le-estan-saliendo-dientes-mi-bebe" target="_blank" rel="noopener">AEP, En Familia: Le están saliendo los dientes a mi bebé</a> — primer diente, molestias, fiebre, geles y collares</li>
+      <li>📖 <a href="https://www.aeped.es/enfamilia/salud-en-familia/fluor-previene-caries-como-aplicarlo-quien" target="_blank" rel="noopener">AEP, En Familia: Flúor y prevención de la caries</a> — pasta, cantidad y quién cepilla</li>
+      <li>📖 <a href="https://www.aeped.es/enfamilia/actualidad/10-recomendaciones-sobre-cuidado-dientes-ninos" target="_blank" rel="noopener">AEP, En Familia: 10 recomendaciones sobre el cuidado de los dientes</a> — biberón, chupete y primera visita</li>
+      <li>📖 <a href="https://www.aeped.es/enfamilia/salud-en-familia/caries-en-ninos-como-prevenirlas" target="_blank" rel="noopener">AEP, En Familia: Caries en los niños, cómo prevenirlas</a> — biberón al dormir</li>
+      <li>📖 <a href="https://www.aeped.es/enfamilia/salud-en-familia/dientes-bebe-hay-que-limpiar-ya-primer-diente-bebe" target="_blank" rel="noopener">AEP, En Familia: ¿Hay que limpiar ya el primer diente del bebé?</a> — caries desde el primer diente</li>
+      <li>📖 <a href="https://www.aeped.es/enfamilia/salud-en-familia/por-que-tenemos-dientes" target="_blank" rel="noopener">AEP, En Familia: Dientes. ¿Por qué los tenemos?</a> — lenguaje y masticación</li>
+      <li>📖 <a href="https://www.aeped.es/enfamilia/salud-en-familia/golpes-en-dientes-0" target="_blank" rel="noopener">AEP, En Familia: Golpes en los dientes</a> — qué hacer si se sale un diente de leche</li>
+      <li>📖 <a href="https://www.healthychildren.org/English/healthy-living/oral-health/Pages/When-Children-Begin-to-Lose-their-Baby-Teeth.aspx" target="_blank" rel="noopener">AAP, EE. UU.: When Do Children Start Losing Their Baby Teeth? (en inglés)</a> — cuándo empiezan a caerse y cómo</li>
+      <li>📖 <a href="https://www.healthychildren.org/English/ages-stages/baby/teething-tooth-care/Pages/Teething-4-to-7-Months.aspx" target="_blank" rel="noopener">AAP, EE. UU.: When Does Teething Start? (en inglés)</a> — influencia de la herencia</li>
+    </ul>
+  </div>
+
+  <p class="disclaimer">
+    Última revisión: {% endraw %}{{ ultimaRevision | fechaLarga }}{% raw %}<br><a href="/como-verificamos.html" style="color:var(--mid)">Cómo verificamos la información</a><br>
+    Edades orientativas según la ADA, la AEPap, la AEP y la AAP. No sustituye la valoración de un profesional sanitario. Ante cualquier duda, consulta con tu pediatra o con un odontopediatra.
+  </p>
+
+{% endraw %}{% endblock %}
+
+{% block script %}{% raw %}
+<script>
+// ── Tooth definitions (ADA, Baby Teeth Eruption Chart) ─────────────────────────────────────────────
+const TEETH = [
+  // Upper jaw
+  { id:'um2r', jaw:'upper', pos:0, name:'2.º molar superior derecho',      short:'2.º molar sup.',    type:'molar2',  eruptMin:25, eruptMax:33, fallMin:120, fallMax:144 },
+  { id:'um1r', jaw:'upper', pos:1, name:'1.er molar superior derecho',     short:'1.er molar sup.',   type:'molar1',  eruptMin:13, eruptMax:19, fallMin:108, fallMax:132 },
+  { id:'ucr',  jaw:'upper', pos:2, name:'Canino superior derecho',         short:'Canino sup.',        type:'canine',  eruptMin:16, eruptMax:22, fallMin:120, fallMax:144 },
+  { id:'ulr',  jaw:'upper', pos:3, name:'Inc. lateral superior derecho',   short:'Inc. lateral sup.', type:'lateral', eruptMin:9,  eruptMax:13, fallMin:84,  fallMax:96  },
+  { id:'ucir', jaw:'upper', pos:4, name:'Inc. central superior derecho',   short:'Inc. central sup.', type:'central', eruptMin:8,  eruptMax:12, fallMin:72,  fallMax:84  },
+  { id:'ucil', jaw:'upper', pos:5, name:'Inc. central superior izquierdo', short:'Inc. central sup.', type:'central', eruptMin:8,  eruptMax:12, fallMin:72,  fallMax:84  },
+  { id:'ull',  jaw:'upper', pos:6, name:'Inc. lateral superior izquierdo', short:'Inc. lateral sup.', type:'lateral', eruptMin:9,  eruptMax:13, fallMin:84,  fallMax:96  },
+  { id:'ucl',  jaw:'upper', pos:7, name:'Canino superior izquierdo',       short:'Canino sup.',        type:'canine',  eruptMin:16, eruptMax:22, fallMin:120, fallMax:144 },
+  { id:'um1l', jaw:'upper', pos:8, name:'1.er molar superior izquierdo',   short:'1.er molar sup.',   type:'molar1',  eruptMin:13, eruptMax:19, fallMin:108, fallMax:132 },
+  { id:'um2l', jaw:'upper', pos:9, name:'2.º molar superior izquierdo',    short:'2.º molar sup.',    type:'molar2',  eruptMin:25, eruptMax:33, fallMin:120, fallMax:144 },
+  // Lower jaw
+  { id:'lm2r', jaw:'lower', pos:0, name:'2.º molar inferior derecho',      short:'2.º molar inf.',    type:'molar2',  eruptMin:23, eruptMax:31, fallMin:120, fallMax:144 },
+  { id:'lm1r', jaw:'lower', pos:1, name:'1.er molar inferior derecho',     short:'1.er molar inf.',   type:'molar1',  eruptMin:14, eruptMax:18, fallMin:108, fallMax:132 },
+  { id:'lcr',  jaw:'lower', pos:2, name:'Canino inferior derecho',         short:'Canino inf.',        type:'canine',  eruptMin:17, eruptMax:23, fallMin:108, fallMax:144 },
+  { id:'llr',  jaw:'lower', pos:3, name:'Inc. lateral inferior derecho',   short:'Inc. lateral inf.', type:'lateral', eruptMin:10, eruptMax:16, fallMin:84,  fallMax:96  },
+  { id:'lcir', jaw:'lower', pos:4, name:'Inc. central inferior derecho',   short:'Inc. central inf.', type:'central', eruptMin:6,  eruptMax:10, fallMin:72,  fallMax:84  },
+  { id:'lcil', jaw:'lower', pos:5, name:'Inc. central inferior izquierdo', short:'Inc. central inf.', type:'central', eruptMin:6,  eruptMax:10, fallMin:72,  fallMax:84  },
+  { id:'lll',  jaw:'lower', pos:6, name:'Inc. lateral inferior izquierdo', short:'Inc. lateral inf.', type:'lateral', eruptMin:10, eruptMax:16, fallMin:84,  fallMax:96  },
+  { id:'lcl',  jaw:'lower', pos:7, name:'Canino inferior izquierdo',       short:'Canino inf.',        type:'canine',  eruptMin:17, eruptMax:23, fallMin:108, fallMax:144 },
+  { id:'lm1l', jaw:'lower', pos:8, name:'1.er molar inferior izquierdo',   short:'1.er molar inf.',   type:'molar1',  eruptMin:14, eruptMax:18, fallMin:108, fallMax:132 },
+  { id:'lm2l', jaw:'lower', pos:9, name:'2.º molar inferior izquierdo',    short:'2.º molar inf.',    type:'molar2',  eruptMin:23, eruptMax:31, fallMin:120, fallMax:144 },
+];
+
+// ── SVG geometry (viewBox 0 0 270 120) ────────────────────────────
+const POS_X = [26, 54, 78, 97, 115, 139, 157, 175, 194, 218];
+const POS_W = [26, 22, 17, 16,  16,  16,  16,  17,  22,  26];
+const TYPE_H      = { central: 35, lateral: 34, canine: 40, molar1: 28, molar2: 28 };
+const TYPE_LETTER = { central: 'I', lateral: 'L', canine: 'C', molar1: 'M', molar2: 'M' };
+
+function toothRect(tooth) {
+  const x = POS_X[tooth.pos];
+  const w = POS_W[tooth.pos];
+  const h = TYPE_H[tooth.type];
+  const y = tooth.jaw === 'upper' ? 12 : 108 - h;
+  return { x, y, w, h };
+}
+
+// ── Status ────────────────────────────────────────────────────────
+function getStatus(tooth, age) {
+  if (age > tooth.eruptMax)  return 'erupted';
+  if (age >= tooth.eruptMin) return 'erupting';
+  return 'not-yet';
+}
+function statusColors(status) {
+  if (status === 'erupted')  return { fill: '#f0f8ff', stroke: '#9ac0d4' };
+  if (status === 'erupting') return { fill: '#f5c842', stroke: '#d4a020' };
+  return { fill: '#c8dde8', stroke: '#9abdd0' };
+}
+
+// ── State ─────────────────────────────────────────────────────────
+let ageMonths  = 8;
+let selectedId = null;
+
+// ── Build SVG (once) ──────────────────────────────────────────────
+function buildSVG() {
+  const svg = document.getElementById('dental-svg');
+  const ns  = 'http://www.w3.org/2000/svg';
+
+  function el(tag, attrs, text) {
+    const e = document.createElementNS(ns, tag);
+    Object.entries(attrs).forEach(([k, v]) => e.setAttribute(k, String(v)));
+    if (text !== undefined) e.textContent = text;
+    return e;
+  }
+
+  // Gum bands
+  svg.appendChild(el('rect', { x:0, y:0, width:270, height:14, fill:'#f5b4b4', rx:3 }));
+  svg.appendChild(el('rect', { x:0, y:106, width:270, height:14, fill:'#f5b4b4', rx:3 }));
+  // Center line
+  svg.appendChild(el('line', { x1:0, y1:60, x2:270, y2:60, stroke:'rgba(26,45,58,0.05)', 'stroke-width':1 }));
+
+  // Draw teeth
+  TEETH.forEach(tooth => {
+    const { x, y, w, h } = toothRect(tooth);
+    const status = getStatus(tooth, ageMonths);
+    const { fill, stroke } = statusColors(status);
+
+    const g = el('g', {
+      id: 'svgt-' + tooth.id,
+      cursor: 'pointer',
+      role: 'button',
+      tabindex: '0',
+      'aria-label': `${tooth.name}: ${status === 'erupted' ? 'suele haber salido' : status === 'erupting' ? 'toca ahora' : 'aún no toca'}`
+    });
+
+    const rect = el('rect', {
+      x, y, width: w, height: h, rx: 3, ry: 3,
+      fill, stroke, 'stroke-width': '1.5',
+      class: status === 'erupting' ? 'tooth-erupting' : ''
+    });
+    g.appendChild(rect);
+
+    if (w >= 22) {
+      const labelY = tooth.jaw === 'upper' ? y + h - 6 : y + 11;
+      const textColor = status === 'not-yet' ? '#7a9aaa' : status === 'erupting' ? '#8a6010' : '#7aaabb';
+      const txt = el('text', {
+        x: x + w / 2, y: labelY,
+        'text-anchor': 'middle', fill: textColor,
+        'font-size': '8', 'font-family': 'DM Sans, sans-serif',
+        'font-weight': '500', 'pointer-events': 'none'
+      }, TYPE_LETTER[tooth.type]);
+      g.appendChild(txt);
+    }
+
+    g.addEventListener('click', () => handleToothClick(tooth.id));
+    g.addEventListener('keydown', e => { if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); handleToothClick(tooth.id); } });
+
+    svg.appendChild(g);
+  });
+}
+
+// ── Update SVG colors ─────────────────────────────────────────────
+function updateSVG() {
+  TEETH.forEach(tooth => {
+    const g = document.getElementById('svgt-' + tooth.id);
+    if (!g) return;
+    const rect = g.querySelector('rect');
+    const txt  = g.querySelector('text');
+    const status = getStatus(tooth, ageMonths);
+    const { fill, stroke } = statusColors(status);
+
+    rect.setAttribute('fill', fill);
+    rect.setAttribute('stroke', stroke);
+    rect.setAttribute('class', status === 'erupting' ? 'tooth-erupting' : '');
+    g.setAttribute('aria-label', `${tooth.name}: ${status === 'erupted' ? 'suele haber salido' : status === 'erupting' ? 'toca ahora' : 'aún no toca'}`);
+
+    if (txt) {
+      txt.setAttribute('fill',
+        status === 'not-yet'  ? '#7a9aaa' :
+        status === 'erupting' ? '#8a6010' : '#7aaabb'
+      );
+    }
+  });
+}
+
+// ── Tooth click handler ───────────────────────────────────────────
+function handleToothClick(id) {
+  selectedId = id;
+  const tooth = TEETH.find(t => t.id === id);
+  if (!tooth) return;
+  const status = getStatus(tooth, ageMonths);
+  const statusLabel = status === 'erupted' ? '✅ Suele estar' : status === 'erupting' ? '🟡 Toca ahora' : '⬜ Aún no toca';
+  const fallYearsMin = Math.floor(tooth.fallMin / 12);
+  const fallYearsMax = Math.ceil(tooth.fallMax / 12);
+  document.getElementById('sel-name').textContent   = tooth.name;
+  document.getElementById('sel-erupt').textContent  = `${tooth.eruptMin}–${tooth.eruptMax}m`;
+  document.getElementById('sel-fall').textContent   = `${fallYearsMin}–${fallYearsMax} años`;
+  document.getElementById('sel-status').textContent = statusLabel;
+  document.getElementById('sel-panel').classList.add('visible');
+}
+
+// ── Timeline groups ────────────────────────────────────────────────
+const GROUPS = [
+  { name:'Incisivos centrales inferiores', count:2, eruptMin:6,  eruptMax:10, ids:['lcir','lcil'] },
+  { name:'Incisivos centrales superiores', count:2, eruptMin:8,  eruptMax:12, ids:['ucir','ucil'] },
+  { name:'Incisivos laterales superiores', count:2, eruptMin:9,  eruptMax:13, ids:['ulr','ull']   },
+  { name:'Incisivos laterales inferiores', count:2, eruptMin:10, eruptMax:16, ids:['llr','lll']   },
+  { name:'Primeros molares superiores',    count:2, eruptMin:13, eruptMax:19, ids:['um1r','um1l'] },
+  { name:'Primeros molares inferiores',    count:2, eruptMin:14, eruptMax:18, ids:['lm1r','lm1l'] },
+  { name:'Caninos superiores',             count:2, eruptMin:16, eruptMax:22, ids:['ucr','ucl']   },
+  { name:'Caninos inferiores',             count:2, eruptMin:17, eruptMax:23, ids:['lcr','lcl']   },
+  { name:'Segundos molares inferiores',    count:2, eruptMin:23, eruptMax:31, ids:['lm2r','lm2l'] },
+  { name:'Segundos molares superiores',    count:2, eruptMin:25, eruptMax:33, ids:['um2r','um2l'] },
+];
+
+function buildTimeline() {
+  const list = document.getElementById('timeline-list');
+  list.innerHTML = '';
+  GROUPS.forEach(g => {
+    const statuses = g.ids.map(id => getStatus(TEETH.find(t => t.id === id), ageMonths));
+    const allErupted  = statuses.every(s => s === 'erupted');
+    const anyErupting = statuses.some(s => s === 'erupting');
+    const icon = allErupted ? '✅' : anyErupting ? '🟡' : '⬜';
+    const item = document.createElement('div');
+    item.className = 'tl-item' + (anyErupting ? ' tl-active' : '');
+    item.innerHTML = `
+      <span class="tl-status-icon" aria-hidden="true">${icon}</span>
+      <div class="tl-info">
+        <div class="tl-name">${g.name}</div>
+        <div class="tl-sub">${g.count} dientes</div>
+      </div>
+      <div class="tl-range">${g.eruptMin}–${g.eruptMax}m</div>`;
+    list.appendChild(item);
+  });
+}
+
+// ── Contextual tips ────────────────────────────────────────────────
+function getTip(age) {
+  if (age <= 5)
+    return 'Lo habitual es que el primer diente salga entre los 6 y los 12 meses. Que se lleve las manos a la boca hacia los 3 meses suele ser su forma de explorar, no una señal de que ya vienen los dientes.';
+  if (age <= 12)
+    return 'Los primeros suelen ser los de abajo, en el centro. Puede babear más, estar inquieto y morderlo todo. Ayudan un mordedor frío o frotarle la encía con el dedo limpio. La fiebre no es de los dientes: si la tiene o le notas decaído, llama al pediatra.';
+  if (age <= 19)
+    return 'Época de las primeras muelas. A veces aparece antes un pequeño hematoma en la encía: no es importante y la muela termina saliendo. Si de noche está muy incómodo, pregunta al pediatra si puedes darle un analgésico y qué dosis le toca por su peso.';
+  if (age <= 24)
+    return 'Época de los colmillos. No uses geles con benzocaína en las encías ni collares de ámbar: los primeros pueden causar un problema peligroso en la sangre y los segundos, estrangulamiento.';
+  if (age <= 33)
+    return 'Las segundas muelas completan los 20 dientes de leche, normalmente antes de los 3 años. Si aún no ha ido al odontopediatra, pide cita: se recomienda desde el primer año.';
+  return 'A esta edad suelen estar ya los 20 dientes de leche. Empezarán a caerse hacia los 6 años.';
+}
+
+// Aviso por retraso: AEPap, 15-16 meses (y 18 como tope en otra ficha)
+function getLateNote(age) {
+  if (age >= 15)
+    return '<strong>¿Todavía no le ha salido ningún diente?</strong> Coméntalo con el pediatra: se considera retraso si no hay ninguno hacia los 15–16 meses.';
+  if (age >= 12)
+    return '<strong>¿Todavía no le ha salido ningún diente?</strong> A veces el primero no sale hasta los 12–13 meses. Si llega a los 15 sin ninguno, coméntalo con el pediatra.';
+  return '';
+}
+
+// ── Main render ────────────────────────────────────────────────────
+function render() {
+  const age = ageMonths;
+
+  document.getElementById('age-val').textContent  = age;
+  document.getElementById('age-unit').textContent = age === 1 ? 'mes' : 'meses';
+  document.getElementById('age-sub').textContent  =
+    age >= 24
+      ? (age % 12 === 0 ? `${age / 12} años` : `${Math.floor(age / 12)}a ${age % 12}m`)
+      : '';
+
+  updateSVG();
+
+  const erupted = TEETH.filter(t => getStatus(t, age) === 'erupted').length;
+  document.getElementById('count-num').textContent = erupted;
+
+  const eruptingTeeth = TEETH.filter(t => getStatus(t, age) === 'erupting');
+  const eruptingSec   = document.getElementById('erupting-sec');
+  if (eruptingTeeth.length > 0) {
+    eruptingSec.style.display = '';
+    const seen = new Set();
+    const unique = eruptingTeeth.filter(t => !seen.has(t.short) && seen.add(t.short));
+    document.getElementById('erupting-list').innerHTML = unique.map(t => `
+      <div class="tooth-pill">
+        <div class="pill-dot" style="background:#f5c842;border:1.5px solid #d4a020"></div>
+        ${t.short}
+        <span class="pill-range">${t.eruptMin}–${t.eruptMax}m</span>
+      </div>`).join('');
+  } else {
+    eruptingSec.style.display = 'none';
+  }
+
+  const notYetTeeth = TEETH.filter(t => getStatus(t, age) === 'not-yet');
+  const nextSec     = document.getElementById('next-sec');
+  if (notYetTeeth.length > 0) {
+    nextSec.style.display = '';
+    const minErupt  = Math.min(...notYetTeeth.map(t => t.eruptMin));
+    const nextGroup = notYetTeeth.filter(t => t.eruptMin === minErupt);
+    const seen = new Set();
+    const unique = nextGroup.filter(t => !seen.has(t.short) && seen.add(t.short));
+    document.getElementById('next-list').innerHTML = unique.map(t => `
+      <div class="tooth-pill">
+        <div class="pill-dot" style="background:#c8dde8;border:1.5px solid #9abdd0"></div>
+        ${t.short}
+        <span class="pill-range">${t.eruptMin}–${t.eruptMax}m</span>
+      </div>`).join('');
+  } else {
+    nextSec.style.display = 'none';
+  }
+
+  document.getElementById('context-note').innerHTML = `<strong>Ten en cuenta:</strong> ${getTip(age)}`;
+  const late = getLateNote(age);
+  document.getElementById('late-note').innerHTML = late;
+  document.getElementById('late-note').style.display = late ? '' : 'none';
+  buildTimeline();
+  if (selectedId) handleToothClick(selectedId);
+}
+
+// ── Hold-repeat engine ────────────────────────────────────────────
+function makeHoldBtn(el, onStep) {
+  let holdTimer = null, repeatTimer = null, step = 0;
+  function fire() { onStep(parseInt(el.dataset.dir)); }
+  function startHold() {
+    fire(); step = 1;
+    holdTimer = setTimeout(() => {
+      repeatTimer = setInterval(() => {
+        fire(); step++;
+        if (step === 10) { clearInterval(repeatTimer); repeatTimer = setInterval(fire, 60); }
+      }, 150);
+    }, 350);
+  }
+  function stopHold() {
+    clearTimeout(holdTimer); clearInterval(repeatTimer);
+    holdTimer = repeatTimer = null; step = 0;
+    el.classList.remove('pressing');
+  }
+  el.addEventListener('touchstart', e => { e.preventDefault(); el.classList.add('pressing'); startHold(); }, { passive: false });
+  el.addEventListener('touchend',    stopHold, { passive: true });
+  el.addEventListener('touchcancel', stopHold, { passive: true });
+  el.addEventListener('mousedown',   () => { el.classList.add('pressing'); startHold(); });
+  el.addEventListener('mouseup',     stopHold);
+  el.addEventListener('mouseleave',  stopHold);
+}
+
+makeHoldBtn(document.getElementById('age-minus'), dir => {
+  ageMonths = Math.max(0, ageMonths + dir);
+  render();
+});
+makeHoldBtn(document.getElementById('age-plus'), dir => {
+  ageMonths = Math.min(48, ageMonths + dir);
+  render();
+});
+
+// ── Init ──────────────────────────────────────────────────────────
+buildSVG();
+render();
+</script>
+{% endraw %}{% endblock %}

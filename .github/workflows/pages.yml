@@ -30,7 +30,7 @@ jobs:
       - name: Construir con Eleventy (herramientas migradas)
         run: npx --yes @11ty/eleventy@3.0.0
 
-      - name: Añadir lo que aún no está migrado
+      - name: Comprobar las herramientas y añadir la portada y los ficheros sueltos
         run: |
           test -f _site/talla-zapato.html
           test -f _site/talla-panal.html
@@ -66,6 +66,12 @@ jobs:
           test -f _site/revisiones-pediatra.html
           test -f _site/vacunas.html
           test -f _site/control-esfinteres.html
+          test -f _site/llanto-bebe.html
+          test -f _site/colicos-bebe.html
+          test -f _site/denticion.html
+          test -f _site/denticion-alivio.html
+          test -f _site/masaje-bebe.html
+          test -f _site/bano-bebe.html
           test -f _site/ruido-blanco.html
           test -f _site/registro-tomas.html
           test -f _site/como-verificamos.html

@@ -1,15 +1,15 @@
 #!/usr/bin/env node
 // Validador estático de Capa 1. Uso: npm run validate [-- fichero.html ...]
+// Sin ficheros, revisa las del inventario en _site: construir antes con Eleventy.
 import { readFileSync, existsSync } from 'node:fs';
 
-const DEFAULT_FILES = ['masaje-bebe.html', 'bano-bebe.html', 'denticion.html', 'denticion-alivio.html', 'llanto-bebe.html', 'colicos-bebe.html'];
 const SITE = 'https://babyfaq.es';
 const ALLOWED_SCRIPT_HOSTS = ['babyfaq.es'];
 const MESES = ['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];
 const FRASES_PROHIBIDAS = ['es seguro', 'no pasa nada', 'no hace falta ir al médico', 'no es necesario ir al médico'];
 
-const files = process.argv.slice(2).length ? process.argv.slice(2) : DEFAULT_FILES;
 const inventario = JSON.parse(readFileSync('data/inventario.json', 'utf8'));
+const files = process.argv.slice(2).length ? process.argv.slice(2) : inventario.herramientas.map(h => `_site/${h.slug}.html`);
 
 let errors = 0, warnings = 0, current = '', maxNivel = 3;
 const fail = m => { errors++; console.error(`  ✗ ${m}`); if (process.env.GITHUB_ACTIONS) console.log(`::error file=${current}::${m}`); };

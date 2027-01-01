@@ -1,14 +1,16 @@
 import { test, expect } from '@playwright/test';
 import { pathToFileURL } from 'node:url';
 import path from 'node:path';
+import { readdirSync } from 'node:fs';
 
 // Modo oscuro (D119a). Las páginas con plantilla se leen de _site: construir antes con Eleventy.
 const SALUD = ['alimentos-edad', 'calculadora-lactancia', 'contracciones', 'cuando-urgencias', 'dosis-fiebre', 'fiebre', 'introduccion-solidos', 'percentil', 'primeros-auxilios', 'ruido-bebe', 'ruido-blanco', 'silla-coche', 'solidos-agua', 'temperatura-habitacion', 'tomas-leche'];
 const EMBARAZO = ['fecha-parto', 'semanas-a-meses', 'tamano-bebe', 'peso-embarazo', 'patadas'];
 const SUENO = ['sueno-bebe', 'hora-acostarse', 'regresiones-sueno', 'cuna-a-cama'];
 const DESARROLLO = ['desarrollo', 'edad-corregida', 'revisiones-pediatra', 'vacunas', 'control-esfinteres'];
+const CUIDADOS = ['llanto-bebe', 'colicos-bebe', 'denticion', 'denticion-alivio', 'masaje-bebe', 'bano-bebe'];
 const SIN_PLANTILLA = ['index', 'sugerir'];
-const PAGINAS = [...SALUD, ...EMBARAZO, ...SUENO, ...DESARROLLO, ...SIN_PLANTILLA, 'talla-panal', 'talla-zapato', 'tallas-ropa', 'bolsa-hospital', 'juguetes-edad', 'porteo', 'checker-productos', 'privacidad', 'como-verificamos'];
+const PAGINAS = [...SALUD, ...EMBARAZO, ...SUENO, ...DESARROLLO, ...CUIDADOS, ...SIN_PLANTILLA, 'talla-panal', 'talla-zapato', 'tallas-ropa', 'bolsa-hospital', 'juguetes-edad', 'porteo', 'checker-productos', 'privacidad', 'como-verificamos'];
 
 test.use({ viewport: { width: 360, height: 740 } });
 
@@ -52,6 +54,12 @@ const medir = () => {
   return malos;
 };
 const pocoContraste = page => page.evaluate(medir);
+
+// registro-tomas tiene sus pruebas de modo oscuro en su propio fichero
+test('ninguna página publicada se queda fuera de estas pruebas', () => {
+  const publicadas = [...readdirSync('_site'), ...readdirSync('.')].filter(f => f.endsWith('.html')).map(f => f.replace('.html', ''));
+  expect([...new Set(publicadas)].filter(p => ![...PAGINAS, 'registro-tomas'].includes(p))).toEqual([]);
+});
 
 for (const slug of PAGINAS) {
   test(`${slug}: en modo oscuro el fondo es oscuro y los textos se leen`, async ({ page }) => {
@@ -114,7 +122,12 @@ for (const slug of SALUD) {
   });
 }
 
-// Embarazo, sueño y desarrollo: cada página se recorre con sus propios datos, para pasar por todos sus resultados y avisos
+// Embarazo, sueño, desarrollo y cuidados: cada página se recorre con sus propios datos, para pasar por todos sus resultados y avisos
+const tecnicas = total => [...Array(total * 2).keys()].map(i => p => p.evaluate(n => {
+  const t = n >> 1, circulo = document.getElementById(`circle-${t}`);
+  if (n % 2 === 0) toggleTech(t);
+  circulo?.classList.add(n % 2 ? 'done' : 'running');
+}, i));
 const CASOS = {
   // Fecha futura, cada trimestre, a término, semana 41 (aviso) y 42 o más
   'fecha-parto': [-5, 30, 120, 220, 265, 285, 290, 300].map(n => p => p.evaluate(dias => {
@@ -182,8 +195,32 @@ const CASOS = {
     p => p.evaluate(() => document.querySelectorAll('.check-item:not(.checked)').forEach(e => e.click())),
     p => p.evaluate(() => document.querySelectorAll('.faq-q').forEach(e => e.click())),
   ],
+  // Cada mes, con todas las causas abiertas y el botón pulsado en los pares
+  'llanto-bebe': [...Array(37).keys()].map(m => p => p.evaluate(n => {
+    ageMonths = n; render(); document.querySelectorAll('.cause-top').forEach(e => e.click());
+    document.getElementById('age-plus').classList.toggle('pressing', n % 2 === 0);
+  }, m)),
+  // Cada técnica abierta, con el temporizador en marcha y terminado
+  'colicos-bebe': tecnicas(7),
+  'denticion-alivio': tecnicas(6),
+  // Cada mes, con un diente distinto elegido
+  denticion: [...Array(49).keys()].map(m => p => p.evaluate(n => {
+    ageMonths = n; render(); handleToothClick(TEETH[n % TEETH.length].id);
+    document.getElementById('age-plus').classList.toggle('pressing', n % 2 === 0);
+  }, m)),
+  // Cada zona con cada técnica abierta y el temporizador terminado
+  'masaje-bebe': [...Array(18).keys()].map(i => p => p.evaluate(n => {
+    document.querySelectorAll('.zone-tab')[n % 6].click();
+    document.querySelectorAll('.tech-header')[Math.floor(n / 6)]?.click();
+    if (n % 2) document.querySelectorAll('.timer-circle').forEach(e => e.classList.add('done'));
+  }, i)),
+  // Cada temperatura (fría, recomendada y caliente) y cada etapa
+  'bano-bebe': [...Array(13).keys()].map(i => p => p.evaluate(n => {
+    waterTemp = 30 + n; renderTemp(); document.querySelectorAll('.age-tab')[n % 4].click();
+    document.getElementById('temp-p').classList.toggle('pressing', n % 2 === 0);
+  }, i)),
 };
-for (const slug of [...EMBARAZO, ...SUENO, ...DESARROLLO]) {
+for (const slug of [...EMBARAZO, ...SUENO, ...DESARROLLO, ...CUIDADOS]) {
   test(`${slug}: en modo oscuro se lee en todos los resultados`, async ({ page }) => {
     await abrir(page, slug, { colorScheme: 'dark' });
     await page.addStyleTag({ content: '*{transition:none!important;animation:none!important}' });
@@ -196,13 +233,26 @@ for (const slug of [...EMBARAZO, ...SUENO, ...DESARROLLO]) {
 }
 
 // Avisos de urgencia: fondo rojo oscuro, como en las demás páginas de salud
-for (const [slug, sel] of [['fecha-parto', '#aviso-urgente'], ['peso-embarazo', '#avisoPreeclampsia'], ['patadas', '#callNow'], ['regresiones-sueno', '#aviso-fiebre'], ['desarrollo', '#red-flag-card']]) {
+for (const [slug, sel] of [['fecha-parto', '#aviso-urgente'], ['peso-embarazo', '#avisoPreeclampsia'], ['patadas', '#callNow'], ['regresiones-sueno', '#aviso-fiebre'], ['desarrollo', '#red-flag-card'], ['llanto-bebe', '.red-flag-card'], ['colicos-bebe', '.warn-card']]) {
   test(`${slug}: el aviso urgente sigue en rojo en oscuro`, async ({ page }) => {
     await abrir(page, slug, { colorScheme: 'dark' });
     const [r, g, b] = await rgb(page, sel, 'backgroundColor');
     expect(r).toBeGreaterThan(Math.max(g, b) * 1.5);
   });
 }
+
+// Los dientes y la temperatura los pinta el JS con colores claros fijos, y el CSS los cambia por su valor
+test('denticion: en oscuro cada estado de los dientes tiene su color y su letra se lee', async ({ page }) => {
+  await abrir(page, 'denticion', { colorScheme: 'dark' });
+  await page.evaluate(() => { ageMonths = 18; render(); });
+  const dientes = await page.evaluate(() => [...document.querySelectorAll('#dental-svg g')].filter(g => g.querySelector('text')).map(g => ['rect', 'text'].map(s => getComputedStyle(g.querySelector(s)).fill)));
+  const lum = c => c.match(/[\d.]+/g).slice(0, 3).map(v => (v /= 255) <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4).reduce((s, v, i) => s + v * [0.2126, 0.7152, 0.0722][i], 0);
+  expect(new Set(dientes.map(d => d[0]))).toEqual(new Set(['rgb(51, 66, 75)', 'rgb(245, 200, 66)']));
+  for (const d of dientes) {
+    const [a, b] = d.map(lum).sort((x, y) => y - x);
+    expect((a + 0.05) / (b + 0.05), d.join(' ')).toBeGreaterThan(4.5);
+  }
+});
 
 // Los niveles no pueden confundirse: el rojo es rojo, el verde es verde y el cartel del 112 destaca del fondo
 const rgb = (page, sel, prop) => page.locator(sel).first().evaluate((e, p) => getComputedStyle(e)[p].match(/[\d.]+/g).slice(0, 3).map(Number), prop);
