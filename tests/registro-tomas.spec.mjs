@@ -202,3 +202,50 @@ test('en un móvil de 320 px no se desborda, tampoco con todo relleno', async ({
   expect(caja.x).toBeGreaterThanOrEqual(0);
   expect(caja.x + caja.width).toBeLessThanOrEqual(320);
 });
+
+test('duración del pecho: opcional, sobrevive a cerrar la página y se puede quitar', async ({ page }) => {
+  await abrir(page);
+  await apuntar(page, 'pecho derecho');
+  expect((await guardado(page))[0].min).toBeUndefined();
+  await page.clock.runFor(14 * MIN);
+  await page.reload();
+  await page.locator('#termino').click();
+  await expect(page.locator('#ultima-que')).toHaveText('Pecho derecho, 14 min · 03:20');
+  // Atrasar el principio alarga la toma: el final no cambia
+  await page.locator('#antes').click();
+  await expect(page.locator('#termino')).toHaveText('Duró 19 min · Quitar');
+  await page.locator('#termino').click();
+  expect((await guardado(page))[0].min).toBeUndefined();
+  await apuntar(page, 'biberón');
+  await expect(page.locator('#termino')).toBeHidden();
+});
+
+test('la duración se puede poner al corregir, solo en el pecho', async ({ page }) => {
+  await abrir(page, [linea('izq', 5 * HORA)]);
+  await expect(page.locator('#apuntado')).toBeHidden();
+  await page.locator('.linea').click();
+  await page.locator('#ed-min').fill('500');
+  await page.getByRole('button', { name: 'Guardar los cambios' }).click();
+  await expect(page.locator('#ed-error')).toContainText('entre 0 y 180');
+  await page.locator('#ed-min').fill('20');
+  await page.getByRole('button', { name: 'Guardar los cambios' }).click();
+  await expect(page.locator('.linea-que')).toHaveText('Pecho izquierdo, 20 min');
+  await page.locator('.linea').click();
+  await page.locator('#ed-tipo').selectOption('pis');
+  await expect(page.locator('#ed-min-fila')).toBeHidden();
+  await page.getByRole('button', { name: 'Guardar los cambios' }).click();
+  expect((await guardado(page))[0].min).toBeUndefined();
+});
+
+test('el aviso de Safari sale solo en iPhone sin instalar', async ({ page, browser }) => {
+  await abrir(page);
+  await expect(page.locator('#nota-iphone')).toBeHidden();
+  for (const instalada of [false, true]) {
+    const c = await browser.newContext({ userAgent: 'Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Mobile/15E148 Safari/604.1' });
+    await c.addInitScript(v => Object.defineProperty(navigator, 'standalone', { get: () => v }), instalada);
+    const p = await c.newPage();
+    await abrir(p);
+    await expect(p.locator('#nota-iphone')).toBeVisible({ visible: !instalada });
+    await c.close();
+  }
+});

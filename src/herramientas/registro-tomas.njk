@@ -136,6 +136,7 @@
           <span class="fila-val" id="ml-val">Sin cantidad</span>
           <button type="button" class="boton hold-btn" id="ml-mas" aria-label="Añadir 10 ml">+ 10</button>
         </div>
+        <button type="button" class="boton boton-ancho" id="termino" aria-label="Apuntar que la toma ha terminado" style="margin-bottom:10px">Terminó ahora (opcional)</button>
         <div class="fila">
           <button type="button" class="boton hold-btn" id="antes" aria-label="Poner la hora 5 minutos antes" style="flex:1">5 min antes</button>
           <button type="button" class="boton hold-btn" id="despues" aria-label="Poner la hora 5 minutos después" style="flex:1">5 min después</button>
@@ -160,6 +161,7 @@
           <button type="button" class="boton" id="borrar-todo" aria-label="Borrar todo el registro" hidden>Borrar todo</button>
         </div>
         <p class="nota">Se guarda solo en este móvil. Si cambias de móvil o borras los datos del navegador, se pierde.</p>
+        <p class="nota" id="nota-iphone" hidden><strong>En iPhone:</strong> Safari puede borrarlo si pasas siete días usando el navegador sin entrar aquí. Para evitarlo, instala babyFAQ desde la <a href="/" style="color:inherit">portada</a> y apunta siempre en la aplicación instalada: lo que ya tengas en Safari no pasa a ella.</p>
       </div>
     </div>
   </div>
@@ -179,6 +181,7 @@
       </label>
       <label>Día y hora <input type="datetime-local" id="ed-hora"></label>
       <label id="ed-ml-fila">Cantidad en ml (opcional) <input type="number" id="ed-ml" inputmode="numeric" min="0" max="500"></label>
+      <label id="ed-min-fila">Duración en minutos (opcional) <input type="number" id="ed-min" inputmode="numeric" min="0" max="180"></label>
       <p class="estado" id="ed-error" role="alert"></p>
       <button type="submit" class="boton boton-ancho boton-principal" aria-label="Guardar los cambios">Guardar</button>
       <button type="button" class="boton boton-ancho" id="ed-borrar" aria-label="Borrar esta línea">Borrar esta línea</button>
@@ -190,12 +193,12 @@
 
   <div class="seo-section">
     <h2>¿Cómo se usa el registro de tomas?</h2>
-    <p>Está pensado para usarlo con una mano y de madrugada. Cuando el bebé empiece a mamar, toca <strong>Izquierdo</strong> o <strong>Derecho</strong>, contando desde quien da el pecho. La hora se apunta sola. Si en la misma toma mama de los dos lados, toca también el otro botón cuando cambies.</p>
+    <p>Está pensado para usarlo con una mano y de madrugada. Cuando el bebé empiece a mamar, toca <strong>Izquierdo</strong> o <strong>Derecho</strong>, contando desde quien da el pecho. La hora se apunta sola. Si quieres guardar también cuánto ha durado, toca <strong>Terminó ahora</strong> al acabar. No hace falta: la toma queda apuntada igual. Si en la misma toma mama de los dos lados, toca también el otro botón cuando cambies.</p>
     <p>Arriba verás siempre cuánto hace de la última toma, a qué hora empezó y de qué lado fue. El botón de ese lado queda marcado con un borde oscuro, para que lo encuentres de un vistazo.</p>
     <p>Con el biberón puedes añadir los mililitros: deja pulsado el botón para ir más rápido. La cantidad es opcional. El primer toque recupera la del último biberón. Los pañales tienen tres botones, según lo que lleven.</p>
 
     <h2>¿Y si me equivoco de botón?</h2>
-    <p>Toca <strong>Deshacer</strong>, justo debajo de los botones. Para corregir algo más antiguo, toca su línea en el registro: puedes cambiar el lado, el día, la hora o la cantidad, o borrarla. Si tocas dos veces seguidas el mismo botón sin querer, solo se apunta una.</p>
+    <p>Toca <strong>Deshacer</strong>, justo debajo de los botones. Para corregir algo más antiguo, toca su línea en el registro: puedes cambiar el lado, el día, la hora, la duración o la cantidad, o borrarla. Si tocas dos veces seguidas el mismo botón sin querer, solo se apunta una.</p>
 
     <h2>¿Para qué sirve apuntar las tomas?</h2>
     <p>Con poco sueño es fácil olvidar a qué hora fue la última toma o con qué pecho. Apuntarlo te quita esa cuenta de la cabeza y ayuda a que quien tome el relevo sepa cómo ha ido la noche.</p>
@@ -227,11 +230,12 @@ const TIPOS = {
 };
 const TOMAS = ['izq', 'der', 'bib'];
 const MIN = 60000, DIA = 24 * 60 * MIN;
-const ML_MAX = 500;
+const ML_MAX = 500, MIN_MAX = 180;
+const esPecho = l => l.tipo === 'izq' || l.tipo === 'der';
 const DOBLE_TOQUE = 2000;
 const $ = id => document.getElementById(id);
 
-let lineas = [];          // { id, tipo, hora (ms), ml? }, de la más antigua a la más nueva
+let lineas = [];          // { id, tipo, hora (ms), ml?, min? }, de la más antigua a la más nueva
 let reciente = null;      // id de lo último apuntado en esta visita
 let ultimoToque = { tipo: null, cuando: 0 };
 let diasVistos = 3;
@@ -274,7 +278,7 @@ function hace(ms) {
   const d = Math.floor(h / 24);
   return d === 1 ? 'Hace 1 día' : `Hace ${d} días`;
 }
-const texto = l => TIPOS[l.tipo] + (l.tipo === 'bib' && l.ml ? `, ${l.ml} ml` : '');
+const texto = l => TIPOS[l.tipo] + (l.tipo === 'bib' && l.ml ? `, ${l.ml} ml` : esPecho(l) && l.min ? `, ${l.min} min` : '');
 
 function resumen24() {
   const ult = lineas.filter(l => l.hora > Date.now() - DIA);
@@ -317,6 +321,10 @@ function pintarReciente() {
   if (!l) return;
   $('apuntado-txt').textContent = `✓ ${TIPOS[l.tipo]}, a las ${hhmm(l.hora)}`;
   $('fila-ml').hidden = l.tipo !== 'bib';
+  // Pasadas 3 horas, «terminó ahora» ya no daría una duración creíble: se pone al corregir la línea
+  $('termino').hidden = !esPecho(l) || (!l.min && Date.now() - l.hora > MIN_MAX * MIN);
+  $('termino').textContent = l.min ? `Duró ${l.min} min · Quitar` : 'Terminó ahora (opcional)';
+  $('termino').setAttribute('aria-label', l.min ? `Quitar la duración de ${l.min} minutos` : 'Apuntar que la toma ha terminado');
   $('ml-val').textContent = l.ml ? `${l.ml} ml` : 'Sin cantidad';
 }
 function pintarRegistro() {
@@ -353,7 +361,12 @@ function retocar(cambio) {
   cambio(l);
   guardar();
 }
-const moverHora = min => retocar(l => { l.hora = Math.min(l.hora + min * MIN, Date.now()); });
+// Si ya hay duración, se mueve el principio y el final se queda donde estaba
+const moverHora = min => retocar(l => {
+  const antes = l.hora;
+  l.hora = Math.min(l.hora + min * MIN, Date.now());
+  if (l.min) l.min = Math.min(MIN_MAX, Math.max(1, l.min + Math.round((antes - l.hora) / MIN)));
+});
 const moverMl = paso => retocar(l => {
   if (l.ml) l.ml = Math.min(ML_MAX, Math.max(0, l.ml + paso));
   else {
@@ -370,6 +383,11 @@ $('deshacer').addEventListener('click', () => {
   ultimoToque = { tipo: null, cuando: 0 };
   guardar();
 });
+
+$('termino').addEventListener('click', () => retocar(l => {
+  if (l.min) delete l.min;
+  else l.min = Math.min(MIN_MAX, Math.max(1, Math.round((Date.now() - l.hora) / MIN)));
+}));
 
 // Mantener pulsado para repetir, cada vez más rápido
 function mantener(el, accion) {
@@ -405,7 +423,11 @@ const paraCampo = ms => {
   const d = new Date(ms), p = n => String(n).padStart(2, '0');
   return `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())}T${p(d.getHours())}:${p(d.getMinutes())}`;
 };
-const verMl = () => { $('ed-ml-fila').hidden = $('ed-tipo').value !== 'bib'; };
+const verMl = () => {
+  const tipo = $('ed-tipo').value;
+  $('ed-ml-fila').hidden = tipo !== 'bib';
+  $('ed-min-fila').hidden = !esPecho({ tipo });
+};
 $('ed-tipo').addEventListener('change', verMl);
 $('registro').addEventListener('click', e => {
   const b = e.target.closest('[data-id]');
@@ -416,6 +438,7 @@ $('registro').addEventListener('click', e => {
   $('ed-hora').value = paraCampo(l.hora);
   $('ed-hora').max = paraCampo(Date.now());
   $('ed-ml').value = l.ml || '';
+  $('ed-min').value = l.min || '';
   $('ed-error').textContent = '';
   verMl();
   $('editor').showModal();
@@ -428,13 +451,16 @@ $('editor-form').addEventListener('submit', e => {
   const campo = $('ed-hora').value;
   const hora = new Date(campo).getTime();
   const ml = Math.round(Number($('ed-ml').value));
+  const min = Math.round(Number($('ed-min').value));
   if (!Number.isFinite(hora)) { $('ed-error').textContent = 'Pon el día y la hora.'; return; }
   if (hora > Date.now()) { $('ed-error').textContent = 'Esa hora aún no ha llegado. Revisa el día.'; return; }
   if ($('ed-tipo').value === 'bib' && !(ml >= 0 && ml <= ML_MAX)) { $('ed-error').textContent = `Pon una cantidad entre 0 y ${ML_MAX} ml.`; return; }
+  if (esPecho({ tipo: $('ed-tipo').value }) && !(min >= 0 && min <= MIN_MAX)) { $('ed-error').textContent = `Pon una duración entre 0 y ${MIN_MAX} minutos.`; return; }
   l.tipo = $('ed-tipo').value;
   // Sin tocar la hora se conservan los segundos, para no cambiar el orden
   if (campo !== paraCampo(l.hora)) l.hora = hora;
   if (l.tipo === 'bib' && ml) l.ml = ml; else delete l.ml;
+  if (esPecho(l) && min) l.min = min; else delete l.min;
   $('editor').close();
   guardar();
 });
@@ -492,9 +518,16 @@ function alDia() { releer(); pintar(); }
 document.addEventListener('visibilitychange', () => { if (!document.hidden) alDia(); });
 window.addEventListener('pageshow', e => { if (e.persisted) alDia(); });
 window.addEventListener('storage', e => { if (e.key === CLAVE || e.key === null) alDia(); });
-setInterval(pintarArriba, 20000);
+setInterval(() => { pintarArriba(); pintarReciente(); }, 20000);
+
+// En iPhone o iPad sin instalar (mismo criterio que la portada)
+$('nota-iphone').hidden = !!navigator.standalone ||
+  !(/iphone|ipad|ipod/i.test(navigator.userAgent) || (/Macintosh/.test(navigator.userAgent) && navigator.maxTouchPoints > 1));
 
 leer();
+// Si el móvil se ha bloqueado a media toma, al volver se puede terminar
+const abierta = lineas.filter(esPecho).pop();
+if (abierta && !abierta.min && Date.now() - abierta.hora < 60 * MIN) reciente = abierta.id;
 pintar();
 </script>
 {% endraw %}{% endblock %}
