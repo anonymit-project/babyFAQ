@@ -140,13 +140,14 @@ Actualizar al terminar cada sesión. Última actualización: 2027-01-01.
 - `fiebre` y `cuando-urgencias` (2027-01-01, D100a): análisis de sangre con fiebre muy alta sin causa clara, según edad, temperatura y vacunas (AEP y SEUP), y recordatorio de decir al pediatra qué vacunas lleva. Un test compara las dos.
 - Migración de `temperatura-habitacion` a Eleventy (2027-01-01, D101a): se ve y funciona igual; textos, datos y JS idénticos al original. Primera de las 9 de Nivel 1 pendientes.
 - Migración de `ruido-bebe` a Eleventy (2027-01-01, D102a): se ve y funciona igual; textos, datos y JS idénticos al original. Segunda de las 9.
+- Migración de `tomas-leche` a Eleventy (2027-01-01, D103a): se ve y funciona igual; textos, datos y JS idénticos al original. Tercera de las 9.
 
 ## Siguiente
-- Migrar a Eleventy las 7 de Nivel 1 que quedan. Hacia el 2027-01-28, mirar si «48/50/60 semanas cuántos meses son» (puesto ~11) sube tras D94a. Medir «tabla alcohol lactancia» del 2027-01-28 al 2027-02-11.
+- Migrar a Eleventy las 6 de Nivel 1 que quedan. Hacia el 2027-01-28, mirar si «48/50/60 semanas cuántos meses son» (puesto ~11) sube tras D94a. Medir «tabla alcohol lactancia» del 2027-01-28 al 2027-02-11.
 0. Recuperar utilidad (propuesta del repaso D70a; hechas la 1, `calculadora-lactancia`, la 2, agua y comidas al día, la 3, `contracciones`, la 4, `temperatura-habitacion`, la 5, `porteo`, y la 6, `masaje-bebe` y `ruido-bebe`): lista terminada.
    Las demás auditadas conservan su parte interactiva.
 1. Auditorías de Nivel 1 y 2 terminadas. Al tocar una, mirar cuáles van a la par: `hora-acostarse` y `sueno-bebe` van a la par (D77a): cambiar las dos a la vez. La edad de «no anda solo» (18 meses) va a la par en `desarrollo`, `edad-corregida` y `revisiones-pediatra`. Los trimestres (14 y 28) van a la par en `fecha-parto`, `tamano-bebe` y `semanas-a-meses` (un test las compara). Las edades de los dientes y la consulta a los 15–16 meses van a la par en `denticion` y `denticion-alivio` (un test las compara). Las señales de alarma van a la par en `llanto-bebe` y `colicos-bebe` (un test las compara). Los 89 cm de `cuna-a-cama` se comparan por test con las tablas de `percentil`.
-2. Migrar a Eleventy las 7 de Nivel 1 que quedan en `DEFAULT_FILES`, una por hilo: `tomas-leche`, `calculadora-lactancia`, `primeros-auxilios`, `dosis-fiebre`, `fiebre`, `cuando-urgencias` y `silla-coche`. El autor ya dio el visto bueno a todas seguidas.
+2. Migrar a Eleventy las 6 de Nivel 1 que quedan en `DEFAULT_FILES`, una por hilo: `calculadora-lactancia`, `primeros-auxilios`, `dosis-fiebre`, `fiebre`, `cuando-urgencias` y `silla-coche`. El autor ya dio el visto bueno a todas seguidas.
 3. Fase 4 (backlinks) en paralelo: 4 correos enviados por el autor el 2026-12-28 (textos en el proyecto de Claude). Revisar respuestas y enlaces hacia el 2027-01-25.
 4. Repaso de documentación (D21c): último completo el 2026-12-27; el siguiente, antes del 2027-01-27. Al cerrar cada tarea, repaso corto de lo tocado.
 
