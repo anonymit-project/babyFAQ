@@ -5,7 +5,7 @@ import path from 'node:path';
 async function open(page, meses) {
   // Bloquea Analytics y fuentes: los tests no deben contar como visitas en GA4.
   await page.route(/googletagmanager\.com|google-analytics\.com|fonts\.(googleapis|gstatic)\.com/, r => r.abort());
-  await page.goto(pathToFileURL(path.resolve('llanto-bebe.html')).href, { waitUntil: 'domcontentloaded' });
+  await page.goto(pathToFileURL(path.resolve('_site/llanto-bebe.html')).href, { waitUntil: 'domcontentloaded' });
   if (meses !== undefined) await page.evaluate(m => { ageMonths = m; render(); }, meses);
 }
 const causa = (page, nombre) => page.locator('.cause-card', { has: page.locator('.cause-name', { hasText: nombre }) });

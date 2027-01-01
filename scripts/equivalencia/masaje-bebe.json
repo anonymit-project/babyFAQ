@@ -1,0 +1,39 @@
+{
+  "sustituciones": [],
+  "textosObligatorios": [
+    "Última revisión: 29 de diciembre de 2026",
+    "Fuentes consultadas",
+    "No le des masaje",
+    "No lo dejes solo ni un momento",
+    "orientativos, elaborados por babyFAQ",
+    "Al menos 30 min después de comer",
+    "Primer mes: ninguno."
+  ],
+  "retirados": [],
+  "portadas": [
+    "https://www.who.int",
+    "https://www.aap.org",
+    "https://www.aeped.es",
+    "https://www.familiaysalud.es"
+  ],
+  "enlacesObligatorios": [
+    "https://bigg-rec.bvsalud.org/en/recommendations/4d362470744cda8ba461fc857c91e3e402ef117b",
+    "https://www.cochrane.org/evidence/CD005038_massage-promoting-mental-and-physical-health-infants-under-age-six-months",
+    "https://www.cochrane.org/evidence/CD000390_massage-promoting-growth-and-development-premature-and-low-birth-weight-infants",
+    "https://www.healthychildren.org/spanish/ages-stages/baby/paginas/the-benefits-of-baby-massage.aspx",
+    "https://www.healthychildren.org/Spanish/ages-stages/baby/diapers-clothing/Paginas/Breaking-Up-Gas.aspx",
+    "https://www.healthychildren.org/Spanish/ages-stages/baby/crying-colic/Paginas/Colic.aspx",
+    "https://www.healthychildren.org/Spanish/ages-stages/baby/sleep/Paginas/preventing-sids.aspx",
+    "https://www.healthychildren.org/Spanish/safety-prevention/at-home/Paginas/Changing-Table-Safety.aspx",
+    "https://static.aeped.es/07_trast_func_n_menor_9bc0857937.pdf",
+    "https://www.nhs.uk/best-start-in-life/baby/baby-basics/caring-for-your-baby/bathing-your-baby/",
+    "https://www.nhs.uk/best-start-in-life/baby/feeding-your-baby/breastfeeding/breastfeeding-challenges/constipation/",
+    "https://derbyshirefamilyhealthservice.nhs.uk/our-services/0-5-years/your-babys-first-year/baby-massage",
+    "https://www.euskadi.eus/contenidos/informacion/public_vida_sana/es_4052/adjuntos/masajeinfantil.pdf"
+  ],
+  "metaSoloEnGenerado": [],
+  "cssExacto": false,
+  "cssSelectoresAdmitidos": [
+    "*"
+  ]
+}

@@ -1,0 +1,41 @@
+{
+  "sustituciones": [],
+  "textosObligatorios": [
+    "Última revisión: 31 de diciembre de 2026",
+    "Fuentes consultadas",
+    "Sin ningún diente: al pediatra",
+    "Orientación de babyFAQ, no oficial",
+    "Si tiene fiebre o lo notas enfermo o decaído, llévalo al pediatra",
+    "metahemoglobinemia",
+    "No tiene ningún diente a los 15–16 meses."
+  ],
+  "retirados": [],
+  "portadas": [
+    "https://www.who.int",
+    "https://www.aap.org",
+    "https://www.aeped.es",
+    "https://www.familiaysalud.es"
+  ],
+  "enlacesObligatorios": [
+    "https://www.aeped.es/enfamilia/salud-en-familia/le-estan-saliendo-dientes-mi-bebe",
+    "https://www.familiaysalud.es/vivimos-sanos/higiene/salud-bucodental/le-duele-cuando-salen-los-dientes",
+    "https://www.familiaysalud.es/vivimos-sanos/higiene/salud-bucodental/denticion-del-bebe-que-es-normal-y-que-alteracion",
+    "https://www.familiaysalud.es/vivimos-sanos/higiene/salud-bucodental/no-le-salen-los-dientes-mi-bebe-le-faltara-alguna-vitamina",
+    "https://www.familiaysalud.es/vivimos-sanos/higiene/salud-bucodental/mi-hijo-babea",
+    "https://www.familiaysalud.es/podemos-prevenir/prevencion-de-accidentes/como-prevenir/los-collares-de-ambar-inutiles-y-peligrosos",
+    "https://www.healthychildren.org/Spanish/ages-stages/baby/teething-tooth-care/Paginas/Teething-Pain.aspx",
+    "https://www.fda.gov/consumers/consumer-updates/safely-soothing-teething-pain-infants-and-children",
+    "https://www.nhs.uk/baby/babys-development/teething/tips-for-helping-your-teething-baby/",
+    "https://cima.aemps.es/cima/dochtml/ft/76028/FT_76028.html",
+    "https://static.aeped.es/11_lactante_febril_4b1d3aeef7.pdf",
+    "https://www.aeped.es/enfamilia/salud-en-familia/fluor-previene-caries-como-aplicarlo-quien",
+    "https://www.aeped.es/enfamilia/salud-en-familia/dientes-bebe-hay-que-limpiar-ya-primer-diente-bebe",
+    "https://www.aeped.es/enfamilia/actualidad/10-recomendaciones-sobre-cuidado-dientes-ninos",
+    "https://www.mouthhealthy.org/-/media/project/ada-organization/ada/mouthhealthy/files/activity-sheets/adaprimarytoothdev_eng.pdf"
+  ],
+  "metaSoloEnGenerado": [],
+  "cssExacto": false,
+  "cssSelectoresAdmitidos": [
+    "*"
+  ]
+}

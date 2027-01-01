@@ -2,7 +2,7 @@ import { test, expect } from '@playwright/test';
 import { pathToFileURL } from 'node:url';
 import path from 'node:path';
 
-async function open(page, f = 'colicos-bebe.html') {
+async function open(page, f = '_site/colicos-bebe.html') {
   // Bloquea Analytics y fuentes: los tests no deben contar como visitas en GA4.
   await page.route(/googletagmanager\.com|google-analytics\.com|fonts\.(googleapis|gstatic)\.com/, r => r.abort());
   await page.goto(pathToFileURL(path.resolve(f)).href, { waitUntil: 'domcontentloaded' });
@@ -31,7 +31,7 @@ test('el temporizador cuenta, termina y se puede volver a iniciar', async ({ pag
 });
 
 test('va a la par que llanto-bebe: mismas señales de alarma, con 2 horas sin parar', async ({ page }) => {
-  await open(page, 'llanto-bebe.html');
+  await open(page, '_site/llanto-bebe.html');
   const r112 = await page.locator('#rf-112 .rf-item').allTextContents();
   const medico = await page.locator('#rf-list .rf-item').allTextContents();
   expect(medico.join()).toContain('sin parar más de 2 horas');

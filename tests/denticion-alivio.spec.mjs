@@ -2,7 +2,7 @@ import { test, expect } from '@playwright/test';
 import { pathToFileURL } from 'node:url';
 import path from 'node:path';
 
-async function open(page, f = 'denticion-alivio.html') {
+async function open(page, f = '_site/denticion-alivio.html') {
   // Bloquea Analytics y fuentes: los tests no deben contar como visitas en GA4.
   await page.route(/googletagmanager\.com|google-analytics\.com|fonts\.(googleapis|gstatic)\.com/, r => r.abort());
   await page.goto(pathToFileURL(path.resolve(f)).href, { waitUntil: 'domcontentloaded' });
@@ -49,7 +49,7 @@ test('la fiebre no se atribuye a los dientes (AEP)', async ({ page }) => {
 });
 
 test('va a la par que denticion: edades de salida y consulta a los 15–16 meses', async ({ page }) => {
-  await open(page, 'denticion.html');
+  await open(page, '_site/denticion.html');
   const rango = await page.evaluate(() => Object.fromEntries(['central', 'lateral', 'canine', 'molar1', 'molar2'].flatMap(tipo => {
     const d = TEETH.filter(t => t.type === tipo), r = x => `${Math.min(...x.map(t => t.eruptMin))}–${Math.max(...x.map(t => t.eruptMax))} meses:`;
     return tipo === 'central' ? [['ci', r(d.filter(t => t.jaw === 'lower'))], ['cs', r(d.filter(t => t.jaw === 'upper'))]] : [[tipo, r(d)]];

@@ -4476,7 +4476,7 @@
         }
       ],
       "estado_verificacion": "verificado",
-      "notas_verificacion": "2026-12-31 (D86a–D86c): fichas de En Familia y PDF de la AEPap leídos por Claude en el original; el resto, a través de resúmenes con citas. Las de los PDF de la AEP y la de la Lullaby Trust ya se usaban en otras herramientas.",
+      "notas_verificacion": "Migrada a Eleventy 2027-01-01 (D126a; original en legacy/llanto-bebe.original.html): sin cambios de datos ni textos; «Última revisión» no cambia. 2026-12-31 (D86a–D86c): fichas de En Familia y PDF de la AEPap leídos por Claude en el original; el resto, a través de resúmenes con citas. Las de los PDF de la AEP y la de la Lullaby Trust ya se usaban en otras herramientas.",
       "ultima_revision": "2026-12-31",
       "relacionadas": [
         "colicos-bebe",
@@ -4782,7 +4782,7 @@
         }
       ],
       "estado_verificacion": "verificado",
-      "notas_verificacion": "2026-12-31 (D87a–D87c): ficha «Cólicos del lactante» de En Familia leída por Claude en el original; el resto, a través de resúmenes con citas. Las de los PDF de la AEP ya se usaban en `llanto-bebe`.",
+      "notas_verificacion": "Migrada a Eleventy 2027-01-01 (D126a; original en legacy/colicos-bebe.original.html): sin cambios de datos ni textos; «Última revisión» no cambia. 2026-12-31 (D87a–D87c): ficha «Cólicos del lactante» de En Familia leída por Claude en el original; el resto, a través de resúmenes con citas. Las de los PDF de la AEP ya se usaban en `llanto-bebe`.",
       "ultima_revision": "2026-12-31",
       "relacionadas": [
         "llanto-bebe",
@@ -4994,7 +4994,7 @@
         }
       ],
       "estado_verificacion": "verificado",
-      "notas_verificacion": "2026-12-31 (D84a–D84c): PDF de la AEPap y fichas de la AEP leídos por Claude en el original; ADA, Familia y Salud y AAP, a través de resúmenes con citas. 2027-01-01 (D115a): citas en PDF cotejadas por Claude en los originales; aparecen todas. La tabla de la ADA coincide.",
+      "notas_verificacion": "Migrada a Eleventy 2027-01-01 (D126a; original en legacy/denticion.original.html): sin cambios de datos ni textos; «Última revisión» no cambia. 2026-12-31 (D84a–D84c): PDF de la AEPap y fichas de la AEP leídos por Claude en el original; ADA, Familia y Salud y AAP, a través de resúmenes con citas. 2027-01-01 (D115a): citas en PDF cotejadas por Claude en los originales; aparecen todas. La tabla de la ADA coincide.",
       "ultima_revision": "2026-12-31",
       "relacionadas": [
         "denticion-alivio",
@@ -5494,7 +5494,7 @@
         }
       ],
       "estado_verificacion": "verificado",
-      "notas_verificacion": "2026-12-29 (D67a–D67d): fuentes leídas a través de resúmenes con citas (las webs están cerradas al terminal). Profundidad del agua y baño antes de caer el cordón: las fuentes discrepan, se muestran todas y se aplica la más prudente.",
+      "notas_verificacion": "Migrada a Eleventy 2027-01-01 (D126a; original en legacy/bano-bebe.original.html): sin cambios de datos ni textos; «Última revisión» no cambia. 2026-12-29 (D67a–D67d): fuentes leídas a través de resúmenes con citas (las webs están cerradas al terminal). Profundidad del agua y baño antes de caer el cordón: las fuentes discrepan, se muestran todas y se aplica la más prudente.",
       "ultima_revision": "2026-12-29",
       "relacionadas": [
         "masaje-bebe",
@@ -5699,7 +5699,7 @@
         }
       ],
       "estado_verificacion": "verificado",
-      "notas_verificacion": "2026-12-29 (D66a–D66d): fuentes leídas a través de resúmenes con citas (las webs están cerradas al terminal). La AEP y el Gobierno Vasco son PDF: comprobar a mano. Tiempos, repeticiones y orden, rotulados como orientación de babyFAQ. 2027-01-01 (D115a): citas en PDF cotejadas por Claude en los originales; aparecen todas.",
+      "notas_verificacion": "Migrada a Eleventy 2027-01-01 (D126a; original en legacy/masaje-bebe.original.html): sin cambios de datos ni textos; «Última revisión» no cambia. 2026-12-29 (D66a–D66d): fuentes leídas a través de resúmenes con citas (las webs están cerradas al terminal). La AEP y el Gobierno Vasco son PDF: comprobar a mano. Tiempos, repeticiones y orden, rotulados como orientación de babyFAQ. 2027-01-01 (D115a): citas en PDF cotejadas por Claude en los originales; aparecen todas.",
       "ultima_revision": "2026-12-29",
       "relacionadas": [
         "colicos-bebe",
@@ -5975,7 +5975,7 @@
         }
       ],
       "estado_verificacion": "verificado",
-      "notas_verificacion": "2026-12-31 (D85a–D85c): fichas de la AEP leídas por Claude en el original; Familia y Salud, AAP, FDA y NHS, a través de resúmenes con citas; ADA, AEMPS y «Lactante febril», citas ya usadas en otras herramientas. 2027-01-01 (D115a): citas en PDF cotejadas por Claude en los originales; aparecen todas.",
+      "notas_verificacion": "Migrada a Eleventy 2027-01-01 (D126a; original en legacy/denticion-alivio.original.html): sin cambios de datos ni textos; «Última revisión» no cambia. 2026-12-31 (D85a–D85c): fichas de la AEP leídas por Claude en el original; Familia y Salud, AAP, FDA y NHS, a través de resúmenes con citas; ADA, AEMPS y «Lactante febril», citas ya usadas en otras herramientas. 2027-01-01 (D115a): citas en PDF cotejadas por Claude en los originales; aparecen todas.",
       "ultima_revision": "2026-12-31",
       "relacionadas": [
         "denticion",

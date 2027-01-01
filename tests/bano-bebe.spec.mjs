@@ -5,7 +5,7 @@ import path from 'node:path';
 async function open(page) {
   // Bloquea Analytics y fuentes: los tests no deben contar como visitas en GA4.
   await page.route(/googletagmanager\.com|google-analytics\.com|fonts\.(googleapis|gstatic)\.com/, r => r.abort());
-  await page.goto(pathToFileURL(path.resolve('bano-bebe.html')).href, { waitUntil: 'domcontentloaded' });
+  await page.goto(pathToFileURL(path.resolve('_site/bano-bebe.html')).href, { waitUntil: 'domcontentloaded' });
 }
 const etapa = (page, t) => page.locator('.age-tab', { hasText: t }).click();
 
