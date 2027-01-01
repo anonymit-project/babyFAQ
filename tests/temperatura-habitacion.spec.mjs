@@ -2,7 +2,7 @@ import { test, expect } from '@playwright/test';
 import { pathToFileURL } from 'node:url';
 import path from 'node:path';
 
-const URL_PAGE = pathToFileURL(path.resolve('temperatura-habitacion.html')).href;
+const URL_PAGE = pathToFileURL(path.resolve('_site/temperatura-habitacion.html')).href;
 const FUENTES = [
   'https://aepap.org/wp-content/uploads/2024/02/PSI-Consejos-generales-por-tramos-de-edad.pdf',
   'https://www.aap.org/en/patient-care/safe-sleep/',
