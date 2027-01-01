@@ -6,7 +6,9 @@
 <meta name="robots" content="noindex">
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#fdf6ee">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#fdf6ee" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#1c1512" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="manifest" href="/manifest.json">
 <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
@@ -78,6 +80,20 @@
   .back-btn { display: inline-block; color: var(--terracota); font-size: 14px; font-weight: 500; text-decoration: none; }
 
   .disclaimer { font-size: 11px; color: var(--soft); text-align: center; line-height: 1.6; margin-top: 20px; }
+  /* ── Modo oscuro (D119a): sigue el ajuste del móvil. Solo pantalla: al imprimir sale en claro ── */
+  @media screen and (prefers-color-scheme: dark) {
+    :root {
+      color-scheme: dark;
+      --cream: #1c1512; --warm-white: #28201b; --blush: #55352b;
+      --terracota: #e29b7f; --deep: #f1e6dc; --mid: #cbb5a8; --soft: #a8928a;
+    }
+    .blob-1 { background: #55352b; }
+    .blob-2 { background: #2c4d38; }
+    .card { border-color: rgba(203,181,168,0.14); box-shadow: none; }
+    .example-chip:hover { background: #6b4436; }
+    .submit-btn { color: var(--cream); }
+    .submit-btn:hover { background: #eeb29a; }
+  }
 </style>
   <script defer src="/contador.js"></script>
 </head>
