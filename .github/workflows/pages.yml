@@ -57,6 +57,10 @@ jobs:
           test -f _site/tamano-bebe.html
           test -f _site/peso-embarazo.html
           test -f _site/patadas.html
+          test -f _site/sueno-bebe.html
+          test -f _site/hora-acostarse.html
+          test -f _site/regresiones-sueno.html
+          test -f _site/cuna-a-cama.html
           test -f _site/ruido-blanco.html
           test -f _site/registro-tomas.html
           test -f _site/como-verificamos.html

@@ -1,0 +1,56 @@
+{
+  "sustituciones": [],
+  "cssSustituciones": [
+    [
+      ".sources { background: var(--warm-white); border-radius: 20px; padding: 20px 18px; margin-bottom: 14px; box-shadow: 0 2px 16px rgba(45,30,20,0.07); border: 1px solid rgba(184,152,130,0.22); }",
+      ".sources { background: var(--warm-white); border-radius: 20px; padding: 20px 18px; margin-bottom: 14px; box-shadow: 0 2px 16px rgba(45,30,20,0.07); border: 1px solid rgba(184,152,130,0.22); margin-top: 0; }"
+    ]
+  ],
+  "textosObligatorios": [
+    "Última revisión: 30 de diciembre de 2026",
+    "Fuentes consultadas",
+    "Si tiene menos de 3 meses y 38 °C o más, ve a urgencias",
+    "Orientación de babyFAQ, no oficial",
+    "llama al 112"
+  ],
+  "retirados": [],
+  "portadas": [
+    "https://www.who.int",
+    "https://www.aap.org",
+    "https://www.aeped.es",
+    "https://www.familiaysalud.es"
+  ],
+  "enlacesObligatorios": [
+    "https://www.aepap.org/sites/default/files/documento/archivos-adjuntos/familia_y_salud_-_el_sueno_en_los_primeros_6_meses_de_vida_-_2017-01-09.pdf",
+    "https://aepap.org/wp-content/uploads/2024/02/PSI-Consejos-preventivos-sobre-el-sueno.pdf",
+    "https://www.familiaysalud.es/crecemos/de-los-seis-los-doce-meses/el-sueno-del-nino-los-6-12-meses",
+    "https://www.familiaysalud.es/crecemos/el-segundo-ano/el-sueno-del-nino-de-1-2-anos",
+    "https://www.familiaysalud.es/vivimos-sanos/sueno/higiene-del-sueno/y-ahora-dormir-la-siesta-es-necesario-hasta-cuando",
+    "https://www.familiaysalud.es/vivimos-sanos/sueno/trastornos-del-sueno/trastornos-del-sueno-en-el-nino-de-6-12-meses",
+    "https://www.familiaysalud.es/vivimos-sanos/sueno/trastornos-del-sueno/trastornos-del-sueno-de-los-2-los-5-anos",
+    "https://www.familiaysalud.es/vivimos-sanos/sueno/trastornos-del-sueno/los-terrores-nocturnos",
+    "https://www.healthychildren.org/Spanish/ages-stages/baby/sleep/Paginas/getting-your-baby-to-sleep.aspx",
+    "https://www.healthychildren.org/Spanish/healthy-living/sleep/Paginas/Separation-Anxiety-and-Sleeping.aspx",
+    "https://www.healthychildren.org/Spanish/healthy-living/sleep/Paginas/Bedtime-Trouble.aspx",
+    "https://www.healthychildren.org/Spanish/ages-stages/preschool/Paginas/nightmares-and-night-terrors.aspx",
+    "https://www.aap.org/en/patient-care/safe-sleep/",
+    "https://cris.haifa.ac.il/en/publications/a-longitudinal-study-of-night-waking-in-the-first-year/",
+    "https://www.eurekalert.org/news-releases/702701",
+    "https://raisingchildren.net.au/babies/sleep/understanding-sleep/baby-sleep-2-12-months",
+    "https://www.sleepfoundation.org/baby-sleep/4-month-sleep-regression"
+  ],
+  "metaSoloEnGenerado": [],
+  "cssExacto": false,
+  "cssPropsAdmitidas": {
+    ".sources": [
+      "padding-top",
+      "border-top"
+    ]
+  },
+  "cssSelectoresAdmitidos": [
+    ".sources ul",
+    ".sources li",
+    ".sources a",
+    ".sources a:hover"
+  ]
+}

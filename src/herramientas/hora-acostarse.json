@@ -1,0 +1,25 @@
+{
+  "permalink": "/hora-acostarse.html",
+  "oscuro": true,
+  "title": "¿A qué hora acostar al bebé? Calculadora de sueño por edad · babyFAQ",
+  "description": "Calcula a qué hora acostar a tu bebé y cuándo le tocan las siestas, según su edad y la hora a la que se despierta. Guía orientativa, de 0 a 5 años.",
+  "ultimaRevision": "2026-12-30",
+  "faq": [
+    {
+      "q": "¿A qué hora se acuesta un bebé de 6 meses?",
+      "a": "Las fuentes médicas consultadas no dan una hora. Como orientación de babyFAQ, contamos unas 11 horas de noche: si se despierta a las 7:00, le tocaría acostarse hacia las 20:00, media hora arriba o abajo."
+    },
+    {
+      "q": "¿Si lo acuesto más tarde, se despertará más tarde?",
+      "a": "Las fuentes consultadas no lo aclaran. La calculadora supone que la noche dura siempre lo mismo, pero tu bebé puede no seguir esa cuenta. La AAP aconseja que la hora de dormir sea la misma todas las noches."
+    },
+    {
+      "q": "¿Quitarle la siesta ayuda a que duerma mejor por la noche?",
+      "a": "La AEPap dice que no suele ayudar, y que los niños que no duermen siesta pueden estar más irritables y costarles más dormirse."
+    },
+    {
+      "q": "¿A qué edad dejan la siesta?",
+      "a": "Según la AEPap, las siestas suelen desaparecer hacia los 3–4 años, y a partir de los 4 o 5 años ya no suelen necesitarlas. Al dejar la siesta, algunos niños necesitan acostarse más temprano."
+    }
+  ]
+}

@@ -5,8 +5,9 @@ import path from 'node:path';
 // Modo oscuro (D119a). Las páginas con plantilla se leen de _site: construir antes con Eleventy.
 const SALUD = ['alimentos-edad', 'calculadora-lactancia', 'contracciones', 'cuando-urgencias', 'dosis-fiebre', 'fiebre', 'introduccion-solidos', 'percentil', 'primeros-auxilios', 'ruido-bebe', 'ruido-blanco', 'silla-coche', 'solidos-agua', 'temperatura-habitacion', 'tomas-leche'];
 const EMBARAZO = ['fecha-parto', 'semanas-a-meses', 'tamano-bebe', 'peso-embarazo', 'patadas'];
+const SUENO = ['sueno-bebe', 'hora-acostarse', 'regresiones-sueno', 'cuna-a-cama'];
 const SIN_PLANTILLA = ['index', 'sugerir'];
-const PAGINAS = [...SALUD, ...EMBARAZO, ...SIN_PLANTILLA, 'talla-panal', 'talla-zapato', 'tallas-ropa', 'bolsa-hospital', 'juguetes-edad', 'porteo', 'checker-productos', 'privacidad', 'como-verificamos'];
+const PAGINAS = [...SALUD, ...EMBARAZO, ...SUENO, ...SIN_PLANTILLA, 'talla-panal', 'talla-zapato', 'tallas-ropa', 'bolsa-hospital', 'juguetes-edad', 'porteo', 'checker-productos', 'privacidad', 'como-verificamos'];
 
 test.use({ viewport: { width: 360, height: 740 } });
 
@@ -112,7 +113,7 @@ for (const slug of SALUD) {
   });
 }
 
-// Embarazo: cada página se recorre con sus propios datos, para pasar por todos sus resultados y avisos
+// Embarazo y sueño: cada página se recorre con sus propios datos, para pasar por todos sus resultados y avisos
 const CASOS = {
   // Fecha futura, cada trimestre, a término, semana 41 (aviso) y 42 o más
   'fecha-parto': [-5, 30, 120, 220, 265, 285, 290, 300].map(n => p => p.evaluate(dias => {
@@ -139,8 +140,23 @@ const CASOS = {
     p => p.evaluate(() => { resetSession(); startSession(); registerKick(); startTime -= LIMITE_MS; tick(); }),
     p => p.click('.expand-toggle'),
   ],
+  // Cada mes, y el botón de la edad pulsado
+  'sueno-bebe': [...Array(25).keys()].map(m => p => p.evaluate(n => { ageIdx = n; render(); document.getElementById('age-plus').classList.toggle('pressing', n % 2 === 1); }, m)),
+  // Cada edad, a la hora más temprana y a la más tardía (aviso de que cae tarde)
+  'hora-acostarse': [...Array(20).keys()].map(i => p => p.evaluate(n => {
+    selectedAge = AGE_GROUPS[n >> 1].id; timeIdx = n % 2 ? TIME_VALUES.length - 1 : 0; render();
+    document.querySelectorAll('.age-pill')[n >> 1].click();
+    document.getElementById('time-plus').classList.toggle('pressing', n % 2 === 1);
+  }, i)),
+  'regresiones-sueno': [...Array(37).keys()].map(m => p => p.evaluate(n => { irA(n); document.getElementById('age-plus').classList.toggle('pressing', n % 2 === 1); }, m)),
+  // Los cuatro estados por edad, todas las señales marcadas y las preguntas abiertas
+  'cuna-a-cama': [
+    ...[12, 20, 30, 48].map(m => p => p.evaluate(n => { ageMonths = n; renderAge(); }, m)),
+    p => p.evaluate(() => document.querySelectorAll('.check-item').forEach(e => e.click())),
+    p => p.evaluate(() => document.querySelectorAll('.faq-q').forEach(e => e.click())),
+  ],
 };
-for (const slug of EMBARAZO) {
+for (const slug of [...EMBARAZO, ...SUENO]) {
   test(`${slug}: en modo oscuro se lee en todos los resultados`, async ({ page }) => {
     await abrir(page, slug, { colorScheme: 'dark' });
     await page.addStyleTag({ content: '*{transition:none!important;animation:none!important}' });
@@ -153,7 +169,7 @@ for (const slug of EMBARAZO) {
 }
 
 // Avisos de urgencia: fondo rojo oscuro, como en las demás páginas de salud
-for (const [slug, sel] of [['fecha-parto', '#aviso-urgente'], ['peso-embarazo', '#avisoPreeclampsia'], ['patadas', '#callNow']]) {
+for (const [slug, sel] of [['fecha-parto', '#aviso-urgente'], ['peso-embarazo', '#avisoPreeclampsia'], ['patadas', '#callNow'], ['regresiones-sueno', '#aviso-fiebre']]) {
   test(`${slug}: el aviso urgente sigue en rojo en oscuro`, async ({ page }) => {
     await abrir(page, slug, { colorScheme: 'dark' });
     const [r, g, b] = await rgb(page, sel, 'backgroundColor');
