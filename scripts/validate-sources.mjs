@@ -67,6 +67,8 @@ async function checkPdf(url) {
   }
 }
 
+const ESPERAS = [3000, 10000, 30000];
+const releidas = new Set();
 const paginas = new Map(); // cada página web se abre una sola vez aunque tenga varias citas (D78d)
 
 for (const slug of slugs) {
@@ -102,11 +104,17 @@ for (const slug of slugs) {
       if (gh) console.log(`::warning::Fuente sin comprobar (${res.error}): ${f.fuente_url}`);
       continue;
     }
-    // Una web puede devolver una vez una página incompleta: antes de dar error se vuelve a leer una sola vez.
-    if (!contiene(res)) {
-      await new Promise(r => setTimeout(r, 3000));
-      const otra = await get(f.fuente_url);
-      if (!otra.error) paginas.set(f.fuente_url, res = otra);
+    // Una web puede devolver a ratos una página incompleta o de control (pmc.ncbi.nlm.nih.gov, D113c): antes de dar error
+    // se vuelve a leer con esperas cada vez más largas, una sola tanda por página. La cita tiene que acabar apareciendo igualmente.
+    if (!contiene(res) && !releidas.has(f.fuente_url)) {
+      releidas.add(f.fuente_url);
+      for (const espera of ESPERAS) {
+        console.log(`  … sin la cita (${res.html.length} caracteres, título «${res.html.match(/<title[^>]*>([^<]*)/i)?.[1].trim() ?? 'ninguno'}»), se vuelve a leer en ${espera / 1000} s: ${f.fuente_url}`);
+        await new Promise(r => setTimeout(r, espera));
+        const otra = await get(f.fuente_url);
+        if (!otra.error) paginas.set(f.fuente_url, res = otra);
+        if (contiene(res)) break;
+      }
     }
     if (contiene(res)) console.log(`  ✓ cita encontrada en ${f.fuente_organismo}: ${f.fuente_url}`);
     else {
