@@ -44,6 +44,7 @@ jobs:
           test -f _site/solidos-agua.html
           test -f _site/contracciones.html
           test -f _site/temperatura-habitacion.html
+          test -f _site/ruido-bebe.html
           test -f _site/ruido-blanco.html
           test -f _site/como-verificamos.html
           test -f _site/privacidad.html
