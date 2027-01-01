@@ -42,5 +42,8 @@
     ".faq-item h3": [
       "margin-top"
     ]
-  }
+  },
+  "cssSustituciones": [
+    [".no-results { text-align: center; padding: 40px 20px; color: var(--soft); font-size: 14px; }", ".no-results { text-align: center; padding: 40px 20px; color: var(--soft); font-size: 14px; overflow-wrap: anywhere; }"]
+  ]
 }

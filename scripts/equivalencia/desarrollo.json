@@ -50,5 +50,8 @@
   "cssExacto": false,
   "cssSelectoresAdmitidos": [
     "*"
+  ],
+  "cssSustituciones": [
+    [".hold-sel {\n      background: var(--cream);\n      border-radius: 14px;\n      border: 1.5px solid rgba(196,152,122,0.38);\n      display: flex; align-items: center;\n      height: 80px; padding: 0 6px;\n    }", ".hold-sel {\n      background: var(--cream);\n      border-radius: 14px;\n      border: 1.5px solid rgba(196,152,122,0.38);\n      display: flex; align-items: center;\n      min-height: 80px; padding: 4px 6px;\n    }"]
   ]
 }

@@ -27,5 +27,8 @@
     "https://www.healthychildren.org/English/ages-stages/baby/breastfeeding/Pages/Alcohol-Breast-Milk.aspx"
   ],
   "metaSoloEnGenerado": [],
-  "cssExacto": false
+  "cssExacto": false,
+  "cssSustituciones": [
+    [".source-item { display: flex; align-items: center; gap: 10px; font-size: 13px; color: var(--mid); }", ".source-item { font-size: 13px; color: var(--mid); line-height: 1.5; }"]
+  ]
 }

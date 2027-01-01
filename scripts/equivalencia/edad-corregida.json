@@ -30,5 +30,20 @@
   "cssExacto": false,
   "cssSelectoresAdmitidos": [
     "*"
+  ],
+  "cssSustituciones": [
+    [".selectors-row { display: flex; gap: 12px; }", ".selectors-row { display: flex; gap: 12px; } .selectors-row { flex-direction: column; }"]
+  ],
+  "mediaSoloEnGenerado": [
+    "@media (max-width: 359px)"
+  ],
+  "jsSustituciones": [
+    ["document.getElementById('gest-v').textContent = gestWeeks;", "document.getElementById('gest-v').textContent = gestWeeks;\n  document.getElementById('am-u').textContent = ageMonths === 1 ? 'mes' : 'meses';"],
+    ["document.getElementById('am-v').textContent   = ageMonths;", "document.getElementById('am-v').textContent   = ageMonths;\n  document.getElementById('aw-u').textContent = ageExtraWeeks === 1 ? 'semana' : 'semanas';"],
+    ["document.getElementById('corr-sub').textContent = `(${Math.floor(corrWeeks + 1e-6)} semanas corregidas · nació en sem. ${gestWeeks})`;", "document.getElementById('corr-sub').textContent = `(${Math.floor(corrWeeks + 1e-6)} ${Math.floor(corrWeeks + 1e-6) === 1 ? 'semana corregida' : 'semanas corregidas'} · nació en sem. ${gestWeeks})`;"]
+  ],
+  "idsSoloEnGenerado": [
+    "am-u",
+    "aw-u"
   ]
 }

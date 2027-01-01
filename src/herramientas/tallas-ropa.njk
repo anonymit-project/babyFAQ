@@ -182,7 +182,7 @@
         <button class="hold-btn" id="age-m" data-dir="-1" aria-label="Reducir edad">−</button>
         <div class="hold-center">
           <span class="hold-val" id="age-v">6</span>
-          <span class="hold-unit">meses</span>
+          <span class="hold-unit" id="age-unit">meses</span>
           <span class="hold-sub" id="age-sub"></span>
         </div>
         <button class="hold-btn" id="age-p" data-dir="1" aria-label="Aumentar edad">+</button>
@@ -364,7 +364,8 @@ function findRowIdx(row){return SIZES.indexOf(row);}
 function render(){
   const months=AGE_VALUES[ageIdx];
   document.getElementById('age-v').textContent=months;
-  document.getElementById('age-sub').textContent=months===1?'mes':months<24?'':months===24?'2 años':`${Math.floor(months/12)}a ${months%12}m`;
+  document.getElementById('age-unit').textContent=months===1?'mes':'meses';
+  document.getElementById('age-sub').textContent=months<24?'':months===24?'2 años':`${Math.floor(months/12)}a ${months%12}m`;
   document.getElementById('ht-v').textContent=HT_VALUES[htIdx];
   document.getElementById('wt-v').textContent=num(WT_VALUES[wtIdx].toFixed(1));
   const row=findRow();

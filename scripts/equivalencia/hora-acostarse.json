@@ -32,5 +32,11 @@
   "cssExacto": false,
   "cssSelectoresAdmitidos": [
     "*"
+  ],
+  "cssSustituciones": [
+    [".bar-seg-label { font-size: 9px; font-weight: 500; color: white; white-space: nowrap; overflow: hidden; padding: 0 3px; }", ".bar-seg-label { font-size: 9px; font-weight: 500; color: white; white-space: nowrap; overflow: hidden; padding: 0 1px; }"]
+  ],
+  "jsSustituciones": [
+    ["`<div class=\"bar-seg seg-${x.type}\" style=\"left:${(x.ini - d.despertar) / 14.4}%;width:${(x.fin - x.ini) / 14.4}%\">${x.label ? `<span class=\"bar-seg-label\">${x.label}</span>` : ''}</div>`).join('');", "`<div class=\"bar-seg seg-${x.type}\" style=\"left:${(x.ini - d.despertar) / 14.4}%;width:${(x.fin - x.ini) / 14.4}%\">${x.label ? `<span class=\"bar-seg-label\">${x.label}</span>` : ''}</div>`).join('');\n  document.querySelectorAll('#day-bar .bar-seg-label').forEach(l => { if (l.scrollWidth > l.clientWidth) l.remove(); });"]
   ]
 }

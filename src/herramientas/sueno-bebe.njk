@@ -108,7 +108,7 @@
   .age-selector {
     background: var(--cream); border-radius: 16px;
     border: 1.5px solid rgba(168,152,196,0.35);
-    display: flex; align-items: center; height: 72px; padding: 0 6px;
+    display: flex; align-items: center; min-height: 72px; padding: 4px 6px;
   }
   .hold-btn {
     width: 48px; height: 54px; flex-shrink: 0; border-radius: 12px;
@@ -601,6 +601,7 @@ function renderDia(v) {
   document.getElementById('schedule-title').textContent = `Un día de ejemplo con ${v.dia.siestas} ${v.dia.siestas === 1 ? 'siesta' : 'siestas'} (6:00 → 6:00)`;
   document.getElementById('schedule-bar').innerHTML = tramosDelDia(v).map(t =>
     `<div class="bar-segment ${t.tipo}" style="left:${t.ini / 24 * 100}%;width:${t.dur / 24 * 100}%">${t.texto ? `<span class="bar-label">${t.texto}</span>` : ''}</div>`).join('');
+  document.querySelectorAll('#schedule-bar .bar-label').forEach(l => { if (l.scrollWidth > l.clientWidth) l.remove(); });
 }
 
 function render() {

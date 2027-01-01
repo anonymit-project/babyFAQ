@@ -25,7 +25,8 @@
   ],
   "mediaSoloEnGenerado": [
     "@media (min-width: 480px)",
-    "@media (min-width: 640px)"
+    "@media (min-width: 640px)",
+    "@media (max-width: 359px)"
   ],
   "jsSustituciones": [
     [
@@ -78,7 +79,8 @@
     [
       ".gauge-track { position: relative; height: 12px; border-radius: 6px; overflow: visible; background: linear-gradient(to right, #e88080 0%, #f0c070 10%, #7acc8a 25%, #7acc8a 75%, #f0c070 90%, #e88080 100%); margin-bottom: 18px; }",
       ".gauge-track { position: relative; height: 12px; border-radius: 6px; overflow: visible; background: #d5dcd7; margin-bottom: 18px; }"
-    ]
+    ],
+    [".selectors-row { display: flex; gap: 10px; }", ".selectors-row { display: flex; gap: 10px; } .selectors-row { flex-direction: column; }"]
   ],
   "cssPropsAdmitidas": { ".subtitle": ["text-align"] },
   "cssSelectoresAdmitidos": [".sources", ".sources-title", ".sources ul", ".sources li", ".sources a", ".sources a:hover"],

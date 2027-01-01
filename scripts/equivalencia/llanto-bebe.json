@@ -52,5 +52,8 @@
   "cssExacto": false,
   "cssSelectoresAdmitidos": [
     "*"
+  ],
+  "cssSustituciones": [
+    [".age-selector { background: var(--cream); border-radius: 14px; border: 1.5px solid rgba(196,152,122,0.38); display: flex; align-items: center; height: 76px; padding: 0 6px; }", ".age-selector { background: var(--cream); border-radius: 14px; border: 1.5px solid rgba(196,152,122,0.38); display: flex; align-items: center; min-height: 76px; padding: 4px 6px; }"]
   ]
 }

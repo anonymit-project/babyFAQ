@@ -247,7 +247,7 @@
       <button class="hold-btn" id="week-m" data-dir="-1" aria-label="Restar una semana">−</button>
       <div class="week-display">
         <span class="week-value" id="week-val">12</span>
-        <span class="week-unit">semanas</span>
+        <span class="week-unit" id="week-unit">semanas</span>
       </div>
       <button class="hold-btn" id="week-p" data-dir="1" aria-label="Sumar una semana">+</button>
     </div>
@@ -352,7 +352,7 @@
         <button class="hold-btn" id="baby-m" data-dir="-1" aria-label="Restar una semana a la edad del bebé">−</button>
         <div class="week-display">
           <span class="week-value" id="baby-val">48</span>
-          <span class="week-unit">semanas de edad</span>
+          <span class="week-unit" id="baby-unit">semanas de edad</span>
         </div>
         <button class="hold-btn" id="baby-p" data-dir="1" aria-label="Sumar una semana a la edad del bebé">+</button>
       </div>
@@ -581,6 +581,7 @@ makeHoldBtn(document.getElementById('week-p'), d => { week = Math.max(WEEK_MIN, 
 // ── Render ─────────────────────────────────────────────────────────
 function render() {
   document.getElementById('week-val').textContent = week;
+  document.getElementById('week-unit').textContent = week === 1 ? 'semana' : 'semanas';
 
   const tri   = getTrimester(week);
   const month = getMonth(week);
@@ -708,6 +709,7 @@ function renderBaby() {
   const soon = elapsed(babyWeek).startsWith('casi');
   const weeksLeft = Math.round(((m + 1) * MONTH_DAYS - babyWeek * 7) / 7);
   document.getElementById('baby-val').textContent = babyWeek;
+  document.getElementById('baby-unit').textContent = babyWeek === 1 ? 'semana de edad' : 'semanas de edad';
   document.getElementById('baby-summary').innerHTML = `Con ${plural(babyWeek, 'semana', 'semanas')}, tu bebé tiene <strong>${babyAge(babyWeek)}</strong>.`;
   document.getElementById('baby-months').textContent = m;
   document.getElementById('baby-months-sub').textContent = m < 12 ? 'desde que nació' : inYears(m);

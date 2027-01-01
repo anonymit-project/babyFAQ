@@ -25,5 +25,15 @@
   "cssSelectoresAdmitidos": [
     ".seo-section h2",
     ".seo-section h3"
+  ],
+  "cssSustituciones": [
+    [".hold-sel-wrap { flex: 1; }", ".hold-sel-wrap { flex: 1; display: flex; flex-direction: column; } .hold-sel-wrap .hold-sel { flex: 1; }"],
+    [".hold-sel {\n    background: var(--cream); border-radius: 14px;\n    border: 1.5px solid rgba(196,168,152,0.35);\n    display: flex; align-items: center; height: 64px; padding: 0 4px;\n  }", ".hold-sel {\n    background: var(--cream); border-radius: 14px;\n    border: 1.5px solid rgba(196,168,152,0.35);\n    display: flex; align-items: center; min-height: 64px; padding: 4px 4px;\n  }"]
+  ],
+  "jsSustituciones": [
+    ["set('age-val', age);", "set('age-val', age);\n  set('age-unit', age === 1 ? 'mes' : 'meses');"]
+  ],
+  "idsSoloEnGenerado": [
+    "age-unit"
   ]
 }

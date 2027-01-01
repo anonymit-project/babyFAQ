@@ -31,5 +31,11 @@
     "https://www.familiaysalud.es/vivimos-sanos/sueno/trastornos-del-sueno/trastornos-del-sueno-en-el-nino-de-6-12-meses"
   ],
   "metaSoloEnGenerado": [],
-  "cssExacto": false
+  "cssExacto": false,
+  "cssSustituciones": [
+    [".age-selector {\n    background: var(--cream); border-radius: 16px;\n    border: 1.5px solid rgba(168,152,196,0.35);\n    display: flex; align-items: center; height: 72px; padding: 0 6px;\n  }", ".age-selector {\n    background: var(--cream); border-radius: 16px;\n    border: 1.5px solid rgba(168,152,196,0.35);\n    display: flex; align-items: center; min-height: 72px; padding: 4px 6px;\n  }"]
+  ],
+  "jsSustituciones": [
+    ["`<div class=\"bar-segment ${t.tipo}\" style=\"left:${t.ini / 24 * 100}%;width:${t.dur / 24 * 100}%\">${t.texto ? `<span class=\"bar-label\">${t.texto}</span>` : ''}</div>`).join('');", "`<div class=\"bar-segment ${t.tipo}\" style=\"left:${t.ini / 24 * 100}%;width:${t.dur / 24 * 100}%\">${t.texto ? `<span class=\"bar-label\">${t.texto}</span>` : ''}</div>`).join('');\n  document.querySelectorAll('#schedule-bar .bar-label').forEach(l => { if (l.scrollWidth > l.clientWidth) l.remove(); });"]
+  ]
 }

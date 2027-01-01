@@ -149,6 +149,7 @@
       margin-bottom: 4px;
     }
     .input-group { display: flex; flex-direction: column; gap: 6px; }
+    @media (max-width: 359px) { .input-grid, .main-grid { grid-template-columns: minmax(0, 1fr); } }
     .input-group label {
       font-size: 11px; font-weight: 500;
       letter-spacing: 0.06em; text-transform: uppercase;
@@ -211,6 +212,7 @@
       height: 44px;
     }
     .week-selector:focus-within { border-color: var(--teal-mid); }
+    @media (max-width: 359px) { .week-row { flex-direction: column; align-items: stretch; gap: 6px; } .week-selector { flex: none; } }
 
     /* ── IMC DISPLAY ── */
     .imc-row {
@@ -368,6 +370,7 @@
     .iom-table :is(th, td):not(:last-child) { padding-right: 8px; }
     .iom-table th:last-child { text-align: right; }
     .iom-table td:first-child, .iom-table td:last-child { white-space: nowrap; }
+    @media (max-width: 359px) { .iom-table th { font-size: 9px; letter-spacing: 0; } .iom-table td { font-size: 11px; } .iom-table :is(th, td):not(:last-child) { padding-right: 4px; } }
 
     /* ── INFO SECTIONS ── */
     .info-sections {

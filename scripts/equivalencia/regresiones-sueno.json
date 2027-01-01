@@ -4,7 +4,8 @@
     [
       ".sources { background: var(--warm-white); border-radius: 20px; padding: 20px 18px; margin-bottom: 14px; box-shadow: 0 2px 16px rgba(45,30,20,0.07); border: 1px solid rgba(184,152,130,0.22); }",
       ".sources { background: var(--warm-white); border-radius: 20px; padding: 20px 18px; margin-bottom: 14px; box-shadow: 0 2px 16px rgba(45,30,20,0.07); border: 1px solid rgba(184,152,130,0.22); margin-top: 0; }"
-    ]
+    ],
+    [".age-selector { background: var(--cream); border-radius: 14px; border: 1.5px solid rgba(184,152,130,0.38); display: flex; align-items: center; height: 76px; padding: 0 6px; }", ".age-selector { background: var(--cream); border-radius: 14px; border: 1.5px solid rgba(184,152,130,0.38); display: flex; align-items: center; min-height: 76px; padding: 4px 6px; }"]
   ],
   "textosObligatorios": [
     "Última revisión: 30 de diciembre de 2026",
