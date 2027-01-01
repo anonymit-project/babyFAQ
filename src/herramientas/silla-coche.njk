@@ -1,0 +1,577 @@
+{% extends "layouts/herramienta.njk" %}
+
+{% block jsonld %}{% raw %}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Guía de silla de coche para bebé por talla, peso y edad",
+  "description": "Herramienta interactiva para saber qué silla de coche necesita tu bebé según su talla, su peso o una estimación por edad. Incluye normativa i-Size, contramarcha, instalación Isofix y errores frecuentes.",
+  "url": "https://babyfaq.es/silla-coche.html",
+  "applicationCategory": "HealthApplication",
+  "inLanguage": "es",
+  "publisher": {
+    "@type": "Organization",
+    "name": "babyFAQ"
+  }
+}
+</script>
+{% endraw %}{% endblock %}
+
+{% block css %}{% raw %}
+  :root {
+    --cream: #f4f6fb;
+    --warm-white: #fafbff;
+    --terracota: #c97a5e;
+    --blush: #f2c4b0;
+    --blue: #3a5aaa;
+    --blue-soft: #c0ccf0;
+    --deep: #1a2040;
+    --mid: #3a4a70;
+    --soft: #8a9ac4;
+    --blue-bg: #eaedfa;
+    --blue-border: #b0bcec;
+    --green: #3a7a4a;
+    --green-bg: #eaf5f0;
+    --green-border: #a8d8b0;
+    --amber: #b07020;
+    --amber-bg: #fdf3e0;
+    --amber-border: #f0cc8a;
+    --red: #a83030;
+    --red-bg: #fdf0f0;
+    --red-border: #f0a8a8;
+    --purple: #7a4aaa;
+    --purple-bg: #f0e8fc;
+    --purple-border: #c8a8ec;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: var(--cream); font-family: 'DM Sans', sans-serif; color: var(--deep); min-height: 100vh; }
+
+  .noise { position: fixed; inset: 0; pointer-events: none; z-index: 0; opacity: 0.02; background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E"); }
+  .blob { position: fixed; border-radius: 50%; filter: blur(80px); pointer-events: none; z-index: 0; }
+  .blob-1 { width: 300px; height: 300px; background: #b0c0f0; top: -100px; right: -80px; opacity: 0.3; }
+  .blob-2 { width: 250px; height: 250px; background: #b0d8f0; bottom: -80px; left: -60px; opacity: 0.25; }
+
+  .container { position: relative; z-index: 1; max-width: 440px; margin: 0 auto; padding: 40px 20px 64px; }
+
+  /* ── Back link ── */
+  .back-link { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; color: var(--soft); text-decoration: none; margin-bottom: 28px; transition: color 0.2s; }
+  .back-link:hover { color: var(--terracota); }
+
+  /* ── Header ── */
+  header { text-align: center; margin-bottom: 28px; }
+  .badge { display: inline-block; background: var(--blue-bg); color: var(--blue); font-size: 11px; font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase; padding: 5px 14px; border-radius: 20px; margin-bottom: 14px; }
+  h1 { font-family: 'Fraunces', serif; font-weight: 300; font-size: 28px; line-height: 1.2; color: var(--deep); margin-bottom: 8px; }
+  h1 em { font-style: italic; color: var(--blue); }
+  .subtitle { font-size: 13px; color: var(--mid); line-height: 1.6; font-weight: 300; max-width: 340px; margin: 0 auto; text-align: justify; }
+
+  @keyframes fadeUp { from { opacity: 0; transform: translateY(7px); } to { opacity: 1; transform: translateY(0); } }
+
+  @media (min-width: 480px) { h1 { font-size: 34px; } .subtitle { font-size: 14px; } }
+  @media (min-width: 640px) {
+    h1 { font-size: 38px; }
+    .container { max-width: 860px; padding: 56px 40px 80px; }
+    .blob-1 { width: 420px; height: 420px; top: -160px; right: -150px; opacity: 0.14; }
+    .blob-2 { width: 360px; height: 360px; bottom: -120px; left: -150px; opacity: 0.11; }
+    .desktop-grid {
+      display: grid;
+      grid-template-columns: 380px 1fr;
+      gap: 24px;
+      align-items: start;
+    }
+    .desktop-left { display: flex; flex-direction: column; gap: 0; }
+    .desktop-right-sticky { position: sticky; top: 28px; display: flex; flex-direction: column; gap: 14px; }
+    .info-two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .info-two-col .info-card:last-child:nth-child(odd) { grid-column: 1 / -1; }
+    .errors-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .errors-grid .error-row { margin-bottom: 0; }
+  }
+
+  /* ── Cards ── */
+  .card { background: var(--warm-white); border-radius: 20px; padding: 22px 18px; margin-bottom: 14px; box-shadow: 0 2px 16px rgba(26,32,64,0.07); border: 1px solid rgba(138,154,196,0.2); }
+  .section-label { font-size: 11px; font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase; color: var(--soft); margin-bottom: 12px; }
+
+  /* ── Toggle edad/peso ── */
+  .toggle-row { display: flex; gap: 7px; margin-bottom: 14px; }
+  .toggle-btn { flex: 1; padding: 9px 6px; border-radius: 12px; border: 1.5px solid rgba(138,154,196,0.3); background: var(--cream); font-family: 'DM Sans', sans-serif; font-size: 12px; font-weight: 500; color: var(--mid); cursor: pointer; transition: all 0.18s; text-align: center; touch-action: manipulation; }
+  .toggle-btn.active { background: var(--warm-white); border-color: var(--blue); color: var(--deep); box-shadow: 0 2px 8px rgba(58,90,170,0.15); }
+
+  /* ── Hold selectors ── */
+  .hold-sel { background: var(--cream); border-radius: 14px; border: 1.5px solid rgba(138,154,196,0.35); display: flex; align-items: center; height: 72px; padding: 0 4px; }
+  .hold-btn { width: 48px; height: 56px; flex-shrink: 0; border-radius: 10px; border: none; background: transparent; color: var(--blue); font-size: 26px; font-weight: 300; cursor: pointer; display: flex; align-items: center; justify-content: center; touch-action: manipulation; user-select: none; -webkit-user-select: none; transition: background 0.1s; line-height: 1; }
+  .hold-btn:active, .hold-btn.pressing { background: var(--blue-soft); }
+  .hold-center { flex: 1; text-align: center; }
+  .hold-val  { font-family: 'Fraunces', serif; font-size: 38px; font-weight: 300; color: var(--deep); display: block; line-height: 1; }
+  .hold-unit { font-size: 12px; color: var(--soft); }
+
+  /* ── Silla result card ── */
+  .silla-card { background: var(--warm-white); border-radius: 20px; padding: 22px 18px; margin-bottom: 14px; box-shadow: 0 2px 16px rgba(26,32,64,0.07); border: 1px solid rgba(138,154,196,0.2); animation: fadeUp 0.3s ease; }
+
+  .silla-header { background: var(--blue-bg); border: 1.5px solid var(--blue-border); border-radius: 16px; padding: 18px 16px; margin-bottom: 16px; text-align: center; }
+  .silla-group { font-family: 'Fraunces', serif; font-size: 15px; font-weight: 400; color: var(--blue); display: block; margin-bottom: 4px; letter-spacing: 0.02em; }
+  .silla-name  { font-family: 'Fraunces', serif; font-size: 28px; font-weight: 300; color: var(--deep); display: block; line-height: 1.1; }
+  .silla-range { font-size: 11px; color: var(--soft); display: block; margin-top: 6px; }
+
+  .silla-stats { display: flex; gap: 8px; margin-bottom: 14px; }
+  .silla-stat  { flex: 1; background: var(--cream); border-radius: 12px; padding: 11px 8px; text-align: center; }
+  .ss-label { font-size: 9px; font-weight: 500; letter-spacing: 0.09em; text-transform: uppercase; color: var(--soft); display: block; margin-bottom: 4px; }
+  .ss-value { font-family: 'Fraunces', serif; font-size: 16px; font-weight: 400; color: var(--deep); display: block; line-height: 1.2; }
+
+  .install-block { margin-bottom: 12px; }
+  .install-title { font-size: 10px; font-weight: 600; letter-spacing: 0.09em; text-transform: uppercase; color: var(--soft); display: block; margin-bottom: 8px; }
+  .install-chips { display: flex; gap: 6px; flex-wrap: wrap; }
+  .install-chip { background: var(--green-bg); border: 1px solid var(--green-border); border-radius: 20px; font-size: 11px; font-weight: 500; color: var(--green); padding: 4px 11px; }
+  .install-chip.required { background: var(--blue-bg); border-color: var(--blue-border); color: var(--blue); }
+
+  .contra-block { border-radius: 13px; padding: 13px 14px; margin-bottom: 12px; }
+  .contra-block.yes { background: var(--green-bg); border: 1px solid var(--green-border); }
+  .contra-block.no  { background: var(--cream);    border: 1px solid rgba(138,154,196,0.25); }
+  .contra-title { font-size: 10px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; display: block; margin-bottom: 5px; }
+  .contra-block.yes .contra-title { color: var(--green); }
+  .contra-block.no  .contra-title { color: var(--soft); }
+  .contra-text { font-size: 12px; color: var(--mid); line-height: 1.6; text-align: justify; }
+
+  .context-note { background: var(--cream); border-radius: 12px; padding: 12px 14px; font-size: 12px; color: var(--mid); line-height: 1.65; border: 1px solid rgba(138,154,196,0.2); text-align: justify; }
+  .context-note strong { color: var(--deep); font-weight: 500; }
+
+  /* ── Opciones del resultado ── */
+  .opcion { background: var(--cream); border: 1px solid rgba(138,154,196,0.25); border-radius: 13px; padding: 11px 13px; margin-bottom: 8px; }
+  .opcion-n { font-size: 13px; font-weight: 500; color: var(--deep); display: block; margin-bottom: 2px; }
+  .opcion-t { font-size: 12px; color: var(--mid); line-height: 1.55; }
+  .estimacion { background: var(--amber-bg); border: 1px solid var(--amber-border); border-radius: 13px; padding: 12px 14px; margin-bottom: 12px; font-size: 12px; color: var(--mid); line-height: 1.6; }
+  .info-card a, .error-desc a { color: var(--blue); }
+
+  /* ── Timeline ── */
+  .timeline-list { display: flex; flex-direction: column; gap: 0; }
+  .tl-item { display: flex; gap: 14px; position: relative; }
+  .tl-item:not(:last-child)::before { content: ''; position: absolute; left: 15px; top: 32px; bottom: -8px; width: 2px; background: rgba(138,154,196,0.25); z-index: 0; }
+  .tl-dot-wrap { display: flex; flex-direction: column; align-items: center; flex-shrink: 0; padding-top: 6px; z-index: 1; }
+  .tl-dot { width: 30px; height: 30px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 13px; flex-shrink: 0; border: 2px solid transparent; }
+  .tl-dot.g0  { background: var(--purple-bg); border-color: var(--purple-border); }
+  .tl-dot.g1  { background: var(--blue-bg);   border-color: var(--blue-border); }
+  .tl-dot.g2  { background: var(--green-bg);  border-color: var(--green-border); }
+  .tl-dot.g3  { background: var(--amber-bg);  border-color: var(--amber-border); }
+  .tl-body { flex: 1; padding: 4px 0 20px; }
+  .tl-group { font-size: 10px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--soft); margin-bottom: 2px; }
+  .tl-name  { font-family: 'Fraunces', serif; font-size: 16px; font-weight: 400; color: var(--deep); margin-bottom: 3px; }
+  .tl-range { font-size: 12px; color: var(--mid); }
+  .tl-note  { font-size: 11px; color: var(--soft); margin-top: 4px; line-height: 1.5; font-style: italic; text-align: justify; }
+
+  /* ── Errors ── */
+  .errors-list { display: flex; flex-direction: column; gap: 8px; }
+  .error-row { display: flex; align-items: flex-start; gap: 10px; background: var(--red-bg); border: 1px solid var(--red-border); border-radius: 13px; padding: 12px 13px; }
+  .error-icon  { font-size: 18px; flex-shrink: 0; margin-top: 1px; }
+  .error-body  { flex: 1; }
+  .error-title { font-size: 13px; font-weight: 600; color: var(--red); margin-bottom: 3px; }
+  .error-desc  { font-size: 12px; color: #7a1a1a; line-height: 1.55; text-align: justify; }
+
+  /* ── Info cards ── */
+  h2 { font-family: 'Fraunces', serif; font-weight: 300; font-size: 20px; color: var(--deep); margin-bottom: 10px; line-height: 1.3; }
+  h2 em { font-style: italic; color: var(--blue); }
+  h3 { font-family: 'Fraunces', serif; font-weight: 400; font-size: 16px; color: var(--deep); margin-bottom: 6px; margin-top: 16px; }
+  .info-card { background: var(--warm-white); border-radius: 20px; padding: 26px 22px; margin-bottom: 14px; box-shadow: 0 2px 16px rgba(26,32,64,0.07); border: 1px solid rgba(138,154,196,0.2); }
+  .info-card p { font-size: 13px; color: var(--mid); line-height: 1.75; margin-bottom: 12px; text-align: justify; }
+  .info-card p:last-child { margin-bottom: 0; }
+  .info-card strong { color: var(--deep); font-weight: 500; }
+  .info-divider { height: 1px; background: rgba(138,154,196,0.2); margin: 20px 0; }
+
+  /* ── Fuentes ── */
+  .fuentes-card { background: var(--green-bg); border: 1.5px solid var(--green-border); border-radius: 20px; padding: 20px; margin-bottom: 14px; }
+  .fuentes-title { font-size: 11px; font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase; color: var(--green); margin-bottom: 12px; }
+  .fuentes-list { display: flex; flex-direction: column; gap: 8px; }
+  .fuente-item { display: flex; align-items: flex-start; gap: 8px; font-size: 12px; color: var(--mid); line-height: 1.5; }
+  .fuente-item a { color: var(--green); text-decoration: none; font-weight: 500; }
+  .fuente-item a:hover { text-decoration: underline; }
+
+  /* ── Disclaimer ── */
+  .disclaimer { font-size: 11px; color: var(--soft); text-align: center; line-height: 1.65; margin-top: 20px; padding: 0 8px; }
+{% endraw %}{% endblock %}
+
+{% block contenido %}{% raw %}
+  <header>
+    <span class="badge">Seguridad vial · i-Size</span>
+    <h1>¿Qué silla de coche <em>necesito</em>?</h1>
+    <p class="subtitle">Normativa i-Size, grupos, contramarcha y cuándo cambiar. Todo lo que necesitas saber antes de comprar.</p>
+  </header>
+
+  <!-- Desktop: left = selector + result (sticky) | right = timeline + errors + info -->
+  <div class="desktop-grid">
+
+    <!-- LEFT COLUMN — selector + resultado sticky -->
+    <div>
+      <!-- Selector -->
+      <div class="card">
+        <div class="section-label">Busca por talla, peso o edad</div>
+        <div class="toggle-row">
+          <button class="toggle-btn active" id="btn-talla" onclick="setMode('talla')" aria-label="Buscar por talla" aria-pressed="true">📏 Talla</button>
+          <button class="toggle-btn" id="btn-peso" onclick="setMode('peso')" aria-label="Buscar por peso" aria-pressed="false">⚖️ Peso</button>
+          <button class="toggle-btn" id="btn-edad" onclick="setMode('edad')" aria-label="Estimar por edad" aria-pressed="false">🗓️ Edad</button>
+        </div>
+
+        <div id="sel-talla">
+          <div class="hold-sel">
+            <button class="hold-btn" id="talla-m" data-dir="-1" aria-label="Reducir talla un centímetro">−</button>
+            <div class="hold-center">
+              <span class="hold-val" id="talla-v">68</span>
+              <span class="hold-unit">cm</span>
+            </div>
+            <button class="hold-btn" id="talla-p" data-dir="1" aria-label="Aumentar talla un centímetro">+</button>
+          </div>
+        </div>
+
+        <div id="sel-edad" style="display:none">
+          <div class="hold-sel">
+            <button class="hold-btn" id="edad-m" data-dir="-1" aria-label="Reducir edad un mes">−</button>
+            <div class="hold-center">
+              <span class="hold-val" id="edad-v">6</span>
+              <span class="hold-unit" id="edad-u">meses</span>
+            </div>
+            <button class="hold-btn" id="edad-p" data-dir="1" aria-label="Aumentar edad un mes">+</button>
+          </div>
+        </div>
+
+        <div id="sel-peso" style="display:none">
+          <div class="hold-sel">
+            <button class="hold-btn" id="peso-m" data-dir="-1" aria-label="Reducir peso un kilo">−</button>
+            <div class="hold-center">
+              <span class="hold-val" id="peso-v">8</span>
+              <span class="hold-unit">kg</span>
+            </div>
+            <button class="hold-btn" id="peso-p" data-dir="1" aria-label="Aumentar peso un kilo">+</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Resultado -->
+      <div class="silla-card" id="silla-result" style="position:sticky;top:28px;"></div>
+    </div><!-- /left -->
+
+    <!-- RIGHT COLUMN — timeline + errors -->
+    <div>
+
+      <!-- Timeline completa -->
+      <div class="card" style="margin-bottom:14px;">
+        <div class="section-label">Todas las etapas de silla</div>
+        <div class="timeline-list">
+          <div class="tl-item">
+            <div class="tl-dot-wrap"><div class="tl-dot g0">🐣</div></div>
+            <div class="tl-body">
+              <div class="tl-group">Grupo 0 · 0–10 kg</div>
+              <div class="tl-name">Capazo homologado para coche</div>
+              <div class="tl-range">Recién nacidos</div>
+              <div class="tl-note">Va atravesado en los asientos traseros. La AEPap no lo aconseja salvo que el bebé tenga que viajar tumbado por razones médicas y lo indique su pediatra.</div>
+            </div>
+          </div>
+          <div class="tl-item">
+            <div class="tl-dot-wrap"><div class="tl-dot g0">🌱</div></div>
+            <div class="tl-body">
+              <div class="tl-group">i-Size hasta 87 cm · Grupo 0+ (0–13 kg)</div>
+              <div class="tl-name">Portabebés</div>
+              <div class="tl-range">Desde el nacimiento</div>
+              <div class="tl-note">Siempre mirando hacia atrás. Toca cambiar cuando la cabeza sobresale del respaldo o se supera el límite de la etiqueta.</div>
+            </div>
+          </div>
+          <div class="tl-item">
+            <div class="tl-dot-wrap"><div class="tl-dot g1">🧒</div></div>
+            <div class="tl-body">
+              <div class="tl-group">i-Size según etiqueta · Grupo I (9–18 kg)</div>
+              <div class="tl-name">Silla con arnés</div>
+              <div class="tl-range">El rango de talla lo marca cada modelo</div>
+              <div class="tl-note">Mejor mirando hacia atrás. Hacia delante, nunca con menos de 76 cm ni antes de pasar los 15 meses.</div>
+            </div>
+          </div>
+          <div class="tl-item">
+            <div class="tl-dot-wrap"><div class="tl-dot g2">🎒</div></div>
+            <div class="tl-body">
+              <div class="tl-group">i-Size desde 100 cm · Grupos II y III (15–36 kg)</div>
+              <div class="tl-name">Elevador con respaldo</div>
+              <div class="tl-range">Lo sujeta el cinturón del coche</div>
+              <div class="tl-note">La DGT aconseja usarlo siempre con respaldo, aunque el modelo permita quitarlo.</div>
+            </div>
+          </div>
+          <div class="tl-item">
+            <div class="tl-dot-wrap"><div class="tl-dot g3">🚗</div></div>
+            <div class="tl-body">
+              <div class="tl-group">Más de 135 cm</div>
+              <div class="tl-name">Cinturón del coche</div>
+              <div class="tl-range">Silla recomendable hasta los 150 cm</div>
+              <div class="tl-note">La silla es obligatoria para los menores de edad que miden 135 cm o menos, tengan la edad que tengan.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Errores frecuentes -->
+      <div class="card">
+        <div class="section-label">Errores frecuentes</div>
+        <div class="errors-list errors-grid">
+          <div class="error-row">
+            <span class="error-icon">🔄</span>
+            <div class="error-body">
+              <div class="error-title">Ponerlo hacia delante demasiado pronto</div>
+              <div class="error-desc">El reglamento R129 no permite sillas hacia delante para menores de 15 meses ni por debajo de 76 cm. Según la DGT, la mayoría de expertos aconseja ir hacia atrás hasta los 2 años, y otros, hasta los 4. La AEPap lo recomienda hasta los 4.</div>
+            </div>
+          </div>
+          <div class="error-row">
+            <span class="error-icon">🔓</span>
+            <div class="error-body">
+              <div class="error-title">Llevar el arnés flojo</div>
+              <div class="error-desc">La AEPap da una comprobación sencilla: si puedes pellizcar la cinta, está floja. Las cintas deben salir a la altura del hombro o justo por debajo, sin retorcerse.</div>
+            </div>
+          </div>
+          <div class="error-row">
+            <span class="error-icon">🧥</span>
+            <div class="error-body">
+              <div class="error-title">Abrocharlo con el abrigo puesto</div>
+              <div class="error-desc">La DGT pide que no lleve ropa de abrigo que impida ajustar bien el cinturón o el arnés al cuerpo. Quítasela antes de abrochar.</div>
+            </div>
+          </div>
+          <div class="error-row">
+            <span class="error-icon">📦</span>
+            <div class="error-body">
+              <div class="error-title">Usar una silla de segunda mano</div>
+              <div class="error-desc">La DGT la desaconseja por completo: las sillas caducan (el plazo está en su manual) y puede que no conozcas su historia. Después de un accidente, hay que cambiarla.</div>
+            </div>
+          </div>
+          <div class="error-row">
+            <span class="error-icon">🪑</span>
+            <div class="error-body">
+              <div class="error-title">Quitar el respaldo al elevador</div>
+              <div class="error-desc">La DGT aconseja usarlo siempre con respaldo. Tráfico del País Vasco recomienda mantenerlo al menos hasta los 135 cm.</div>
+            </div>
+          </div>
+          <div class="error-row">
+            <span class="error-icon">🚗</span>
+            <div class="error-body">
+              <div class="error-title">Sentarlo delante</div>
+              <div class="error-desc">Con 135 cm o menos, la norma es ir detrás. Solo puede ir delante si no hay asientos traseros, si ya los ocupan otros menores que también deben llevar silla o si no caben todas las sillas. Si va mirando hacia atrás, el airbag frontal tiene que estar desactivado.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div><!-- /right -->
+  </div><!-- /desktop-grid -->
+
+  <script defer src="/compartir.js"></script>
+
+  <!-- ── Secciones informativas ── -->
+  <div class="info-two-col">
+
+    <div class="info-card">
+      <h2>R44 vs <em>i-Size (R129)</em>: cuál es cuál</h2>
+      <p>Hay dos normas en uso. La antigua, <strong>R44</strong>, ordena las sillas en grupos según el <strong>peso</strong> del niño (0, 0+, I, II y III). La actual, <strong>R129</strong>, la de las sillas i-Size, usa la <strong>talla</strong>. Mira la etiqueta de homologación de tu silla para saber cuál es la tuya.</p>
+      <p>Según la DGT, si ya tienes una silla R44 puedes seguir usándola, pero <strong>desde septiembre de 2024 solo se pueden vender sillas R129</strong>. Si vas a comprar una, busca «R129» en la etiqueta y comprueba que la talla de tu hijo entra en su rango.</p>
+    </div>
+
+    <div class="info-card">
+      <h2>Por qué ir <em>mirando hacia atrás</em></h2>
+      <p>La DGT explica que, en sentido contrario a la marcha, la fuerza del golpe se reparte mejor por todo el cuerpo. En un choque frontal, el más común y el más grave, <strong>el cuello queda más protegido</strong>.</p>
+      <p>La DGT cita un manual de la Organización Mundial de la Salud (OMS): hasta los 4 años, una silla hacia atrás reduce un 80 % el riesgo de lesiones, y una hacia delante, un 50 %. El mínimo del reglamento R129 son los 15 meses, y permite ir hacia atrás a cualquier edad si la silla lo admite.</p>
+    </div>
+
+    <div class="info-card">
+      <h2>Isofix: <em>qué es y cuándo usarlo</em></h2>
+      <p>Es un sistema que engancha la silla a dos anclajes metálicos de la estructura del coche. Se completa con un tercer punto: una correa superior (<strong>top tether</strong>) o una <strong>pata de apoyo</strong>. Según la DGT, reduce la posibilidad de colocar mal la silla.</p>
+      <p>No es obligatorio: también hay sillas homologadas que se sujetan con el cinturón. Tráfico del País Vasco indica que los nuevos modelos de coche lo llevan desde 2006; mira el manual del tuyo. Con Isofix, <strong>el niño y la silla juntos no pueden pasar de 33 kg</strong>. Sea cual sea el sistema, sigue las instrucciones del fabricante: en España es obligatorio.</p>
+    </div>
+
+    <div class="info-card">
+      <h2>Cuándo <em>cambiar</em> de silla</h2>
+      <p>Manda la talla y el peso, no la edad. Toca cambiar cuando tu hijo supera el límite de la etiqueta. En los portabebés, también <strong>cuando la cabeza sobresale del respaldo</strong>.</p>
+      <p>La DGT pide no pasar a una silla más grande antes de tiempo. Para dejar el elevador, fíjate en el cinturón: la banda de arriba debe pasar por la clavícula, y la de abajo, por la cadera. Si roza el cuello, todavía necesita el elevador.</p>
+    </div>
+
+  </div><!-- /info-two-col -->
+
+  <!-- Fuentes consultadas -->
+  <div class="fuentes-card">
+    <div class="fuentes-title">📚 Fuentes consultadas</div>
+    <div class="fuentes-list">
+      <div class="fuente-item"><span>📌 <a href="https://www.boe.es/buscar/act.php?id=BOE-A-2003-23514#a117" target="_blank" rel="noopener">BOE · Reglamento General de Circulación, artículo 117</a> — Quién debe usar silla, en qué asiento y cuándo se desactiva el airbag.</span></div>
+      <div class="fuente-item"><span>📌 <a href="https://www.dgt.es/muevete-con-seguridad/viaja-seguro/con-ninos/index.html" target="_blank" rel="noopener">DGT · Con niños</a> — Tipos de silla por peso, orientación, colocación y cuándo cambiar.</span></div>
+      <div class="fuente-item"><span>📌 <a href="https://www.dgt.es/comunicacion/noticias/20260224-sillitas-a-z/index.html" target="_blank" rel="noopener">DGT · Sillitas de la A a la Z</a> — Normas R44 y R129, Isofix, segunda mano y respaldo.</span></div>
+      <div class="fuente-item"><span>📌 <a href="https://www.boe.es/buscar/doc.php?id=DOUE-L-2026-81337" target="_blank" rel="noopener">Reglamento n.º 129 de las Naciones Unidas (edición de 2026)</a> — Límites de talla y edad para homologar las sillas.</span></div>
+      <div class="fuente-item"><span>📌 <a href="https://www.familiaysalud.es/podemos-prevenir/prevencion-de-accidentes/prevencion-y-seguridad-vial/sistemas-de-retencion-infantil" target="_blank" rel="noopener">AEPap · Sistemas de retención infantil</a> — Ajuste del arnés, capazo y sentido contrario a la marcha (actualizado en 2020).</span></div>
+      <div class="fuente-item"><span>📌 <a href="https://www.euskadi.eus/contenidos/documentacion/trafikoa_docu_familia/es_def/adjuntos/SRI_2026_V11.pdf" target="_blank" rel="noopener">Tráfico del País Vasco · Seguridad desde el comienzo (PDF, 2026)</a> — Respaldo e Isofix.</span></div>
+      <div class="fuente-item"><span>📌 OMS · Tablas de talla para la edad (PDF): <a href="https://cdn.who.int/media/docs/default-source/child-growth/child-growth-standards/indicators/length-height-for-age/lfa_girls_0_2_zscores.pdf?sfvrsn=af7d2671_11" target="_blank" rel="noopener">tabla 1</a>, <a href="https://cdn.who.int/media/docs/default-source/child-growth/child-growth-standards/indicators/length-height-for-age/hfa_girls_2_5_zscores.pdf?sfvrsn=9d3a6c08_9" target="_blank" rel="noopener">tabla 2</a>, <a href="https://cdn.who.int/media/docs/default-source/child-growth/child-growth-standards/indicators/length-height-for-age/lfa_boys_0_2_zscores.pdf?sfvrsn=cc17e50a_14" target="_blank" rel="noopener">tabla 3</a>, <a href="https://cdn.who.int/media/docs/default-source/child-growth/child-growth-standards/indicators/length-height-for-age/hfa_boys_2_5_zscoresba2ba0820f064f4abf5915abac01e894.pdf?sfvrsn=4d77e340_9" target="_blank" rel="noopener">tabla 4</a> — Estimación por edad.</span></div>
+    </div>
+  </div>
+
+  <p class="disclaimer">
+    Información orientativa basada en la DGT, el BOE y el reglamento R129. No sustituye las instrucciones de tu silla y de tu coche ni el consejo de un profesional.<br>
+    Si tu bebé ha nacido prematuro o tiene un problema de salud, pregunta a su pediatra cómo debe viajar.<br>
+    Última revisión: {% endraw %}{{ ultimaRevision | fechaLarga }}{% raw %}<br><a href="/como-verificamos.html" style="color:var(--mid)">Cómo verificamos la información</a>
+  </p>
+{% endraw %}{% endblock %}
+
+{% block script %}{% raw %}
+<script>
+// ── Tipos de silla ─────────────────────────────────────────────────
+// Límites de talla: Reglamento R129 (87, 76 y 100 cm; 15 meses) y artículo 117 (135 cm). 150 cm: recomendación de la DGT.
+const TIPOS = {
+  portabebes: { n: 'Portabebés', t: 'Mirando hacia atrás. Los homologados como i-Size (R129) llegan como máximo a 87 cm; mira el límite del tuyo en la etiqueta.', ok: h => h <= 87 },
+  atras:      { n: 'Silla con arnés, mirando hacia atrás', t: 'Si la talla de tu hijo entra en el rango que marca la etiqueta para esa posición.', ok: h => h <= 135 },
+  delante:    { n: 'Silla con arnés, mirando hacia delante', t: 'Solo con 76 cm o más y pasados los 15 meses. Si aún cabe mirando hacia atrás, es la posición preferente para la DGT.', ok: h => h >= 76 && h <= 135 },
+  elevador:   { n: 'Elevador con respaldo', t: 'Desde 100 cm y si la etiqueta incluye su talla. Lo sujeta el cinturón del coche: la banda de arriba, por la clavícula; la de abajo, por la cadera.', ok: h => h >= 100 && h <= 150 },
+  cinturon:   { n: 'Cinturón del coche', t: 'Permitido por encima de 135 cm. Si la banda de arriba toca el cuello, todavía necesita un elevador.', ok: h => h > 135 },
+};
+
+// Grupos de la norma antigua (R44), por peso: DGT, «Con niños»
+const GRUPOS = [
+  { n: 'Grupo 0 · 0–10 kg', min: 0, max: 10, t: 'Silla-cesta mirando hacia atrás. El capazo homologado, que va atravesado, solo si el pediatra indica que debe viajar tumbado.' },
+  { n: 'Grupo 0+ · 0–13 kg', min: 0, max: 13, t: 'Siempre mirando hacia atrás. Cámbiala si pasa de 13 kg o si la cabeza sobresale del respaldo.' },
+  { n: 'Grupo I · 9–18 kg', min: 9, max: 18, t: 'Silla con arnés. Si tu modelo lo permite, mejor mirando hacia atrás. No pases a ella antes de tiempo.' },
+  { n: 'Grupos II y III · 15–36 kg', min: 15, max: 36, t: 'Elevador, mejor con respaldo. Lo sujeta el cinturón del coche.' },
+];
+
+// Talla mínima y máxima (cm) por mes, de 0 a 60: percentil 3 y percentil 97 de la OMS, niños y niñas juntos, redondeados hacia fuera.
+const TALLA_OMS = [[45,54],[50,59],[53,63],[55,66],[58,68],[59,70],[61,72],[62,74],[64,75],[65,77],[66,78],[68,79],[69,81],[70,82],[71,83],[72,84],[73,86],[74,87],[75,88],[76,89],[77,90],[77,91],[78,92],[79,93],[79,93],[80,94],[81,95],[81,96],[82,97],[83,98],[84,99],[84,100],[85,100],[86,101],[86,102],[87,103],[87,104],[88,104],[89,105],[89,106],[90,106],[90,107],[91,108],[91,108],[92,109],[93,110],[93,110],[94,111],[94,112],[95,112],[95,113],[96,114],[96,114],[97,115],[97,115],[98,116],[98,117],[99,117],[99,118],[100,119],[100,119]];
+
+// ── State ──────────────────────────────────────────────────────────
+let mode    = 'talla';
+let tallaVal = 68;
+let edadVal = 6;
+let pesoVal = 8;
+
+const TALLA_MIN = 45, TALLA_MAX = 160;
+const EDAD_MIN = 0, EDAD_MAX = 60;
+const PESO_MIN = 2, PESO_MAX = 36;
+
+// ── Hold-repeat ────────────────────────────────────────────────────
+function makeHoldBtn(el, onStep) {
+  let holdTimer = null, repeatTimer = null, step = 0;
+  function fire() { onStep(parseInt(el.dataset.dir)); }
+  function startHold() {
+    fire(); step = 1;
+    holdTimer = setTimeout(() => {
+      repeatTimer = setInterval(() => {
+        fire(); step++;
+        if (step === 10) { clearInterval(repeatTimer); repeatTimer = setInterval(fire, 60); }
+      }, 150);
+    }, 350);
+  }
+  function stopHold() {
+    clearTimeout(holdTimer); clearInterval(repeatTimer);
+    holdTimer = repeatTimer = null; step = 0;
+    el.classList.remove('pressing');
+  }
+  el.addEventListener('touchstart', e => { e.preventDefault(); el.classList.add('pressing'); startHold(); }, { passive: false });
+  el.addEventListener('touchend',    stopHold, { passive: true });
+  el.addEventListener('touchcancel', stopHold, { passive: true });
+  el.addEventListener('mousedown', () => { el.classList.add('pressing'); startHold(); });
+  el.addEventListener('mouseup',   stopHold);
+  el.addEventListener('mouseleave',stopHold);
+}
+
+makeHoldBtn(document.getElementById('talla-m'), d => { tallaVal = Math.max(TALLA_MIN, Math.min(TALLA_MAX, tallaVal + d)); renderTalla(); render(); });
+makeHoldBtn(document.getElementById('talla-p'), d => { tallaVal = Math.max(TALLA_MIN, Math.min(TALLA_MAX, tallaVal + d)); renderTalla(); render(); });
+makeHoldBtn(document.getElementById('edad-m'), d => { edadVal = Math.max(EDAD_MIN, Math.min(EDAD_MAX, edadVal + d)); renderEdad(); render(); });
+makeHoldBtn(document.getElementById('edad-p'), d => { edadVal = Math.max(EDAD_MIN, Math.min(EDAD_MAX, edadVal + d)); renderEdad(); render(); });
+makeHoldBtn(document.getElementById('peso-m'), d => { pesoVal = Math.max(PESO_MIN, Math.min(PESO_MAX, pesoVal + d)); renderPeso(); render(); });
+makeHoldBtn(document.getElementById('peso-p'), d => { pesoVal = Math.max(PESO_MIN, Math.min(PESO_MAX, pesoVal + d)); renderPeso(); render(); });
+
+function setMode(m) {
+  mode = m;
+  for (const k of ['talla', 'peso', 'edad']) {
+    const b = document.getElementById('btn-' + k);
+    b.classList.toggle('active', m === k);
+    b.setAttribute('aria-pressed', m === k);
+    document.getElementById('sel-' + k).style.display = m === k ? '' : 'none';
+  }
+  render();
+}
+
+function fmtEdad(m) {
+  if (m === 0) return ['0', 'meses (recién nacido)'];
+  if (m < 24)  return [m, m === 1 ? 'mes' : 'meses'];
+  const y = Math.floor(m / 12), mo = m % 12;
+  if (mo === 0) return [y, y === 1 ? 'año' : 'años'];
+  return [`${y}a ${mo}m`, ''];
+}
+
+function renderEdad() {
+  const [v, u] = fmtEdad(edadVal);
+  document.getElementById('edad-v').textContent = v;
+  document.getElementById('edad-u').textContent = u;
+}
+
+function renderTalla() {
+  document.getElementById('talla-v').textContent = tallaVal;
+}
+
+function renderPeso() {
+  document.getElementById('peso-v').textContent = pesoVal;
+}
+
+// ── Resultado ──────────────────────────────────────────────────────
+const DETRAS = 'Asientos traseros (delante, solo en 3 excepciones)';
+const AIRBAG = 'Si va delante mirando hacia atrás: airbag desactivado';
+
+// lo–hi: talla en cm (iguales si se conoce). bebe15: true si no ha pasado los 15 meses.
+function porTalla(lo, hi, bebe15) {
+  const tipos = Object.entries(TIPOS)
+    .filter(([k, x]) => { for (let h = lo; h <= hi; h++) if (x.ok(h)) return !(k === 'delante' && bebe15); return false; })
+    .map(([, x]) => x);
+  if (lo > 150) return { titulo: 'Cinturón del coche', ley: 'La silla ya no es obligatoria', atras: false, tipos,
+    pos: 'Por encima de 150 cm termina también la recomendación de la DGT de usar silla. Comprueba que el cinturón no le toque el cuello.', chips: ['Cinturón siempre abrochado'] };
+  if (lo > 135) return { titulo: 'Elevador, aún recomendable', ley: 'La silla no es obligatoria, pero sí recomendable', atras: false, tipos,
+    pos: 'Por encima de 135 cm la ley permite usar solo el cinturón. La DGT recomienda seguir con silla hasta los 150 cm.', chips: ['Mejor con respaldo'] };
+  const ley = 'Silla obligatoria: mide 135 cm o menos';
+  if (bebe15 || lo < 76) return { titulo: 'Silla mirando hacia atrás', ley, atras: true, tipos,
+    pos: !bebe15 && hi >= 76
+      ? 'Hacia delante, solo si ya mide 76 cm o más. Aun así, la DGT prefiere que siga mirando hacia atrás.'
+      : 'Hacia delante, todavía no: el reglamento R129 no lo permite para menores de 15 meses ni por debajo de 76 cm.', chips: [DETRAS, AIRBAG] };
+  if (lo < 100) return { titulo: 'Silla con arnés, mejor hacia atrás', ley, atras: true, tipos,
+    pos: 'Mantenla hacia atrás mientras quepa. Según la DGT, la mayoría de expertos lo aconseja hasta los 2 años, y otros, hasta los 4. Si no ha pasado los 15 meses, no puede ir hacia delante.', chips: [DETRAS, AIRBAG] };
+  return { titulo: 'Silla con arnés o elevador con respaldo', ley, atras: false, tipos,
+    pos: 'Si aún cabe en su silla con arnés, no hay prisa: la DGT pide no pasar a una más grande antes de tiempo. Los elevadores van siempre hacia delante.', chips: [DETRAS, 'Elevador, siempre con respaldo'] };
+}
+
+function porPeso(kg) {
+  const tipos = GRUPOS.filter(g => kg >= g.min && kg <= g.max);
+  const atras = kg <= 18;
+  return { titulo: kg <= 13 ? 'Silla mirando hacia atrás' : atras ? 'Silla con arnés, mejor hacia atrás' : 'Elevador con respaldo',
+    ley: 'Silla obligatoria si mide 135 cm o menos', atras, tipos,
+    pos: atras ? 'La DGT prefiere las sillas en sentido contrario a la marcha: la mayoría de expertos lo aconseja hasta los 2 años, y otros, hasta los 4.' : 'Los elevadores van hacia delante. La DGT aconseja usarlos siempre con respaldo.',
+    chips: atras ? [DETRAS, AIRBAG] : [DETRAS] };
+}
+
+function render() {
+  const [lo, hi] = TALLA_OMS[edadVal];
+  const r = mode === 'peso' ? porPeso(pesoVal) : mode === 'talla' ? porTalla(tallaVal, tallaVal, null) : porTalla(lo, hi, edadVal <= 15);
+  const edadTxt = fmtEdad(edadVal).join(' ').trim();
+  const aviso = mode === 'edad'
+    ? `<div class="estimacion" id="estimacion"><strong>Estimación de babyFAQ.</strong> ${edadVal === 0 ? 'Al nacer' : `Con ${edadTxt}`}, la mayoría mide entre ${lo} y ${hi} cm (percentiles 3 a 97 de la OMS). La DGT pide elegir por talla y peso, no por edad: mide a tu hijo antes de decidir.${edadVal === EDAD_MAX ? ' A partir de los 5 años, busca por talla.' : ''}</div>`
+    : '';
+  const nota = mode === 'peso'
+    ? 'El peso sirve para las sillas antiguas (R44). Si en la etiqueta de la tuya pone R129, busca por talla.'
+    : 'La etiqueta de la silla manda: comprueba que incluye la talla de tu hijo. Si tu silla es antigua (R44), busca por peso.';
+  document.getElementById('silla-result').innerHTML = `
+    <div class="silla-header">
+      <span class="silla-group">${mode === 'peso' ? `${pesoVal} kg` : mode === 'talla' ? `${tallaVal} cm` : edadTxt}</span>
+      <span class="silla-name">${r.titulo}</span>
+      <span class="silla-range">${r.ley}</span>
+    </div>
+    ${aviso}
+    <div class="contra-block ${r.atras ? 'yes' : 'no'}">
+      <span class="contra-title">${r.atras ? '↩️ Mirando hacia atrás' : '➡️ Colocación'}</span>
+      <p class="contra-text">${r.pos}</p>
+    </div>
+    <div class="install-block">
+      <span class="install-title">Sillas que pueden encajar</span>
+      ${r.tipos.map(x => `<div class="opcion"><span class="opcion-n">${x.n}</span><span class="opcion-t">${x.t}</span></div>`).join('')}
+    </div>
+    <div class="install-block">
+      <div class="install-chips">${r.chips.map(c => `<span class="install-chip">${c}</span>`).join('')}</div>
+    </div>
+    <div class="context-note"><strong>Ten en cuenta:</strong> ${nota}</div>`;
+}
+
+renderTalla();
+renderEdad();
+renderPeso();
+render();
+</script>
+{% endraw %}{% endblock %}

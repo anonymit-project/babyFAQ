@@ -3,7 +3,7 @@ import { pathToFileURL } from 'node:url';
 import { readFileSync } from 'node:fs';
 import path from 'node:path';
 
-const URL_PAGE = pathToFileURL(path.resolve('silla-coche.html')).href;
+const URL_PAGE = pathToFileURL(path.resolve('_site/silla-coche.html')).href;
 
 async function open(page) {
   // Bloquea Analytics y fuentes: los tests no deben contar como visitas en GA4.
