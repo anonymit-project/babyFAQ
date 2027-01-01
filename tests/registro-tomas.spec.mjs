@@ -276,6 +276,9 @@ test('en modo oscuro el fondo es oscuro y los textos se leen', async ({ page }) 
   await page.emulateMedia({ colorScheme: 'dark' });
   await abrir(page, [linea('izq', 2 * HORA, { min: 15 }), linea('bib', 5 * HORA, { ml: 90 })]);
   expect(await fondo(page)).toBe('rgb(28, 21, 18)');
+  // La barra del navegador, la primera etiqueta que encaja con el ajuste del móvil
+  const barra = await page.evaluate(() => [...document.querySelectorAll('meta[name="theme-color"]')].find(m => matchMedia(m.media).matches).content);
+  expect(barra).toBe('#1c1512');
   await apuntar(page, 'biberón');
   await expect(page.locator('#apuntado')).toHaveCSS('border-top-color', 'rgb(122, 170, 138)');
   const textos = ['h1', 'h1 em', '.subtitle', '.badge', '.back-link', '.section-label', '#ultima-hace', '.ultima-mas',
