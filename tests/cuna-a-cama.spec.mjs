@@ -6,7 +6,7 @@ import path from 'node:path';
 async function open(page) {
   // Bloquea Analytics y fuentes: los tests no deben contar como visitas en GA4.
   await page.route(/googletagmanager\.com|google-analytics\.com|fonts\.(googleapis|gstatic)\.com/, r => r.abort());
-  await page.goto(pathToFileURL(path.resolve('cuna-a-cama.html')).href, { waitUntil: 'domcontentloaded' });
+  await page.goto(pathToFileURL(path.resolve('_site/cuna-a-cama.html')).href, { waitUntil: 'domcontentloaded' });
 }
 const pulsa = async (page, id, n) => { for (let i = 0; i < n; i++) await page.locator(id).click(); };
 

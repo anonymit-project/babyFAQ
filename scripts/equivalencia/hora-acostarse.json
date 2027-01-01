@@ -1,0 +1,36 @@
+{
+  "sustituciones": [],
+  "textosObligatorios": [
+    "Última revisión: 30 de diciembre de 2026",
+    "Fuentes consultadas",
+    "Orientación de babyFAQ, no oficial",
+    "Ni la OMS, ni la AAP, ni la AEPap dan una hora de acostarse",
+    "llama al 112"
+  ],
+  "retirados": [],
+  "portadas": [
+    "https://www.who.int",
+    "https://www.aap.org",
+    "https://www.aeped.es",
+    "https://www.familiaysalud.es"
+  ],
+  "enlacesObligatorios": [
+    "https://raisingchildren.net.au/babies/sleep/understanding-sleep/tired-signs",
+    "https://www.sleepfoundation.org/baby-sleep/newborn-wake-windows",
+    "https://www.who.int/es/news/item/24-04-2019-to-grow-up-healthy-children-need-to-sit-less-and-play-more",
+    "https://www.healthychildren.org/Spanish/news/Paginas/AAP-Supports-Childhood-Sleep-Guidelines.aspx",
+    "https://www.healthychildren.org/Spanish/ages-stages/baby/sleep/Paginas/getting-your-baby-to-sleep.aspx",
+    "https://www.healthychildren.org/Spanish/healthy-living/sleep/Paginas/Bedtime-Trouble.aspx",
+    "https://www.aap.org/en/patient-care/safe-sleep/",
+    "https://www.aepap.org/sites/default/files/documento/archivos-adjuntos/familia_y_salud_-_el_sueno_en_los_primeros_6_meses_de_vida_-_2017-01-09.pdf",
+    "https://www.familiaysalud.es/crecemos/de-los-seis-los-doce-meses/el-sueno-del-nino-los-6-12-meses",
+    "https://www.familiaysalud.es/crecemos/el-segundo-ano/el-sueno-del-nino-de-1-2-anos",
+    "https://www.familiaysalud.es/vivimos-sanos/sueno/higiene-del-sueno/y-ahora-dormir-la-siesta-es-necesario-hasta-cuando",
+    "https://www.familiaysalud.es/vivimos-sanos/sueno/trastornos-del-sueno/trastornos-del-sueno-en-el-nino-de-6-12-meses"
+  ],
+  "metaSoloEnGenerado": [],
+  "cssExacto": false,
+  "cssSelectoresAdmitidos": [
+    "*"
+  ]
+}

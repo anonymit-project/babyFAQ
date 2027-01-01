@@ -2,7 +2,7 @@
 // Validador estático de Capa 1. Uso: npm run validate [-- fichero.html ...]
 import { readFileSync, existsSync } from 'node:fs';
 
-const DEFAULT_FILES = ['vacunas.html', 'revisiones-pediatra.html', 'masaje-bebe.html', 'bano-bebe.html', 'sueno-bebe.html', 'regresiones-sueno.html', 'hora-acostarse.html', 'edad-corregida.html', 'desarrollo.html', 'control-esfinteres.html', 'denticion.html', 'denticion-alivio.html', 'llanto-bebe.html', 'colicos-bebe.html', 'cuna-a-cama.html'];
+const DEFAULT_FILES = ['vacunas.html', 'revisiones-pediatra.html', 'masaje-bebe.html', 'bano-bebe.html', 'edad-corregida.html', 'desarrollo.html', 'control-esfinteres.html', 'denticion.html', 'denticion-alivio.html', 'llanto-bebe.html', 'colicos-bebe.html'];
 const SITE = 'https://babyfaq.es';
 const ALLOWED_SCRIPT_HOSTS = ['babyfaq.es'];
 const MESES = ['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];

@@ -1,0 +1,835 @@
+{% extends "layouts/herramienta.njk" %}
+
+{% block jsonld %}{% raw %}
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Calculadora de hora de acostarse para bebés y niños",
+    "description": "Calcula una hora orientativa de acostarse y las siestas según la edad y la hora de despertar de tu bebé. Horas de sueño al día según la OMS.",
+    "url": "https://babyfaq.es/hora-acostarse.html",
+    "applicationCategory": "HealthApplication",
+    "operatingSystem": "Web",
+    "inLanguage": "es",
+    "isPartOf": { "@type": "WebSite", "url": "https://babyfaq.es" },
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "EUR" },
+    "publisher": { "@type": "Organization", "name": "babyFAQ", "url": "https://babyfaq.es" }
+  }
+  </script>
+{% endraw %}{% endblock %}
+
+{% block css %}{% raw %}
+    :root {
+      --cream: #f5f0fa;
+      --warm-white: #fdfbff;
+      --blush: #d4b8f0;
+      --terracota: #c97a5e;
+      --purple: #7a5aaa;
+      --deep: #2b1f3d;
+      --mid: #5c4a7a;
+      --soft: #a898c4;
+      --indigo-bg: #eeeaf8;
+      --indigo-border: #c4b4e8;
+      --sage: #5a8a6a;
+      --sage-bg: #edf5f0;
+      --sage-border: #b2d9be;
+      --amber: #b07020;
+      --amber-bg: #fdf3e0;
+      --amber-border: #e8c870;
+      --blue: #3a6aaa;
+      --blue-bg: #e8f0fa;
+      --blue-border: #a8c4e8;
+      --night: #2a1a5a;
+      --night-bg: #eae8f8;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background: var(--cream);
+      font-family: 'DM Sans', sans-serif;
+      color: var(--deep);
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* ── Noise + blobs ── */
+    .noise {
+      position: fixed; inset: 0; pointer-events: none; z-index: 0; opacity: 0.02;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+    }
+    .blob { position: fixed; border-radius: 50%; filter: blur(80px); pointer-events: none; z-index: 0; }
+    .blob-1 { width: 320px; height: 320px; background: #c8b0f0; top: -120px; right: -80px; opacity: 0.28; }
+    .blob-2 { width: 260px; height: 260px; background: #b0c8f0; bottom: -80px; left: -60px; opacity: 0.22; }
+
+    @media (min-width: 640px) {
+      .blob-1 { width: 420px; height: 420px; top: -140px; right: -60px; opacity: 0.2; }
+      .blob-2 { width: 340px; height: 340px; bottom: 120px; left: -80px; opacity: 0.16; }
+    }
+
+    /* ── Layout ── */
+    .container {
+      position: relative; z-index: 1;
+      max-width: 440px;
+      margin: 0 auto;
+      padding: 40px 20px 64px;
+    }
+
+    @media (min-width: 640px) {
+      .container { max-width: 860px; padding: 48px 40px 80px; }
+    }
+
+    /* ── Back link ── */
+    .back-link {
+      display: inline-flex; align-items: center; gap: 6px;
+      font-size: 13px; color: var(--soft);
+      text-decoration: none; margin-bottom: 28px;
+      transition: color 0.2s;
+    }
+    .back-link:hover { color: var(--terracota); }
+    .back-link svg { width: 14px; height: 14px; }
+
+    /* ── Header ── */
+    header { text-align: center; margin-bottom: 32px; }
+
+    .badge {
+      display: inline-block; background: var(--indigo-bg); color: var(--purple);
+      font-size: 11px; font-weight: 500; letter-spacing: 0.12em;
+      text-transform: uppercase; padding: 5px 14px;
+      border-radius: 20px; margin-bottom: 14px;
+    }
+
+    h1 {
+      font-family: 'Fraunces', serif; font-weight: 300;
+      font-size: 28px; line-height: 1.2;
+      color: var(--deep); margin-bottom: 10px;
+    }
+    @media (min-width: 480px) { h1 { font-size: 34px; } }
+    @media (min-width: 640px) { h1 { font-size: 38px; } }
+    h1 em { font-style: italic; color: var(--purple); }
+
+    .subtitle {
+      font-size: 13px; color: var(--mid); line-height: 1.5;
+      font-weight: 300; max-width: 340px; margin: 0 auto;
+      text-align: justify;
+    }
+    @media (min-width: 480px) { .subtitle { font-size: 14px; } }
+    @media (min-width: 640px) { .subtitle { max-width: 560px; } }
+
+    /* ── Card ── */
+    .card {
+      background: var(--warm-white);
+      border-radius: 20px;
+      padding: 22px 18px;
+      margin-bottom: 14px;
+      box-shadow: 0 2px 16px rgba(43,31,61,0.07);
+      border: 1px solid rgba(168,152,196,0.22);
+    }
+
+    .section-label {
+      font-size: 11px; font-weight: 500;
+      letter-spacing: 0.1em; text-transform: uppercase;
+      color: var(--soft); margin-bottom: 14px;
+    }
+
+    /* ── Desktop: controls in 2-col ── */
+    @media (min-width: 640px) {
+      .controls-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 14px;
+        margin-bottom: 0;
+      }
+      .controls-grid .card { margin-bottom: 0; }
+    }
+
+    /* ── Age pills ── */
+    .age-pills { display: flex; gap: 7px; flex-wrap: wrap; }
+    .age-pill {
+      padding: 8px 13px; border-radius: 20px;
+      border: 1.5px solid rgba(168,152,196,0.3);
+      background: var(--cream); font-size: 12px;
+      font-weight: 500; color: var(--mid);
+      cursor: pointer; transition: all 0.15s;
+      white-space: nowrap; touch-action: manipulation;
+    }
+    .age-pill:hover { border-color: var(--purple); color: var(--purple); }
+    .age-pill.active { background: var(--purple); border-color: var(--purple); color: white; }
+
+    /* ── Time selector ── */
+    .time-selector {
+      background: var(--cream);
+      border-radius: 14px;
+      border: 1.5px solid rgba(168,152,196,0.35);
+      display: flex; align-items: center;
+      height: 76px; padding: 0 6px;
+    }
+    .hold-btn {
+      width: 50px; height: 58px; flex-shrink: 0;
+      border-radius: 12px; border: none;
+      background: transparent; color: var(--purple);
+      font-size: 28px; font-weight: 300;
+      cursor: pointer; display: flex;
+      align-items: center; justify-content: center;
+      touch-action: manipulation;
+      user-select: none; -webkit-user-select: none;
+      transition: background 0.1s; line-height: 1;
+    }
+    .hold-btn:active, .hold-btn.pressing { background: rgba(212,184,240,0.4); }
+
+    .time-display { flex: 1; text-align: center; }
+    .time-value { font-family: 'Fraunces', serif; font-size: 46px; font-weight: 300; color: var(--deep); line-height: 1; display: block; }
+    .time-label { font-size: 12px; color: var(--soft); display: block; margin-top: 2px; }
+
+    /* ── Animations ── */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(8px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ── Desktop results grid ── */
+    @media (min-width: 640px) {
+      .results-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 14px;
+        align-items: start;
+      }
+      .results-grid .bedtime-hero { margin-bottom: 0; }
+      .results-grid .stats-row    { margin-bottom: 0; }
+      .results-col { display: flex; flex-direction: column; gap: 14px; }
+    }
+
+    /* ── Bedtime hero ── */
+    .bedtime-hero {
+      background: var(--night-bg);
+      border: 1.5px solid var(--indigo-border);
+      border-radius: 20px; padding: 22px 20px;
+      margin-bottom: 14px; text-align: center;
+      animation: fadeUp 0.3s ease;
+    }
+    .bh-label {
+      font-size: 10px; font-weight: 500; letter-spacing: 0.12em;
+      text-transform: uppercase; color: var(--purple);
+      display: block; margin-bottom: 8px;
+    }
+    .bh-time { font-family: 'Fraunces', serif; font-size: 64px; font-weight: 300; color: var(--deep); line-height: 1; display: block; }
+    .bh-range { font-size: 13px; color: var(--soft); margin-top: 4px; display: block; }
+    .bh-note {
+      font-size: 12px; color: var(--mid); margin-top: 10px; line-height: 1.5;
+      background: rgba(168,152,196,0.12); border-radius: 10px; padding: 8px 12px;
+      text-align: justify;
+    }
+    @media (min-width: 480px) { .bh-time { font-size: 76px; } }
+
+    /* ── Stats ── */
+    .stats-row {
+      display: grid; grid-template-columns: 1fr 1fr 1fr;
+      gap: 8px; margin-bottom: 14px;
+      animation: fadeUp 0.3s ease;
+    }
+    .stat-block {
+      background: var(--warm-white); border-radius: 14px;
+      padding: 13px 10px; text-align: center;
+      border: 1px solid rgba(168,152,196,0.2);
+      box-shadow: 0 1px 6px rgba(43,31,61,0.05);
+    }
+    .stat-val { font-family: 'Fraunces', serif; font-size: 24px; font-weight: 400; color: var(--purple); display: block; line-height: 1; }
+    .stat-lbl { font-size: 9px; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; color: var(--soft); display: block; margin-top: 5px; }
+
+    /* ── Window alert ── */
+    .window-alert {
+      border-radius: 13px; padding: 11px 14px;
+      font-size: 12px; line-height: 1.6;
+      margin-bottom: 14px; display: flex;
+      gap: 9px; align-items: flex-start;
+      animation: fadeUp 0.3s ease;
+      text-align: justify;
+    }
+    .window-alert.late { background: var(--amber-bg); border: 1px solid var(--amber-border); color: var(--amber); }
+    .window-alert.ok   { background: var(--sage-bg);  border: 1px solid var(--sage-border);  color: var(--sage); }
+
+    /* ── Nap schedule ── */
+    .nap-grid { display: flex; flex-direction: column; gap: 8px; margin-bottom: 14px; animation: fadeUp 0.3s ease; }
+
+    .nap-block {
+      background: var(--warm-white); border-radius: 16px;
+      padding: 14px 16px; border: 1.5px solid rgba(168,152,196,0.2);
+      display: flex; align-items: center; gap: 12px;
+    }
+    .nap-block.nap-color-1 { background: var(--sage-bg);  border-color: var(--sage-border); }
+    .nap-block.nap-color-2 { background: var(--amber-bg); border-color: var(--amber-border); }
+    .nap-block.nap-color-3 { background: var(--blue-bg);  border-color: var(--blue-border); }
+
+    .nap-num  { font-family: 'Fraunces', serif; font-size: 11px; font-weight: 400; color: var(--soft); flex-shrink: 0; min-width: 52px; }
+    .nap-info { flex: 1; }
+    .nap-time { font-family: 'Fraunces', serif; font-size: 22px; font-weight: 400; color: var(--deep); display: block; line-height: 1; }
+    .nap-detail { font-size: 11px; color: var(--soft); margin-top: 2px; }
+    .nap-block.nap-color-1 .nap-time { color: var(--sage); }
+    .nap-block.nap-color-2 .nap-time { color: var(--amber); }
+    .nap-block.nap-color-3 .nap-time { color: var(--blue); }
+
+    /* ── Timeline ── */
+    .timeline-card {
+      background: var(--warm-white); border-radius: 20px;
+      padding: 20px 18px; margin-bottom: 14px;
+      border: 1px solid rgba(168,152,196,0.22);
+      box-shadow: 0 2px 16px rgba(43,31,61,0.07);
+      animation: fadeUp 0.3s ease;
+    }
+
+    .day-bar {
+      position: relative; height: 32px; border-radius: 8px;
+      background: var(--cream); overflow: hidden;
+      margin-bottom: 8px; border: 1px solid rgba(168,152,196,0.2);
+    }
+    .bar-seg { position: absolute; top: 0; height: 100%; display: flex; align-items: center; justify-content: center; }
+    .bar-seg.seg-awake { background: #f0e8a0; }
+    .bar-seg.seg-nap   { background: #a888d8; }
+    .bar-seg.seg-night { background: #2a1a5a; }
+    .bar-seg-label { font-size: 9px; font-weight: 500; color: white; white-space: nowrap; overflow: hidden; padding: 0 3px; }
+    .bar-seg.seg-awake .bar-seg-label { color: #7a6a10; }
+
+    .bar-ticks { display: flex; justify-content: space-between; }
+    .bar-tick  { font-size: 9px; color: var(--soft); }
+
+    /* ── Signs of overtiredness ── */
+    .signs-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .sign-block { background: var(--cream); border-radius: 12px; padding: 11px 12px; }
+    .sign-title { font-size: 10px; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; color: var(--soft); margin-bottom: 6px; }
+    .sign-item  { font-size: 12px; color: var(--mid); line-height: 1.6; display: flex; align-items: baseline; gap: 5px; }
+    .sign-item::before { content: '·'; color: var(--soft); flex-shrink: 0; }
+
+    /* ── Context note ── */
+    .context-note {
+      background: var(--cream); border-radius: 12px;
+      padding: 12px 14px; font-size: 12px; color: var(--mid);
+      line-height: 1.6; border: 1px solid rgba(168,152,196,0.2);
+      text-align: justify;
+    }
+    .context-note strong { color: var(--deep); font-weight: 500; }
+
+    /* ── Info sections ── */
+    .info-section {
+      background: var(--warm-white);
+      border-radius: 20px;
+      padding: 22px 18px;
+      margin-bottom: 14px;
+      box-shadow: 0 2px 16px rgba(43,31,61,0.07);
+      border: 1px solid rgba(168,152,196,0.22);
+    }
+    .info-section h2 {
+      font-family: 'Fraunces', serif; font-weight: 400;
+      font-size: 18px; color: var(--deep);
+      margin-bottom: 12px; line-height: 1.3;
+    }
+    .info-section h2 em { font-style: italic; color: var(--purple); }
+    .info-section h3 { font-size: 13px; font-weight: 500; color: var(--deep); margin: 14px 0 6px; }
+    .info-section p {
+      font-size: 13px; color: var(--mid);
+      line-height: 1.7; margin-bottom: 10px;
+      text-align: justify;
+    }
+    .info-section p:last-child { margin-bottom: 0; }
+    .info-section strong { color: var(--deep); font-weight: 500; }
+
+    @media (min-width: 640px) {
+      .info-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 14px;
+      }
+      .info-grid .info-section { margin-bottom: 0; }
+      .info-wide { grid-column: 1 / -1; }
+    }
+
+    /* ── Tips list (bullet) inside info ── */
+    .info-tips { list-style: none; margin-top: 8px; }
+    .info-tips li {
+      display: flex; gap: 10px; align-items: flex-start;
+      font-size: 12px; color: var(--mid); line-height: 1.6;
+      padding: 6px 0;
+      border-bottom: 1px solid rgba(168,152,196,0.15);
+      text-align: justify;
+    }
+    .info-tips li:last-child { border-bottom: none; }
+    .info-tips li span:first-child { flex-shrink: 0; }
+
+    /* ── Fuentes ── */
+    .fuentes-card {
+      background: var(--cream);
+      border-radius: 16px;
+      border: 1px solid rgba(168,152,196,0.25);
+      padding: 18px 20px;
+      margin-bottom: 14px;
+    }
+    .fuentes-card h3 {
+      font-size: 12px; font-weight: 600;
+      letter-spacing: 0.08em; text-transform: uppercase;
+      color: var(--soft); margin-bottom: 12px;
+    }
+    .fuentes-list { list-style: none; display: flex; flex-direction: column; gap: 6px; }
+    .fuentes-list li { font-size: 12px; color: var(--mid); }
+    .fuentes-list a { color: var(--purple); text-decoration: none; transition: color 0.2s; }
+    .fuentes-list a:hover { color: var(--deep); text-decoration: underline; }
+
+    /* ── Orientación de babyFAQ ── */
+    [hidden] { display: none !important; }
+    .no-oficial {
+      display: inline-block; background: var(--amber-bg); color: var(--amber);
+      font-size: 11px; font-weight: 500; padding: 4px 12px; border-radius: 20px; margin-bottom: 12px;
+    }
+    .stat-val { font-size: 17px; }
+    .nap-total { font-size: 12px; color: var(--mid); line-height: 1.6; }
+    .info-section a, .context-note a { color: var(--purple); }
+    .fuente-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 12px; }
+    .fuente-grid .stat-lbl { margin: 0 0 6px; }
+    .fuente-sub { font-size: 11px; color: var(--mid); display: block; margin-top: 5px; line-height: 1.4; }
+    .context-note + .context-note { margin-top: 8px; }
+
+    /* ── Disclaimer ── */
+    .disclaimer {
+      font-size: 11px; color: var(--soft);
+      text-align: center; line-height: 1.6;
+      margin-top: 8px; padding: 0 8px;
+    }
+{% endraw %}{% endblock %}
+
+{% block oscuro %}
+    /* Colores propios de esta página en modo oscuro (los comunes están en la plantilla) */
+    :root { --blush: #4a3d66; --purple: #c6b0ee; --indigo-bg: #2e2640; --indigo-border: #55467a; --sage: #95cda4; --sage-border: #3f5f49; --amber: #e6b566; --amber-bg: #3a2c14; --amber-border: #6e5626; --blue: #a9ccee; --blue-bg: #1f2e40; --blue-border: #3c5a7c; --night-bg: #2e2640; }
+    .blob-1 { background: #46366e; }
+    .blob-2 { background: #2e4a6e; }
+    .badge { background: var(--indigo-bg); color: var(--purple); }
+    .age-pill.active { color: var(--cream); }
+    .hold-btn:active, .hold-btn.pressing { background: var(--blush); }
+    .bar-seg.seg-awake { background: #5c5220; }
+    .bar-seg.seg-night { background: #5a3a8a; }
+    .bar-seg.seg-nap .bar-seg-label { color: var(--cream); }
+{% endblock %}
+
+{% block volver %}{% raw %}
+  <a class="back-link" href="/">
+    <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M10 12L6 8l4-4"/>
+    </svg>
+    Volver al inicio
+  </a>
+{% endraw %}{% endblock %}
+
+{% block contenido %}{% raw %}
+  <header>
+    <span class="badge">🌙 Sueño · Horarios</span>
+    <h1>¿A qué hora lo <em>acuesto</em>?</h1>
+    <p class="subtitle">Introduce la edad y la hora a la que se despierta tu bebé para calcular una hora orientativa de acostarse y las siestas del día.</p>
+  </header>
+
+  <!-- Controls: age + wake time -->
+  <div class="controls-grid" style="margin-bottom:14px">
+    <div class="card" style="margin-bottom:0">
+      <div class="section-label">Edad del bebé</div>
+      <div class="age-pills" id="age-pills" role="group" aria-label="Selecciona la edad del bebé"></div>
+    </div>
+
+    <div class="card" style="margin-bottom:0">
+      <div class="section-label">Hora a la que se despierta por la mañana</div>
+      <div class="time-selector">
+        <button class="hold-btn" id="time-minus" data-dir="-1" aria-label="Adelantar hora de despertar">−</button>
+        <div class="time-display">
+          <span class="time-value" id="time-val">7:00</span>
+          <span class="time-label">hora de despertar</span>
+        </div>
+        <button class="hold-btn" id="time-plus" data-dir="1" aria-label="Retrasar hora de despertar">+</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Todo lo calculado es orientación de babyFAQ -->
+  <div class="orientacion">
+  <span class="no-oficial">Orientación de babyFAQ, no oficial</span>
+
+  <!-- Window alert (full width always) -->
+  <div class="window-alert" id="window-alert" style="display:none" role="status" aria-live="polite">
+    <span aria-hidden="true">⚠️</span><span id="window-alert-text"></span>
+  </div>
+
+  <!-- Results: bedtime hero + stats / nap schedule -->
+  <div class="results-grid">
+
+    <!-- Columna izquierda: hora + stats -->
+    <div class="results-col">
+      <div class="bedtime-hero" id="bedtime-hero" aria-live="polite">
+        <span class="bh-label">🌙 Hora orientativa de acostarse</span>
+        <span class="bh-time" id="bh-time">—</span>
+        <span class="bh-range" id="bh-range">—</span>
+        <div class="bh-note" id="bh-note"></div>
+      </div>
+
+      <div class="stats-row">
+        <div class="stat-block">
+          <span class="stat-val" id="stat-night">—</span>
+          <span class="stat-lbl">Noche</span>
+        </div>
+        <div class="stat-block">
+          <span class="stat-val" id="stat-naps">—</span>
+          <span class="stat-lbl">Siestas</span>
+        </div>
+        <div class="stat-block">
+          <span class="stat-val" id="stat-window">—</span>
+          <span class="stat-lbl">Ventana de sueño</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Columna derecha: siestas -->
+    <div class="results-col">
+      <div class="card" id="nap-card" style="margin-bottom:0">
+        <div class="section-label" id="nap-title">Siestas del día</div>
+        <div class="nap-grid" id="nap-grid"></div>
+        <p class="nap-total" id="nap-total"></p>
+      </div>
+    </div>
+
+  </div><!-- /results-grid -->
+
+  <!-- Day timeline (full width) -->
+  <div class="timeline-card" id="timeline">
+    <div class="section-label">Tu día orientativo</div>
+    <div class="day-bar" id="day-bar" role="img" aria-label="Línea de tiempo visual del día del bebé"></div>
+    <div class="bar-ticks">
+      <span class="bar-tick" id="tick-0"></span>
+      <span class="bar-tick" id="tick-1"></span>
+      <span class="bar-tick" id="tick-2"></span>
+      <span class="bar-tick" id="tick-3"></span>
+      <span class="bar-tick" id="tick-4"></span>
+    </div>
+  </div>
+
+  </div><!-- /orientacion -->
+
+  <!-- Datos con fuente para la edad elegida -->
+  <div class="card" id="datos-fuente">
+    <div class="section-label">Lo que dicen las fuentes a esta edad</div>
+    <div class="fuente-grid">
+      <div class="sign-block">
+        <span class="stat-lbl">Sueño total al día</span>
+        <span class="stat-val" id="f-total">—</span>
+        <span class="fuente-sub">noche y siestas juntas, según la OMS</span>
+      </div>
+      <div class="sign-block">
+        <span class="stat-lbl">Siestas al día</span>
+        <span class="stat-val" id="f-naps">—</span>
+        <span class="fuente-sub" id="f-naps-sub"></span>
+      </div>
+    </div>
+    <div class="context-note" id="nap-note"></div>
+    <div class="context-note" id="sueno-seguro"></div>
+  </div>
+
+  <!-- Señales de sueño -->
+  <div class="card">
+    <div class="section-label">Señales de que tiene sueño</div>
+    <div class="signs-grid">
+      <div class="sign-block">
+        <div class="sign-title">Recién nacidos</div>
+        <div class="sign-item">Bosteza</div>
+        <div class="sign-item">Se tira de las orejas</div>
+        <div class="sign-item">Cierra los puños</div>
+        <span class="fuente-sub">Raising Children Network (Australia)</span>
+      </div>
+      <div class="sign-block">
+        <div class="sign-title">Más mayores</div>
+        <div class="sign-item">Está inquieto</div>
+        <div class="sign-item">Se frota los ojos</div>
+        <div class="sign-item">Más irritable si no ha dormido siesta</div>
+        <span class="fuente-sub">AEPap</span>
+      </div>
+    </div>
+  </div>
+
+
+  <script defer src="/compartir.js"></script>
+
+  <!-- ── SECCIONES INFORMATIVAS ── -->
+  <div class="info-grid">
+
+    <div class="info-section">
+      <h2>Cómo <em>calculamos</em> la hora</h2>
+      <p>Restamos a la hora de despertar lo que suele durar la noche a esa edad: de 9 a 11,5 horas, contando los despertares. Las siestas se reparten con el mismo rato despierto entre una y otra, y comprobamos que el total cuadre con las horas de la OMS.</p>
+      <p>La duración de la noche, la de las siestas y la ventana de sueño son una <strong>orientación de babyFAQ, no oficial</strong>. Ni la OMS, ni la AAP, ni la AEPap dan una hora de acostarse en los documentos consultados. Son las mismas cifras que usamos en <a href="/sueno-bebe.html">Sueño del bebé por meses</a>.</p>
+      <p>Antes de los 6 meses no dibujamos el día entero: según la AEPap, hasta los 4 meses el reloj interno del bebé no se organiza por completo. En su lugar te decimos cuándo le tocaría el primer sueño.</p>
+    </div>
+
+    <div class="info-section">
+      <h2>La <em>ventana de sueño</em>: cómo usarla</h2>
+      <p>Es el tiempo que el bebé suele aguantar despierto entre un sueño y otro. Súmala a la hora a la que se ha despertado y sabrás, a ojo, cuándo le tocará dormir.</p>
+      <p>Para comparar: la <a href="https://raisingchildren.net.au/babies/sleep/understanding-sleep/tired-signs" target="_blank" rel="noopener">Raising Children Network</a>, una web australiana para familias, habla de 1–1,5 horas en recién nacidos, 1,5–3 horas de los 3 a los 6 meses y 2–3 horas de los 6 a los 12. La <a href="https://www.sleepfoundation.org/baby-sleep/newborn-wake-windows" target="_blank" rel="noopener">Sleep Foundation</a>, de divulgación, da de 1 a 3 horas entre 1 y 4 meses. Hacia el final del primer año, nuestra ventana es algo más larga (3–3,5 horas).</p>
+      <p>Por eso, manda tu bebé y no el reloj. La AAP recomienda acostarlo cuando esté somnoliento.</p>
+    </div>
+
+    <div class="info-section info-wide">
+      <h2>De tres siestas <em>a ninguna</em></h2>
+      <ul class="info-tips">
+        <li><span>😴</span><span><strong>De 6 a 12 meses:</strong> lo habitual son 2 siestas, una por la mañana y otra después de comer. Algunos bebés hacen una tercera, corta, que suele desaparecer hacia los 9 meses.</span></li>
+        <li><span>😴</span><span><strong>Hacia los 18 meses:</strong> hasta esa edad son habituales dos siestas. Después suele bastar una, tras la comida.</span></li>
+        <li><span>😴</span><span><strong>Hacia los 3–4 años:</strong> suelen desaparecer. A partir de los 4 o 5 años ya no suelen necesitarla, aunque algunos niños sí, o necesitan acostarse antes.</span></li>
+      </ul>
+      <p style="margin-top:10px">Son las edades que da la AEPap, y cada niño cambia a su ritmo. También aconseja no forzar la siesta: si no quiere dormir, puede descansar con libros o juegos tranquilos.</p>
+    </div>
+
+    <div class="info-section">
+      <h2>Una <em>rutina</em> antes de dormir</h2>
+      <p>La AEPap aconseja crear una rutina tranquila, como un baño o un cuento, evitar los juegos activos antes de dormir y acostarlo casi siempre a la misma hora. Entre los 6 y los 12 meses, recuerda que lo importante es que sea sencilla, repetida y agradable.</p>
+      <p>¿Dormía mejor y ahora se despierta más? Mira <a href="/regresiones-sueno.html">Regresiones del sueño</a>.</p>
+    </div>
+
+    <div class="info-section">
+      <h2>¿Cuándo <em>consultar</em>?</h2>
+      <p>La AEPap aconseja consultar si el bebé ronca mucho o hace pausas al respirar, si duerme muy poco para su edad, si parece tener dolor a menudo o si cuesta mucho calmarlo incluso de día.</p>
+      <p>Si le cuesta respirar o su piel tiene un color anormal, llama al 112. Más detalles en <a href="/cuando-urgencias.html">¿Cuándo ir a urgencias?</a>.</p>
+    </div>
+
+    <div class="info-section info-wide">
+      <h2>Preguntas <em>frecuentes</em></h2>
+{% endraw %}{% for p in faq %}      <h3>{{ p.q }}</h3>
+      <p>{{ p.a | safe }}</p>
+{% endfor %}{% raw %}    </div>
+
+  </div><!-- /info-grid -->
+
+
+  <!-- Fuentes consultadas -->
+  <div class="fuentes-card" style="margin-top:14px">
+    <h3>📚 Fuentes consultadas</h3>
+    <ul class="fuentes-list">
+      <li>📄 <a href="https://www.who.int/es/news/item/24-04-2019-to-grow-up-healthy-children-need-to-sit-less-and-play-more" target="_blank" rel="noopener">OMS, recomendaciones para menores de 5 años (2019)</a>: horas de sueño al día por edad.</li>
+      <li>📄 <a href="https://www.healthychildren.org/Spanish/news/Paginas/AAP-Supports-Childhood-Sleep-Guidelines.aspx" target="_blank" rel="noopener">AAP, HealthyChildren (horas de sueño)</a>: las mismas horas desde los 4 meses, y de 3 a 5 años. Fuente estadounidense, no normativa española.</li>
+      <li>📄 <a href="https://www.healthychildren.org/Spanish/ages-stages/baby/sleep/Paginas/getting-your-baby-to-sleep.aspx" target="_blank" rel="noopener">AAP, HealthyChildren (consejos para dormir al bebé)</a>: acostarlo somnoliento y boca arriba. Fuente estadounidense.</li>
+      <li>📄 <a href="https://www.healthychildren.org/Spanish/healthy-living/sleep/Paginas/Bedtime-Trouble.aspx" target="_blank" rel="noopener">AAP, HealthyChildren (problemas para dormir)</a>: rutina y misma hora cada noche. Fuente estadounidense.</li>
+      <li>📄 <a href="https://www.aap.org/en/patient-care/safe-sleep/" target="_blank" rel="noopener">AAP, Safe Sleep</a>: cuna y sueño seguro. Fuente estadounidense, en inglés.</li>
+      <li>📄 <a href="https://www.aepap.org/sites/default/files/documento/archivos-adjuntos/familia_y_salud_-_el_sueno_en_los_primeros_6_meses_de_vida_-_2017-01-09.pdf" target="_blank" rel="noopener">AEPap, Familia y Salud (primeros 6 meses, PDF)</a>: despertares, y día y noche.</li>
+      <li>📄 <a href="https://www.familiaysalud.es/crecemos/de-los-seis-los-doce-meses/el-sueno-del-nino-los-6-12-meses" target="_blank" rel="noopener">AEPap, Familia y Salud (de 6 a 12 meses)</a>: número de siestas y rutinas.</li>
+      <li>📄 <a href="https://www.familiaysalud.es/crecemos/el-segundo-ano/el-sueno-del-nino-de-1-2-anos" target="_blank" rel="noopener">AEPap, Familia y Salud (de 1 a 2 años)</a>: rutina, siestas tardías y horario.</li>
+      <li>📄 <a href="https://www.familiaysalud.es/vivimos-sanos/sueno/higiene-del-sueno/y-ahora-dormir-la-siesta-es-necesario-hasta-cuando" target="_blank" rel="noopener">AEPap, Familia y Salud (la siesta)</a>: siestas por edad y señales de sueño.</li>
+      <li>📄 <a href="https://www.familiaysalud.es/vivimos-sanos/sueno/trastornos-del-sueno/trastornos-del-sueno-en-el-nino-de-6-12-meses" target="_blank" rel="noopener">AEPap, Familia y Salud (trastornos del sueño)</a>: cuándo consultar.</li>
+      <li>📄 <a href="https://raisingchildren.net.au/babies/sleep/understanding-sleep/tired-signs" target="_blank" rel="noopener">Raising Children Network (Australia)</a>: señales de sueño del recién nacido y, solo para comparar, tiempo despierto. En inglés.</li>
+      <li>📄 <a href="https://www.sleepfoundation.org/baby-sleep/newborn-wake-windows" target="_blank" rel="noopener">Sleep Foundation (ventanas de sueño)</a>: solo para comparar la ventana. No es un organismo oficial y no cita de dónde salen sus cifras. En inglés.</li>
+    </ul>
+  </div>
+
+  <p class="disclaimer">
+    Última revisión: {% endraw %}{{ ultimaRevision | fechaLarga }}{% raw %}<br><a href="/como-verificamos.html" style="color:var(--mid)">Cómo verificamos la información</a><br>
+    Información orientativa basada en la OMS, la AAP y la AEPap. La hora de acostarse, la ventana de sueño y el horario de siestas son orientación de babyFAQ. No sustituye la valoración de un profesional sanitario.<br>
+    Cada bebé es diferente: consulta siempre con tu pediatra.
+  </p>
+
+{% endraw %}{% endblock %}
+
+{% block script %}{% raw %}
+<script>
+// ── Grupos de edad ────────────────────────────────────────────────
+// oms, naps: con fuente (data/inventario.json). ventana, horas, noche y dia: orientación de babyFAQ, no oficial (D77a).
+// Van a la par que sueno-bebe.html (meses desde–hasta): un test compara las dos páginas. Al cambiar una, cambiar la otra.
+const AGE_GROUPS = [
+  { id:'0-1',   label:'0–1 m',    desde:0,  hasta:1,  oms:'14–17', naps:'Sin número fijo', napsSub:'las fuentes no dan una cifra', ventana:'45–60 min', horas:[0.75, 1], noche:9,
+    note:'Según la AEPap, el recién nacido suele despertarse cada 1–3 horas, de día y de noche.' },
+  { id:'2-3',   label:'2–3 m',    desde:2,  hasta:3,  oms:'14–17', naps:'Sin número fijo', napsSub:'las fuentes no dan una cifra', ventana:'1–2 h', horas:[1, 2], noche:10,
+    note:'Hasta los 4 meses, según la AEPap, su reloj interno no se organiza por completo.' },
+  { id:'4-5',   label:'4–5 m',    desde:4,  hasta:5,  oms:'12–16', naps:'Sin número fijo', napsSub:'las fuentes no dan una cifra', ventana:'1,5–2 h', horas:[1.5, 2], noche:11,
+    note:'La AAP recomienda acostarlo cuando esté somnoliento, sin esperar a que se duerma.' },
+  { id:'6-8',   label:'6–8 m',    desde:6,  hasta:8,  oms:'12–16', naps:'2–3', napsSub:'mañana y después de comer; algunos, otra corta por la tarde', ventana:'2–3 h', horas:[2, 3], noche:11, dia:{ siestas:3, siesta:0.75 },
+    note:'Si ya no quiere la tercera siesta, prueba el horario de 9–11 meses. Según la AEPap, suele desaparecer hacia los 9 meses.' },
+  { id:'9-11',  label:'9–11 m',   desde:9,  hasta:11, oms:'12–16', naps:'2', napsSub:'la tercera suele desaparecer hacia los 9 meses', ventana:'3–3,5 h', horas:[3, 3.5], noche:11, dia:{ siestas:2, siesta:1.5 },
+    note:'Quitarle siestas no suele ayudar a que duerma mejor por la noche, según la AEPap.' },
+  { id:'12-14', label:'12–14 m',  desde:12, hasta:14, oms:'11–14', naps:'1–2', napsSub:'dos es lo habitual hasta los 18 meses', ventana:'3,5–5 h', horas:[3.5, 5], noche:11, dia:{ siestas:2, siesta:1 },
+    note:'Si ya hace una sola siesta, mira el horario de 15–17 meses.' },
+  { id:'15-17', label:'15–17 m',  desde:15, hasta:17, oms:'11–14', naps:'1–2', napsSub:'dos es lo habitual hasta los 18 meses', ventana:'5 h', horas:[5, 5], noche:11.5, dia:{ siestas:1, siesta:1.75 },
+    note:'El horario de ejemplo es con una siesta. Si todavía hace dos, mira el de 12–14 meses.' },
+  { id:'18-23', label:'18–23 m',  desde:18, hasta:23, oms:'11–14', naps:'1', napsSub:'después de comer', ventana:'5–6 h', horas:[5, 6], noche:11.5, dia:{ siestas:1, siesta:1.5 },
+    note:'La AEPap aconseja acostarlo casi siempre a la misma hora y evitar las siestas tardías o prolongadas.' },
+  { id:'2a',    label:'2 años',   desde:24, hasta:35, oms:'11–14', naps:'1', napsSub:'después de comer', ventana:'6 h', horas:[6, 6], noche:11.5, dia:{ siestas:1, siesta:1.25 },
+    note:'Si un día no quiere dormir la siesta, la AEPap aconseja no forzarla: puede descansar con libros o juegos tranquilos.' },
+  { id:'3-5a',  label:'3–5 años', desde:36, hasta:60, oms:'10–13', naps:'0–1', napsSub:'suelen desaparecer hacia los 3–4 años', ventana:'—', horas:null, noche:11, dia:{ siestas:0, siesta:0 },
+    note:'El horario de ejemplo es sin siesta. Si todavía la hace, mira el de 2 años. La OMS da estas horas para los 3 y 4 años; la AAP, las mismas de 3 a 5.' },
+];
+const SEGURO = {
+  menor: '<strong>Siempre boca arriba,</strong> también en las siestas, hasta que cumpla 1 año. Colchón firme y cuna sin mantas sueltas, almohadas ni peluches (AAP).',
+  mayor: '<strong>¿Ronca mucho o hace pausas al respirar?</strong> La AEPap aconseja consultarlo con el pediatra.',
+};
+
+// ── Time values (5-min steps, 5:00–10:00) ─────────────────────────
+const TIME_VALUES = [];
+for (let h = 5; h <= 10; h++) {
+  for (let m = 0; m < 60; m += 5) {
+    if (h === 10 && m > 0) break;
+    TIME_VALUES.push({ h, m, label: `${h}:${m.toString().padStart(2,'0')}` });
+  }
+}
+
+let selectedAge = '6-8';
+let timeIdx = TIME_VALUES.findIndex(t => t.h === 7 && t.m === 0);
+
+// ── Helpers (minutos desde las 0:00) ──────────────────────────────
+const num = x => String(x).replace('.', ',');
+function hora(min) { const t = ((Math.round(min) % 1440) + 1440) % 1440; return `${Math.floor(t / 60)}:${String(t % 60).padStart(2, '0')}`; }
+const a5 = min => Math.round(min / 5) * 5;
+function dur(min) {
+  const h = Math.floor(min / 60), m = Math.round(min % 60);
+  return [h ? `${h} h` : '', m ? `${m} min` : ''].filter(Boolean).join(' ');
+}
+// Reparte las siestas con el mismo rato despierto entre ellas. Horas redondeadas a 5 minutos.
+function calcular(ag, wake) {
+  const despertar = wake.h * 60 + wake.m;
+  const acostarse = despertar + 1440 - ag.noche * 60;
+  const naps = [];
+  if (ag.dia) {
+    const siesta = ag.dia.siesta * 60;
+    const despierto = (acostarse - despertar - ag.dia.siestas * siesta) / (ag.dia.siestas + 1);
+    for (let i = 0; i < ag.dia.siestas; i++) {
+      const ini = a5(despertar + despierto * (i + 1) + siesta * i);
+      naps.push({ ini, fin: ini + siesta });
+    }
+  }
+  return { despertar, acostarse, naps };
+}
+
+// ── Build age pills ───────────────────────────────────────────────
+function buildPills() {
+  const wrap = document.getElementById('age-pills');
+  AGE_GROUPS.forEach(ag => {
+    const btn = document.createElement('button');
+    btn.className = 'age-pill' + (ag.id === selectedAge ? ' active' : '');
+    btn.textContent = ag.label;
+    btn.setAttribute('aria-label', `Seleccionar edad ${ag.label}`);
+    btn.setAttribute('aria-pressed', ag.id === selectedAge ? 'true' : 'false');
+    btn.addEventListener('click', () => {
+      selectedAge = ag.id;
+      document.querySelectorAll('.age-pill').forEach(b => {
+        b.classList.remove('active');
+        b.setAttribute('aria-pressed', 'false');
+      });
+      btn.classList.add('active');
+      btn.setAttribute('aria-pressed', 'true');
+      render();
+    });
+    wrap.appendChild(btn);
+  });
+}
+
+// ── Main render ───────────────────────────────────────────────────
+function render() {
+  const ag   = AGE_GROUPS.find(a => a.id === selectedAge);
+  const wake = TIME_VALUES[timeIdx];
+  const d    = calcular(ag, wake);
+  const $    = id => document.getElementById(id);
+  const tarde = d.acostarse >= 21 * 60, pronto = d.acostarse < 18.5 * 60; // d.acostarse pasa de 1440 si cae de madrugada
+
+  $('time-val').textContent = wake.label;
+
+  $('bh-time').textContent  = hora(d.acostarse);
+  $('bh-range').textContent = `Entre ${hora(d.acostarse - 30)} y ${hora(d.acostarse + 30)}`;
+  $('bh-note').textContent  = pronto
+    ? `Sale temprano porque se despierta a las ${wake.label}. Cambia la hora de despertar para ver cómo quedaría el día si se levantara más tarde.`
+    : 'Si ves que tiene sueño antes, acuéstalo antes: manda tu bebé, no el reloj.';
+
+  $('stat-night').textContent  = `${num(ag.noche)} h`;
+  $('stat-naps').textContent   = !ag.dia ? 'Varias' : ag.dia.siestas || 'Sin siesta';
+  $('stat-window').textContent = ag.ventana;
+
+  // Aviso: solo si la hora cae tarde y hay siestas que mover
+  const ultima = d.naps[d.naps.length - 1];
+  $('window-alert').className = 'window-alert late';
+  $('window-alert').style.display = tarde && ultima ? 'flex' : 'none';
+  if (tarde && ultima) $('window-alert-text').textContent =
+    `La hora de acostarse cae tarde. Con este horario, la última siesta acaba hacia las ${hora(ultima.fin)}.`
+    + (ag.desde >= 12 && ag.hasta < 24 ? ' La AEPap aconseja evitar las siestas tardías o prolongadas.' : '');
+
+  // Siestas
+  const napGrid = $('nap-grid');
+  const bloque = (i, nombre, h, detalle) => `
+      <div class="nap-block nap-color-${i + 1}">
+        <span class="nap-num">${nombre}</span>
+        <div class="nap-info">
+          <span class="nap-time">${h}</span>
+          <span class="nap-detail">${detalle}</span>
+        </div>
+      </div>`;
+  if (!ag.dia) {
+    const [a, b] = ag.horas.map(x => hora(d.despertar + x * 60));
+    $('nap-title').textContent = 'Primer sueño del día';
+    napGrid.innerHTML = bloque(0, '1.ª siesta', `${a}–${b}`, `tras ${ag.ventana} despierto, aprox.`);
+    $('nap-total').textContent = `Para las siguientes, suma ${ag.ventana} a la hora a la que se despierte de cada siesta. Antes de los 6 meses no damos un horario cerrado: cada bebé reparte el sueño a su manera.`;
+  } else {
+    const n = ag.dia.siestas;
+    const nombres = n === 1 ? ['Siesta'] : n === 2 ? ['Siesta de mañana', 'Siesta de tarde'] : ['1.ª siesta', '2.ª siesta', '3.ª siesta'];
+    $('nap-title').textContent = n ? `Siestas del día (${n})` : 'Sin siestas';
+    napGrid.innerHTML = d.naps.map((x, i) => bloque(i, nombres[i], hora(x.ini), `hasta las ${hora(x.fin)} · ${dur(x.fin - x.ini)} aprox.`)).join('');
+    $('nap-total').textContent = `${n ? 'Noche y siestas suman' : 'La noche suma'} ${dur(ag.noche * 60 + n * ag.dia.siesta * 60)}. La OMS indica ${ag.oms} h al día.`;
+  }
+
+  // Datos con fuente
+  $('f-total').textContent    = `${ag.oms} h`;
+  $('f-naps').textContent     = ag.naps;
+  $('f-naps-sub').textContent = ag.napsSub + (/^\d/.test(ag.naps) ? ', según la AEPap' : '');
+  $('nap-note').textContent   = ag.note;
+  $('sueno-seguro').innerHTML = ag.desde < 12 ? SEGURO.menor : SEGURO.mayor;
+
+  $('timeline').hidden = !ag.dia;
+  if (ag.dia) renderBar(d, wake);
+}
+
+// ── Day bar ───────────────────────────────────────────────────────
+function renderBar(d, wake) {
+  const segs = [];
+  let pos = d.despertar;
+  d.naps.forEach((x, i) => {
+    segs.push({ type: 'awake', ini: pos, fin: x.ini }, { type: 'nap', ini: x.ini, fin: x.fin, label: d.naps.length > 1 ? `S${i + 1}` : 'Siesta' });
+    pos = x.fin;
+  });
+  segs.push({ type: 'awake', ini: pos, fin: d.acostarse }, { type: 'night', ini: d.acostarse, fin: d.despertar + 1440, label: '🌙' });
+  document.getElementById('day-bar').innerHTML = segs.map(x =>
+    `<div class="bar-seg seg-${x.type}" style="left:${(x.ini - d.despertar) / 14.4}%;width:${(x.fin - x.ini) / 14.4}%">${x.label ? `<span class="bar-seg-label">${x.label}</span>` : ''}</div>`).join('');
+  [0, 6, 12, 18].forEach((h, i) => { document.getElementById(`tick-${i}`).textContent = hora(d.despertar + h * 60); });
+  document.getElementById('tick-4').textContent = `${wake.label}+1`;
+}
+
+// ── Hold-repeat engine ────────────────────────────────────────────
+function makeHoldBtn(el, onStep) {
+  let holdTimer = null, repeatTimer = null, step = 0;
+  function fire() { onStep(parseInt(el.dataset.dir)); }
+  function startHold() {
+    fire(); step = 1;
+    holdTimer = setTimeout(() => {
+      repeatTimer = setInterval(() => {
+        fire(); step++;
+        if (step === 10) { clearInterval(repeatTimer); repeatTimer = setInterval(fire, 60); }
+      }, 150);
+    }, 350);
+  }
+  function stopHold() {
+    clearTimeout(holdTimer); clearInterval(repeatTimer);
+    holdTimer = repeatTimer = null; step = 0;
+    el.classList.remove('pressing');
+  }
+  el.addEventListener('touchstart', e => { e.preventDefault(); el.classList.add('pressing'); startHold(); }, { passive: false });
+  el.addEventListener('touchend',    stopHold, { passive: true });
+  el.addEventListener('touchcancel', stopHold, { passive: true });
+  el.addEventListener('mousedown',   () => { el.classList.add('pressing'); startHold(); });
+  el.addEventListener('mouseup',     stopHold);
+  el.addEventListener('mouseleave',  stopHold);
+}
+
+makeHoldBtn(document.getElementById('time-minus'), dir => {
+  timeIdx = Math.max(0, Math.min(TIME_VALUES.length - 1, timeIdx + dir));
+  render();
+});
+makeHoldBtn(document.getElementById('time-plus'), dir => {
+  timeIdx = Math.max(0, Math.min(TIME_VALUES.length - 1, timeIdx + dir));
+  render();
+});
+
+// ── Init ──────────────────────────────────────────────────────────
+buildPills();
+render();
+</script>
+{% endraw %}{% endblock %}

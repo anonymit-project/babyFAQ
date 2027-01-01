@@ -2,7 +2,7 @@ import { test, expect } from '@playwright/test';
 import { pathToFileURL } from 'node:url';
 import path from 'node:path';
 
-async function open(page, fichero = 'hora-acostarse.html') {
+async function open(page, fichero = '_site/hora-acostarse.html') {
   // Bloquea Analytics y fuentes: los tests no deben contar como visitas en GA4.
   await page.route(/googletagmanager\.com|google-analytics\.com|fonts\.(googleapis|gstatic)\.com/, r => r.abort());
   await page.goto(pathToFileURL(path.resolve(fichero)).href, { waitUntil: 'domcontentloaded' });
@@ -18,7 +18,7 @@ async function despertar(page, h) {
 const ETIQUETAS = ['0–1 m', '2–3 m', '4–5 m', '6–8 m', '9–11 m', '12–14 m', '15–17 m', '18–23 m', '2 años', '3–5 años'];
 
 test('mismas ventanas, siestas, horas y noche que sueno-bebe en cada mes de 0 a 24', async ({ page }) => {
-  await open(page, 'sueno-bebe.html');
+  await open(page, '_site/sueno-bebe.html');
   const sueno = await page.evaluate(() => [...Array(25).keys()].map(m => {
     const v = tramo(VENTANAS, m);
     return { m, horas: v.horas, cama: v.cama, dia: v.dia, oms: tramo(HORAS, m).rango, naps: tramo(ETAPAS, m).naps };

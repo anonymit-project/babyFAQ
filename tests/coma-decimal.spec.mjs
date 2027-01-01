@@ -83,7 +83,7 @@ test('talla de pañal, de zapato y de ropa: coma en todos los valores', async ({
 });
 
 test('hora de acostarse, sueño, regresiones y peso en el embarazo: coma en los textos', async ({ page }) => {
-  for (const [f, sel] of [['hora-acostarse.html', '#age-chips button, .age-chip, .chip'], ['sueno-bebe.html', '.age-chip, .chip, .hold-btn, button[aria-label]'], ['regresiones-sueno.html', 'button'], ['_site/peso-embarazo.html', 'button[id^="btnPeso"], button[id^="btnAltura"]']]) {
+  for (const [f, sel] of [['_site/hora-acostarse.html', '#age-chips button, .age-chip, .chip'], ['_site/sueno-bebe.html', '.age-chip, .chip, .hold-btn, button[aria-label]'], ['_site/regresiones-sueno.html', 'button'], ['_site/peso-embarazo.html', 'button[id^="btnPeso"], button[id^="btnAltura"]']]) {
     await open(page, f);
     expect(await conPunto(page), f).toEqual([]);
     const n = await page.locator(sel).count();

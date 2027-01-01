@@ -1745,7 +1745,7 @@
         }
       ],
       "estado_verificacion": "verificado",
-      "notas_verificacion": "2026-12-30 (D69a–D69c): fuentes leídas a través de resúmenes con citas (las webs están cerradas al terminal). La guía del Ministerio es de 2011 y está pendiente de actualizar. Antes de los 6 meses ninguna fuente da número de siestas. Ventana de sueño, hora de acostarse y día de ejemplo: orientación de babyFAQ sin fuente médica, rotulada en pantalla. 2027-01-01 (D115a): citas en PDF cotejadas por Claude en los originales; aparecen todas.",
+      "notas_verificacion": "Migrada a Eleventy 2027-01-01 (D124a; original en legacy/sueno-bebe.original.html): sin cambios de datos ni textos; «Última revisión» no cambia. 2026-12-30 (D69a–D69c): fuentes leídas a través de resúmenes con citas (las webs están cerradas al terminal). La guía del Ministerio es de 2011 y está pendiente de actualizar. Antes de los 6 meses ninguna fuente da número de siestas. Ventana de sueño, hora de acostarse y día de ejemplo: orientación de babyFAQ sin fuente médica, rotulada en pantalla. 2027-01-01 (D115a): citas en PDF cotejadas por Claude en los originales; aparecen todas.",
       "ultima_revision": "2026-12-30",
       "relacionadas": [
         "hora-acostarse",
@@ -1960,7 +1960,7 @@
         }
       ],
       "estado_verificacion": "verificado",
-      "notas_verificacion": "2026-12-30 (D77a–D77c): fuentes leídas a través de resúmenes con citas. Ninguna da una hora de acostarse: hora, noche, siestas de ejemplo y ventana son orientación de babyFAQ, rotulada en pantalla e igual que en sueno-bebe (un test compara las dos). El PDF de la AEPap y las webs de Raising Children y la Sleep Foundation hay que comprobarlos a mano. 2027-01-01 (D115a): citas en PDF cotejadas por Claude en los originales; aparecen todas.",
+      "notas_verificacion": "Migrada a Eleventy 2027-01-01 (D124a; original en legacy/hora-acostarse.original.html): sin cambios de datos ni textos; «Última revisión» no cambia. 2026-12-30 (D77a–D77c): fuentes leídas a través de resúmenes con citas. Ninguna da una hora de acostarse: hora, noche, siestas de ejemplo y ventana son orientación de babyFAQ, rotulada en pantalla e igual que en sueno-bebe (un test compara las dos). El PDF de la AEPap y las webs de Raising Children y la Sleep Foundation hay que comprobarlos a mano. 2027-01-01 (D115a): citas en PDF cotejadas por Claude en los originales; aparecen todas.",
       "ultima_revision": "2026-12-30",
       "relacionadas": [
         "sueno-bebe",
@@ -2299,7 +2299,7 @@
         }
       ],
       "estado_verificacion": "verificado",
-      "notas_verificacion": "2026-12-30 (D76a–D76c): fuentes leídas a través de resúmenes con citas, salvo el Programa de Salud Infantil de la AEPap (PDF leído entero). Los nombres y edades de las «regresiones» son orientación de babyFAQ sin fuente médica, rotulada en pantalla. El estudio de 1991 se basa en lo que contaron las madres; el del gateo tiene 28 bebés. 2027-01-01 (D115a): citas en PDF cotejadas por Claude en los originales; aparecen todas.",
+      "notas_verificacion": "Migrada a Eleventy 2027-01-01 (D124a; original en legacy/regresiones-sueno.original.html): sin cambios de datos ni textos; «Última revisión» no cambia. 2026-12-30 (D76a–D76c): fuentes leídas a través de resúmenes con citas, salvo el Programa de Salud Infantil de la AEPap (PDF leído entero). Los nombres y edades de las «regresiones» son orientación de babyFAQ sin fuente médica, rotulada en pantalla. El estudio de 1991 se basa en lo que contaron las madres; el del gateo tiene 28 bebés. 2027-01-01 (D115a): citas en PDF cotejadas por Claude en los originales; aparecen todas.",
       "ultima_revision": "2026-12-30",
       "relacionadas": [
         "sueno-bebe",
@@ -2539,7 +2539,7 @@
         }
       ],
       "estado_verificacion": "verificado",
-      "notas_verificacion": "2026-12-31 (D88a–D88c): fichas de la AEP y PDF de la AEPap leídos por Claude en el original; AAP, Healthdirect y Raising Children, a través de resúmenes con citas. Las tablas de la OMS son las de `percentil`. 2027-01-01 (D115a): citas en PDF cotejadas por Claude en los originales; aparecen todas.",
+      "notas_verificacion": "Migrada a Eleventy 2027-01-01 (D124a; original en legacy/cuna-a-cama.original.html): sin cambios de datos ni textos; «Última revisión» no cambia. 2026-12-31 (D88a–D88c): fichas de la AEP y PDF de la AEPap leídos por Claude en el original; AAP, Healthdirect y Raising Children, a través de resúmenes con citas. Las tablas de la OMS son las de `percentil`. 2027-01-01 (D115a): citas en PDF cotejadas por Claude en los originales; aparecen todas.",
       "ultima_revision": "2026-12-31",
       "relacionadas": [
         "sueno-bebe",

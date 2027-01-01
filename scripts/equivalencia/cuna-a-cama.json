@@ -1,0 +1,44 @@
+{
+  "sustituciones": [],
+  "cssSustituciones": [
+    [
+      ".faq-item { border-radius: 13px; border: 1.5px solid rgba(168,152,196,0.2); overflow: hidden; }",
+      ".faq-item { border-radius: 13px; border: 1.5px solid rgba(168,152,196,0.2); overflow: hidden; margin-bottom: 0; }"
+    ]
+  ],
+  "textosObligatorios": [
+    "Última revisión: 31 de diciembre de 2026",
+    "Fuentes consultadas",
+    "89 cm (35 pulgadas)",
+    "lo que ocurra antes",
+    "Orientación de babyFAQ, no oficial",
+    "los menores de 6 años no deben dormir en la cama de arriba"
+  ],
+  "retirados": [],
+  "portadas": [
+    "https://www.who.int",
+    "https://www.aap.org",
+    "https://www.aeped.es",
+    "https://www.familiaysalud.es"
+  ],
+  "enlacesObligatorios": [
+    "https://www.healthychildren.org/English/ages-stages/prenatal/decisions-to-make/Pages/Choosing-a-crib.aspx",
+    "https://www.healthychildren.org/Spanish/ages-stages/prenatal/decisions-to-make/Paginas/choosing-a-crib.aspx",
+    "https://www.healthychildren.org/English/healthy-living/sleep/Pages/Big-Kid-Beds-When-to-Make-the-Switch.aspx",
+    "https://healthychildren.org/English/ages-stages/prenatal/Pages/Preparing-Your-Family-for-a-New-Baby.aspx",
+    "https://www.pregnancybirthbaby.org.au/moving-from-cot-to-bed",
+    "https://raisingchildren.net.au/toddlers/sleep/where-your-child-sleeps/cot-to-bed",
+    "https://www.aeped.es/enfamilia/salud-en-familia/caidas-muy-frecuentes-veces-peligrosas",
+    "https://www.aeped.es/enfamilia/salud-en-familia/prevencion-accidentes-en-ninos-entre-2-6-anos",
+    "https://www.aeped.es/enfamilia/salud-en-familia/sueno-entre-2-5-anos",
+    "https://aepap.org/wp-content/uploads/2024/02/PSI-Consejos-preventivos-sobre-el-sueno.pdf",
+    "https://cdn.who.int/media/docs/default-source/child-growth/child-growth-standards/indicators/length-height-for-age/hfa_girls_2_5_zscores.pdf?sfvrsn=9d3a6c08_9",
+    "https://cdn.who.int/media/docs/default-source/child-growth/child-growth-standards/indicators/length-height-for-age/hfa_boys_2_5_zscoresba2ba0820f064f4abf5915abac01e894.pdf?sfvrsn=4d77e340_9"
+  ],
+  "metaSoloEnGenerado": [],
+  "cssExacto": false,
+  "cssSelectoresAdmitidos": [
+    "*",
+    ".faq-item h3"
+  ]
+}
