@@ -155,6 +155,7 @@ Actualizar al terminar cada sesión. Última actualización: 2027-01-01.
 - Citas en PDF de todas las herramientas de salud comprobadas en los documentos originales (2027-01-01, D115a): todas aparecen. Sin cambios de datos ni de textos de salud. `percentil` pasa a «verificado» en el inventario.
 - `calculadora-lactancia`: supuestos y Tabla 1 comprobados en el artículo de Koren (2027-01-01, D116a). Sin cambios en la página.
 - Tipos de letra propios en `fonts/`, sin Google Fonts (2027-01-01, D117a). La web se ve igual.
+- `calculadora-lactancia`: subtítulo nuevo, sin «puedes amamantar sin preocuparte» (2027-01-01, D118a). El cálculo y los datos no cambian, así que «Última revisión» tampoco.
 
 ## Siguiente
 - Hacia el 2027-01-28, mirar si «48/50/60 semanas cuántos meses son» (puesto ~11) sube tras D94a. Medir «tabla alcohol lactancia» del 2027-01-28 al 2027-02-11.
@@ -202,7 +203,6 @@ Además de las citas, se compararon con el original:
 - **peso-embarazo:** la tabla S-1 del IOM (totales y ritmo por semana), con el mismo lector: coincide.
 
 Queda sin comprobar en el original, porque su web no se deja leer:
-- **calculadora-lactancia:** los supuestos de Koren (ver bloque 4).
 - **regresiones-sueno:** GitHub no puede abrir (403) el estudio de 1991 (118 bebés), Raising Children ni la Sleep Foundation: comprobarlos abriendo el enlace en el navegador.
 
 Cada diciembre, mirar si ya está el calendario de vacunas del año siguiente y actualizar a la vez `vacunas` y `revisiones-pediatra`.

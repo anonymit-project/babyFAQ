@@ -1,5 +1,10 @@
 {
-  "sustituciones": [],
+  "sustituciones": [
+    [
+      "Calcula cuándo has eliminado el alcohol y puedes amamantar sin preocuparte.",
+      "Calcula cuánto esperar para dar el pecho, según tu peso y lo que has bebido. Es una estimación."
+    ]
+  ],
   "textosObligatorios": [
     "Última revisión: 31 de diciembre de 2026",
     "Fuentes consultadas",
@@ -8,7 +13,10 @@
     "Es una fuente canadiense, no una normativa española",
     "No sustituye"
   ],
-  "retirados": [],
+  "retirados": [
+    "sin preocuparte",
+    "has eliminado el alcohol"
+  ],
   "portadas": [
     "https://www.aeped.es",
     "https://www.who.int",
