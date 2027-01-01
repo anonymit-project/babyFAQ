@@ -2,7 +2,7 @@
   "permalink": "/alimentos-edad.html",
   "title": "Alimentos para bebés por edad · ¿Cuándo puede comerlo? · babyFAQ",
   "description": "Más de 200 alimentos con su regla por edad según la AEP y la AESAN: desde cuándo, cuáles evitar y por qué. Busca el alimento concreto de tu bebé.",
-  "ultimaRevision": "2026-12-30",
+  "ultimaRevision": "2027-01-01",
   "faq": [
     {
       "q": "¿Cuándo se puede empezar con la alimentación complementaria?",
@@ -10,7 +10,7 @@
     },
     {
       "q": "¿Hay que introducir los alimentos de uno en uno?",
-      "a": "La AEP recomienda introducir los alimentos de uno en uno, con intervalos de unos días, y señala que retrasar la introducción de ciertos alimentos más allá de los 6 meses no previene la alergia. Si tu bebé tiene una alergia diagnosticada, sigue las indicaciones de su pediatra."
+      "a": "La AEP recomienda introducir los alimentos de uno en uno, con intervalos de unos días, y señala que no hay evidencia de que retrasar la introducción de ciertos alimentos más allá de los 6 meses prevenga la alergia. Si tu bebé tiene una alergia diagnosticada, sigue las indicaciones de su pediatra."
     },
     {
       "q": "¿Cuándo pueden tomar yogur, queso y leche de vaca?",
@@ -18,7 +18,7 @@
     },
     {
       "q": "¿Qué verduras conviene evitar en el primer año?",
-      "a": "La AEP aconseja evitar durante el primer año de vida las verduras de hoja verde con alto contenido en nitratos, como la acelga, la espinaca y la borraja. Después y hasta los 3 años, como máximo una ración al día y sin que ocupen más del 20 % del plato."
+      "a": "La AEP aconseja evitar durante el primer año de vida las verduras de hoja verde con alto contenido en nitratos, como la acelga, la espinaca y la borraja; si se dan, que sean menos del 20 % del plato. Después y hasta los 3 años, como máximo una ración al día."
     },
     {
       "q": "¿Pueden tomar sal, azúcar, miel o cacao?",

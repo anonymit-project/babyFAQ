@@ -35,6 +35,14 @@
     [
       "Última revisión: 5 de diciembre de 2026",
       "Última revisión: {FECHA}"
+    ],
+    [
+      "señala que retrasar la introducción de ciertos alimentos más allá de los 6 meses no previene la alergia",
+      "señala que no hay evidencia de que retrasar la introducción de ciertos alimentos más allá de los 6 meses prevenga la alergia"
+    ],
+    [
+      "señala que retrasar la introducción de ciertos alimentos más allá de los 6 meses no previene la alergia",
+      "señala que no hay evidencia de que retrasar la introducción de ciertos alimentos más allá de los 6 meses prevenga la alergia"
     ]
   ],
   "cssPropsAdmitidas": {
@@ -109,6 +117,10 @@
     [
       "  document.getElementById('water-note').textContent = stage.waterNote;",
       "  const comidas = month >= 24 ? COMIDAS_24M : stage.comidas;\n  document.querySelector('.dia-agua .dia-valor').textContent    = stage.agua[0];\n  document.querySelector('.dia-agua .dia-nota').textContent     = stage.agua[1];\n  document.querySelector('.dia-comidas .dia-valor').textContent = comidas[0];\n  document.querySelector('.dia-comidas .dia-nota').textContent  = comidas[1];\n  document.getElementById('water-note').textContent = stage.waterNote;"
+    ],
+    [
+      "señala que retrasar la introducción de alimentos potencialmente alergénicos más allá de los 6 meses no previene la alergia",
+      "señala que no hay evidencia de que retrasar la introducción de alimentos potencialmente alergénicos más allá de los 6 meses prevenga la alergia"
     ]
   ],
   "cssSustituciones": [

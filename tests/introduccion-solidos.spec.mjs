@@ -34,6 +34,11 @@ test('yogur y queso: no a los 7–8 meses y sí a los 9–11 (coherente con alim
   expect(await chip(page, '6m', 'Leche de vaca')).toBe('no');
 });
 
+test('manzana y zanahoria crudas: no en ninguna etapa (AEP, pp. 7 y 18)', async ({ page }) => {
+  await open(page);
+  for (const id of ['6m', '7-8m', '9-11m', '12m']) expect(await chip(page, id, 'Manzana y zanahoria crudas'), id).toBe('no');
+});
+
 test('selector de etapa y de método cambian el contenido', async ({ page }) => {
   await open(page);
   await page.locator('#age-nav button', { hasText: '9–11 meses' }).click();
@@ -49,7 +54,7 @@ test('página: fuente AEP enlazada una vez, revisión, enlace a primeros auxilio
   expect(await page.locator(`a[href="${AEP}"]`).count()).toBe(1);
   expect(await page.locator('a[href="/primeros-auxilios.html"]').count()).toBeGreaterThan(0);
   const body = (await page.locator('body').innerText()).replace(/\s+/g, ' ');
-  expect(body).toContain('Última revisión: 30 de diciembre de 2026');
+  expect(body).toContain('Última revisión: 1 de enero de 2027');
   expect(body).toContain('No sustituye');
   expect(body).not.toMatch(/amilasa|contraindicado|reflejo de gag|2–3 días|ESPGHAN|presión social|cucharadas/i);
   expect(await page.locator('button:not([aria-label])').count()).toBe(0);

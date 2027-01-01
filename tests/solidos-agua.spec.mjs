@@ -93,7 +93,7 @@ test('página: fuentes enlazadas una vez, revisión, FAQ idéntica al JSON-LD y 
   for (const h of [AEP, 'who.int/es/news-room', 'PSI-Alimentacion-de-6-a-24-meses.pdf', 'puede-beber-agua-mi-bebe', 'Recommended-Drinks-for-Young-Children', 'Choose-Water-for-Healthy-Hydration'])
     expect(await page.locator(`a[href*="${h}"]`).count(), h).toBe(1);
   const body = (await page.locator('body').innerText()).replace(/\s+/g, ' ');
-  expect(body).toContain('Última revisión: 30 de diciembre de 2026');
+  expect(body).toContain('Última revisión: 1 de enero de 2027');
   expect(body).toContain('No sustituye');
   expect(body).toContain('fuente estadounidense, no normativa española');
   expect(await page.locator('button:not([aria-label])').count()).toBe(0);

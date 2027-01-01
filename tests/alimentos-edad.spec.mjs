@@ -36,7 +36,7 @@ const CASOS = [
   ['Yogur natural', 6, 'no'], ['Yogur natural', 9, 'ok'],
   ['Queso fresco', 6, 'no'], ['Queso fresco', 12, 'ok'],
   ['Leche de vaca entera', 9, 'no'], ['Leche de vaca entera', 12, 'ok'],
-  ['Sal', 6, 'no'], ['Sal', 12, 'caution'], ['Sal', 36, 'info'],
+  ['Sal', 6, 'no'], ['Sal', 12, 'caution'], ['Sal', 36, 'caution'],
   ['Miel', 6, 'no'], ['Miel', 12, 'caution'],
   ['Chocolate', 9, 'no'], ['Chocolate', 24, 'caution'],
   ['Chorizo', 9, 'no'],
@@ -48,8 +48,9 @@ const CASOS = [
   ['Pez espada', 6, 'no'], ['Pez espada', 36, 'no'], ['Atún rojo', 36, 'no'],
   ['Atún en lata', 6, 'caution'],
   ['Zumo de fruta', 12, 'caution'],
-  ['Refresco', 12, 'no'], ['Refresco', 24, 'info'],
+  ['Refresco', 12, 'no'], ['Refresco', 24, 'caution'],
   ['Agua', 6, 'ok'], ['Agua', 12, 'ok'],
+  ['Avena', 6, 'ok'], ['Edulcorantes', 6, 'no'], ['Edulcorantes', 12, 'info'],
   ['Queso curado', 12, 'info'], ['Kéfir', 12, 'info'],
 ];
 for (const [n, e, esperado] of CASOS) {
@@ -58,6 +59,20 @@ for (const [n, e, esperado] of CASOS) {
     expect(await st(page, n, e)).toBe(esperado);
   });
 }
+
+test('textos ajustados a la AEP: nitratos, sal, zumos y alergias', async ({ page }) => {
+  await open(page);
+  const msg = (n, a) => page.evaluate(([x, e]) => verdict(FOODS.find(f => f.n === x), e), [n, a]);
+  // El 20 % del plato es del primer año; de 1 a 3 años, una ración al día (p. 9).
+  expect((await msg('Acelga', 12)).msg).toContain('una ración al día');
+  expect((await msg('Acelga', 12)).msg).not.toContain('20 %');
+  expect((await msg('Sal', 36)).msg).toContain('menos de 5 g');
+  // La AEP no da una edad para los zumos.
+  expect((await msg('Zumo de fruta', 12)).from).toBeNull();
+  const body = (await page.locator('body').innerText()).replace(/\s+/g, ' ');
+  expect(body).toContain('no hay evidencia de que retrasar');
+  expect(body).not.toContain('no previene la alergia');
+});
 
 test('buscador: sin tildes, por sinónimo y con edad «Todos» muestra desde cuándo', async ({ page }) => {
   await open(page);
@@ -91,7 +106,7 @@ test('página: fuentes enlazadas una sola vez, revisión, FAQ idéntica al JSON-
   expect(await page.locator(`a[href="${AEP}"]`).count()).toBe(1);
   expect(await page.locator(`a[href="${AESAN}"]`).count()).toBe(1);
   const body = (await page.locator('body').innerText()).replace(/\s+/g, ' ');
-  expect(body).toContain('Última revisión: 30 de diciembre de 2026');
+  expect(body).toContain('Última revisión: 1 de enero de 2027');
   expect(body).toContain('No sustituye');
   expect(body).not.toMatch(/más de 150|botulismo|celiaqu|120 ml|cada 3 días|por la mañana|ESPGHAN|EFSA|\bOMS\b|Salmonella/i);
   expect(await page.locator('button:not([aria-label])').count()).toBe(0);

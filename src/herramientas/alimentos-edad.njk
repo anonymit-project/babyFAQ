@@ -198,12 +198,12 @@
           <tr><td>R1 Inicio</td><td>Los alimentos se muestran a partir de los 6 meses. Con lactancia artificial la AEP admite empezar entre los 4 y los 6 meses, y nunca antes de los 4.</td><td>AEP, 2018</td></tr>
           <tr><td>R2 Grupo base</td><td>Cereales, frutas, hortalizas, legumbres, huevo, carnes, pescado, marisco y aceite de oliva: el grupo que la AEP incluye entre los 6 y los 12 meses.</td><td>AEP, 2018</td></tr>
           <tr><td>R3 Lácteos</td><td>Yogur natural y queso desde los 9 meses. Leche de vaca entera desde los 12 meses.</td><td>AEP, 2018</td></tr>
-          <tr><td>R4 Sal</td><td>No añadir sal. Hasta los 12 meses, menos de 1 g al día en total. De 1 a 3 años, 2 g al día.</td><td>AEP, 2018</td></tr>
+          <tr><td>R4 Sal</td><td>No añadir sal. Hasta los 12 meses, menos de 1 g al día en total. De 1 a 3 años, 2 g al día como máximo. Después, menos de 5 g al día.</td><td>AEP, 2018</td></tr>
           <tr><td>R5 Superfluos</td><td>Azúcares, miel, cacao, bollería, galletas y embutidos: a partir de los 12 meses, cuanto más tarde y en menor cantidad, mejor.</td><td>AEP, 2018</td></tr>
-          <tr><td>R6 Nitratos</td><td>Verduras de hoja verde con muchos nitratos (acelga, espinaca, borraja): no en el primer año. Hasta los 3 años, una ración al día como máximo y menos del 20 % del plato.</td><td>AEP, 2018</td></tr>
+          <tr><td>R6 Nitratos</td><td>Verduras de hoja verde con muchos nitratos (acelga, espinaca, borraja): evitarlas en el primer año; si se dan, menos del 20 % del plato. Después y hasta los 3 años, una ración al día como máximo.</td><td>AEP, 2018</td></tr>
           <tr><td>R7 Atragantamiento</td><td>Sólidos con riesgo de atragantamiento (frutos secos enteros, palomitas, uvas enteras, salchichas en rodajas, manzana o zanahoria crudas y duras): por encima de los 3 años.</td><td>AEP, 2018</td></tr>
           <tr><td>R8 Gluten</td><td>Entre los 4 y los 11 meses, idealmente hacia el sexto y en poca cantidad.</td><td>AEP, 2018</td></tr>
-          <tr><td>R9 Zumos y azúcares libres</td><td>La AEP recomienda la fruta entera mejor que el zumo y aconseja evitar los azúcares libres en menores de 2 años.</td><td>AEP, 2018</td></tr>
+          <tr><td>R9 Zumos y azúcares libres</td><td>La AEP recomienda la fruta entera mejor que el zumo y aconseja evitar los azúcares libres en menores de 2 años. Después, limitar las bebidas azucaradas y los zumos comerciales. Tampoco añadir edulcorantes a la comida del bebé.</td><td>AEP, 2018</td></tr>
           <tr><td>R10 Mercurio</td><td>Pez espada, tiburón, atún rojo y lucio: evitar hasta los 10 años. El atún en general: limitar.</td><td>AESAN, 2019, y AEP, 2018</td></tr>
           <tr><td>R11 Agua</td><td>Desde los 6 meses. Cuánta al día, en <a href="/solidos-agua.html">Sólidos y agua</a>.</td><td>AEPap, 2018</td></tr>
           <tr><td>R0 Sin criterio</td><td>Alimentos que no encajan en ninguna regla anterior. La página no da edad: consulta con tu pediatra.</td><td>—</td></tr>
@@ -258,19 +258,21 @@ const RULES = {
   R3y:  { first: 9,  v: a => mk(a >= 9 ? 'ok' : 'no', 'La AEP sitúa el yogur natural y el queso a partir de los 9 meses.', 9) },
   R3l:  { first: 12, v: a => mk(a >= 12 ? 'ok' : 'no', 'La AEP sitúa la leche de vaca entera a partir de los 12 meses.', 12) },
   R4:   { first: 0,  v: a => a < 12 ? mk('no', 'No añadas sal. Hasta los 12 meses, la AEP pide menos de 1 g de sal al día en total.')
-                       : a < 36 ? mk('caution', 'De 1 a 3 años, la AEP fija 2 g de sal al día en total.')
-                       : mk('info', 'La AEP da el límite de sal hasta los 3 años. Consulta con tu pediatra.') },
+                       : a < 36 ? mk('caution', 'De 1 a 3 años, la AEP fija un máximo de 2 g de sal al día en total.')
+                       : mk('caution', 'Pasados los 3 años, el límite general que recoge la AEP es de menos de 5 g de sal al día en total.') },
   R5:   { first: 12, v: a => mk(a >= 12 ? 'caution' : 'no', 'La AEP los sitúa a partir de los 12 meses: cuanto más tarde y en menor cantidad, mejor.', 12) },
   R6:   { first: 12, xnote: 'Verdura de hoja verde: consulta la regla R6 (nitratos).', v: a => a < 12 ? mk('no', 'La AEP aconseja evitar durante el primer año las verduras de hoja verde con alto contenido en nitratos.', 12)
-                       : a < 36 ? mk('caution', 'Hasta los 3 años, la AEP pide una ración al día como máximo y que no ocupe más del 20 % del plato.', 12)
+                       : a < 36 ? mk('caution', 'Hasta los 3 años, la AEP aconseja no dar más de una ración al día.', 12)
                        : mk('ok', 'La AEP fija este límite hasta los 3 años.', 12) },
   R7:   { first: 36, xnote: 'Ten en cuenta la regla R7: la AEP sitúa por encima de los 3 años los sólidos con riesgo de atragantamiento (por ejemplo, crudos y duros).',
           v: (a, f) => a < 36 ? mk(f.w ? 'no' : 'caution', 'La AEP sitúa por encima de los 3 años los sólidos con riesgo de atragantamiento, como los frutos secos enteros, las palomitas, las uvas enteras o las salchichas en rodajas.', 36)
                        : mk('ok', 'La AEP sitúa estos sólidos por encima de los 3 años.', 36) },
   R8:   { first: 6,  v: a => mk(a >= 6 ? 'ok' : 'no', 'La AEP admite el gluten entre los 4 y los 11 meses, idealmente hacia el sexto y en poca cantidad.', 6) },
-  R9z:  { first: 6,  v: () => mk('caution', 'La AEP recomienda ofrecer la fruta entera mejor que en zumo.', 6) },
+  R9z:  { first: 6,  v: () => mk('caution', 'La AEP recomienda la fruta entera mejor que el zumo y no da una edad para empezar con los zumos.') },
   R9a:  { first: 24, v: a => a < 24 ? mk('no', 'La AEP aconseja evitar los azúcares libres en menores de 2 años.', 24)
-                       : mk('info', 'La AEP no da pauta para mayores de 2 años. Consulta con tu pediatra.') },
+                       : mk('caution', 'Desde los 2 años, la AEP recoge la recomendación de limitar las bebidas azucaradas y los zumos comerciales. Si dudas, consulta con tu pediatra.') },
+  R9e:  { first: 0,  v: a => a < 12 ? mk('no', 'La AEP aconseja no añadir edulcorantes a la comida del bebé.')
+                           : mk('info', 'La AEP aconseja no añadirlos a la comida del bebé y no da una edad para empezar. Consúltalo con tu pediatra.') },
   R10a: { first: 0,  v: () => mk('no', 'La AESAN recomienda que los niños de 0 a 10 años eviten el pez espada, el tiburón, el atún rojo y el lucio por su contenido en mercurio.') },
   R11:  { first: 6,  v: a => mk(a >= 6 ? 'ok' : 'no', 'La AEPap indica que se puede ofrecer desde los 6 meses. Cuánta al día: mira nuestra página «Sólidos y agua».', 6) },
   R10l: { first: 6,  v: a => mk(a >= 6 ? 'caution' : 'no', 'La AEP aconseja limitar el atún por su contenido en mercurio.', 6) },
@@ -296,7 +298,7 @@ const GROUPS = [
   ]},
   { c: 'Cereales y harinas', ic: '🌾', r: 'R2', tip: 'Ofrécelos bien cocidos y con textura suave, sin sal.', items: [
     'Arroz', 'Maíz harina~polenta~harina de maíz', 'Mijo', 'Quinoa~quinua', 'Trigo sarraceno~alforfón', 'Amaranto', 'Tapioca',
-    'Papilla de cereales sin gluten', 'Tortitas de arroz', 'Avena|R0',
+    'Papilla de cereales sin gluten', 'Tortitas de arroz', 'Avena',
     'Pan~pan blanco|R8', 'Pan de molde|R8', 'Pasta~macarrones~espaguetis~fideos|R8', 'Cuscús|R8', 'Sémola|R8', 'Trigo|R8',
     'Cebada|R8', 'Centeno|R8', 'Espelta|R8', 'Harina de trigo|R8', 'Papilla de cereales con gluten|R8', 'Sopa de fideos|R8',
     'Galletas~galletas María|R5', 'Cereales de desayuno~cereales azucarados|R5', 'Bollería~croissant~donut|R5', 'Magdalenas|R5'
@@ -347,7 +349,7 @@ const GROUPS = [
     'Caramelos~gominolas~chucherías|R5',
     'Sal|R4', 'Caldo concentrado~pastilla de caldo|R4', 'Salsa de soja|R4',
     'Kétchup~mayonesa~salsas comerciales|R0', 'Vinagre|R0', 'Cúrcuma|R0', 'Comino|R0', 'Orégano|R0', 'Perejil|R0',
-    'Albahaca|R0', 'Canela|R0', 'Pimienta|R0', 'Pimentón|R0', 'Curry|R0', 'Edulcorantes~stevia~sacarina|R0'
+    'Albahaca|R0', 'Canela|R0', 'Pimienta|R0', 'Pimentón|R0', 'Curry|R0', 'Edulcorantes~stevia~sacarina|R9e'
   ]},
   { c: 'Bebidas', ic: '💧', r: 'R0', tip: 'El agua es la bebida de referencia entre comidas.', items: [
     'Agua|R11', 'Zumo de fruta~zumo~jugo|R9z', 'Batido de frutas~smoothie|R9z',

@@ -19,6 +19,10 @@
     [
       "Última revisión: 2 de diciembre de 2026",
       "Última revisión: {FECHA}"
+    ],
+    [
+      "También conviene evitar algunos vegetales",
+      "También hay que evitar algunos vegetales"
     ]
   ],
   "cssPropsAdmitidas": {
@@ -71,6 +75,26 @@
     [
       "      <div class=\"milk-note\">${s.milk}</div>",
       "      <div class=\"dia-note\">${s.dia}</div>\n      <div class=\"milk-note\">${s.milk}</div>"
+    ],
+    [
+      "{ name: 'Manzana y zanahoria crudas y duras', type: 'caution' }, { name: 'Acelga",
+      "{ name: 'Acelga"
+    ],
+    [
+      "],\n    tip: '<strong>Introduce los alimentos de uno en uno, c",
+      "{ name: 'Manzana y zanahoria crudas', type: 'no' }, ],\n    tip: '<strong>Introduce los alimentos de uno en uno, c"
+    ],
+    [
+      "],\n    tip: '<strong>Alimentos ricos en hierro:",
+      "{ name: 'Manzana y zanahoria crudas', type: 'no' }, ],\n    tip: '<strong>Alimentos ricos en hierro:"
+    ],
+    [
+      "],\n    tip: '<strong>Yogur y queso:",
+      "{ name: 'Manzana y zanahoria crudas', type: 'no' }, ],\n    tip: '<strong>Yogur y queso:"
+    ],
+    [
+      "],\n    tip: '<strong>Sal y azúcar:",
+      "{ name: 'Manzana y zanahoria crudas', type: 'no' }, ],\n    tip: '<strong>Sal y azúcar:"
     ]
   ],
   "cssSustituciones": [
