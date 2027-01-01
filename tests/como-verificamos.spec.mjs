@@ -30,6 +30,8 @@ test('cabecera: título, descripción, canonical y un solo h1', async ({ page })
 
 test('las tres listas suman todas las herramientas y ninguna sin revisar sale como revisada', async ({ page }) => {
   await open(page);
+  // evaluateAll no espera: una vez, en GitHub, leyó la lista vacía antes de que la página estuviera montada
+  await expect(page.locator('#revisadas a')).toHaveCount(revisadas.length);
   const enlaces = id => page.locator(`#${id} a`).evaluateAll(as => as.map(a => a.getAttribute('href').slice(1)));
   const [si, no, practicas] = [await enlaces('revisadas'), await enlaces('sin-revisar'), await enlaces('practicas')];
   expect(si).toEqual(revisadas.map(h => h.archivo));
