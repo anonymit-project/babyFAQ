@@ -1,0 +1,20 @@
+{
+  "permalink": "/calculadora-lactancia.html",
+  "title": "Calculadora lactancia y alcohol · Cuánto esperar para dar el pecho · babyFAQ",
+  "description": "Calcula cuánto tiempo esperar para dar el pecho tras beber alcohol según la tabla de Koren (2002). Introduce tu peso, la bebida y la hora de inicio.",
+  "ultimaRevision": "2026-12-31",
+  "faq": [
+    {
+      "q": "¿Cuánto tiempo hay que esperar para dar el pecho después de beber alcohol?",
+      "a": "Según la Tabla 1 de Koren (2002), una mujer de 63,5 kg que toma una bebida estándar necesita 2 horas y 19 minutos desde que empieza a beber para que no quede alcohol en su leche. Con 40,8 kg son 2 horas y 50 minutos, y con 95,3 kg, 1 hora y 51 minutos. Con más bebidas el tiempo aumenta."
+    },
+    {
+      "q": "¿Cómo calcula babyFAQ el tiempo de espera?",
+      "a": "babyFAQ reproduce la Tabla 1 de Koren, que supone una eliminación constante de alcohol de 15 mg/dL por hora y una mujer de estatura media, 1,62 m. Si tu consumo cae entre dos columnas de la tabla o por debajo de una bebida, el resultado se marca como estimación de babyFAQ. Con más de 12 bebidas, con pesos fuera de 40,8–95,3 kg o con esperas de 24 horas o más no calculamos nada, porque la tabla no da cifra."
+    },
+    {
+      "q": "¿El tiempo se cuenta desde la última copa?",
+      "a": "No. La tabla de Koren cuenta el tiempo desde el comienzo de la bebida hasta que el alcohol desaparece de la leche. Por eso la calculadora te pide cuánto tiempo ha pasado desde que empezaste a beber."
+    }
+  ]
+}

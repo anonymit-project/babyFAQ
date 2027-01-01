@@ -2,7 +2,7 @@ import { test, expect } from '@playwright/test';
 import { pathToFileURL } from 'node:url';
 import path from 'node:path';
 
-const URL_PAGE = pathToFileURL(path.resolve('calculadora-lactancia.html')).href;
+const URL_PAGE = pathToFileURL(path.resolve('_site/calculadora-lactancia.html')).href;
 
 async function open(page) {
   await page.route(/googletagmanager\.com|google-analytics\.com|fonts\.(googleapis|gstatic)\.com/, r => r.abort());

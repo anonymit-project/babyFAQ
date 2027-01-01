@@ -46,6 +46,7 @@ jobs:
           test -f _site/temperatura-habitacion.html
           test -f _site/ruido-bebe.html
           test -f _site/tomas-leche.html
+          test -f _site/calculadora-lactancia.html
           test -f _site/ruido-blanco.html
           test -f _site/como-verificamos.html
           test -f _site/privacidad.html

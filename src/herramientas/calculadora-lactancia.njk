@@ -1,0 +1,575 @@
+{% extends "layouts/herramienta.njk" %}
+
+{% block jsonld %}{% raw %}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Calculadora lactancia y alcohol · Cuánto esperar para dar el pecho",
+  "description": "Calcula cuánto tiempo esperar para dar el pecho tras beber alcohol según la tabla de Koren (2002). Introduce tu peso, la bebida y el tiempo desde que empezaste a beber.",
+  "url": "https://babyfaq.es/calculadora-lactancia.html",
+  "applicationCategory": "HealthApplication",
+  "operatingSystem": "Web",
+  "inLanguage": "es",
+  "isPartOf": { "@type": "WebSite", "url": "https://babyfaq.es" },
+  "offers": { "@type": "Offer", "price": 0, "priceCurrency": "EUR" },
+  "publisher": { "@type": "Organization", "name": "babyFAQ", "url": "https://babyfaq.es" }
+}
+</script>
+{% endraw %}{% endblock %}
+
+{% block css %}{% raw %}
+  :root {
+    --cream: #fdf6ee; --warm-white: #fffcf8; --blush: #f2c4b0;
+    --terracota: #c97a5e; --deep: #3d2b1f; --mid: #7a5c4e; --soft: #c4a898;
+    --green-safe: #5a8a6a; --green-bg: #edf5f0;
+    --amber: #c97a2a; --amber-bg: #fdf0e0;
+    --red-warn: #b85050; --red-bg: #fceaea;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: var(--cream); font-family: 'DM Sans', sans-serif; color: var(--deep); min-height: 100vh; }
+
+  .noise { position: fixed; inset: 0; pointer-events: none; z-index: 0; opacity: 0.025; background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E"); }
+  .blob { position: fixed; border-radius: 50%; filter: blur(80px); pointer-events: none; z-index: 0; }
+  .blob-1 { width: 300px; height: 300px; background: #f7d5c4; top: -100px; right: -80px; opacity: 0.5; }
+  .blob-2 { width: 250px; height: 250px; background: #d4e8d8; bottom: -80px; left: -60px; opacity: 0.4; }
+
+  @media (min-width: 640px) {
+    .blob-1 { width: 420px; height: 420px; top: -150px; right: -130px; opacity: 0.3; }
+    .blob-2 { width: 360px; height: 360px; bottom: -120px; left: -110px; opacity: 0.25; }
+  }
+
+  /* ── Container ── */
+  .container { position: relative; z-index: 1; max-width: 860px; margin: 0 auto; padding: 40px 24px 60px; }
+
+  /* ── Back ── */
+  .back-link { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; color: var(--soft); text-decoration: none; margin-bottom: 32px; transition: color 0.2s; }
+  .back-link:hover { color: var(--terracota); }
+
+  /* ── Header ── */
+  header { text-align: center; margin-bottom: 36px; }
+  .badge { display: inline-block; background: var(--blush); color: var(--terracota); font-size: 11px; font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase; padding: 5px 14px; border-radius: 20px; margin-bottom: 16px; }
+  h1 { font-family: 'Fraunces', serif; font-weight: 300; font-size: 28px; line-height: 1.2; color: var(--deep); margin-bottom: 10px; }
+  @media (min-width: 480px) { h1 { font-size: 34px; } }
+  @media (min-width: 640px) { h1 { font-size: 38px; } }
+  h1 em { font-style: italic; color: var(--terracota); }
+  .subtitle { font-size: 14px; color: var(--mid); line-height: 1.5; font-weight: 300; text-align: center; }
+
+  /* ── Page grid — centrado por defecto, 2 cols al tener resultado ── */
+  .page-grid { max-width: 440px; margin: 0 auto; }
+
+  @media (min-width: 640px) {
+    .page-grid.has-result {
+      max-width: 860px;
+      display: grid;
+      grid-template-columns: 1fr 360px;
+      gap: 28px;
+      align-items: start;
+    }
+    .page-grid.has-result .right-col { position: sticky; top: 28px; }
+    .page-grid.has-result .cta-btn { margin-bottom: 0; }
+  }
+
+  /* ── Cards ── */
+  .card { background: var(--warm-white); border-radius: 20px; padding: 24px 20px; margin-bottom: 16px; box-shadow: 0 2px 20px rgba(61,43,31,0.06); border: 1px solid rgba(196,168,152,0.2); }
+  .section-label { font-size: 11px; font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase; color: var(--soft); margin-bottom: 14px; }
+
+  /* ── Weight input ── */
+  .weight-input-wrap { position: relative; }
+  input[type="number"] { width: 100%; background: var(--cream); border: 1.5px solid rgba(196,168,152,0.4); border-radius: 12px; padding: 14px 50px 14px 18px; font-size: 22px; font-family: 'Fraunces', serif; font-weight: 300; color: var(--deep); outline: none; transition: border-color 0.2s; -moz-appearance: textfield; }
+  input[type="number"]::-webkit-outer-spin-button, input[type="number"]::-webkit-inner-spin-button { -webkit-appearance: none; }
+  input[type="number"]:focus { border-color: var(--terracota); }
+  .unit { position: absolute; right: 16px; top: 50%; transform: translateY(-50%); font-size: 13px; color: var(--soft); font-weight: 500; }
+
+  /* ── Drinks ── */
+  .drinks-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; }
+  .drink-row { background: var(--cream); border-radius: 14px; padding: 12px 14px; border: 1.5px solid transparent; transition: border-color 0.2s, background 0.2s; }
+  .drink-row.active { border-color: var(--blush); background: #fdf0eb; }
+  .drink-top { display: flex; align-items: center; gap: 8px; margin-bottom: 10px; }
+  .drink-icon { font-size: 20px; line-height: 1; flex-shrink: 0; }
+  .drink-name { font-size: 13px; font-weight: 500; color: var(--deep); flex: 1; }
+  .qty-counter { display: flex; align-items: center; gap: 5px; flex-shrink: 0; }
+  .qty-btn { width: 28px; height: 28px; border-radius: 50%; border: 1.5px solid var(--blush); background: transparent; color: var(--terracota); font-size: 18px; cursor: pointer; display: flex; align-items: center; justify-content: center; touch-action: manipulation; user-select: none; -webkit-user-select: none; }
+  .qty-btn:active { background: var(--blush); }
+  .qty-val { font-family: 'Fraunces', serif; font-size: 18px; font-weight: 400; color: var(--deep); min-width: 18px; text-align: center; }
+  .drink-bottom { display: flex; gap: 8px; }
+  .hold-sel { flex: 1; background: var(--warm-white); border-radius: 12px; border: 1px solid rgba(196,168,152,0.3); display: flex; align-items: center; height: 52px; padding: 0 4px; gap: 2px; min-width: 0; }
+  .hold-btn { width: 38px; height: 40px; flex-shrink: 0; border-radius: 9px; border: none; background: transparent; color: var(--terracota); font-size: 20px; font-weight: 300; cursor: pointer; display: flex; align-items: center; justify-content: center; touch-action: manipulation; user-select: none; -webkit-user-select: none; transition: background 0.1s; line-height: 1; }
+  .hold-btn:active, .hold-btn.pressing { background: var(--blush); }
+  .hold-center { flex: 1; text-align: center; min-width: 0; }
+  .hold-sublabel { display: block; font-size: 9px; font-weight: 500; letter-spacing: 0.07em; text-transform: uppercase; color: var(--soft); margin-bottom: 2px; }
+  .hold-val { display: block; font-family: 'Fraunces', serif; font-size: 17px; font-weight: 500; color: var(--deep); line-height: 1; }
+  .hold-unit { font-size: 10px; color: var(--soft); font-family: 'DM Sans', sans-serif; font-weight: 400; margin-left: 1px; }
+
+  /* Móvil: la etiqueta va encima de los botones para que quepan los dos selectores */
+  @media (max-width: 430px) {
+    .drink-row { padding: 12px 10px; }
+    .hold-sel { position: relative; height: 62px; padding: 18px 0 0; gap: 0; }
+    .hold-btn { width: 32px; }
+    .hold-sublabel { position: absolute; top: 7px; left: 0; right: 0; margin: 0; }
+  }
+  @media (max-width: 350px) { .drink-bottom { flex-direction: column; } .hold-sel { flex: none; } }
+
+  /* ── Time ── */
+  .time-row { display: flex; gap: 10px; }
+  .time-input-group { flex: 1; text-align: center; }
+  .time-input-group label { display: block; font-size: 11px; color: var(--soft); margin-bottom: 6px; font-weight: 500; }
+  .time-input-group input { width: 100%; text-align: center; padding: 12px 8px; font-size: 28px; }
+
+  /* ── CTA ── */
+  .cta-btn { width: 100%; background: var(--terracota); color: white; border: none; border-radius: 16px; padding: 18px; font-family: 'DM Sans', sans-serif; font-size: 16px; font-weight: 500; cursor: pointer; transition: background 0.2s, transform 0.1s; margin-bottom: 16px; touch-action: manipulation; }
+  .cta-btn:hover { background: #b56a4e; }
+  .cta-btn:active { transform: scale(0.98); }
+  .reset-btn { display: none; width: 100%; background: transparent; border: 1.5px solid rgba(196,168,152,0.4); border-radius: 16px; padding: 14px; font-family: 'DM Sans', sans-serif; font-size: 14px; color: var(--mid); cursor: pointer; transition: border-color 0.2s; margin-bottom: 16px; }
+  .reset-btn:hover { border-color: var(--terracota); color: var(--terracota); }
+  .reset-btn.visible { display: block; }
+
+  /* ── Result ── */
+  .result { border-radius: 20px; padding: 28px 24px; display: none; animation: fadeUp 0.4s ease; }
+  @keyframes fadeUp { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
+  .result.safe    { display: block; background: var(--green-bg); border: 1.5px solid #b2d9be; }
+  .result.wait    { display: block; background: var(--amber-bg); border: 1.5px solid #f0cc8a; }
+  .result.careful { display: block; background: var(--red-bg);   border: 1.5px solid #e8b4b4; }
+  .result-emoji    { font-size: 40px; margin-bottom: 12px; display: block; }
+  .result-headline { font-family: 'Fraunces', serif; font-size: 26px; font-weight: 400; margin-bottom: 8px; line-height: 1.2; }
+  .result.safe .result-headline    { color: var(--green-safe); }
+  .result.wait .result-headline    { color: var(--amber); }
+  .result.careful .result-headline { color: var(--red-warn); }
+  .result-time       { font-family: 'Fraunces', serif; font-size: 42px; font-weight: 300; color: var(--deep); margin: 16px 0 4px; line-height: 1; }
+  .result-time-label { font-size: 13px; color: var(--soft); }
+  .result-detail     { font-size: 14px; color: var(--mid); line-height: 1.6; margin-top: 12px; text-align: justify; }
+  .divider { height: 1px; background: rgba(196,168,152,0.25); margin: 16px 0; }
+
+  .result.nocalc { display: block; background: var(--cream); border: 1.5px solid rgba(196,168,152,0.4); }
+  .result.nocalc .result-headline { color: var(--mid); }
+  .result-estimate { font-size: 12px; color: var(--mid); line-height: 1.6; margin-top: 12px; }
+  .result-estimate:empty { display: none; }
+  .hint { font-size: 12px; color: var(--mid); line-height: 1.5; margin-bottom: 12px; }
+  
+  /* ── Info sections ── */
+  .info-section { background: var(--warm-white); border-radius: 20px; padding: 26px 22px; margin-bottom: 14px; box-shadow: 0 2px 16px rgba(61,43,31,0.06); border: 1px solid rgba(196,168,152,0.2); }
+  .info-section h2 { font-family: 'Fraunces', serif; font-weight: 300; font-size: 20px; color: var(--deep); margin-bottom: 10px; line-height: 1.3; }
+  .info-section h2 em { font-style: italic; color: var(--terracota); }
+  .info-section h3 { font-family: 'Fraunces', serif; font-weight: 400; font-size: 16px; color: var(--deep); margin: 18px 0 7px; line-height: 1.3; }
+  .info-section p { font-size: 13px; color: var(--mid); line-height: 1.75; margin-bottom: 10px; font-weight: 300; text-align: justify; }
+  .info-section p:last-child { margin-bottom: 0; }
+  .info-section strong { color: var(--deep); font-weight: 500; }
+  .info-section em { font-style: italic; }
+  .info-divider { height: 1px; background: rgba(196,168,152,0.2); margin: 18px 0; }
+
+  @media (min-width: 640px) {
+    .info-section { padding: 32px 28px; }
+    .info-grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 0 32px; }
+    .info-grid-2 .info-divider { grid-column: 1 / -1; }
+  }
+
+  /* ── Table ── */
+  .table-wrap { overflow-x: auto; margin: 12px 0 6px; border-radius: 12px; border: 1px solid rgba(196,168,152,0.2); }
+  .ube-table { width: 100%; border-collapse: collapse; font-size: 12px; }
+  .ube-table thead th { font-size: 10px; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; color: var(--soft); padding: 8px 10px; text-align: left; border-bottom: 1px solid rgba(196,168,152,0.3); background: var(--cream); }
+  .ube-table tbody td { padding: 8px 10px; font-size: 12px; color: var(--mid); border-bottom: 1px solid rgba(196,168,152,0.12); vertical-align: top; line-height: 1.5; }
+  .ube-table tbody td:first-child { font-weight: 500; color: var(--deep); white-space: nowrap; }
+  .ube-table tbody tr:last-child td { border-bottom: none; }
+
+  .wait-table { font-variant-numeric: tabular-nums; }
+  .wait-table thead th { white-space: nowrap; }
+  .wait-table tbody th { padding: 8px 10px; font-size: 12px; font-weight: 500; color: var(--deep); text-align: left; white-space: nowrap; border-bottom: 1px solid rgba(196,168,152,0.12); }
+  .wait-table tbody td:first-child { font-weight: 400; color: var(--mid); }
+  .wait-table tbody tr:last-child th { border-bottom: none; }
+  @media (max-width: 430px) { .wait-table thead th { letter-spacing: 0; } .wait-table thead th, .wait-table tbody th, .wait-table tbody td { padding: 8px 5px; } }
+
+  /* ── Sources ── */
+  .sources-section { background: var(--warm-white); border-radius: 20px; padding: 22px 20px; margin-bottom: 14px; box-shadow: 0 2px 16px rgba(61,43,31,0.06); border: 1px solid rgba(196,168,152,0.2); }
+  .sources-section h2 { font-family: 'Fraunces', serif; font-weight: 300; font-size: 16px; color: var(--deep); margin-bottom: 12px; }
+  .sources-list { display: flex; flex-direction: column; gap: 8px; }
+  .source-item { display: flex; align-items: center; gap: 10px; font-size: 13px; color: var(--mid); }
+  .source-item a { color: var(--terracota); text-decoration: none; font-weight: 500; transition: color 0.2s; }
+  .source-item a:hover { color: #b56a4e; }
+
+  /* ── Disclaimer ── */
+  .disclaimer { font-size: 11px; color: var(--soft); text-align: center; line-height: 1.6; margin-top: 24px; padding: 0 8px; }
+{% endraw %}{% endblock %}
+
+{% block contenido %}{% raw %}
+  <header>
+    <span class="badge">Lactancia &amp; alcohol</span>
+    <h1>¿Puedo dar el <em>pecho</em> ya?</h1>
+    <p class="subtitle">Calcula cuándo has eliminado el alcohol y puedes amamantar sin preocuparte.</p>
+  </header>
+
+  <div class="page-grid" id="page-grid">
+    <div class="left-col">
+
+      <div class="card">
+        <div class="section-label">Tu peso</div>
+        <p class="hint">La tabla cubre de 40,8 a 95,3 kg.</p>
+        <div class="weight-input-wrap">
+          <input type="number" id="weight" placeholder="Escribe tu peso" min="40.8" max="95.3" step="0.1" aria-label="Tu peso en kilogramos">
+          <span class="unit">kg</span>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="section-label">¿Qué has bebido?</div>
+        <div class="drinks-grid" id="drinks-grid"></div>
+      </div>
+
+      <div class="card">
+        <div class="section-label">Tiempo desde que empezaste a beber</div>
+        <p class="hint">Cuenta desde la primera copa, no desde la última.</p>
+        <div class="time-row">
+          <div class="time-input-group">
+            <label for="hours">Horas transcurridas desde que empezaste a beber</label>
+            <div class="weight-input-wrap">
+              <input type="number" id="hours" placeholder="0" min="0" max="48" aria-label="Horas transcurridas desde que empezaste a beber">
+              <span class="unit">h</span>
+            </div>
+          </div>
+          <div class="time-input-group">
+            <label for="minutes">Minutos transcurridos desde que empezaste a beber</label>
+            <div class="weight-input-wrap">
+              <input type="number" id="minutes" placeholder="0" min="0" max="59" aria-label="Minutos transcurridos desde que empezaste a beber">
+              <span class="unit">m</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <button class="cta-btn" onclick="calculate()" aria-label="Calcular tiempo de espera para dar el pecho">Calcular ahora</button>
+      <button class="reset-btn" id="reset-btn" onclick="resetAll()" aria-label="Volver a calcular desde el principio">↩ Volver a calcular</button>
+
+    </div><!-- /left-col -->
+
+    <div class="right-col">
+      <div class="result" id="result">
+        <span class="result-emoji" id="result-emoji"></span>
+        <div class="result-headline" id="result-headline"></div>
+        <div class="result-time" id="result-time"></div>
+        <div class="result-time-label" id="result-time-label"></div>
+        <div class="divider"></div>
+        <div class="result-detail" id="result-detail"></div>
+        <div class="result-estimate" id="result-estimate"></div>
+        <div class="result-estimate" id="result-aap"></div>
+      </div>
+    </div><!-- /right-col -->
+
+  </div><!-- /page-grid -->
+
+  <script defer src="/compartir.js"></script>
+
+  <!-- Tabla de espera: mismas cifras que calcularEspera (lo comprueba el test) -->
+  <div class="info-section" id="tabla" style="margin-top:14px">
+    <h2>Tabla de alcohol y lactancia: <em>cuántas horas esperar</em></h2>
+    <p>Busca tu peso y cuántas bebidas has tomado. El tiempo va en horas:minutos y se cuenta desde que empezaste a beber: 2:20 son 2 horas y 20 minutos. Si tu peso está entre dos filas, mira la de menos peso, que es la que más espera da.</p>
+    <div class="table-wrap">
+      <table class="ube-table wait-table">
+        <thead><tr><th scope="col">Tu peso</th><th scope="col">1 beb.</th><th scope="col">2 beb.</th><th scope="col">3 beb.</th><th scope="col">4 beb.</th><th scope="col">5 beb.</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">40,8 kg</th><td>2:51</td><td>5:41</td><td>8:31</td><td>11:21</td><td>14:12</td></tr>
+          <tr><th scope="row">45,4 kg</th><td>2:43</td><td>5:26</td><td>8:09</td><td>10:52</td><td>13:35</td></tr>
+          <tr><th scope="row">49,9 kg</th><td>2:37</td><td>5:13</td><td>7:50</td><td>10:26</td><td>13:02</td></tr>
+          <tr><th scope="row">54,4 kg</th><td>2:31</td><td>5:01</td><td>7:31</td><td>10:02</td><td>12:32</td></tr>
+          <tr><th scope="row">59,0 kg</th><td>2:25</td><td>4:50</td><td>7:14</td><td>9:39</td><td>12:03</td></tr>
+          <tr><th scope="row">63,5 kg</th><td>2:20</td><td>4:39</td><td>6:59</td><td>9:18</td><td>11:37</td></tr>
+          <tr><th scope="row">68,0 kg</th><td>2:15</td><td>4:30</td><td>6:44</td><td>8:59</td><td>11:13</td></tr>
+          <tr><th scope="row">72,6 kg</th><td>2:10</td><td>4:20</td><td>6:30</td><td>8:40</td><td>10:50</td></tr>
+          <tr><th scope="row">77,1 kg</th><td>2:06</td><td>4:12</td><td>6:18</td><td>8:23</td><td>10:29</td></tr>
+          <tr><th scope="row">81,6 kg</th><td>2:02</td><td>4:04</td><td>6:06</td><td>8:08</td><td>10:09</td></tr>
+          <tr><th scope="row">86,2 kg</th><td>1:58*</td><td>3:56</td><td>5:54</td><td>7:52</td><td>9:50</td></tr>
+          <tr><th scope="row">90,7 kg</th><td>1:55*</td><td>3:50</td><td>5:44</td><td>7:39</td><td>9:33</td></tr>
+          <tr><th scope="row">95,3 kg</th><td>1:52*</td><td>3:43</td><td>5:34</td><td>7:25</td><td>9:16</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p><strong>1 bebida</strong> equivale, más o menos, a un botellín de cerveza (330 ml) o a una medida de destilado (40 ml). Una copa de vino de 100 ml es algo menos. Para tu caso exacto, usa la calculadora de arriba.</p>
+    <p><strong>Y al menos 2 horas desde la última bebida:</strong> la Academia Americana de Pediatría (AAP), de Estados Unidos, indica esperar 2 horas desde la última bebida. Si esa hora llega más tarde que la de la tabla, espera hasta entonces; en las casillas con * pasa siempre. La AAP recomienda evitar el alcohol durante la lactancia.</p>
+    <p>Son las cifras de la Tabla 1 de Koren (2002) tal como las da la calculadora: por el redondeo pueden salir 1 o 2 minutos más que en el artículo.</p>
+  </div>
+
+  <!-- Secciones informativas -->
+  <div class="info-section">
+    <div class="info-grid-2">
+      <div>
+        <h2>Alcohol y lactancia: <em>qué calcula esta herramienta</em></h2>
+        <p>Esta calculadora reproduce la Tabla 1 de un artículo de Koren publicado en Canadian Family Physician en 2002. La tabla indica cuánto tarda en desaparecer el alcohol de la leche materna desde que empieza la bebida, según el peso de la madre y el número de bebidas.</p>
+        <p>Parte de dos supuestos: una eliminación constante de alcohol de 15 mg/dL por hora y una mujer de estatura media, 1,62 m. Es una fuente canadiense, no una normativa española, y un cálculo basado en supuestos: no mide tu alcoholemia real.</p>
+      </div>
+      <div>
+        <h2>Cómo se calcula <em>el tiempo de espera</em></h2>
+        <p>Para reproducir la tabla, babyFAQ calcula el agua corporal total con la fórmula de Watson para mujeres (altura de 1,62 m) y reparte el alcohol ingerido en ese volumen, eliminándolo a 15 mg/dL por hora. El tiempo se cuenta desde el comienzo de la bebida.</p>
+        <p>Para pesos que no aparecen como fila de la tabla y para consumos entre dos columnas, el valor sale de la misma fórmula y se marca como estimación de babyFAQ.</p>
+        <h3>Equivalencias aproximadas en bebidas estándar</h3>
+        <p>Koren no indica los gramos de una bebida estándar: babyFAQ usa 13,45 g, un valor ajustado para que la fórmula reproduzca la tabla (estimación de babyFAQ). Las equivalencias de abajo son un cálculo de babyFAQ (ml × graduación × 0,789 g/ml ÷ 13,45 g).</p>
+        <div class="table-wrap">
+          <table class="ube-table">
+            <thead><tr><th>Bebida</th><th>Cantidad</th><th>Grad.</th><th>Bebidas estándar (est.)</th></tr></thead>
+            <tbody>
+              <tr><td>Cerveza</td><td>1 caña (200 ml)</td><td>5 %</td><td>~0,59</td></tr>
+              <tr><td>Cerveza</td><td>1 botellín (330 ml)</td><td>5,5 %</td><td>~1,06</td></tr>
+              <tr><td>Vino</td><td>1 copa (100 ml)</td><td>13 %</td><td>~0,76</td></tr>
+              <tr><td>Cava</td><td>1 copa (100 ml)</td><td>11,5 %</td><td>~0,67</td></tr>
+              <tr><td>Destilado</td><td>1 medida (40 ml)</td><td>40 %</td><td>~0,94</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+      <div class="info-divider"></div>
+      <div style="grid-column: 1 / -1;">
+        <h2>Preguntas <em>frecuentes</em></h2>{% endraw %}{%- for p in faq %}
+        <h3>{{ p.q }}</h3>
+        <p>{{ p.a | safe }}</p>
+{%- endfor %}{% raw %}
+      </div>
+    </div>
+  </div>
+
+  <!-- Fuentes consultadas -->
+  <div class="sources-section">
+    <h2>📚 Fuentes consultadas</h2>
+    <div class="sources-list">
+      <div class="source-item">📖 <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC2213923" target="_blank" rel="noopener">Koren G. (2002), Canadian Family Physician 48:39-41</a>: tiempo hasta la eliminación del alcohol de la leche materna (fuente canadiense)</div>
+      <div class="source-item">📖 <a href="https://www.healthychildren.org/English/ages-stages/baby/breastfeeding/Pages/Alcohol-Breast-Milk.aspx" target="_blank" rel="noopener">AAP, HealthyChildren.org: alcohol y leche materna</a>: 2 horas desde la última bebida y evitar el alcohol (en inglés, fuente estadounidense)</div>
+    </div>
+  </div>
+
+<!-- Herramientas relacionadas -->
+<div style="margin-top:14px; margin-bottom:14px;">
+  <p style="font-size:11px;font-weight:500;letter-spacing:0.1em;text-transform:uppercase;color:var(--soft);margin-bottom:14px;">Herramientas relacionadas</p>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+    <a href="/tomas-leche.html" style="background:var(--warm-white);border-radius:16px;padding:16px 14px;text-decoration:none;border:1px solid rgba(196,168,152,0.22);display:block;transition:border-color 0.2s;" onmouseover="this.style.borderColor='var(--terracota)'" onmouseout="this.style.borderColor='rgba(196,168,152,0.22)'">
+      <span style="font-size:20px;display:block;margin-bottom:6px;">🍼</span>
+      <span style="font-size:13px;font-weight:500;color:var(--deep);display:block;margin-bottom:3px;">ml por toma</span>
+      <span style="font-size:12px;color:var(--mid);font-weight:300;">Cuánta leche necesita según edad y peso</span>
+    </a>
+    <a href="/alimentos-edad.html" style="background:var(--warm-white);border-radius:16px;padding:16px 14px;text-decoration:none;border:1px solid rgba(196,168,152,0.22);display:block;transition:border-color 0.2s;" onmouseover="this.style.borderColor='var(--terracota)'" onmouseout="this.style.borderColor='rgba(196,168,152,0.22)'">
+      <span style="font-size:20px;display:block;margin-bottom:6px;">🥣</span>
+      <span style="font-size:13px;font-weight:500;color:var(--deep);display:block;margin-bottom:3px;">Alimentos por edad</span>
+      <span style="font-size:12px;color:var(--mid);font-weight:300;">Más de 150 alimentos con veredicto por meses</span>
+    </a>
+    <a href="/sueno-bebe.html" style="background:var(--warm-white);border-radius:16px;padding:16px 14px;text-decoration:none;border:1px solid rgba(196,168,152,0.22);display:block;transition:border-color 0.2s;" onmouseover="this.style.borderColor='var(--terracota)'" onmouseout="this.style.borderColor='rgba(196,168,152,0.22)'">
+      <span style="font-size:20px;display:block;margin-bottom:6px;">😴</span>
+      <span style="font-size:13px;font-weight:500;color:var(--deep);display:block;margin-bottom:3px;">Sueño por meses</span>
+      <span style="font-size:12px;color:var(--mid);font-weight:300;">Siestas, ventanas y horas totales</span>
+    </a>
+    <a href="/llanto-bebe.html" style="background:var(--warm-white);border-radius:16px;padding:16px 14px;text-decoration:none;border:1px solid rgba(196,168,152,0.22);display:block;transition:border-color 0.2s;" onmouseover="this.style.borderColor='var(--terracota)'" onmouseout="this.style.borderColor='rgba(196,168,152,0.22)'">
+      <span style="font-size:20px;display:block;margin-bottom:6px;">😢</span>
+      <span style="font-size:13px;font-weight:500;color:var(--deep);display:block;margin-bottom:3px;">¿Por qué llora?</span>
+      <span style="font-size:12px;color:var(--mid);font-weight:300;">Interpreta sus quejas y llantos</span>
+    </a>
+    <a href="/percentil.html" style="background:var(--warm-white);border-radius:16px;padding:16px 14px;text-decoration:none;border:1px solid rgba(196,168,152,0.22);display:block;transition:border-color 0.2s;" onmouseover="this.style.borderColor='var(--terracota)'" onmouseout="this.style.borderColor='rgba(196,168,152,0.22)'">
+      <span style="font-size:20px;display:block;margin-bottom:6px;">⚖️</span>
+      <span style="font-size:13px;font-weight:500;color:var(--deep);display:block;margin-bottom:3px;">Percentil peso y altura</span>
+      <span style="font-size:12px;color:var(--mid);font-weight:300;">Tablas OMS de 0 a 5 años</span>
+    </a>
+    <a href="/primeros-auxilios.html" style="background:var(--warm-white);border-radius:16px;padding:16px 14px;text-decoration:none;border:1px solid rgba(196,168,152,0.22);display:block;transition:border-color 0.2s;" onmouseover="this.style.borderColor='var(--terracota)'" onmouseout="this.style.borderColor='rgba(196,168,152,0.22)'">
+      <span style="font-size:20px;display:block;margin-bottom:6px;">🆘</span>
+      <span style="font-size:13px;font-weight:500;color:var(--deep);display:block;margin-bottom:3px;">Primeros auxilios</span>
+      <span style="font-size:12px;color:var(--mid);font-weight:300;">Atragantamientos y emergencias</span>
+    </a>
+  </div>
+</div>
+  
+    <p class="disclaimer">
+    Última revisión: {% endraw %}{{ ultimaRevision | fechaLarga }}{% raw %}<br><a href="/como-verificamos.html" style="color:var(--mid)">Cómo verificamos la información</a><br><br>
+    Información orientativa basada en la Tabla 1 de Koren (2002) y en la AAP, fuentes de Canadá y Estados Unidos, no normativa española. No sustituye la valoración de un profesional sanitario. Esta herramienta no recomienda beber alcohol durante la lactancia: solo calcula la espera que indica la tabla. Los resultados son estimaciones. Cada madre y cada bebé son diferentes: ante cualquier duda, consulta con tu matrona o pediatra.
+  </p>
+{% endraw %}{% endblock %}
+
+{% block script %}{% raw %}
+<script>
+function range(min,max,step,dec){const arr=[];for(let v=min;v<=max+1e-9;v=Math.round((v+step)*1e9)/1e9)arr.push(parseFloat(v.toFixed(dec)));return arr;}
+
+const DRINKS=[
+  {id:'beer',  icon:'🍺', name:'Cerveza',             mlValues:range(100,1000,10,0), defaultMl:330,  gradValues:range(2.0,8.5,0.1,1), defaultGrad:5.5},
+  {id:'wine',  icon:'🍷', name:'Vino, cava y champán', mlValues:range(20,750,10,0),   defaultMl:100,  gradValues:range(9.0,16.0,0.5,1),defaultGrad:13.0},
+  {id:'spirit',icon:'🥃', name:'Destilado / copa',     mlValues:range(20,100,5,0),    defaultMl:40,   gradValues:range(15,70,1,0),     defaultGrad:40},
+];
+
+const st={};
+
+function initState(){
+  DRINKS.forEach(d=>{
+    st[d.id]={
+      count:0,
+      mlIdx:d.mlValues.findIndex(v=>v===d.defaultMl),
+      gradIdx:d.gradValues.findIndex(v=>Math.abs(v-d.defaultGrad)<1e-6)
+    };
+  });
+}
+
+function makeHoldBtn(el,onStep){
+  let h=null,r=null,s=0;
+  function fire(){onStep(parseInt(el.dataset.dir));}
+  function start(){fire();s=1;h=setTimeout(()=>{r=setInterval(()=>{fire();s++;if(s===10){clearInterval(r);r=setInterval(fire,60);}},150);},350);}
+  function stop(){clearTimeout(h);clearInterval(r);h=r=null;s=0;el.classList.remove('pressing');}
+  el.addEventListener('touchstart',e=>{e.preventDefault();el.classList.add('pressing');start();},{passive:false});
+  el.addEventListener('touchend',stop,{passive:true});
+  el.addEventListener('touchcancel',stop,{passive:true});
+  el.addEventListener('mousedown',()=>{el.classList.add('pressing');start();});
+  el.addEventListener('mouseup',stop);
+  el.addEventListener('mouseleave',stop);
+}
+
+function buildRows(){
+  const grid=document.getElementById('drinks-grid');
+  grid.innerHTML='';
+  DRINKS.forEach(d=>{
+    const row=document.createElement('div');
+    row.className='drink-row';
+    row.id='row-'+d.id;
+    row.innerHTML=`
+      <div class="drink-top">
+        <span class="drink-icon">${d.icon}</span>
+        <span class="drink-name">${d.name}</span>
+        <div class="qty-counter">
+          <button class="qty-btn" id="qm-${d.id}" aria-label="Reducir cantidad de ${d.name}">−</button>
+          <span class="qty-val" id="qty-${d.id}">0</span>
+          <button class="qty-btn" id="qp-${d.id}" aria-label="Aumentar cantidad de ${d.name}">+</button>
+        </div>
+      </div>
+      <div class="drink-bottom">
+        <div class="hold-sel">
+          <button class="hold-btn" id="mlm-${d.id}" data-dir="-1" aria-label="Reducir cantidad en ml de ${d.name}">−</button>
+          <div class="hold-center">
+            <span class="hold-sublabel">Cantidad</span>
+            <span class="hold-val" id="mlv-${d.id}">${d.defaultMl}<span class="hold-unit">ml</span></span>
+          </div>
+          <button class="hold-btn" id="mlp-${d.id}" data-dir="1" aria-label="Aumentar cantidad en ml de ${d.name}">+</button>
+        </div>
+        <div class="hold-sel">
+          <button class="hold-btn" id="gm-${d.id}" data-dir="-1" aria-label="Reducir graduación de ${d.name}">−</button>
+          <div class="hold-center">
+            <span class="hold-sublabel">Graduación</span>
+            <span class="hold-val" id="gv-${d.id}">${d.defaultGrad.toFixed(1).replace('.', ',')}<span class="hold-unit">%</span></span>
+          </div>
+          <button class="hold-btn" id="gp-${d.id}" data-dir="1" aria-label="Aumentar graduación de ${d.name}">+</button>
+        </div>
+      </div>`;
+    grid.appendChild(row);
+    document.getElementById('qm-'+d.id).addEventListener('click',()=>changeQty(d.id,-1));
+    document.getElementById('qp-'+d.id).addEventListener('click',()=>changeQty(d.id,1));
+    makeHoldBtn(document.getElementById('mlm-'+d.id),()=>stepMl(d,-1));
+    makeHoldBtn(document.getElementById('mlp-'+d.id),()=>stepMl(d,1));
+    makeHoldBtn(document.getElementById('gm-'+d.id), ()=>stepGrad(d,-1));
+    makeHoldBtn(document.getElementById('gp-'+d.id), ()=>stepGrad(d,1));
+  });
+}
+
+function changeQty(id,delta){
+  st[id].count=Math.max(0,st[id].count+delta);
+  document.getElementById('qty-'+id).textContent=st[id].count;
+  document.getElementById('row-'+id).classList.toggle('active',st[id].count>0);
+}
+function stepMl(d,dir){
+  st[d.id].mlIdx=Math.max(0,Math.min(d.mlValues.length-1,st[d.id].mlIdx+dir));
+  document.getElementById('mlv-'+d.id).innerHTML=`${d.mlValues[st[d.id].mlIdx]}<span class="hold-unit">ml</span>`;
+}
+function stepGrad(d,dir){
+  st[d.id].gradIdx=Math.max(0,Math.min(d.gradValues.length-1,st[d.id].gradIdx+dir));
+  const v=d.gradValues[st[d.id].gradIdx];
+  const dec=(d.gradValues[1]-d.gradValues[0])<1?1:0;
+  document.getElementById('gv-'+d.id).innerHTML=`${v.toFixed(dec).replace('.', ',')}<span class="hold-unit">%</span>`;
+}
+function alcoholGrams(d){
+  const s=st[d.id];
+  return s.count*d.mlValues[s.mlIdx]*(d.gradValues[s.gradIdx]/100)*0.789;
+}
+
+// ── Cálculo: Tabla 1 de Koren 2002 (Can Fam Physician 48:39-41) ──
+// gramosBebida está calibrado contra la tabla (340 ml × 5 % × 0,789 = 13,41 g); lo verifica tests/calculadora-lactancia.spec.mjs.
+const KOREN={alturaCm:162,tasaGdLh:0.015,gramosBebida:13.45,pesoMin:40.8,pesoMax:95.3,maxBebidas:12,maxMin:1440};
+
+function calcularEspera(pesoKg,gramos,transcurridoMin){
+  const E=1e-9;
+  if(pesoKg<KOREN.pesoMin-E||pesoKg>KOREN.pesoMax+E)return{estado:'sin-calculo',motivo:'peso'};
+  const bebidas=gramos/KOREN.gramosBebida;
+  if(bebidas>KOREN.maxBebidas+E)return{estado:'sin-calculo',motivo:'bebidas',bebidas};
+  const aguaL=-2.097+0.1069*KOREN.alturaCm+0.2466*pesoKg;   // Watson, mujer
+  const volDl=aguaL/0.8*10;
+  const totalMin=gramos/(volDl*KOREN.tasaGdLh)*60;           // desde el INICIO de la bebida
+  if(Math.ceil(totalMin-E)>=KOREN.maxMin)return{estado:'sin-calculo',motivo:'duracion',bebidas,totalMin};
+  const restanteMin=totalMin-transcurridoMin;
+  const estado=restanteMin<=0?'listo':(restanteMin<=60?'espera':'todavia');
+  const porDebajo=bebidas<0.95;
+  const estimacion=porDebajo||Math.abs(bebidas-Math.round(bebidas))>0.05;
+  return{estado,bebidas,totalMin,restanteMin,estimacion,porDebajo};
+}
+
+const fmtCorto=min=>{const t=Math.ceil(min-1e-9),h=Math.floor(t/60),m=t%60;return h>0?(m>0?`${h}h ${m}m`:`${h}h`):`${m}m`;};
+const fmtLargo=min=>{const t=Math.ceil(min-1e-9),h=Math.floor(t/60),m=t%60;const a=h>0?`${h} hora${h>1?'s':''}`:'';const b=m>0?`${m} minuto${m>1?'s':''}`:'';return a&&b?`${a} y ${b}`:(a||b||'0 minutos');};
+const numEs=n=>n.toFixed(1).replace('.',',');
+
+function calculate(){
+  const weight=parseFloat(document.getElementById('weight').value);
+  const elapsedMin=(parseFloat(document.getElementById('hours').value)||0)*60+(parseFloat(document.getElementById('minutes').value)||0);
+  if(!weight||weight<=0){alert('Introduce tu peso en kg para continuar.');document.getElementById('weight').focus();return;}
+  const totalAlcohol=DRINKS.reduce((s,d)=>s+alcoholGrams(d),0);
+  if(totalAlcohol===0){alert('Selecciona al menos una bebida.');return;}
+
+  const r=calcularEspera(weight,totalAlcohol,elapsedMin);
+  const result=document.getElementById('result');
+  const emoji=document.getElementById('result-emoji');
+  const headline=document.getElementById('result-headline');
+  const timeEl=document.getElementById('result-time');
+  const timeLbl=document.getElementById('result-time-label');
+  const detail=document.getElementById('result-detail');
+  const est=document.getElementById('result-estimate');
+
+  result.className='result';
+  est.textContent='';
+  const aap=document.getElementById('result-aap');
+  aap.textContent='';
+  timeEl.textContent='';timeLbl.textContent='';
+
+  if(r.estado==='sin-calculo'){
+    result.classList.add('nocalc');
+    emoji.textContent='ℹ️';
+    headline.textContent='Sin cálculo para este caso';
+    detail.textContent={
+      peso:'La tabla de Koren solo cubre pesos de 40,8 a 95,3 kg, así que no calculamos nada fuera de ese rango.',
+      bebidas:'La tabla llega hasta 12 bebidas estándar; con más no calculamos nada. Consulta con tu matrona o pediatra.',
+      duracion:'Para este peso y este consumo la tabla de Koren no da cifra (24 horas o más). Consulta con tu matrona o pediatra.'
+    }[r.motivo];
+  } else {
+    const n=numEs(r.bebidas);
+    aap.textContent='Además, la Academia Americana de Pediatría (AAP) indica esperar 2 horas desde la última bebida. Si esa hora llega más tarde, espera hasta entonces.';
+    if(r.estado==='listo'){
+      result.classList.add('safe');
+      emoji.textContent='⏱️';
+      headline.textContent='Ya ha pasado el tiempo de la tabla';
+      detail.textContent=`Según la tabla de Koren (2002), con ${n} bebidas estándar y tu peso el alcohol ya habría desaparecido de la leche. Es una estimación para una mujer de 1,62 m, no una medición de tu alcoholemia.`;
+    } else {
+      result.classList.add(r.estado==='espera'?'wait':'careful');
+      emoji.textContent=r.estado==='espera'?'⏳':'⚠️';
+      headline.textContent=r.estado==='espera'?'Espera un poco más':'Todavía no';
+      timeEl.textContent=fmtCorto(r.restanteMin);
+      timeLbl.textContent='para que desaparezca el alcohol de la leche, según la tabla';
+      detail.textContent=`Con ${n} bebidas estándar y tu peso, la tabla de Koren indica ${fmtLargo(r.totalMin)} desde que empezaste a beber. Ya han pasado ${fmtLargo(elapsedMin)}.`;
+    }
+    if(r.estimacion)est.textContent=r.porDebajo
+      ?`Estimación de babyFAQ: tu consumo equivale a ${n} bebidas estándar, por debajo de la primera columna de la tabla (1 bebida). Se calcula por proporcionalidad.`
+      :`Estimación de babyFAQ: tu consumo equivale a ${n} bebidas estándar, entre dos columnas de la tabla.`;
+  }
+
+  document.getElementById('page-grid').classList.add('has-result');
+  document.getElementById('reset-btn').classList.add('visible');
+  result.scrollIntoView({behavior:'smooth',block:'nearest'});
+}
+
+function resetAll(){
+  initState();
+  document.getElementById('weight').value='';
+  document.getElementById('hours').value='';
+  document.getElementById('minutes').value='';
+  document.getElementById('result').className='result';
+  document.getElementById('reset-btn').classList.remove('visible');
+  // Volver a centrado single-column
+  document.getElementById('page-grid').classList.remove('has-result');
+  buildRows();
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+initState();
+buildRows();
+</script>
+{% endraw %}{% endblock %}
