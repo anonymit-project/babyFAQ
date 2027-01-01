@@ -1,0 +1,43 @@
+{
+  "sustituciones": [],
+  "cssSustituciones": [
+    [
+      ".subtitle { font-size:13px; color:var(--mid); line-height:1.6; font-weight:300; max-width:360px; margin:0 auto; }",
+      ".subtitle { font-size:13px; color:var(--mid); line-height:1.6; font-weight:300; max-width:360px; margin:0 auto; text-align:center; }"
+    ]
+  ],
+  "cssPropsAdmitidas": {
+    "h1": [
+      "color"
+    ]
+  },
+  "textosObligatorios": [
+    "Última revisión: 18 de noviembre de 2026",
+    "Fuentes consultadas",
+    "Orientación de babyFAQ, no oficial",
+    "La AAP no da una cifra de temperatura",
+    "Sigue siempre la etiqueta de tu saco",
+    "No sustituye"
+  ],
+  "retirados": [
+    "azulad",
+    "moteada",
+    "calcetines",
+    "ventilador",
+    "más vendido",
+    "termorregulación"
+  ],
+  "portadas": [],
+  "enlacesObligatorios": [
+    "https://aepap.org/wp-content/uploads/2024/02/PSI-Consejos-generales-por-tramos-de-edad.pdf",
+    "https://www.aap.org/en/patient-care/safe-sleep/",
+    "https://publications.aap.org/pediatrics/article/150/1/e2022057990/188304/Sleep-Related-Infant-Deaths-Updated-2022?autologincheck=redirected",
+    "https://www.lullabytrust.org.uk/baby-safety/baby-product-information/dress-your-baby-for-sleep/"
+  ],
+  "metaSoloEnGenerado": [],
+  "cssExacto": false,
+  "mediaSoloEnGenerado": [
+    "@media (min-width: 480px)",
+    "@media (min-width: 640px)"
+  ]
+}
