@@ -9,7 +9,7 @@ async function open(page, hora = '2026-12-30T18:00:00') {
   // Bloquea Analytics y fuentes: los tests no deben contar como visitas en GA4.
   await page.route(/googletagmanager\.com|google-analytics\.com|fonts\.(googleapis|gstatic)\.com/, r => r.abort());
   await page.clock.install({ time: new Date(hora) });
-  await page.goto(pathToFileURL(path.resolve('tamano-bebe.html')).href, { waitUntil: 'domcontentloaded' });
+  await page.goto(pathToFileURL(path.resolve('_site/tamano-bebe.html')).href, { waitUntil: 'domcontentloaded' });
   await page.clock.runFor(200);
 }
 const ve = async (page, w) => { await page.evaluate(n => render(n, false), w); await page.clock.runFor(200); };

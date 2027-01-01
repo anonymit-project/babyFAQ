@@ -1,0 +1,47 @@
+{
+  "sustituciones": [],
+  "cssSustituciones": [
+    [
+      ".subtitle { font-size: 13px; color: var(--mid); max-width: 340px; margin: 0 auto; line-height: 1.6; text-align: justify; }",
+      ".subtitle { font-size: 13px; color: var(--mid); max-width: 340px; margin: 0 auto; line-height: 1.6; text-align: justify; font-weight: 400; } div.noise { display: none; }"
+    ]
+  ],
+  "textosObligatorios": [
+    "Última revisión: 30 de diciembre de 2026",
+    "Fuentes consultadas",
+    "las cifras del NHS (Reino Unido)",
+    "tablas de la OMS (2017)",
+    "Comparación orientativa de babyFAQ",
+    "Llama ya a tu matrona o a la maternidad",
+    "No sustituye"
+  ],
+  "retirados": [],
+  "portadas": [
+    "https://sego.es",
+    "https://www.sanidad.gob.es",
+    "https://www.nhs.uk"
+  ],
+  "enlacesObligatorios": [
+    "https://pmc.ncbi.nlm.nih.gov/articles/PMC5261648/",
+    "https://www.nhs.uk/best-start-in-life/pregnancy/week-by-week-guide-to-pregnancy/",
+    "https://www.nhs.uk/pregnancy/keeping-well/your-babys-movements/",
+    "https://sego.es/documentos/progresos/v61-2018/n5/GAP_Control%20prenatal%20del%20embarazo%20normal_6105.pdf",
+    "https://bibliotecavirtual.sego.es/uploads/app/1297/elements/file/file1680162423.pdf",
+    "https://sego.es/documentos/progresos/v63-2020/n5/GAP-Parto_pretermino_2020.pdf",
+    "https://www.sanidad.gob.es/estadEstudios/estadisticas/normalizacion/CIE10/2020_Cuaderno_N10_Monogr_de_Obstetr_y_Act_COVID19.pdf",
+    "https://www.sanidad.gob.es/organizacion/sns/planCalidadSNS/pdf/equidad/guiaPracParMujer.pdf",
+    "https://pmc.ncbi.nlm.nih.gov/articles/PMC3777570/"
+  ],
+  "metaSoloEnGenerado": [],
+  "cssExacto": false,
+  "cssPropsAdmitidas": {
+    "body": [
+      "background"
+    ]
+  },
+  "cssSelectoresAdmitidos": [
+    "*",
+    ".blob",
+    ".noise"
+  ]
+}

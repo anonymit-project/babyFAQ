@@ -8,7 +8,7 @@ async function open(page, hoy = HOY) {
   // Bloquea Analytics y fuentes: los tests no deben contar como visitas en GA4.
   await page.route(/googletagmanager\.com|google-analytics\.com|fonts\.(googleapis|gstatic)\.com/, r => r.abort());
   await page.clock.setFixedTime(new Date(hoy));
-  await page.goto(pathToFileURL(path.resolve('fecha-parto.html')).href, { waitUntil: 'domcontentloaded' });
+  await page.goto(pathToFileURL(path.resolve('_site/fecha-parto.html')).href, { waitUntil: 'domcontentloaded' });
 }
 // Fecha ISO de hace n días respecto a HOY, calculada en UTC (independiente del código de la página).
 const hace = n => new Date(Date.UTC(2027, 5, 15) - n * 86400000).toISOString().slice(0, 10);

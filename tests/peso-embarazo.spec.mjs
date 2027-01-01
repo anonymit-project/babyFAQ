@@ -5,7 +5,7 @@ import path from 'node:path';
 async function open(page) {
   // Bloquea Analytics y fuentes: los tests no deben contar como visitas en GA4.
   await page.route(/googletagmanager\.com|google-analytics\.com|fonts\.(googleapis|gstatic)\.com/, r => r.abort());
-  await page.goto(pathToFileURL(path.resolve('peso-embarazo.html')).href, { waitUntil: 'domcontentloaded' });
+  await page.goto(pathToFileURL(path.resolve('_site/peso-embarazo.html')).href, { waitUntil: 'domcontentloaded' });
 }
 const poner = async (page, peso, altura, semana) => {
   await page.locator('#valPeso').fill(String(peso));

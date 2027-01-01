@@ -1,0 +1,30 @@
+{
+  "permalink": "/fecha-parto.html",
+  "oscuro": true,
+  "title": "Calculadora fecha probable de parto · Semanas de embarazo · babyFAQ",
+  "description": "Calcula tu fecha probable de parto con la última regla y la duración de tu ciclo. Mira tus semanas, el trimestre y las fechas de tus ecografías.",
+  "ogDescription": "Introduce la fecha de tu última regla y calcula la fecha probable de parto, las semanas de embarazo, el trimestre y los hitos más importantes.",
+  "ultimaRevision": "2026-12-29",
+  "faq": [
+    {
+      "q": "¿Cómo se calcula la fecha probable de parto?",
+      "a": "Se suman 280 días (40 semanas) al primer día de la última regla. Si tu ciclo no es de 28 días, esta calculadora suma o resta la diferencia: con un ciclo de 30 días, la fecha se retrasa 2 días."
+    },
+    {
+      "q": "¿Qué pasa si la ecografía da otra fecha?",
+      "a": "Vale la que te indique tu equipo médico. La SEGO recomienda cambiar las semanas de embarazo si la ecografía del primer trimestre y la última regla se diferencian en más de 5 días."
+    },
+    {
+      "q": "¿Nacen muchos bebés justo en la fecha prevista?",
+      "a": "No. Un artículo de investigadores de los NIH (Estados Unidos) recoge que solo el 4 % de las mujeres da a luz a los 280 días, y que el 70 % lo hace a menos de 10 días de la fecha prevista."
+    },
+    {
+      "q": "¿Y si no recuerdo la fecha de la última regla o mis ciclos son irregulares?",
+      "a": "El resultado será poco fiable. Díselo a tu matrona o a tu médico: la ecografía del primer trimestre permite calcular las semanas midiendo al bebé."
+    },
+    {
+      "q": "¿Sirve para un embarazo por fecundación in vitro?",
+      "a": "No. Según la SEGO, en reproducción asistida se cuenta desde el día de la transferencia y la edad que tenía el embrión. Pide la fecha en tu clínica."
+    }
+  ]
+}

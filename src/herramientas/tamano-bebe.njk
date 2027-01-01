@@ -1,0 +1,706 @@
+{% extends "layouts/herramienta.njk" %}
+
+{% block jsonld %}{% raw %}
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Tamaño del bebé por semanas de embarazo",
+    "description": "Consulta a qué fruta equivale tu bebé cada semana del embarazo. Peso, longitud y desarrollo fetal semana a semana, de la semana 4 a la 40.",
+    "url": "https://babyfaq.es/tamano-bebe.html",
+    "applicationCategory": "HealthApplication",
+    "inLanguage": "es",
+    "publisher": {
+      "@type": "Organization",
+      "name": "babyFAQ"
+    }
+  }
+  </script>
+{% endraw %}{% endblock %}
+
+{% block css %}{% raw %}
+    :root {
+      --cream: #fdf6ee;
+      --warm-white: #fffcf8;
+      --blush: #f2c4b0;
+      --terracota: #c97a5e;
+      --deep: #3d2b1f;
+      --mid: #7a5c4e;
+      --soft: #c4a898;
+      --amber: #c4832a;
+      --amber-light: #fef3e2;
+      --amber-mid: #e6a84e;
+      --amber-pale: #fdf8f0;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background-color: var(--cream);
+      color: var(--deep);
+      font-family: 'DM Sans', sans-serif;
+      min-height: 100vh;
+      position: relative;
+      overflow-x: hidden;
+    }
+
+    body::before {
+      content: '';
+      position: fixed; inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
+      opacity: 0.025; pointer-events: none; z-index: 0;
+    }
+
+    .blob-1, .blob-2 {
+      position: fixed; border-radius: 50%;
+      filter: blur(80px); pointer-events: none; z-index: 0;
+    }
+    .blob-1 { width: 340px; height: 340px; background: #fde8b8; top: -100px; right: -80px; opacity: 0.5; }
+    .blob-2 { width: 280px; height: 280px; background: var(--blush); bottom: 40px; left: -70px; opacity: 0.28; }
+
+    .container {
+      max-width: 440px; margin: 0 auto;
+      padding: 40px 20px 64px;
+      position: relative; z-index: 1;
+    }
+
+    /* ── Back link ── */
+    .back-link {
+      display: inline-flex; align-items: center; gap: 6px;
+      font-size: 13px; color: var(--soft); text-decoration: none;
+      margin-bottom: 28px; transition: color 0.2s;
+    }
+    .back-link:hover { color: var(--terracota); }
+
+    /* ── Header ── */
+    header { text-align: center; margin-bottom: 28px; animation: fadeUp 0.5s ease both; }
+
+    .badge {
+      display: inline-block; font-size: 11px; font-weight: 500;
+      letter-spacing: 0.1em; text-transform: uppercase;
+      color: var(--amber); background: var(--amber-light);
+      border: 1px solid rgba(196,131,42,0.2);
+      border-radius: 20px; padding: 4px 12px; margin-bottom: 14px;
+    }
+
+    h1 {
+      font-family: 'Fraunces', serif; font-weight: 300;
+      font-size: 28px; line-height: 1.2; color: var(--deep); margin-bottom: 10px;
+    }
+    h1 em { font-style: italic; color: var(--amber); }
+
+    .subtitle {
+      font-size: 13px; color: var(--mid); max-width: 340px;
+      margin: 0 auto; line-height: 1.6; text-align: justify; font-weight: 400;
+    }
+    /* El grano del fondo ya lo pone body::before: sin esto saldría dos veces */
+    div.noise { display: none; }
+
+    @keyframes fadeUp { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+    @keyframes fruitPop {
+      0%   { transform: scale(0.5) rotate(-8deg); opacity: 0; }
+      60%  { transform: scale(1.12) rotate(3deg); opacity: 1; }
+      100% { transform: scale(1) rotate(0deg); opacity: 1; }
+    }
+
+    @media (min-width: 480px) { h1 { font-size: 34px; } .subtitle { font-size: 14px; } }
+    @media (min-width: 640px) {
+      h1 { font-size: 38px; }
+      .container { max-width: 860px; padding: 56px 40px 80px; }
+      .blob-1 { width: 460px; height: 460px; top: -180px; right: -160px; opacity: 0.22; }
+      .blob-2 { width: 380px; height: 380px; bottom: -100px; left: -160px; opacity: 0.14; }
+      .desktop-grid {
+        display: grid;
+        grid-template-columns: 1fr 380px;
+        gap: 24px;
+        align-items: start;
+      }
+      .desktop-right { position: sticky; top: 28px; }
+      .info-two-col {
+        display: grid; grid-template-columns: 1fr 1fr; gap: 16px;
+      }
+      .info-two-col .info-card:last-child:nth-child(odd) { grid-column: 1 / -1; }
+    }
+
+    /* ── Date row ── */
+    .date-row {
+      display: flex; align-items: center; gap: 10px;
+      background: var(--warm-white); border-radius: 16px;
+      border: 1px solid rgba(196,168,152,0.25);
+      box-shadow: 0 2px 12px rgba(61,43,31,0.06);
+      padding: 14px 18px; margin-bottom: 14px;
+      animation: fadeUp 0.5s 0.05s ease both;
+    }
+    .date-row label { font-size: 12px; color: var(--mid); white-space: nowrap; flex-shrink: 0; }
+    .date-row input[type="date"] {
+      flex: 1; border: none; background: transparent;
+      font-family: 'DM Sans', sans-serif; font-size: 13px;
+      color: var(--deep); outline: none; cursor: pointer; min-width: 0;
+    }
+    .date-row input[type="date"]::-webkit-calendar-picker-indicator { opacity: 0.5; }
+    .date-jump-btn {
+      padding: 7px 14px; border-radius: 10px;
+      background: var(--amber); color: white; border: none;
+      font-family: 'DM Sans', sans-serif; font-size: 12px; font-weight: 600;
+      cursor: pointer; white-space: nowrap;
+      transition: background 0.15s, transform 0.1s;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .date-jump-btn:active { transform: scale(0.96); }
+    .date-jump-btn:hover  { background: #a86c1e; }
+
+    /* ── Trimester pills ── */
+    .trimester-pills {
+      display: flex; gap: 6px; margin-bottom: 14px;
+      animation: fadeUp 0.5s 0.08s ease both;
+    }
+    .t-pill {
+      flex: 1; padding: 8px 6px; border-radius: 12px;
+      border: 1.5px solid rgba(196,168,152,0.3);
+      background: var(--warm-white);
+      font-family: 'DM Sans', sans-serif; font-size: 11px;
+      font-weight: 500; color: var(--mid);
+      cursor: pointer; text-align: center; transition: all 0.2s;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .t-pill:hover { border-color: var(--amber-mid); color: var(--amber); }
+    .t-pill.active { background: var(--amber); border-color: var(--amber); color: white; }
+
+    /* ── Week selector ── */
+    .week-selector {
+      display: flex; align-items: center; justify-content: center;
+      gap: 16px; margin-bottom: 18px;
+      animation: fadeUp 0.5s 0.1s ease both;
+    }
+    .week-btn {
+      width: 44px; height: 44px; border-radius: 50%;
+      border: 1.5px solid rgba(196,131,42,0.3);
+      background: var(--warm-white); color: var(--amber);
+      font-size: 20px; font-weight: 400; cursor: pointer;
+      display: flex; align-items: center; justify-content: center;
+      transition: background 0.15s, transform 0.1s, border-color 0.15s;
+      -webkit-tap-highlight-color: transparent;
+      user-select: none; touch-action: none;
+    }
+    .week-btn:hover  { background: var(--amber-light); border-color: var(--amber); }
+    .week-btn:active { transform: scale(0.9); }
+    .week-display { text-align: center; min-width: 100px; }
+    .week-number {
+      font-family: 'Fraunces', serif; font-weight: 300;
+      font-size: 52px; color: var(--amber); line-height: 1; display: block;
+    }
+    .week-label {
+      font-size: 11px; font-weight: 500; letter-spacing: 0.1em;
+      text-transform: uppercase; color: var(--soft);
+    }
+
+    /* ── Fruit card ── */
+    .fruit-card {
+      background: var(--warm-white); border-radius: 20px;
+      box-shadow: 0 2px 16px rgba(61,43,31,0.07);
+      border: 1px solid rgba(196,168,152,0.25);
+      padding: 28px 24px 24px; margin-bottom: 14px;
+      text-align: center;
+      animation: fadeUp 0.5s 0.12s ease both;
+    }
+    .fruit-emoji {
+      font-size: 88px; line-height: 1; display: block; margin-bottom: 10px;
+      transition: transform 0.35s cubic-bezier(.34,1.56,.64,1), opacity 0.2s;
+    }
+    .fruit-emoji.animate { animation: fruitPop 0.4s cubic-bezier(.34,1.56,.64,1); }
+    .fruit-name {
+      font-family: 'Fraunces', serif; font-weight: 300;
+      font-size: 24px; color: var(--deep); margin-bottom: 18px; transition: opacity 0.2s;
+    }
+
+    /* Metrics */
+    .metrics { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 16px; }
+    .metric {
+      background: var(--amber-pale); border-radius: 14px;
+      padding: 12px 10px; border: 1px solid rgba(196,131,42,0.12);
+    }
+    .metric-value {
+      font-family: 'Fraunces', serif; font-weight: 300;
+      font-size: 22px; color: var(--amber); display: block; line-height: 1.1;
+    }
+    .metric-label {
+      font-size: 10px; font-weight: 500; letter-spacing: 0.08em;
+      text-transform: uppercase; color: var(--soft); display: block; margin-top: 2px;
+    }
+
+    .metric-value.sin-dato { font-family: 'DM Sans', sans-serif; font-size: 13px; line-height: 24px; color: var(--mid); }
+    .fruit-hint { font-size: 11px; color: var(--mid); margin: -14px 0 16px; }
+    .weight-range { font-size: 12px; color: var(--mid); line-height: 1.6; margin-bottom: 16px; }
+    .week-status { font-size: 12px; color: var(--mid); line-height: 1.6; text-align: center; margin-bottom: 14px; }
+    .week-status:empty { display: none; }
+    .move-note {
+      font-size: 12px; color: var(--deep); line-height: 1.6; margin-top: 14px;
+      background: var(--amber-light); border-radius: 12px; padding: 10px 12px;
+    }
+    .move-note a, .dev-source a, .info-card a { color: #8f5a14; }
+    .dev-source { font-size: 11px; color: var(--mid); margin-top: 12px; }
+
+    /* Size bar */
+    .size-bar-label {
+      display: flex; justify-content: space-between;
+      font-size: 10px; color: var(--soft);
+      text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 6px;
+    }
+    .size-bar-track {
+      height: 6px; background: rgba(196,131,42,0.12);
+      border-radius: 10px; overflow: hidden;
+    }
+    .size-bar-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--amber-mid), var(--amber));
+      border-radius: 10px; transition: width 0.5s cubic-bezier(.4,0,.2,1);
+    }
+
+    /* ── Dev card ── */
+    .dev-card {
+      background: var(--warm-white); border-radius: 20px;
+      box-shadow: 0 2px 16px rgba(61,43,31,0.07);
+      border: 1px solid rgba(196,168,152,0.25);
+      padding: 20px 22px; margin-bottom: 14px;
+      animation: fadeUp 0.5s 0.15s ease both;
+    }
+    .section-label {
+      font-size: 11px; font-weight: 500; letter-spacing: 0.1em;
+      text-transform: uppercase; color: var(--soft); margin-bottom: 10px;
+    }
+    .dev-text {
+      font-size: 14px; color: var(--mid); line-height: 1.7;
+      transition: opacity 0.2s; text-align: justify;
+    }
+    .dev-highlights { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
+    .dev-tag {
+      font-size: 11px; background: var(--amber-light); color: var(--amber);
+      border: 1px solid rgba(196,131,42,0.18);
+      border-radius: 20px; padding: 3px 10px; font-weight: 500;
+    }
+
+    /* ── Context / expand note ── */
+    .context-note {
+      background: var(--cream); border-radius: 16px;
+      border: 1px solid rgba(196,168,152,0.3);
+      padding: 18px 20px; margin-bottom: 14px;
+      animation: fadeUp 0.5s 0.2s ease both;
+    }
+    .expand-toggle {
+      width: 100%; background: none; border: none; padding: 0;
+      display: flex; align-items: center; justify-content: space-between;
+      cursor: pointer; -webkit-tap-highlight-color: transparent;
+    }
+    .expand-label {
+      font-size: 13px; font-weight: 600; color: var(--deep);
+      transition: color 0.2s; text-align: left;
+    }
+    .expand-toggle:hover .expand-label { color: var(--amber); }
+    .expand-chevron {
+      width: 18px; height: 18px; color: var(--soft);
+      transition: transform 0.25s; flex-shrink: 0;
+    }
+    .expand-body { max-height: 0; overflow: hidden; transition: max-height 0.35s ease; }
+    .expand-body.open { max-height: 640px; }
+    .expand-content { padding-top: 12px; }
+    .expand-content p {
+      font-size: 13px; color: var(--mid); line-height: 1.65;
+      margin-bottom: 8px; text-align: justify;
+    }
+    .expand-content p:last-child { margin-bottom: 0; }
+
+    /* ── Info sections ── */
+    .info-card {
+      background: var(--warm-white); border-radius: 20px;
+      box-shadow: 0 2px 16px rgba(61,43,31,0.06);
+      border: 1px solid rgba(196,168,152,0.22);
+      padding: 24px 22px; margin-bottom: 14px;
+    }
+    h2 {
+      font-family: 'Fraunces', serif; font-weight: 400;
+      font-size: 20px; color: var(--deep); margin-bottom: 10px; line-height: 1.3;
+    }
+    h2 em { font-style: italic; color: var(--amber); }
+    h3 {
+      font-family: 'Fraunces', serif; font-weight: 400;
+      font-size: 16px; color: var(--deep); margin-bottom: 6px; margin-top: 18px;
+    }
+    .info-card p {
+      font-size: 13px; color: var(--mid); line-height: 1.75;
+      margin-bottom: 12px; text-align: justify;
+    }
+    .info-card p:last-child { margin-bottom: 0; }
+    .info-card strong { color: var(--deep); font-weight: 500; }
+
+    /* ── Fuentes ── */
+    .fuentes-card {
+      background: #edf5f0; border: 1.5px solid #b2d9be;
+      border-radius: 20px; padding: 20px; margin-bottom: 14px;
+    }
+    .fuentes-title {
+      font-size: 11px; font-weight: 500; letter-spacing: 0.1em;
+      text-transform: uppercase; color: #5a8a6a; margin-bottom: 12px;
+    }
+    .fuentes-list { display: flex; flex-direction: column; gap: 8px; }
+    .fuente-item {
+      display: flex; align-items: flex-start; gap: 8px;
+      font-size: 12px; color: var(--mid); line-height: 1.5;
+    }
+    .fuente-item a { color: #5a8a6a; text-decoration: none; font-weight: 500; }
+    .fuente-item a:hover { text-decoration: underline; }
+
+    /* ── Disclaimer ── */
+    .disclaimer {
+      font-size: 11px; color: var(--soft); line-height: 1.6;
+      text-align: center; padding: 0 8px; margin-top: 8px;
+      animation: fadeUp 0.5s 0.25s ease both;
+    }
+
+    .changing { opacity: 0.3; }
+{% endraw %}{% endblock %}
+
+{% block oscuro %}
+    /* Colores propios de esta página en modo oscuro (los comunes están en la plantilla) */
+    :root { --amber: #e6b566; --amber-light: #3a2c14; --amber-mid: #b98a3c; --amber-pale: #30261a; }
+    .badge { background: var(--amber-light); color: var(--amber); }
+    .date-jump-btn, .t-pill.active { color: var(--cream); }
+    .date-jump-btn:hover { background: #efc98a; }
+    .move-note a, .dev-source a, .info-card a { color: var(--amber); }
+    .fuentes-card { background: #203027; border-color: #3f5f49; }
+    .fuentes-title, .fuente-item a { color: #95cda4; }
+{% endblock %}
+
+{% block contenido %}{% raw %}
+    <header>
+      <div class="badge">🍓 Embarazo · Desarrollo fetal</div>
+      <h1>Tu bebé semana a <em>semana</em></h1>
+      <p class="subtitle">Descubre a qué fruta equivale tu bebé y cómo se desarrolla cada semana del embarazo, de la 4 a la 40.</p>
+    </header>
+
+    <!-- Desktop grid: left col = controls | right col = fruit card (sticky) -->
+    <div class="desktop-grid">
+
+      <!-- LEFT COLUMN -->
+      <div>
+        <!-- Fecha rápida -->
+        <div class="date-row">
+          <label for="fumDate">Última regla (FUM):</label>
+          <input type="date" id="fumDate" max="" aria-label="Fecha de última menstruación">
+          <button class="date-jump-btn" onclick="jumpToMyWeek()" aria-label="Ir a mi semana de embarazo">Mi semana →</button>
+        </div>
+
+        <div class="week-status" id="weekStatus" role="status"></div>
+
+        <!-- Trimester pills -->
+        <div class="trimester-pills">
+          <button class="t-pill" onclick="setTrimester(1)" id="t1" aria-label="Ir al primer trimestre">1.er trim.</button>
+          <button class="t-pill" onclick="setTrimester(2)" id="t2" aria-label="Ir al segundo trimestre">2.º trim.</button>
+          <button class="t-pill" onclick="setTrimester(3)" id="t3" aria-label="Ir al tercer trimestre">3.er trim.</button>
+        </div>
+
+        <!-- Week selector -->
+        <div class="week-selector">
+          <button class="week-btn" id="btnMinus" aria-label="Semana anterior">−</button>
+          <div class="week-display">
+            <span class="week-number" id="weekNum">20</span>
+            <span class="week-label">semana</span>
+          </div>
+          <button class="week-btn" id="btnPlus" aria-label="Semana siguiente">+</button>
+        </div>
+
+        <!-- Dev note -->
+        <div class="dev-card">
+          <div class="section-label">Esta semana</div>
+          <div class="dev-text" id="devText"></div>
+          <div class="dev-highlights" id="devHighlights"></div>
+          <div class="move-note" id="moveNote" hidden>¿Se mueve menos que otros días, o distinto? Llama ya a tu matrona o a la maternidad, sin esperar a mañana. <a href="/patadas.html">Cuándo llamar</a></div>
+          <div class="dev-source">Fuente: <a id="devSource" href="https://www.nhs.uk/best-start-in-life/pregnancy/week-by-week-guide-to-pregnancy/" target="_blank" rel="noopener">NHS (Reino Unido), en inglés</a></div>
+        </div>
+
+        <!-- Context note -->
+        <div class="context-note">
+          <button class="expand-toggle" onclick="toggleExpand(this)" aria-expanded="false" aria-label="Cómo se mide el bebé">
+            <span class="expand-label">💡 ¿Cómo se mide el bebé?</span>
+            <svg class="expand-chevron" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M4 6l4 4 4-4"/>
+            </svg>
+          </button>
+          <div class="expand-body">
+            <div class="expand-content">
+              <p><strong>Longitud:</strong> son las cifras del NHS (Reino Unido). Hasta la semana 19 van de la cabeza a las nalgas, y desde la 20, de la cabeza a los pies. Por eso parece que crece de golpe, de 15,3 a 25,6 cm: cambia la forma de medir.</p>
+              <p><strong>Peso:</strong> es el valor central de las tablas de la OMS (2017), que empiezan en la semana 14. No se pesa al bebé: se calcula con las medidas de la cabeza, el abdomen y el fémur en la ecografía.</p>
+              <p><strong>Las frutas son una comparación orientativa de babyFAQ</strong>, no una medida. Muchas coinciden con las del NHS.</p>
+            </div>
+          </div>
+        </div>
+      </div><!-- /left col -->
+
+      <!-- RIGHT COLUMN (sticky) -->
+      <div class="desktop-right">
+        <!-- Fruit card -->
+        <div class="fruit-card">
+          <span class="fruit-emoji" id="fruitEmoji">🍌</span>
+          <div class="fruit-name" id="fruitName">Plátano</div>
+          <div class="fruit-hint">Comparación orientativa de babyFAQ</div>
+          <div class="metrics">
+            <div class="metric">
+              <span class="metric-value" id="metricLength">25,6 cm</span>
+              <span class="metric-label" id="metricLengthLabel">📏 De cabeza a pies</span>
+            </div>
+            <div class="metric">
+              <span class="metric-value" id="metricWeight">330 g</span>
+              <span class="metric-label">⚖️ Peso estimado</span>
+            </div>
+          </div>
+          <div class="weight-range" id="weightRange"></div>
+          <div class="size-bar-wrap">
+            <div class="size-bar-label">
+              <span>Semana 4</span>
+              <span>Semana 40</span>
+            </div>
+            <div class="size-bar-track">
+              <div class="size-bar-fill" id="sizeBar" style="width: 44%"></div>
+            </div>
+          </div>
+        </div>
+      </div><!-- /right col -->
+
+    </div><!-- /desktop-grid -->
+
+    <script defer src="/compartir.js"></script>
+
+    <!-- ── Secciones informativas ── -->
+    <div class="info-two-col">
+
+      <div class="info-card">
+        <h2>Cómo se cuentan las <em>semanas de embarazo</em></h2>
+        <p>Se cuentan desde el primer día de la última regla, no desde la concepción. En un ciclo de 28 días la ovulación llega hacia el día 14, según la SEGO (Sociedad Española de Ginecología y Obstetricia). Por eso el embrión tiene unas dos semanas menos de lo que dice la cuenta.</p>
+        <p>Aquí usamos semanas cumplidas: si estás de 20 semanas y 5 días, mira la semana 20. Si la ecografía te ha dado otra fecha, usa las semanas que te haya dicho tu equipo médico.</p>
+        <p>La <strong>fecha probable de parto</strong> son 280 días (40 semanas) desde la última regla. Solo un 4 % de las mujeres da a luz ese día, según un estudio de los NIH (Estados Unidos). El parto se considera a término entre las semanas 37 y 42, según el Ministerio de Sanidad. Puedes calcular la tuya en <a href="/fecha-parto.html">fecha probable de parto</a>.</p>
+      </div>
+
+      <div class="info-card">
+        <h2>Los tres <em>trimestres</em> del embarazo</h2>
+        <p>Usamos los tramos del Ministerio de Sanidad. El <strong>primer trimestre</strong> llega hasta la semana 13 + 6. Según la SEGO, los órganos se forman en las 10 primeras semanas desde la última regla.</p>
+        <p>El <strong>segundo trimestre</strong> va de la semana 14 a la 27 + 6. Incluye la ecografía que revisa cómo se está formando el bebé, entre la 18 y la 21 + 6 según la SEGO. Los primeros movimientos suelen notarse entre las semanas 16 y 24, según el NHS. Si llegas a la 24 sin haber notado nada, díselo a tu matrona.</p>
+        <p>El <strong>tercer trimestre</strong> empieza en la semana 28 y dura hasta el parto. El bebé gana peso y termina de madurar. Antes de la semana 37 el parto es prematuro.</p>
+      </div>
+
+      <div class="info-card">
+        <h2>¿Y si mi bebé pesa <em>más o menos</em>?</h2>
+        <p>El peso que ves es el del centro de la tabla: la mitad de los bebés del estudio pesaba más y la otra mitad, menos. Debajo tienes el margen en el que estaban 9 de cada 10. En la semana 32, por ejemplo, va de 1,55 a 2,28 kg.</p>
+        <p>Las tablas de la OMS salen de 1.387 embarazadas de 10 países. El propio estudio encontró diferencias entre países y dice que puede hacer falta adaptarlas a cada lugar. Tu hospital puede usar otras tablas y darte otro percentil.</p>
+        <p>Estar fuera de ese margen no es un diagnóstico, y estar dentro tampoco descarta un problema. Quien interpreta la medida es tu matrona o tu ginecólogo, con tus ecografías delante. Si te han dicho que viene grande o pequeño, pregúntales qué tabla usan y cuándo lo volverán a medir.</p>
+      </div>
+
+    </div><!-- /info-two-col -->
+
+    <!-- Fuentes consultadas -->
+    <div class="fuentes-card">
+      <div class="fuentes-title">📚 Fuentes consultadas</div>
+      <div class="fuentes-list">
+        <div class="fuente-item">📌 <span><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC5261648/" target="_blank" rel="noopener">OMS: tablas de crecimiento fetal (PLOS Medicine, 2017, en inglés)</a> — peso estimado de la semana 14 a la 40</span></div>
+        <div class="fuente-item">📌 <span><a href="https://www.nhs.uk/best-start-in-life/pregnancy/week-by-week-guide-to-pregnancy/" target="_blank" rel="noopener">NHS, Reino Unido: guía del embarazo semana a semana (en inglés)</a> — longitud y desarrollo de cada semana</span></div>
+        <div class="fuente-item">📌 <span><a href="https://www.nhs.uk/pregnancy/keeping-well/your-babys-movements/" target="_blank" rel="noopener">NHS, Reino Unido: movimientos del bebé (en inglés)</a> — cuándo se notan y cuándo llamar</span></div>
+        <div class="fuente-item">📌 <span><a href="https://sego.es/documentos/progresos/v61-2018/n5/GAP_Control%20prenatal%20del%20embarazo%20normal_6105.pdf" target="_blank" rel="noopener">SEGO: Control prenatal del embarazo normal (2018, PDF)</a> — formación de los órganos y fechas de las ecografías</span></div>
+        <div class="fuente-item">📌 <span><a href="https://bibliotecavirtual.sego.es/uploads/app/1297/elements/file/file1680162423.pdf" target="_blank" rel="noopener">SEGO: Exploración ecográfica del primer trimestre (2021, PDF)</a> — ovulación hacia el día 14</span></div>
+        <div class="fuente-item">📌 <span><a href="https://sego.es/documentos/progresos/v63-2020/n5/GAP-Parto_pretermino_2020.pdf" target="_blank" rel="noopener">SEGO: Parto pretérmino (2020, PDF)</a> — riesgos respiratorios entre la semana 37 y la 38 + 6</span></div>
+        <div class="fuente-item">📌 <span><a href="https://www.sanidad.gob.es/estadEstudios/estadisticas/normalizacion/CIE10/2020_Cuaderno_N10_Monogr_de_Obstetr_y_Act_COVID19.pdf" target="_blank" rel="noopener">Ministerio de Sanidad: Cuadernos de codificación (2020, PDF)</a> — 280 días y trimestres</span></div>
+        <div class="fuente-item">📌 <span><a href="https://www.sanidad.gob.es/organizacion/sns/planCalidadSNS/pdf/equidad/guiaPracParMujer.pdf" target="_blank" rel="noopener">Ministerio de Sanidad: Atención al parto normal (2010, PDF)</a> — parto a término</span></div>
+        <div class="fuente-item">📌 <span><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC3777570/" target="_blank" rel="noopener">NIH, EE. UU. (Human Reproduction, 2013, en inglés)</a> — cuántos partos llegan en la fecha</span></div>
+      </div>
+    </div>
+
+    <p class="disclaimer">
+      Última revisión: {% endraw %}{{ ultimaRevision | fechaLarga }}{% raw %}<br><a href="/como-verificamos.html" style="color:var(--mid)">Cómo verificamos la información</a><br>
+      Información orientativa basada en la OMS, el NHS, la SEGO y el Ministerio de Sanidad. No sustituye la valoración de tu matrona o ginecólogo, que son quienes miden a tu bebé en la ecografía.
+    </p>
+
+{% endraw %}{% endblock %}
+
+{% block script %}{% raw %}
+  <script>
+    // ── DATA: semanas 4-40 ──────────────────────────────────
+    // mm: longitud según el NHS (hasta la 19, cabeza a nalgas; desde la 20, cabeza a pies).
+    // peso: percentiles 5, 50 y 95 en gramos, OMS 2017 (tabla 11, ambos sexos). La tabla empieza en la semana 14.
+    // text y tags: NHS, semana a semana (la 37 y la 40 añaden SEGO y NIH). Frutas: orientación de babyFAQ.
+    const WEEKS = {
+      4: { emoji:'🌱', name:'Semilla de amapola', mm:2, text:'El embrión mide como una semilla de amapola. Lo protege una bolsa con líquido (el saco amniótico) y se alimenta de una pequeña bolsa, el saco vitelino. La capa de fuera formará después la placenta.', tags:['Saco amniótico', 'Futura placenta'] },
+      5: { emoji:'🌾', name:'Semilla de sésamo', mm:2, text:'Se están formando el cerebro y la médula espinal. El corazón empieza a formarse y late por primera vez hacia ahora. Ya tiene algunos vasos sanguíneos, de los que saldrá el cordón umbilical.', tags:['Primer latido', 'Cerebro y médula'] },
+      6: { emoji:'🟤', name:'Lenteja', mm:6, text:'Empiezan a salir los brazos y las piernas, todavía como pequeños brotes. Hay unos hoyuelos donde estarán las orejas y un bulto donde está el corazón. A veces el latido ya se ve en una ecografía vaginal.', tags:['Brotes de brazos y piernas', 'A veces, latido visible'] },
+      7: { emoji:'🫐', name:'Arándano', mm:10, text:'El cerebro crece más rápido que el resto del cuerpo, por eso tiene la frente grande. Los párpados empiezan a cubrir los ojos y los brotes de los brazos se alargan: pronto serán manos.', tags:['El cerebro crece rápido', 'Párpados'] },
+      8: { emoji:'🍓', name:'Frambuesa', mm:16, text:'Hacia ahora el embrión pasa a llamarse feto. La cabeza empieza a desenrollarse y los brazos ya son más largos que las piernas. Las rodillas, los tobillos y los dedos de los pies aún no se han formado.', tags:['Ya se llama feto', 'Brazos más largos'] },
+      9: { emoji:'🍇', name:'Uva', mm:22, text:'La cara se reconoce mejor: ojos con párpados, boca y una lengua con papilas gustativas diminutas. El corazón, el cerebro, los pulmones, los riñones y el intestino se están desarrollando, y empiezan a formarse los huesos.', tags:['Papilas gustativas', 'Empiezan los huesos'] },
+      10: { emoji:'🫒', name:'Aceituna', mm:30, text:'Hace movimientos bruscos que todavía no notas. Ya se ven el labio superior y los dos agujeros de la nariz, y dentro de la mandíbula están los futuros dientes de leche. El corazón late a unas 180 pulsaciones por minuto.', tags:['180 latidos por minuto', 'Futuros dientes'] },
+      11: { emoji:'🍑', name:'Higo pequeño', mm:41, text:'Los dedos de las manos y de los pies se están separando y ya tiene uñas diminutas. Se mueve, aunque tardarás semanas en notarlo. La placenta está a punto de encargarse de alimentarlo.', tags:['Dedos separados', 'Uñas'] },
+      12: { emoji:'🍋', name:'Lima', mm:54, text:'Los órganos y los músculos han crecido, y el esqueleto se va endureciendo hasta ser hueso. Los órganos sexuales ya se han formado, aunque en la mayoría de las ecografías todavía no se distingue el sexo.', tags:['El esqueleto se endurece', 'Latido en la ecografía'] },
+      13: { emoji:'🫛', name:'Vaina de guisante', mm:74, text:'Se mueve: al principio a sacudidas y luego de forma que parece más intencionada. Algunos bebés se chupan el dedo, y así practican la succión que usarán para comer. Es la última semana del primer trimestre.', tags:['Fin del 1.er trimestre', 'Algunos se chupan el dedo'] },
+      14: { emoji:'🍋', name:'Limón', mm:85, peso:[73, 90, 109], text:'La cabeza es más redonda y más proporcionada con el cuerpo. Traga un poco de líquido amniótico, que pasa por los riñones y sale como orina. Empieza el segundo trimestre.', tags:['Inicio del 2.º trimestre', 'Traga y hace pis'] },
+      15: { emoji:'🍎', name:'Manzana', mm:101, peso:[93, 114, 138], text:'Le ha salido por todo el cuerpo un vello suave, el lanugo, y empiezan las cejas y las pestañas. Sus ojos ya son sensibles a la luz y hacia ahora empieza a oír: tu corazón, tu digestión y, probablemente, tu voz.', tags:['Empieza a oír', 'Sensible a la luz', 'Lanugo'] },
+      16: { emoji:'🥑', name:'Aguacate', mm:116, peso:[117, 144, 174], text:'Empieza a poner caras, pero al azar: aún no controla los músculos. Mueve los brazos y las piernas y puede cerrar los puños.', tags:['Pone caras', 'Cierra los puños'] },
+      17: { emoji:'🍐', name:'Pera', mm:120, peso:[146, 179, 217], text:'Mueve los ojos, aunque siguen cerrados, y abre y cierra la boca. Reacciona a los ruidos fuertes. Le crecen las uñas y tendrá unas huellas dactilares únicas: ni los gemelos idénticos las comparten.', tags:['Reacciona al ruido', 'Huellas únicas'] },
+      18: { emoji:'🫑', name:'Pimiento', mm:142, peso:[181, 222, 268], text:'Esta semana se desarrollan el oído, el tacto y los reflejos de tragar y de succionar. Se mueve mucho, aunque quizá todavía no lo notes.', tags:['Oído y tacto', 'Reflejo de succión'] },
+      19: { emoji:'🥭', name:'Mango', mm:153, peso:[223, 272, 328], text:'Le empiezan a crecer los dientes definitivos, colocados detrás de los de leche. Va ganando peso y pronto reconocerás sus movimientos.', tags:['Dientes definitivos', 'Gana peso'] },
+      20: { emoji:'🍌', name:'Plátano', mm:256, peso:[271, 330, 399], text:'Mitad del embarazo. Lo cubre una capa blanca y grasa, el vérnix, que se cree que protege su piel del líquido amniótico. Cada día está más activo: da patadas, se gira y puede chuparse el dedo.', tags:['Mitad del embarazo', 'Vérnix'] },
+      21: { emoji:'🥕', name:'Zanahoria', mm:267, peso:[327, 398, 481], text:'Se mueve mucho y empieza a tener ratos de sueño y ratos despierto. Ya pesa más que la placenta y oye ruidos y voces de fuera.', tags:['Sueño y vigilia', 'Oye voces de fuera'] },
+      22: { emoji:'🍠', name:'Boniato', mm:278, peso:[392, 476, 575], text:'Los pulmones se están desarrollando y practica la respiración. Traga líquido amniótico y se desarrollan sus papilas gustativas, en las que puede influir lo que comes.', tags:['Practica la respiración', 'Papilas gustativas'] },
+      23: { emoji:'🍆', name:'Berenjena', mm:289, peso:[465, 565, 682], text:'Sigue practicando la respiración y tiene sus ratos de sueño y de estar despierto. Los brazos y las piernas ya están proporcionados con el cuerpo.', tags:['Practica la respiración', 'Bien proporcionado'] },
+      24: { emoji:'🌽', name:'Mazorca de maíz', mm:300, peso:[548, 665, 803], text:'Si naciera ahora, podría sobrevivir con los cuidados adecuados: las unidades neonatales ayudan a respirar, comer, mantener el calor y evitar infecciones. Está proporcionado, pero todavía es muy pequeño.', tags:['Puede sobrevivir con cuidados'] },
+      25: { emoji:'🥒', name:'Calabacín', mm:346, peso:[641, 778, 938], text:'Está bastante activo: un ruido fuerte puede hacerle saltar o dar una patada. A veces notarás que tiene hipo. El líquido amniótico lo amortigua y mantiene estable su temperatura.', tags:['Salta con los ruidos', 'Hipo'] },
+      26: { emoji:'🥬', name:'Lechuga romana', mm:356, peso:[743, 902, 1087], text:'Hacia ahora abre los ojos por primera vez, y pronto aprenderá a parpadear. El color definitivo de los ojos tardará en saberse: puede cambiar después de nacer.', tags:['Abre los ojos'] },
+      27: { emoji:'🥦', name:'Coliflor', mm:366, peso:[855, 1039, 1251], text:'Va engordando: la grasa rellena los pliegues de la piel y se ve menos arrugado. Sus órganos siguen madurando. Es la última semana del segundo trimestre.', tags:['Fin del 2.º trimestre', 'Menos arrugado'] },
+      28: { emoji:'🍆', name:'Berenjena grande', mm:376, peso:[977, 1189, 1429], text:'Su corazón late más despacio que antes: unas 140 pulsaciones por minuto, frente a las 170 de las semanas 9 y 10. Ya se oye con un estetoscopio. Empieza el tercer trimestre.', tags:['Inicio del 3.er trimestre', '140 latidos por minuto'] },
+      29: { emoji:'🎃', name:'Calabaza alargada', mm:386, peso:[1108, 1350, 1622], text:'Ya está formado, pero sus órganos tienen que madurar. Empiezan a desaparecer el vérnix y el vello suave. Tiene sus propios horarios de sueño: muchos bebés se mueven justo cuando quieres dormir.', tags:['Los órganos maduran', 'Sus propios horarios'] },
+      30: { emoji:'🥬', name:'Col', mm:399, peso:[1247, 1523, 1828], text:'Ya puede enfocar la vista, que seguirá desarrollándose después de nacer. Al principio verá bien tu cara a unos 20–25 cm.', tags:['Enfoca la vista'] },
+      31: { emoji:'🥥', name:'Coco grande', mm:411, peso:[1394, 1707, 2046], text:'Practica la succión, se chupa los dedos y da alguna voltereta. Empieza a reconocer voces de fuera. Algunos bebés ya están cabeza abajo; si el tuyo no, aún tiene tiempo de girarse.', tags:['Reconoce voces', 'Alguna voltereta'] },
+      32: { emoji:'🥬', name:'Col china', mm:424, peso:[1548, 1901, 2276], text:'Ahora le toca ganar peso: la grasa le ayudará a mantener la temperatura al nacer. Es probable que ya esté cabeza abajo. Tiene menos sitio, pero debes seguir notando los mismos movimientos hasta el parto.', tags:['Gana grasa', 'Probablemente, cabeza abajo'] },
+      33: { emoji:'🍍', name:'Piña', mm:437, peso:[1708, 2103, 2516], text:'Los huesos se endurecen, menos los del cráneo, que siguen blandos y separados para facilitar el paso por el canal del parto. El cerebro y el sistema nervioso ya están desarrollados.', tags:['Huesos más duros', 'Cráneo flexible'] },
+      34: { emoji:'🍈', name:'Melón cantalupo', mm:450, peso:[1872, 2312, 2764], text:'Está encogido, con las piernas dobladas hacia el pecho. Aunque tenga poco sitio, debes seguir notando cómo se mueve. Si es un niño, los testículos están bajando al escroto.', tags:['Piernas dobladas', 'Sigue moviéndose'] },
+      35: { emoji:'🍈', name:'Melón honeydew', mm:462, peso:[2038, 2527, 3018], text:'Cada vez está más rellenito, y eso le ayudará a mantener la temperatura al nacer. Aunque tenga menos sitio, debes notar sus movimientos con la misma fuerza y frecuencia que antes.', tags:['Más rellenito', 'Sigue moviéndose'] },
+      36: { emoji:'🍈', name:'Papaya', mm:474, peso:[2205, 2745, 3277], text:'Es posible que ya haya bajado la cabeza a la pelvis. Es probable que sus pulmones ya puedan respirar sin ayuda, y puede succionar y digerir la leche. Aun así, si naciera antes de la 37 sería prematuro.', tags:['Puede succionar', 'Aún sería prematuro'] },
+      37: { emoji:'🥬', name:'Acelgas', mm:486, peso:[2372, 2966, 3538], text:'El parto ya se considera a término. Cerca del 95 % de los bebés está cabeza abajo. Aun así, la SEGO avisa de que entre la 37 y la 38 + 6 hay más riesgo de problemas respiratorios al nacer.', tags:['A término', '95 % cabeza abajo'] },
+      38: { emoji:'🥬', name:'Puerro grande', mm:498, peso:[2536, 3186, 3799], text:'Ha perdido casi todo el vello suave que lo cubría, aunque algunos bebés nacen con restos. En el intestino acumula el meconio, que será su primera caca.', tags:['Casi sin lanugo', 'Meconio'] },
+      39: { emoji:'🍉', name:'Sandía pequeña', mm:507, peso:[2696, 3403, 4058], text:'Le está saliendo una capa de piel más resistente, que protege mejor los órganos y ayuda a mantener la temperatura. Puede nacer cubierto de vérnix o casi sin él.', tags:['Piel más resistente', 'Vérnix'] },
+      40: { emoji:'🎃', name:'Calabaza pequeña', mm:512, peso:[2849, 3617, 4312], text:'Es la semana de la fecha probable de parto, pero solo un 4 % de las mujeres da a luz justo ese día (NIH, EE. UU.). Tiene poco sitio, pero debe seguir moviéndose como siempre: si se mueve menos, llama.', tags:['Fecha probable de parto', 'Sigue moviéndose'] },
+    };
+
+    // ── STATE ──────────────────────────────────────────────
+    let currentWeek = 20;
+
+    // ── DOM refs ───────────────────────────────────────────
+    const weekNumEl    = document.getElementById('weekNum');
+    const fruitEmoji   = document.getElementById('fruitEmoji');
+    const fruitName    = document.getElementById('fruitName');
+    const metricLength = document.getElementById('metricLength');
+    const metricWeight = document.getElementById('metricWeight');
+    const sizeBar      = document.getElementById('sizeBar');
+    const devText      = document.getElementById('devText');
+    const devHighlights= document.getElementById('devHighlights');
+
+    const hoy = new Date();
+    document.getElementById('fumDate').max = [hoy.getFullYear(), String(hoy.getMonth() + 1).padStart(2, '0'), String(hoy.getDate()).padStart(2, '0')].join('-');
+
+    const coma    = (n, dec) => n.toFixed(dec).replace('.', ',');
+    const fmtMm   = mm => mm < 10 ? `${mm} mm` : `${coma(mm / 10, mm % 10 ? 1 : 0)} cm`;
+    const fmtPeso = g  => g < 1000 ? `${g} g` : `${coma(g / 1000, 2)} kg`;
+    const NHS     = 'https://www.nhs.uk/best-start-in-life/pregnancy/week-by-week-guide-to-pregnancy/';
+
+    // ── RENDER ─────────────────────────────────────────────
+    function render(week, animate = true) {
+      currentWeek = Math.max(4, Math.min(40, week));
+      const d = WEEKS[currentWeek];
+      weekNumEl.textContent = currentWeek;
+
+      const els = [fruitName, devText];
+      els.forEach(e => e.classList.add('changing'));
+
+      if (animate) {
+        fruitEmoji.classList.remove('animate');
+        void fruitEmoji.offsetWidth;
+        fruitEmoji.classList.add('animate');
+      }
+
+      setTimeout(() => {
+        fruitEmoji.textContent   = d.emoji;
+        fruitName.textContent    = d.name;
+        metricLength.textContent = fmtMm(d.mm);
+        document.getElementById('metricLengthLabel').textContent =
+          '📏 ' + (currentWeek < 7 ? 'Longitud' : currentWeek < 20 ? 'De cabeza a nalgas' : 'De cabeza a pies');
+        metricWeight.textContent = d.peso ? fmtPeso(d.peso[1]) : 'Desde la semana 14';
+        metricWeight.classList.toggle('sin-dato', !d.peso);
+        document.getElementById('weightRange').textContent = d.peso
+          ? `En las tablas de la OMS, 9 de cada 10 bebés pesan entre ${fmtPeso(d.peso[0])} y ${fmtPeso(d.peso[2])} esta semana.`
+          : 'Todavía pesa muy poco: las tablas de la OMS empiezan en la semana 14.';
+        document.getElementById('moveNote').hidden = currentWeek < 24;
+        const tramo = currentWeek < 13 ? '1st' : currentWeek < 28 ? '2nd' : '3rd';
+        const src = document.getElementById('devSource');
+        src.href = `${NHS}${tramo}-trimester/week-${currentWeek}/`;
+        src.textContent = `NHS (Reino Unido), semana ${currentWeek}, en inglés`;
+        sizeBar.style.width      = Math.max(1, Math.round((currentWeek - 4) / 36 * 100)) + '%';
+        devText.textContent      = d.text;
+        devHighlights.innerHTML  = d.tags.map(t => `<span class="dev-tag">${t}</span>`).join('');
+        els.forEach(e => e.classList.remove('changing'));
+      }, 100);
+
+      ['t1','t2','t3'].forEach(id => document.getElementById(id).classList.remove('active'));
+      if      (currentWeek <= 13) document.getElementById('t1').classList.add('active');
+      else if (currentWeek <= 27) document.getElementById('t2').classList.add('active');
+      else                         document.getElementById('t3').classList.add('active');
+    }
+
+    // ── HOLD-TO-REPEAT BUTTONS ─────────────────────────────
+    function makeHoldBtn(btn, dir) {
+      let interval = null;
+      let steps = 0;
+
+      function step() {
+        currentWeek = Math.max(4, Math.min(40, currentWeek + dir));
+        render(currentWeek, true);
+        steps++;
+        const delay = steps < 10 ? 200 : 80;
+        interval = setTimeout(step, delay);
+      }
+
+      function start(e) {
+        e.preventDefault();
+        steps = 0;
+        render(currentWeek + dir, true);
+        interval = setTimeout(step, 350);
+      }
+
+      function stop() {
+        clearTimeout(interval);
+        interval = null;
+        steps = 0;
+      }
+
+      btn.addEventListener('mousedown',   start);
+      btn.addEventListener('touchstart',  start, { passive: false });
+      btn.addEventListener('mouseup',     stop);
+      btn.addEventListener('mouseleave',  stop);
+      btn.addEventListener('touchend',    stop);
+      btn.addEventListener('touchcancel', stop);
+    }
+
+    makeHoldBtn(document.getElementById('btnMinus'), -1);
+    makeHoldBtn(document.getElementById('btnPlus'),  +1);
+
+    // ── TRIMESTER SHORTCUT ─────────────────────────────────
+    function setTrimester(t) {
+      const starts = { 1: 6, 2: 14, 3: 28 };
+      render(starts[t]);
+    }
+
+    // ── JUMP TO MY WEEK ────────────────────────────────────
+    function jumpToMyWeek() {
+      const val = document.getElementById('fumDate').value;
+      const status = document.getElementById('weekStatus');
+      if (!val) { status.textContent = 'Pon primero la fecha del primer día de tu última regla.'; return; }
+      // Días de calendario, sin depender de la hora ni del cambio de hora.
+      const [y, m, dia] = val.split('-').map(Number);
+      const now = new Date();
+      const diffDays = Math.round((Date.UTC(now.getFullYear(), now.getMonth(), now.getDate()) - Date.UTC(y, m - 1, dia)) / 86400000);
+      const week = Math.floor(diffDays / 7), resto = diffDays % 7;
+      if (diffDays < 0 || week > 42) { status.textContent = 'Revisa la fecha: con ella no sale un embarazo en curso.'; return; }
+      const cuenta = `Estás de ${week} ${week === 1 ? 'semana' : 'semanas'}${resto ? ` y ${resto} ${resto === 1 ? 'día' : 'días'}` : ''}.`;
+      status.textContent = week < 4 ? `${cuenta} Esta guía empieza en la 4.`
+        : week > 40 ? `${cuenta} Esta guía llega hasta la 40. Sigue las citas que te haya dado tu matrona.` : cuenta;
+      render(week);
+      weekNumEl.style.transform  = 'scale(1.3)';
+      weekNumEl.style.transition = 'transform 0.25s';
+      setTimeout(() => { weekNumEl.style.transform = ''; }, 250);
+    }
+
+    // ── EXPAND ─────────────────────────────────────────────
+    function toggleExpand(btn) {
+      const body    = btn.nextElementSibling;
+      const chevron = btn.querySelector('.expand-chevron');
+      const isOpen  = body.classList.toggle('open');
+      chevron.style.transform = isOpen ? 'rotate(-180deg)' : '';
+      btn.setAttribute('aria-expanded', isOpen);
+    }
+
+    // ── INIT ───────────────────────────────────────────────
+    render(20, false);
+  </script>
+{% endraw %}{% endblock %}

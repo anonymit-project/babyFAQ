@@ -1,0 +1,26 @@
+{
+  "permalink": "/peso-embarazo.html",
+  "oscuro": true,
+  "title": "Calculadora de peso en el embarazo · babyFAQ",
+  "description": "Calcula cuántos kilos se recomienda ganar en el embarazo según tu IMC previo y tu semana, con los rangos de la SEGO y del IOM. Consulta tu caso ahora.",
+  "fontsHref": "/fonts/letras-opsz.css",
+  "ultimaRevision": "2026-12-28",
+  "faq": [
+    {
+      "q": "¿Cuántos kilos se recomienda ganar en el embarazo?",
+      "a": "Depende de tu IMC antes del embarazo. Con un IMC de 18,5 a 24,9, la SEGO y el IOM recomiendan entre 11,5 y 16 kg en total. Con menos de 18,5, el IOM recomienda entre 12,5 y 18 kg; de 25 a 29,9, entre 7 y 11,5 kg; y con 30 o más, entre 5 y 9 kg."
+    },
+    {
+      "q": "¿Cuánto se gana en el primer trimestre?",
+      "a": "Poco: los cálculos del IOM parten de una ganancia de 0,5 a 2 kg en todo el primer trimestre. Si pierdes peso o los vómitos no te dejan comer, consúltalo con tu matrona o tu médico."
+    },
+    {
+      "q": "¿Puedo adelgazar durante el embarazo si tengo sobrepeso?",
+      "a": "La guía del Ministerio de Sanidad no recomienda perder peso durante el embarazo. Con sobrepeso u obesidad, el rango recomendado es menor, pero sigue siendo de ganancia. Habla con tu matrona o tu médico antes de cambiar tu dieta."
+    },
+    {
+      "q": "¿Y si espero gemelos?",
+      "a": "La calculadora no sirve para embarazos múltiples. La SEGO da otros rangos: de 16,8 a 24,5 kg con un IMC de 18,5 a 24,9; de 14,1 a 22,7 kg con sobrepeso; y de 11 a 19,1 kg con obesidad."
+    }
+  ]
+}

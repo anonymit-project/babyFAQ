@@ -1,0 +1,637 @@
+{% extends "layouts/herramienta.njk" %}
+
+{% block jsonld %}{% raw %}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Calculadora fecha probable de parto",
+  "description": "Calcula la fecha probable de parto y las semanas de embarazo a partir de la fecha de tu última regla, sumando 280 días y ajustando la duración del ciclo.",
+  "url": "https://babyfaq.es/fecha-parto.html",
+  "applicationCategory": "HealthApplication",
+  "inLanguage": "es",
+  "isAccessibleForFree": true,
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "EUR" },
+  "publisher": { "@type": "Organization", "name": "babyFAQ", "url": "https://babyfaq.es" }
+}
+</script>
+{% endraw %}{% endblock %}
+
+{% block css %}{% raw %}
+  :root {
+    --cream: #fdf6ee;
+    --warm-white: #fffcf8;
+    --terracota: #c97a5e;
+    --blush: #f2c4b0;
+    --deep: #2d1f1a;
+    --mid: #7a5c52;
+    --soft: #b89a8e;
+    --card-border: rgba(201,122,94,0.18);
+    --tag-bg: #f7ece5;
+    /* Trimester semantic colours — kept functional */
+    --sage: #5a8a6a; --sage-bg: #edf5f0; --sage-border: #b2d9be;
+    --amber: #b07020; --amber-bg: #fdf3e0; --amber-border: #e8c870;
+    --purple: #7048a8; --purple-bg: #f0eaf8; --purple-border: #c8aae8;
+    --blue: #3a6aaa; --blue-bg: #e8f0fa; --blue-border: #a8c4e8;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: var(--cream); font-family: 'DM Sans', sans-serif; color: var(--deep); min-height: 100vh; }
+
+  .noise { position: fixed; inset: 0; pointer-events: none; z-index: 0; opacity: 0.025;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E"); }
+  .blob { position: fixed; border-radius: 50%; filter: blur(80px); pointer-events: none; z-index: 0; }
+  .blob-1 { width: 340px; height: 340px; background: #f2c4b0; top: -120px; right: -80px; opacity: 0.35; }
+  .blob-2 { width: 260px; height: 260px; background: #b0d0f0; bottom: -80px; left: -60px; opacity: 0.22; }
+
+  .container { position: relative; z-index: 1; max-width: 440px; margin: 0 auto; padding: 40px 20px 64px; }
+
+  /* ── Back ── */
+  .back-link { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; color: var(--soft); text-decoration: none; margin-bottom: 28px; transition: color 0.2s; }
+  .back-link:hover { color: var(--terracota); }
+
+  /* ── Header ── */
+  header { text-align: center; margin-bottom: 32px; }
+  .badge { display: inline-block; background: var(--tag-bg); color: var(--terracota); font-size: 11px; font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase; padding: 5px 14px; border-radius: 20px; margin-bottom: 14px; }
+  h1 { font-family: 'Fraunces', serif; font-weight: 300; font-size: 28px; line-height: 1.2; color: var(--deep); margin-bottom: 10px; }
+  h1 em { font-style: italic; color: var(--terracota); }
+  .subtitle { font-size: 13px; color: var(--mid); line-height: 1.6; font-weight: 300; max-width: 340px; margin: 0 auto; text-align: justify; }
+
+  /* ── Card ── */
+  .card { background: var(--warm-white); border-radius: 20px; padding: 22px 18px; margin-bottom: 14px; box-shadow: 0 2px 16px rgba(45,31,26,0.07); border: 1px solid var(--card-border); }
+  .section-label { font-size: 11px; font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase; color: var(--soft); margin-bottom: 14px; }
+
+  /* ── Date input ── */
+  .date-input-wrap { position: relative; }
+  .date-input {
+    width: 100%; background: var(--cream);
+    border: 1.5px solid rgba(201,122,94,0.35); border-radius: 14px;
+    padding: 16px 18px; font-size: 18px; font-family: 'Fraunces', serif;
+    font-weight: 300; color: var(--deep); outline: none;
+    transition: border-color 0.2s; cursor: pointer;
+    -webkit-appearance: none; appearance: none;
+  }
+  .date-input:focus { border-color: var(--terracota); }
+  .date-hint { font-size: 11px; color: var(--soft); margin-top: 8px; display: block; }
+
+  /* ── Cycle length selector ── */
+  .cycle-row { display: flex; align-items: center; gap: 10px; margin-top: 14px; }
+  .cycle-label { font-size: 12px; color: var(--mid); flex-shrink: 0; }
+  .cycle-sel { display: flex; align-items: center; gap: 6px; background: var(--cream); border: 1.5px solid rgba(201,122,94,0.3); border-radius: 12px; padding: 0 8px; height: 44px; }
+  .cycle-btn { width: 32px; height: 36px; border-radius: 8px; border: none; background: transparent; color: var(--terracota); font-size: 20px; cursor: pointer; display: flex; align-items: center; justify-content: center; touch-action: manipulation; user-select: none; -webkit-user-select: none; transition: background 0.1s; }
+  .cycle-btn:active, .cycle-btn.pressing { background: var(--blush); }
+  .cycle-val { font-family: 'Fraunces', serif; font-size: 18px; font-weight: 300; color: var(--deep); min-width: 28px; text-align: center; }
+  .cycle-unit { font-size: 11px; color: var(--soft); }
+
+  /* ── Empty state ── */
+  .empty-state { text-align: center; padding: 32px 16px; color: var(--soft); }
+  .empty-icon { font-size: 42px; display: block; margin-bottom: 10px; }
+  .empty-text { font-size: 13px; line-height: 1.6; text-align: center; }
+
+  /* ── Results ── */
+  #results { display: none; }
+  #results.visible { display: block; }
+
+  /* ── FPP hero ── */
+  .fpp-hero { background: var(--tag-bg); border: 1.5px solid var(--blush); border-radius: 20px; padding: 22px 20px; margin-bottom: 14px; text-align: center; animation: fadeUp 0.35s ease; }
+  @keyframes fadeUp { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+  .fpp-label { font-size: 11px; font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase; color: var(--terracota); margin-bottom: 8px; display: block; }
+  .fpp-date { font-family: 'Fraunces', serif; font-size: 36px; font-weight: 400; color: var(--deep); line-height: 1; display: block; margin-bottom: 4px; }
+  .fpp-sub { font-size: 13px; color: var(--mid); }
+
+  /* ── Stats grid ── */
+  .stats-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 14px; animation: fadeUp 0.35s ease; }
+  .stat-block { background: var(--warm-white); border-radius: 16px; padding: 16px 14px; text-align: center; border: 1px solid var(--card-border); box-shadow: 0 1px 8px rgba(45,31,26,0.05); }
+  .stat-block.tri-1 { background: var(--sage-bg);   border-color: var(--sage-border); }
+  .stat-block.tri-2 { background: var(--amber-bg);  border-color: var(--amber-border); }
+  .stat-block.tri-3 { background: var(--purple-bg); border-color: var(--purple-border); }
+  .stat-block.full  { grid-column: 1 / -1; background: var(--blue-bg); border-color: var(--blue-border); }
+
+  .stat-label { font-size: 9px; font-weight: 500; letter-spacing: 0.09em; text-transform: uppercase; color: var(--soft); display: block; margin-bottom: 6px; }
+  .stat-value { font-family: 'Fraunces', serif; font-size: 30px; font-weight: 400; color: var(--deep); display: block; line-height: 1; }
+  .stat-sub { font-size: 11px; color: var(--soft); display: block; margin-top: 4px; }
+  .stat-block.tri-1 .stat-value { color: var(--sage); }
+  .stat-block.tri-2 .stat-value { color: var(--amber); }
+  .stat-block.tri-3 .stat-value { color: var(--purple); }
+  .stat-block.full  .stat-value { color: var(--blue); font-size: 22px; }
+
+  /* ── Progress bar ── */
+  .progress-wrap { margin-bottom: 14px; animation: fadeUp 0.35s ease; }
+  .progress-label { display: flex; justify-content: space-between; font-size: 11px; color: var(--soft); margin-bottom: 6px; }
+  .progress-track { height: 10px; background: rgba(201,122,94,0.15); border-radius: 5px; overflow: hidden; position: relative; }
+  .progress-fill { height: 100%; border-radius: 5px; background: linear-gradient(90deg, var(--sage) 0%, var(--amber) 50%, var(--purple) 100%); transition: width 0.5s cubic-bezier(0.34,1.56,0.64,1); }
+  .progress-marker { position: absolute; top: 50%; transform: translate(-50%, -50%); width: 16px; height: 16px; background: white; border: 2.5px solid var(--deep); border-radius: 50%; box-shadow: 0 1px 4px rgba(0,0,0,0.2); transition: left 0.5s cubic-bezier(0.34,1.56,0.64,1); }
+  .trimester-labels { display: flex; font-size: 9px; color: var(--soft); margin-top: 4px; }
+  .tri-lbl { flex: 1; }
+  .tri-lbl:nth-child(2) { text-align: center; }
+  .tri-lbl:nth-child(3) { text-align: right; }
+
+  /* ── Current week card ── */
+  .week-card { background: var(--warm-white); border-radius: 20px; padding: 20px 18px; margin-bottom: 14px; box-shadow: 0 2px 16px rgba(45,31,26,0.07); border: 1px solid var(--card-border); animation: fadeUp 0.35s ease; }
+  .week-header { display: flex; align-items: center; gap: 12px; margin-bottom: 12px; }
+  .week-num { font-family: 'Fraunces', serif; font-size: 52px; font-weight: 300; color: var(--terracota); line-height: 1; }
+  .week-info { flex: 1; }
+  .week-title { font-size: 13px; font-weight: 500; color: var(--deep); margin-bottom: 3px; }
+  .week-tri { font-size: 11px; color: var(--soft); }
+
+  .week-desc { font-size: 12px; color: var(--mid); line-height: 1.6; text-align: justify; }
+
+  /* ── Milestones ── */
+  .milestones-list { display: flex; flex-direction: column; gap: 6px; }
+  .milestone-item { display: flex; align-items: flex-start; gap: 10px; padding: 10px 12px; border-radius: 13px; background: var(--cream); border: 1.5px solid transparent; transition: all 0.2s; }
+  .milestone-item.past    { opacity: 0.55; }
+  .milestone-item.current { background: var(--tag-bg); border-color: var(--blush); }
+  .ms-week { font-family: 'Fraunces', serif; font-size: 15px; font-weight: 400; color: var(--terracota); flex-shrink: 0; width: 36px; }
+  .ms-date { font-size: 11px; color: var(--mid); margin-bottom: 2px; }
+  .ms-body { flex: 1; }
+  .ms-title { font-size: 12px; font-weight: 500; color: var(--deep); margin-bottom: 2px; }
+  .ms-sub { font-size: 11px; color: var(--soft); line-height: 1.4; }
+  .ms-icon { font-size: 18px; flex-shrink: 0; }
+
+  /* ── Countdown ── */
+  .countdown-grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; }
+  .cd-block { background: var(--cream); border-radius: 12px; padding: 12px 8px; text-align: center; }
+  .cd-val { font-family: 'Fraunces', serif; font-size: 28px; font-weight: 400; color: var(--terracota); display: block; line-height: 1; }
+  .cd-label { font-size: 10px; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; color: var(--soft); display: block; margin-top: 4px; }
+
+  /* ── Already born ── */
+  .born-banner { background: var(--sage-bg); border: 1.5px solid var(--sage-border); border-radius: 16px; padding: 20px; text-align: center; margin-bottom: 14px; }
+  .born-icon { font-size: 40px; display: block; margin-bottom: 10px; }
+  .born-title { font-family: 'Fraunces', serif; font-size: 22px; font-weight: 400; color: var(--sage); margin-bottom: 6px; }
+  .born-sub { font-size: 13px; color: var(--mid); text-align: justify; }
+
+  .context-note { background: var(--cream); border-radius: 12px; padding: 12px 14px; font-size: 12px; color: var(--mid); line-height: 1.6; border: 1px solid var(--card-border); margin-top: 14px; text-align: justify; }
+  .aviso { background: #fdecea; border: 1px solid #f0b8b0; border-radius: 12px; padding: 12px 14px; font-size: 13px; color: #7a1a1a; line-height: 1.6; margin-bottom: 14px; }
+  .seo-section a, .context-note a, .aviso a, .week-desc a { color: var(--terracota); }
+  .aviso a { color: inherit; }
+  .context-note strong { color: var(--deep); font-weight: 500; }
+
+  /* ── SEO sections ── */
+  .seo-section { margin-top: 40px; padding-top: 32px; border-top: 1px solid rgba(201,122,94,0.18); }
+  .seo-section h2 { font-family: 'Fraunces', serif; font-weight: 400; font-size: 22px; color: var(--deep); margin-bottom: 12px; line-height: 1.3; }
+  .seo-section h3 { font-family: 'Fraunces', serif; font-weight: 400; font-size: 17px; color: var(--deep); margin-bottom: 8px; margin-top: 24px; line-height: 1.3; }
+  .seo-section p { font-size: 14px; color: var(--mid); line-height: 1.7; margin-bottom: 14px; font-weight: 300; text-align: justify; }
+  .seo-section strong { color: var(--deep); font-weight: 500; }
+
+  /* ── Fuentes ── */
+  .sources-section { margin-top: 36px; padding: 20px; background: var(--warm-white); border-radius: 20px; border: 1px solid var(--card-border); }
+  .sources-section h2 { font-family: 'Fraunces', serif; font-weight: 400; font-size: 16px; color: var(--deep); margin-bottom: 12px; }
+  .sources-list { list-style: none; display: flex; flex-direction: column; gap: 8px; }
+  .sources-list li { font-size: 13px; color: var(--mid); }
+  .sources-list a { color: var(--terracota); text-decoration: none; font-weight: 500; }
+  .sources-list a:hover { text-decoration: underline; }
+
+  .disclaimer { font-size: 11px; color: var(--soft); text-align: center; line-height: 1.6; margin-top: 20px; padding: 0 8px; }
+
+  /* ── Responsive ── */
+  @media (min-width: 480px) {
+    h1 { font-size: 34px; }
+    .subtitle { font-size: 14px; }
+    .fpp-date { font-size: 42px; }
+  }
+  @media (min-width: 640px) {
+    h1 { font-size: 38px; }
+    .container { max-width: 860px; padding: 48px 40px 80px; }
+    .page-grid {
+      display: grid;
+      grid-template-columns: 340px 1fr;
+      gap: 24px;
+      align-items: start;
+    }
+    .blob-1 { top: -60px; right: 20px; opacity: 0.2; width: 200px; height: 200px; }
+    .blob-2 { bottom: 40%; left: auto; right: -50px; opacity: 0.15; width: 160px; height: 160px; }
+  }
+{% endraw %}{% endblock %}
+
+{% block oscuro %}
+    /* Colores propios de esta página en modo oscuro (los comunes están en la plantilla) */
+    :root { --tag-bg: #38261e; --card-border: rgba(203,181,168,0.14); --sage: #95cda4; --sage-bg: #203027; --sage-border: #3f5f49; --amber: #e6b566; --amber-bg: #3a2c14; --amber-border: #6e5626; --purple: #c6b0ee; --purple-bg: #2e2640; --purple-border: #55467a; --blue: #a9ccee; --blue-bg: #1f2e40; --blue-border: #3c5a7c; }
+    .badge { background: var(--tag-bg); color: var(--terracota); }
+    .progress-marker { background: var(--cream); }
+    .milestone-item.past { opacity: 0.75; }
+    .aviso { background: #431d1c; border-color: #a8443f; color: #f9cfca; }
+{% endblock %}
+
+{% block contenido %}{% raw %}
+  <header>
+    <span class="badge">Embarazo</span>
+    <h1>¿Cuándo llega el <em>bebé</em>?</h1>
+    <p class="subtitle">Calcula la fecha probable de parto, las semanas de embarazo y las fechas de tus ecografías.</p>
+  </header>
+
+  <div class="page-grid">
+    <!-- LEFT: input -->
+    <div class="left-col">
+      <div class="card">
+        <div class="section-label">Fecha de la última regla (FUR)</div>
+        <div class="date-input-wrap">
+          <input class="date-input" type="date" id="lmp-date" oninput="calculate()" aria-label="Fecha del primer día de tu última regla">
+        </div>
+        <span class="date-hint">Primer día de tu última menstruación · Se suman 280 días</span>
+
+        <div class="cycle-row">
+          <span class="cycle-label">Duración del ciclo:</span>
+          <div class="cycle-sel">
+            <button class="cycle-btn" id="cycle-minus" data-dir="-1" aria-label="Reducir duración del ciclo">−</button>
+            <span class="cycle-val" id="cycle-val">28</span>
+            <span class="cycle-unit">días</span>
+            <button class="cycle-btn" id="cycle-plus" data-dir="1" aria-label="Aumentar duración del ciclo">+</button>
+          </div>
+        </div>
+      </div>
+    </div><!-- /left-col -->
+
+    <!-- RIGHT: empty + results -->
+    <div class="right-col">
+      <!-- Empty state -->
+      <div id="empty-state">
+        <div class="empty-state">
+          <span class="empty-icon">🌸</span>
+          <p class="empty-text" id="empty-text">Introduce la fecha del primer día de tu última regla para ver los resultados.</p>
+        </div>
+      </div>
+
+      <!-- Results -->
+      <div id="results">
+
+        <!-- Already born banner -->
+        <div id="born-banner" class="born-banner" style="display:none">
+          <span class="born-icon">🗓️</span>
+          <div class="born-title" id="born-title">42 semanas o más</div>
+          <div class="born-sub" id="born-sub"></div>
+        </div>
+
+        <!-- FPP hero -->
+        <div class="fpp-hero" id="fpp-hero" style="display:none">
+          <span class="fpp-label">Fecha probable de parto</span>
+          <span class="fpp-date" id="fpp-date">—</span>
+          <span class="fpp-sub"  id="fpp-sub">—</span>
+        </div>
+
+        <!-- Semana 41 o más -->
+        <div class="aviso" id="aviso-41" style="display:none"></div>
+
+        <!-- Stats -->
+        <div class="stats-grid" id="stats-grid">
+          <div class="stat-block" id="stat-weeks">
+            <span class="stat-label">Semanas cumplidas</span>
+            <span class="stat-value" id="sv-weeks">—</span>
+            <span class="stat-sub"   id="ss-weeks">—</span>
+          </div>
+          <div class="stat-block" id="stat-tri">
+            <span class="stat-label">Trimestre</span>
+            <span class="stat-value" id="sv-tri">—</span>
+            <span class="stat-sub"   id="ss-tri">—</span>
+          </div>
+          <div class="stat-block full">
+            <span class="stat-label">Periodo a término (37–42 semanas)</span>
+            <span class="stat-value" id="sv-term">—</span>
+            <span class="stat-sub"   id="ss-term">—</span>
+          </div>
+        </div>
+
+        <!-- Progress bar -->
+        <div class="progress-wrap card" id="progress-card" style="padding:18px 18px 14px">
+          <div class="section-label" style="margin-bottom:10px">Progreso del embarazo</div>
+          <div class="progress-label">
+            <span id="prog-start">—</span>
+            <span id="prog-pct">—</span>
+            <span id="prog-end">—</span>
+          </div>
+          <div class="progress-track">
+            <div class="progress-fill" id="prog-fill" style="width:0%"></div>
+            <div class="progress-marker" id="prog-marker" style="left:0%"></div>
+          </div>
+          <div class="trimester-labels">
+            <span class="tri-lbl">1.er trimestre</span>
+            <span class="tri-lbl">2.º trimestre</span>
+            <span class="tri-lbl">3.er trimestre</span>
+          </div>
+        </div>
+
+        <!-- Countdown -->
+        <div class="card" id="countdown-card">
+          <div class="section-label" id="cd-title">Faltan</div>
+          <div class="countdown-grid">
+            <div class="cd-block">
+              <span class="cd-val" id="cd-weeks">—</span>
+              <span class="cd-label">semanas</span>
+            </div>
+            <div class="cd-block">
+              <span class="cd-val" id="cd-days">—</span>
+              <span class="cd-label">días</span>
+            </div>
+            <div class="cd-block">
+              <span class="cd-val" id="cd-total">—</span>
+              <span class="cd-label">días totales</span>
+            </div>
+          </div>
+          <div class="context-note" id="week-note"></div>
+        </div>
+
+        <!-- Current week detail -->
+        <div class="week-card" id="week-card">
+          <div class="section-label">Esta semana</div>
+          <div class="week-header">
+            <div class="week-num" id="wc-num">—</div>
+            <div class="week-info">
+              <div class="week-title" id="wc-title">—</div>
+              <div class="week-tri"   id="wc-tri">—</div>
+            </div>
+          </div>
+          <div class="week-desc" id="wc-desc">—</div>
+          <div class="context-note">Resumen orientativo por tramos de semanas, según MedlinePlus (Biblioteca Nacional de Medicina de EE. UU.). ¿Quieres saber cuánto mide? Mira <a href="/tamano-bebe.html">el tamaño del bebé semana a semana</a>.</div>
+        </div>
+
+        <!-- Milestones -->
+        <div class="card" id="milestones-card">
+          <div class="section-label">Fechas clave</div>
+          <div class="milestones-list" id="milestones-list"></div>
+        </div>
+
+      </div><!-- /results -->
+    </div><!-- /right-col -->
+  </div><!-- /page-grid -->
+
+  <script defer src="/compartir.js"></script>
+
+  <!-- SEO / Texto informativo -->
+  <div class="seo-section">
+    <h2>De dónde sale la fecha</h2>
+    <p>
+      El Ministerio de Sanidad indica que el embarazo dura unos <strong>280 días o 40 semanas</strong>, contados desde el primer día de la última regla. Por eso, en las primeras dos semanas de la cuenta todavía no hay embarazo. Las semanas se escriben con los días que llevas de la siguiente: 26 + 6 son 26 semanas y 6 días.
+    </p>
+    <p>
+      Esa cuenta supone un ciclo de 28 días con la ovulación en el día 14. Si el tuyo es más largo o más corto, movemos la fecha y las semanas los mismos días. Es una <strong>estimación de babyFAQ</strong>: en la consulta pueden contar desde la fecha real de tu regla hasta tener la ecografía.
+    </p>
+
+    <h2>Los tres trimestres del embarazo</h2>
+    <p>
+      Usamos los tramos del Ministerio de Sanidad. El <strong>primer trimestre</strong> llega hasta la semana 13 + 6. Según la SEGO (Sociedad Española de Ginecología y Obstetricia), los órganos se forman en las 10 primeras semanas desde la última regla, y es cuando el embrión es más vulnerable. Las náuseas y los vómitos son frecuentes en los tres primeros meses; la SEGO aconseja consultarlos siempre.
+    </p>
+    <p>
+      El <strong>segundo trimestre</strong> va de la semana 14 a la 27 + 6. Incluye la ecografía que busca problemas en la formación del bebé, entre la 18 y la 21 + 6. Hacia las semanas 19 a 21 puedes notar los primeros movimientos, según MedlinePlus.
+    </p>
+    <p>
+      El <strong>tercer trimestre</strong> empieza en la semana 28 y dura hasta el parto. La SEGO incluye otra ecografía entre la 34 y la 36 + 6. La guía del Ministerio, en cambio, sugiere no hacerla de rutina en embarazos sin factores de riesgo, así que depende de tu hospital.
+    </p>
+
+    <h2>¿Cuándo se considera a término?</h2>
+    <p>
+      El parto es a término entre las semanas <strong>37 y 42</strong>, según el Ministerio de Sanidad. Antes de la 37 es un parto prematuro. Llegar a la 37 no significa que dé igual cuándo nazca: la SEGO advierte de que entre la 37 y la 38 + 6 todavía hay riesgo de problemas para respirar o para mamar, entre otros. Por eso pide programar las inducciones electivas después de la 39.
+    </p>
+    <p>
+      Si llegas a la <strong>semana 41</strong>, la SEGO recomienda controlar al bebé una o dos veces por semana y ofrecerte provocar el parto entre la 41 y la 41 + 6. Pregunta por los beneficios y los riesgos para decidir con tu equipo médico.
+    </p>
+
+    <h2>¿Cuándo debo consultar?</h2>
+    <div class="aviso" id="aviso-urgente"><strong>Acude de inmediato a tu médico o al hospital</strong>, según la SEGO, si en cualquier momento del embarazo tienes hemorragia o pérdida de líquido por los genitales, dolor abdominal intenso, contracciones intensas, fiebre de 38 °C o más, o un dolor de cabeza muy intenso.</div>
+    <p>
+      La SEGO también pide avisar a tu médico si el bebé se mueve menos o si tienes vómitos intensos y persistentes, entre otras molestias. Si crees que empieza el parto, puedes usar el <a href="/contracciones.html">contador de contracciones</a>.
+    </p>
+
+    <h2>Preguntas frecuentes</h2>
+{% endraw %}{% for p in faq %}    <h3>{{ p.q }}</h3>
+    <p>{{ p.a | safe }}</p>
+{% endfor %}{% raw %}  </div>
+
+  <!-- Fuentes consultadas -->
+  <div class="sources-section">
+    <h2>📚 Fuentes consultadas</h2>
+    <ul class="sources-list">
+      <li>👩‍⚕️ <a href="https://bibliotecavirtual.sego.es/uploads/app/1297/elements/file/file1680162423.pdf" target="_blank" rel="noopener">SEGO — Exploración ecográfica del primer trimestre (2021, PDF)</a>: ciclo de 28 días, corrección por ecografía y reproducción asistida</li>
+      <li>👩‍⚕️ <a href="https://sego.es/documentos/progresos/v61-2018/n5/GAP_Control%20prenatal%20del%20embarazo%20normal_6105.pdf" target="_blank" rel="noopener">SEGO — Control prenatal del embarazo normal (2018, PDF)</a>: ecografías, semana 41 y cuándo consultar</li>
+      <li>👩‍⚕️ <a href="https://sego.es/documentos/progresos/v63-2020/n5/GAP-Parto_pretermino_2020.pdf" target="_blank" rel="noopener">SEGO — Parto pretérmino (2020, PDF)</a>: parto prematuro y riesgos entre la semana 37 y la 38 + 6</li>
+      <li>🏥 <a href="https://www.sanidad.gob.es/estadEstudios/estadisticas/normalizacion/CIE10/2020_Cuaderno_N10_Monogr_de_Obstetr_y_Act_COVID19.pdf" target="_blank" rel="noopener">Ministerio de Sanidad — Cuadernos de codificación, embarazo y parto (2020, PDF)</a>: 280 días y trimestres</li>
+      <li>🏥 <a href="https://www.sanidad.gob.es/organizacion/sns/planCalidadSNS/pdf/equidad/guiaPracParMujer.pdf" target="_blank" rel="noopener">Ministerio de Sanidad — Atención al parto normal, guía para mujeres (2010, PDF)</a>: parto a término</li>
+      <li>🏥 <a href="https://www.sanidad.gob.es/organizacion/sns/planCalidadSNS/pdf/GPC_de_embarazo_y_puerperio.pdf" target="_blank" rel="noopener">Ministerio de Sanidad — Guía de atención en el embarazo y puerperio (2014, PDF)</a>: ecografía del tercer trimestre y semana 41</li>
+      <li>🌍 <a href="https://medlineplus.gov/spanish/ency/article/002398.htm" target="_blank" rel="noopener">MedlinePlus — Desarrollo fetal</a>: cambios del bebé por semanas. Es una fuente estadounidense</li>
+      <li>🌍 <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC3777570/" target="_blank" rel="noopener">Human Reproduction (2013), artículo de investigadores de los NIH</a>: cuántos partos llegan en la fecha. Es una fuente estadounidense, en inglés</li>
+      <li>🌍 <a href="https://www.nhs.uk/pregnancy/finding-out/due-date-calculator/" target="_blank" rel="noopener">NHS — Calculadora de fecha de parto</a>: ajuste por la duración del ciclo. Es una fuente del Reino Unido, en inglés</li>
+    </ul>
+  </div>
+
+  <p class="disclaimer">
+    Última revisión: {% endraw %}{{ ultimaRevision | fechaLarga }}{% raw %}<br><a href="/como-verificamos.html" style="color:var(--mid)">Cómo verificamos la información</a><br>
+    Información orientativa basada en documentos de la SEGO y del Ministerio de Sanidad. No sustituye la valoración de un profesional sanitario. La fecha es una estimación: vale la que te indique tu matrona o tu médico tras la ecografía.
+  </p>
+
+{% endraw %}{% endblock %}
+
+{% block script %}{% raw %}
+<script>
+// ── Desarrollo por semanas (MedlinePlus) ───────────────────────────
+// MedlinePlus cuenta la semana en curso (la 1 empieza el día de la regla): semana en curso = semanas cumplidas + 1.
+const WEEK_DATA = [
+  { to: 2,  icon: '🗓️', desc: 'La cuenta empieza el primer día de la última regla, así que todavía no hay embarazo. El óvulo se libera hacia el final de la segunda semana.' },
+  { to: 3,  icon: '✨', desc: 'El espermatozoide y el óvulo se unen y forman el cigoto, que ya contiene toda la información genética.' },
+  { to: 4,  icon: '🌱', desc: 'El futuro embrión llega al útero y se implanta en su pared.' },
+  { to: 5,  icon: '🌱', desc: 'Empiezan a formarse el cerebro, la médula espinal y el corazón.' },
+  { to: 7,  icon: '❤️', desc: 'Brotan los brazos y las piernas, se forman los ojos y los oídos, y el corazón late a un ritmo regular.' },
+  { to: 8,  icon: '🌿', desc: 'Se alargan los brazos y las piernas, y empiezan a formarse las manos, los pies y los pulmones.' },
+  { to: 9,  icon: '🌿', desc: 'Ya se distinguen los dedos de los pies y se forman los folículos de donde saldrá el pelo.' },
+  { to: 10, icon: '🌿', desc: 'Siguen desarrollándose los párpados y las orejas.' },
+  { to: 14, icon: '🌸', desc: 'Aparecen las uñas, los genitales y los brotes de los dientes.' },
+  { to: 18, icon: '🌸', desc: 'La piel es casi transparente, aparece un pelo muy fino llamado lanugo y el bebé empieza a moverse.' },
+  { to: 21, icon: '👂', desc: 'El bebé puede oír y se mueve más. Puede que notes sus primeros movimientos.' },
+  { to: 22, icon: '🌼', desc: 'El lanugo le cubre todo el cuerpo y aparecen las cejas y las pestañas.' },
+  { to: 25, icon: '🌼', desc: 'Se desarrollan las vías respiratorias inferiores y el bebé empieza a almacenar grasa.' },
+  { to: 26, icon: '👀', desc: 'Los ojos están desarrollados, se forman las huellas de los dedos y puede sobresaltarse con ruidos fuertes.' },
+  { to: 30, icon: '🌙', desc: 'El cerebro crece rápido y los párpados pueden abrirse. El aparato respiratorio sigue inmaduro.' },
+  { to: 34, icon: '🌙', desc: 'El bebé acumula grasa. Sus huesos están desarrollados, pero todavía blandos, y los pulmones no han madurado del todo.' },
+  { to: 37, icon: '👶', desc: 'Pesa unos 2,5 kg y tiene patrones de sueño definidos.' },
+  { to: 99, icon: '👶', desc: 'El lanugo casi ha desaparecido. El bebé puede nacer en cualquier momento.' },
+];
+
+// ── Fechas clave: días desde el inicio de la cuenta (semana + día) ──
+const wd = (w, d = 0) => w * 7 + d;
+const MILESTONES = [
+  { from: wd(11),    to: wd(13, 6), icon:'🔬', title:'Primera ecografía',                sub:'Semanas 11 a 13 + 6 (SEGO). Sirve también para confirmar las semanas de embarazo.' },
+  { from: wd(14),                   icon:'🌤️', title:'Empieza el 2.º trimestre',         sub:'Desde la semana 14 (Ministerio de Sanidad).' },
+  { from: wd(18),    to: wd(20, 6), icon:'💜', title:'Puedes notar sus movimientos',     sub:'Hacia las semanas 19 a 21 (MedlinePlus). Es orientativo.' },
+  { from: wd(18),    to: wd(21, 6), icon:'👀', title:'Segunda ecografía',                sub:'Semanas 18 a 21 + 6 (SEGO). Revisa la formación del bebé.' },
+  { from: wd(20),                   icon:'🌟', title:'Mitad de la cuenta',               sub:'Semana 20 de 40.' },
+  { from: wd(28),                   icon:'🌙', title:'Empieza el 3.er trimestre',        sub:'Desde la semana 28 (Ministerio de Sanidad).' },
+  { from: wd(34),    to: wd(36, 6), icon:'🔬', title:'Tercera ecografía',                sub:'Semanas 34 a 36 + 6 (SEGO). No se hace en todos los hospitales.' },
+  { from: wd(37),                   icon:'📍', title:'Empieza el periodo a término',     sub:'Antes de la semana 37 el parto es prematuro.' },
+  { from: wd(40),                   icon:'🗓️', title:'Fecha probable de parto',          sub:'Es una estimación, no un límite.' },
+  { from: wd(41),    to: wd(41, 6), icon:'🏥', title:'Más controles',                    sub:'La SEGO recomienda ofrecer la inducción del parto entre la 41 y la 41 + 6.' },
+];
+
+// ── State ─────────────────────────────────────────────────────────
+let cycleDays = 28;
+
+function changeCycle(d) {
+  cycleDays = Math.max(21, Math.min(35, cycleDays + d));
+  document.getElementById('cycle-val').textContent = cycleDays;
+  calculate();
+}
+
+// ── Hold-to-repeat on cycle buttons ──────────────────────────────
+function makeHoldBtn(el, onStep) {
+  let h = null, r = null, s = 0;
+  function fire() { onStep(parseInt(el.dataset.dir)); }
+  function start() { fire(); s = 1; h = setTimeout(() => { r = setInterval(() => { fire(); s++; if (s === 10) { clearInterval(r); r = setInterval(fire, 60); } }, 150); }, 350); }
+  function stop() { clearTimeout(h); clearInterval(r); h = r = null; s = 0; el.classList.remove('pressing'); }
+  el.addEventListener('touchstart', e => { e.preventDefault(); el.classList.add('pressing'); start(); }, { passive: false });
+  el.addEventListener('touchend', stop, { passive: true });
+  el.addEventListener('touchcancel', stop, { passive: true });
+  el.addEventListener('mousedown', () => { el.classList.add('pressing'); start(); });
+  el.addEventListener('mouseup', stop);
+  el.addEventListener('mouseleave', stop);
+}
+
+makeHoldBtn(document.getElementById('cycle-minus'), dir => { changeCycle(dir); });
+makeHoldBtn(document.getElementById('cycle-plus'),  dir => { changeCycle(dir); });
+
+// ── Date helpers ──────────────────────────────────────────────────
+function parseLocalDate(str) {
+  const [y, m, d] = str.split('-').map(Number);
+  return new Date(y, m - 1, d);
+}
+function addDays(date, n) {
+  const d = new Date(date);
+  d.setDate(d.getDate() + n);
+  return d;
+}
+function daysBetween(a, b) {
+  return Math.round((b - a) / 86400000);
+}
+
+const MONTHS_ES = ['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];
+const DAYS_ES   = ['domingo','lunes','martes','miércoles','jueves','viernes','sábado'];
+
+function formatDate(d) {
+  return `${d.getDate()} de ${MONTHS_ES[d.getMonth()]} de ${d.getFullYear()}`;
+}
+function formatDateShort(d) {
+  return `${d.getDate()} ${MONTHS_ES[d.getMonth()].slice(0,3)}. ${d.getFullYear()}`;
+}
+
+// ── Desarrollo de la semana en curso ──────────────────────────────
+function getWeekData(enCurso) {
+  return WEEK_DATA.find(wd => enCurso <= wd.to);
+}
+function show(id, visible) { document.getElementById(id).style.display = visible ? '' : 'none'; }
+function plural(n, uno, varios) { return `${n} ${n === 1 ? uno : varios}`; }
+
+// ── Main calculate ────────────────────────────────────────────────
+function calculate() {
+  const input = document.getElementById('lmp-date').value;
+  if (!input) {
+    document.getElementById('empty-state').style.display = '';
+    document.getElementById('results').classList.remove('visible');
+    return;
+  }
+
+  const lmp  = parseLocalDate(input);
+  const today = new Date();
+  today.setHours(0, 0, 0, 0);
+
+  if (lmp > today || isNaN(lmp)) {
+    document.getElementById('empty-state').style.display = '';
+    document.getElementById('empty-text').textContent = 'Esa fecha todavía no ha llegado. Introduce el primer día de tu última regla.';
+    document.getElementById('results').classList.remove('visible');
+    return;
+  }
+
+  // El ajuste por el ciclo mueve la fecha y también la cuenta de semanas: así, el día de la FPP son siempre 40 semanas.
+  const cycleAdj = cycleDays - 28;
+  const start = addDays(lmp, cycleAdj);
+  const fpp   = addDays(start, 280);
+
+  const daysPregnant = Math.max(0, daysBetween(start, today));
+  const weeksCurrent = Math.floor(daysPregnant / 7);
+  const daysCurrent  = daysPregnant % 7;
+
+  const daysToFPP    = daysBetween(today, fpp);
+  const weeksToFPP   = Math.floor(Math.abs(daysToFPP) / 7);
+  const remDaysToFPP = Math.abs(daysToFPP) % 7;
+
+  let tri = 1, triLabel = 'Hasta la semana 13 + 6', triClass = 'tri-1';
+  if (weeksCurrent >= 28) { tri = 3; triLabel = 'Desde la semana 28'; triClass = 'tri-3'; }
+  else if (weeksCurrent >= 14) { tri = 2; triLabel = 'Semanas 14 a 27 + 6'; triClass = 'tri-2'; }
+
+  const pct = Math.min(100, (daysPregnant / 280) * 100);
+
+  const term37 = addDays(start, 259);
+  const term42 = addDays(start, 294);
+
+  document.getElementById('empty-state').style.display = 'none';
+  document.getElementById('results').classList.add('visible');
+
+  // Desde las 42 semanas no se sabe si el bebé ha nacido: no se felicita sin más ni se siguen contando semanas.
+  const over = daysPregnant >= 294;
+  show('born-banner', over);
+  for (const id of ['fpp-hero', 'stats-grid', 'progress-card', 'countdown-card', 'week-card', 'milestones-card']) show(id, !over);
+  show('aviso-41', !over && weeksCurrent >= 41);
+
+  if (over) {
+    document.getElementById('born-sub').textContent =
+      `Con esa regla, la fecha probable de parto era el ${formatDate(fpp)}. Si sigues embarazada, contacta hoy mismo con tu matrona o tu hospital. Si la fecha no es correcta, cámbiala arriba. Y si tu bebé ya está aquí, ¡enhorabuena!`;
+    return;
+  }
+
+  document.getElementById('aviso-41').textContent =
+    'Has cumplido 41 semanas. La SEGO recomienda controlar al bebé una o dos veces por semana y ofrecerte provocar el parto entre la 41 y la 41 + 6. Si no tienes cita, llama a tu matrona o a tu hospital.';
+
+  document.getElementById('fpp-date').textContent =
+    `${DAYS_ES[fpp.getDay()].charAt(0).toUpperCase() + DAYS_ES[fpp.getDay()].slice(1)}, ${formatDate(fpp)}`;
+  document.getElementById('fpp-sub').textContent =
+    daysToFPP > 0 ? `${daysToFPP === 1 ? 'Falta' : 'Faltan'} ${plural(daysToFPP, 'día', 'días')}`
+    : daysToFPP === 0 ? 'Hoy es tu fecha probable de parto'
+    : `Fue hace ${plural(-daysToFPP, 'día', 'días')}`;
+
+  document.getElementById('cd-title').textContent = daysToFPP < 0 ? 'Han pasado desde la fecha' : 'Faltan';
+  document.getElementById('cd-weeks').textContent = weeksToFPP;
+  document.getElementById('cd-days').textContent  = remDaysToFPP;
+  document.getElementById('cd-total').textContent = Math.abs(daysToFPP);
+
+  document.getElementById('week-note').innerHTML =
+    '<strong>Ten en cuenta:</strong> es una estimación. Si la ecografía da otra fecha, vale la que te indique tu equipo médico.' +
+    (cycleAdj ? ` Como tu ciclo es de ${cycleDays} días, contamos las semanas ${plural(Math.abs(cycleAdj), 'día', 'días')} ${cycleAdj > 0 ? 'más tarde' : 'antes'} que con uno de 28. En la consulta pueden contar desde tu regla.` : '');
+
+  document.getElementById('sv-weeks').textContent = weeksCurrent;
+  document.getElementById('ss-weeks').textContent = `+ ${plural(daysCurrent, 'día', 'días')}`;
+  document.getElementById('stat-weeks').className = `stat-block ${triClass}`;
+
+  document.getElementById('sv-tri').textContent = tri === 1 ? '1.º' : tri === 2 ? '2.º' : '3.º';
+  document.getElementById('ss-tri').textContent = triLabel;
+  document.getElementById('stat-tri').className = `stat-block ${triClass}`;
+
+  document.getElementById('sv-term').textContent = `${formatDateShort(term37)} – ${formatDateShort(term42)}`;
+  document.getElementById('ss-term').textContent = 'Antes de la semana 37, el parto es prematuro';
+
+  document.getElementById('prog-fill').style.width   = pct + '%';
+  document.getElementById('prog-marker').style.left  = pct + '%';
+  document.getElementById('prog-start').textContent  = formatDateShort(start);
+  document.getElementById('prog-end').textContent    = formatDateShort(fpp);
+  document.getElementById('prog-pct').textContent    = Math.round(pct) + '%';
+
+  const wc = getWeekData(weeksCurrent + 1);
+  document.getElementById('wc-num').textContent   = weeksCurrent + 1;
+  document.getElementById('wc-title').textContent = `Estás en la semana ${weeksCurrent + 1} ${wc.icon}`;
+  document.getElementById('wc-tri').textContent   = `${plural(weeksCurrent, 'semana cumplida', 'semanas cumplidas')} y ${plural(daysCurrent, 'día', 'días')}`;
+  document.getElementById('wc-desc').textContent  = wc.desc;
+
+  document.getElementById('milestones-list').innerHTML = MILESTONES.map(ms => {
+    const end = ms.to ?? ms.from;
+    const state = daysPregnant > end ? 'past' : daysPregnant >= ms.from ? 'current' : 'future';
+    const fecha = ms.to ? `Del ${formatDateShort(addDays(start, ms.from))} al ${formatDateShort(addDays(start, ms.to))}` : formatDateShort(addDays(start, ms.from));
+    return `<div class="milestone-item ${state}">
+      <span class="ms-week">S${ms.from / 7}</span>
+      <div class="ms-body">
+        <div class="ms-title">${ms.title}</div>
+        <div class="ms-date">${fecha}</div>
+        <div class="ms-sub">${ms.sub}</div>
+      </div>
+      <span class="ms-icon">${state === 'past' ? '✅' : ms.icon}</span>
+    </div>`;
+  }).join('');
+}
+
+// ── Init ──────────────────────────────────────────────────────────
+const isoLocal = d => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; // hora local: con UTC, de madrugada no dejaba elegir hoy
+document.getElementById('lmp-date').setAttribute('max', isoLocal(new Date()));
+document.getElementById('lmp-date').setAttribute('min', isoLocal(addDays(new Date(), -301))); // 42 semanas con un ciclo de 35 días
+</script>
+{% endraw %}{% endblock %}

@@ -2,7 +2,7 @@ import { test, expect } from '@playwright/test';
 import { pathToFileURL } from 'node:url';
 import path from 'node:path';
 
-async function open(page, fichero = 'semanas-a-meses.html') {
+async function open(page, fichero = '_site/semanas-a-meses.html') {
   // Bloquea Analytics y fuentes: los tests no deben contar como visitas en GA4.
   await page.route(/googletagmanager\.com|google-analytics\.com|fonts\.(googleapis|gstatic)\.com/, r => r.abort());
   await page.goto(pathToFileURL(path.resolve(fichero)).href, { waitUntil: 'domcontentloaded' });
@@ -43,13 +43,13 @@ test('40 semanas son 9 meses y 1 semana, como la regla del Ministerio (9 meses +
 test('los trimestres coinciden con fecha-parto y tamano-bebe', async ({ page }) => {
   await open(page);
   const aqui = await page.evaluate(() => Array.from({ length: 37 }, (_, i) => getTrimester(i + 4).num));
-  await open(page, 'tamano-bebe.html');
+  await open(page, '_site/tamano-bebe.html');
   for (let w = 4; w <= 40; w++) {
     await page.evaluate(n => render(n, false), w);
     await expect(page.locator('.t-pill.active')).toHaveAttribute('id', `t${aqui[w - 4]}`);
   }
   await page.clock.setFixedTime(new Date('2027-06-15T10:00:00'));
-  await open(page, 'fecha-parto.html');
+  await open(page, '_site/fecha-parto.html');
   for (let w = 4; w <= 40; w++) {
     await page.locator('#lmp-date').fill(new Date(Date.UTC(2027, 5, 15) - w * 7 * 86400000).toISOString().slice(0, 10));
     await expect(page.locator('#sv-tri')).toHaveText(`${aqui[w - 4]}.º`);
