@@ -36,6 +36,7 @@ Ubicación en el repo: `docs/CLAUDE.md` y `docs/ESTADO.md` (el resto de rutas so
 | `contador.js` | Contador de visitas sin cookies (GoatCounter). La dirección de la cuenta está solo ahí | Cambiar la cuenta o medir algo nuevo |
 | `vigencia.js` | Aviso arriba de las herramientas de salud con más de 2 años sin revisar o con un calendario de vacunas de otro año (D113a). Lee la «Última revisión» del pie | Cambiar el plazo o el texto; añadir una herramienta de salud o cambiar el año del calendario |
 | `compartir.js` | Botón «Compartir esta herramienta»: va donde está su etiqueta `<script>` en cada página (debajo de la herramienta) y comparte solo el canonical | Cambiar el botón o añadirlo a una herramienta nueva |
+| `fonts/` | Tipos de letra Fraunces y DM Sans servidos por la propia web, con su licencia (D117a). `letras-opsz.css` es la variante que usan 4 páginas | No se edita; enlazar la hoja en páginas nuevas |
 | `.github/workflows/pages.yml` | Define qué ficheros se publican en babyfaq.es | Al añadir ficheros públicos que no sean .html, o al migrar a Eleventy |
 | `scripts/`, `tests/`, `.github/workflows/validate.yml` | Validador de Capa 1: checks estáticos, fuentes y tests Playwright | Al auditar o cambiar una herramienta, y al añadir una al validador |
 | `eleventy.config.cjs`, `src/` | Capa de build: layout común (`src/_includes/layouts/herramienta.njk`) y, por herramienta migrada, una plantilla `.njk` + un `.json` de datos | Migrar o editar una herramienta ya migrada |

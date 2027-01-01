@@ -154,6 +154,7 @@ Actualizar al terminar cada sesión. Última actualización: 2027-01-01.
 - Pez espada, tiburón (cazón, tintorera), atún rojo y lucio en `introduccion-solidos` (2027-01-01, D114a): de «limitar» a «evitar hasta los 10 años», igual que en `alimentos-edad`. Cartel original de la AESAN leído por Claude. Test que compara las dos páginas.
 - Citas en PDF de todas las herramientas de salud comprobadas en los documentos originales (2027-01-01, D115a): todas aparecen. Sin cambios de datos ni de textos de salud. `percentil` pasa a «verificado» en el inventario.
 - `calculadora-lactancia`: supuestos y Tabla 1 comprobados en el artículo de Koren (2027-01-01, D116a). Sin cambios en la página.
+- Tipos de letra propios en `fonts/`, sin Google Fonts (2027-01-01, D117a). La web se ve igual.
 
 ## Siguiente
 - Hacia el 2027-01-28, mirar si «48/50/60 semanas cuántos meses son» (puesto ~11) sube tras D94a. Medir «tabla alcohol lactancia» del 2027-01-28 al 2027-02-11.
