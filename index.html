@@ -4,7 +4,9 @@
 <title>babyFAQ · Herramientas para padres primerizos</title>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#fdf6ee">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#fdf6ee" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#1c1512" media="(prefers-color-scheme: dark)">
 
 <link rel="icon" href="/favicon-48.png" type="image/png" sizes="48x48">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
@@ -91,6 +93,20 @@
     .container { max-width: 920px; padding: 40px; }
     .search-wrap { max-width: 500px; margin: 0 auto 24px; }
     #categories-wrap { display: grid; grid-template-columns: 1fr 1fr; gap: 0 40px; }
+  }
+  /* ── Modo oscuro (D119a): sigue el ajuste del móvil. Solo pantalla: al imprimir sale en claro ── */
+  @media screen and (prefers-color-scheme: dark) {
+    :root {
+      color-scheme: dark;
+      --cream: #1c1512; --warm-white: #28201b; --blush: #55352b;
+      --terracota: #e29b7f; --deep: #f1e6dc; --mid: #cbb5a8; --soft: #a8928a;
+    }
+    .blob-1 { background: #55352b; }
+    .blob-2 { background: #2c4d38; }
+    .tool-card.is-active:hover { background: #322821; }
+    .badge-new { background: #203027; color: #9fd0ae; }
+    .tool-arrow { color: var(--soft); }
+    .badge-soon { color: var(--mid); }
   }
 </style>
 <script defer src="/contador.js"></script>

@@ -161,7 +161,7 @@ Actualizar al terminar cada sesión. Última actualización: 2027-01-01.
 - Modo oscuro, fase 2b: las 15 páginas de salud con plantilla y el aviso de `vigencia.js` en ellas (2027-01-01, D121a). Sin cambios de texto ni datos; en claro, igual que antes. Los tests recorren cada herramienta y miden el contraste en todos los resultados.
 
 ## Siguiente
-- Modo oscuro de toda la web, por fases (D119a, D120a, D121a). Hechas todas las páginas con plantilla. Siguen la portada (con su botón de instalar) y las 20 de Nivel 2, migrándolas a la vez. El aviso de `vigencia.js` ya sale en oscuro en las páginas con plantilla; queda con colores claros el arranque de la app instalada.
+- Modo oscuro de toda la web, por fases (D119a, D120a, D121a). Hechas todas las páginas con plantilla, la portada y `sugerir` (D122a). Siguen las 20 de Nivel 2, migrándolas a la vez; no queda ninguna otra página publicada sin modo oscuro. El aviso de `vigencia.js` ya sale en oscuro en las páginas con plantilla; queda con colores claros el arranque de la app instalada.
 - Hacia el 2027-01-28, mirar si «48/50/60 semanas cuántos meses son» (puesto ~11) sube tras D94a. Medir «tabla alcohol lactancia» del 2027-01-28 al 2027-02-11.
 0. Recuperar utilidad (propuesta del repaso D70a; hechas la 1, `calculadora-lactancia`, la 2, agua y comidas al día, la 3, `contracciones`, la 4, `temperatura-habitacion`, la 5, `porteo`, y la 6, `masaje-bebe` y `ruido-bebe`): lista terminada.
    Las demás auditadas conservan su parte interactiva.

@@ -2,16 +2,17 @@ import { test, expect } from '@playwright/test';
 import { pathToFileURL } from 'node:url';
 import path from 'node:path';
 
-// Modo oscuro de las páginas con plantilla (D119a). Lee _site: construir antes con Eleventy.
+// Modo oscuro (D119a). Las páginas con plantilla se leen de _site: construir antes con Eleventy.
 const SALUD = ['alimentos-edad', 'calculadora-lactancia', 'contracciones', 'cuando-urgencias', 'dosis-fiebre', 'fiebre', 'introduccion-solidos', 'percentil', 'primeros-auxilios', 'ruido-bebe', 'ruido-blanco', 'silla-coche', 'solidos-agua', 'temperatura-habitacion', 'tomas-leche'];
-const PAGINAS = [...SALUD, 'talla-panal', 'talla-zapato', 'tallas-ropa', 'bolsa-hospital', 'juguetes-edad', 'porteo', 'checker-productos', 'privacidad', 'como-verificamos'];
+const SIN_PLANTILLA = ['index', 'sugerir'];
+const PAGINAS = [...SALUD, ...SIN_PLANTILLA, 'talla-panal', 'talla-zapato', 'tallas-ropa', 'bolsa-hospital', 'juguetes-edad', 'porteo', 'checker-productos', 'privacidad', 'como-verificamos'];
 
 test.use({ viewport: { width: 360, height: 740 } });
 
 async function abrir(page, slug, media) {
   await page.route(/^https?:/, r => r.abort());
   await page.emulateMedia({ reducedMotion: 'reduce', ...media });
-  await page.goto(pathToFileURL(path.resolve(`_site/${slug}.html`)).href, { waitUntil: 'load' });
+  await page.goto(pathToFileURL(path.resolve(SIN_PLANTILLA.includes(slug) ? `${slug}.html` : `_site/${slug}.html`)).href, { waitUntil: 'load' });
 }
 const fondo = page => page.evaluate(() => getComputedStyle(document.body).backgroundColor);
 
@@ -141,4 +142,26 @@ test('el aviso de página antigua se lee en oscuro y no cambia en claro', async 
   expect(await pocoContraste(page)).toEqual([]);
   await page.emulateMedia({ colorScheme: 'light' });
   expect(await rgb(page, '.vigencia', 'backgroundColor')).toEqual([253, 241, 220]);
+});
+
+test('portada: en oscuro también se leen el botón de instalar, sus pasos y la búsqueda sin resultados', async ({ browser }) => {
+  const context = await browser.newContext({ viewport: { width: 360, height: 740 }, userAgent: 'Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X)' });
+  const page = await context.newPage();
+  await abrir(page, 'index', { colorScheme: 'dark' });
+  await page.click('#install-btn');
+  await expect(page.locator('#install-help')).toBeVisible();
+  await page.fill('#search-input', 'zzzz');
+  await expect(page.locator('#empty-state')).toBeVisible();
+  expect(await pocoContraste(page)).toEqual([]);
+  await context.close();
+});
+
+test('sugerir: en oscuro se leen el botón de enviar y el mensaje de recibido', async ({ page }) => {
+  await abrir(page, 'sugerir', { colorScheme: 'dark' });
+  expect(await rgb(page, '.submit-btn', 'color')).toEqual([28, 21, 18]);
+  await page.evaluate(() => {
+    document.getElementById('suggest-form').style.display = 'none';
+    document.getElementById('success').style.display = 'block';
+  });
+  expect(await pocoContraste(page)).toEqual([]);
 });
