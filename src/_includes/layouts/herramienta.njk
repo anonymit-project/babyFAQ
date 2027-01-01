@@ -104,7 +104,8 @@
     /* vigencia.js pone sus colores claros en el propio elemento: solo !important les gana */
     .vigencia { background: #3a2c14 !important; border-color: #d9a548 !important; color: var(--deep) !important; }
 {% block oscuro %}{% endblock %}  }{% endif %}
-</style>
+</style>{% if oscuro %}
+<script src="/tema.js"></script>{% endif %}
 
 <script defer src="/contador.js"></script>
 <script defer src="/vigencia.js"{% if calendario %} data-calendario="{{ calendario }}"{% endif %}></script>

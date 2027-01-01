@@ -81,7 +81,7 @@ jobs:
             [ -e "_site/$f" ] || cp "$f" _site/
           done
           rm -f _site/index_old.html
-          cp CNAME favicon.svg favicon-48.png manifest.json robots.txt sitemap.xml sw.js contador.js compartir.js vigencia.js _site/
+          cp CNAME favicon.svg favicon-48.png manifest.json robots.txt sitemap.xml sw.js contador.js compartir.js vigencia.js tema.js _site/
           cp -r icons _site/icons
           cp -r fonts _site/fonts
 

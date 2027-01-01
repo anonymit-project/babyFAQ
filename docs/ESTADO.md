@@ -1,6 +1,6 @@
 # Estado actual — babyFAQ
 
-Actualizar al terminar cada sesión. Última actualización: 2027-01-01.
+Actualizar al terminar cada sesión. Última actualización: 2027-01-02.
 
 ## Línea base real (Search Console, 2026-09-30 a 2026-12-29; GA4, 2026-10-02 a 2026-12-30)
 
@@ -163,6 +163,7 @@ Actualizar al terminar cada sesión. Última actualización: 2027-01-01.
 - Modo oscuro, fase 3, grupo de sueño: `sueno-bebe`, `hora-acostarse`, `regresiones-sueno` y `cuna-a-cama` pasan a Eleventy y siguen el ajuste del móvil (2027-01-01, D124a). Sin cambios de texto, datos ni cálculos; en claro, igual que antes. El contraste se mide en todas las edades.
 - Modo oscuro, fase 3, grupo de desarrollo y salud: `desarrollo`, `edad-corregida`, `revisiones-pediatra`, `vacunas` y `control-esfinteres` pasan a Eleventy y siguen el ajuste del móvil (2027-01-01, D125a). Sin cambios de texto, datos ni cálculos; en claro, idénticas píxel a píxel. El contraste se mide en todas las edades. Actualizados los pasos para cambiar el calendario de vacunas en `docs/10-mantenimiento.md`.
 - Modo oscuro, fase 3, último grupo (cuidados): `llanto-bebe`, `colicos-bebe`, `denticion`, `denticion-alivio`, `masaje-bebe` y `bano-bebe` pasan a Eleventy y siguen el ajuste del móvil (2027-01-01, D126a). Sin cambios de texto, datos ni cálculos; en claro, idénticas píxel a píxel. Terminados el modo oscuro y la migración: todas las páginas publicadas tienen modo oscuro y las 43 herramientas salen de plantilla (un test avisa si se publica una página sin comprobar su modo oscuro).
+- Botón de sol y luna en todas las páginas (2027-01-02, D128a): la web sigue el ajuste del móvil hasta que se toca; la elección se recuerda en ese móvil para toda la web (`tema.js`).
 
 ## Siguiente
 - Modo oscuro terminado en toda la web (D119a–D126a). Lo único que sigue con colores claros es la pantalla de arranque de la app instalada.

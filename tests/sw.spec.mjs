@@ -101,7 +101,7 @@ test('al activarse borra las copias de versiones anteriores', async ({ page }) =
   await page.goto(`${base}/dosis-fiebre.html`);
   await page.evaluate(async () => (await caches.open('babyfaq-v2')).put('/fiebre.html', new Response('antigua')));
   await install(page);
-  expect(await page.evaluate(() => caches.keys())).toEqual(['babyfaq-v7']);
+  expect(await page.evaluate(() => caches.keys())).toEqual(['babyfaq-v8']);
 });
 
 test('todas las páginas de la lista existen (si falta una, el navegador no instala la versión nueva)', () => {

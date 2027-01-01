@@ -32,6 +32,8 @@ test('si una página nueva guarda datos en el móvil, hay que contarlo aquí', (
   expect(conGuardado.sort()).toEqual(['bolsa-hospital', 'contracciones', 'patadas', 'registro-tomas']);
   const html = readFileSync('_site/privacidad.html', 'utf8');
   for (const s of conGuardado) expect(html, s).toContain(`href="/${s}.html"`);
+  // tema.js guarda el modo claro u oscuro en todas las páginas
+  expect(html).toContain('botón de sol y luna');
 });
 
 test('se llega desde la portada, sugerir y las herramientas', async ({ page }) => {
