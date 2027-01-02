@@ -1,15 +1,21 @@
 {
   "sustituciones": [
-    ["Eructos y vómitos que hay que consultar de inmediato.", "Eructos y vómitos que hay que consultar de inmediato. 📖 NHS (Reino Unido), «Reflux in babies» (en inglés, 2025) — Vómito verde o amarillo, y bebés que no quieren comer o no retienen nada. 📖 NICE (Reino Unido), guía NG1 sobre el reflujo en niños (en inglés) — Vómitos con fuerza antes de los 2 meses."],
+    ["— Horas de llanto y cuándo llamar al médico.", "— Horas de llanto y cuándo llamar al médico. 📖 AAP (EE. UU.), «Crying Child, 3 Months and Older» (en inglés) — Llanto que no se consuela desde los 3 meses."],
+    ["Eructos y vómitos que hay que consultar de inmediato.", "Eructos y vómitos que hay que consultar de inmediato. 📖 NHS (Reino Unido), «Reflux in babies» (en inglés, 2025) — Vómito verde o amarillo, y bebés que no quieren comer o no retienen nada, sangre en las heces y tripa hinchada. 📖 NICE (Reino Unido), guía NG1 sobre el reflujo en niños (en inglés) — Vómitos con fuerza antes de los 2 meses."],
     ["Última revisión: 27 de diciembre de 2026", "Última revisión: 2 de enero de 2027"]
   ],
   "jsSustituciones": [
+    ["'Tiene sangre en las heces y dolor de tipo cólico. Mira la ficha «Dolor abdominal»", "'Tiene sangre en las heces, o la tripa sigue hinchada o le duele al tocársela: que lo vea un médico hoy (NHS, Reino Unido). La AEP también incluye la sangre y la hinchazón entre las señales de alarma.', 'Tiene sangre en las heces y dolor de tipo cólico: ve a urgencias. Mira la ficha «Dolor abdominal»"],
+    ["'Tiene sangre en las heces y dolor de tipo cólico. Mira la ficha «Dolor abdominal»", "'Tiene sangre en las heces, o la tripa sigue hinchada o le duele al tocársela: que lo vea un médico hoy (NHS, Reino Unido). La AEP también incluye la sangre y la hinchazón entre las señales de alarma.', 'Tiene sangre en las heces y dolor de tipo cólico: ve a urgencias. Mira la ficha «Dolor abdominal»"],
+    ["'Hay sangre en las heces, la tripa sigue hinchada o no gana peso: la AEP los incluye entre las señales de alarma.'", "'No gana peso: la AEP lo incluye entre las señales de alarma.'"],
+    ["'La tripa sigue hinchada: la AEP incluye la hinchazón persistente entre las señales de alarma.', 'Hay sangre en las heces.', 'Llora más", "'Llora más"],
+    ["o bebiendo muy poco (AAP).', 'Tiene un bulto", "o bebiendo muy poco (AAP).', 'Tiene 3 meses o más, llora a gritos y no hay forma de consolarlo: ve a urgencias (AAP).', 'Tiene un bulto"],
     ["Más sobre sueño seguro en <a href=\"/temperatura-habitacion.html\" style=\"color:inherit;text-decoration:underline\">temperatura de la habitación</a>.'", "Más sobre sueño seguro en <a href=\"/temperatura-habitacion.html\" style=\"color:inherit;text-decoration:underline\">temperatura de la habitación</a>. Para revisar paso a paso lo que echa, usa <a href=\"/reflujo-bebe.html\" style=\"color:inherit;text-decoration:underline\">Reflujo del bebé</a>.'"],
     ["'Vomita de color verde (bilis): la AEP lo incluye entre las señales de alarma.'", "'Vomita de color verde o amarillo: ve a urgencias. Puede ser bilis, que la AEP incluye entre las señales de alarma.'"],
     ["'Vomita de color verde (bilis): la AEP lo incluye entre las señales de alarma.'", "'Vomita de color verde o amarillo: ve a urgencias. Puede ser bilis, que la AEP incluye entre las señales de alarma.'"],
     ["'Vomita de color verde (bilis): la AEP lo incluye entre las señales de alarma.'", "'Vomita de color verde o amarillo: ve a urgencias. Puede ser bilis, que la AEP incluye entre las señales de alarma.'"],
     ["'Vomita con esfuerzo (AEP).', 'Deja de comer, no gana peso o está muy irritable, sobre todo al comer o al acostarlo (AEP).'", "'Vomita con fuerza alguna vez y ya ha cumplido 2 meses (AEP).', 'No gana peso o está muy irritable, sobre todo al comer o al acostarlo (AEP).'"],
-    ["'Vomita con fuerza después de cada toma: la AAP indica llamar al pediatra de inmediato.'", "'Vomita a chorro, o con fuerza después de cada toma: la AAP indica llamar al pediatra de inmediato.', 'Vomita con fuerza, aunque sea alguna vez, y tiene menos de 2 meses: que lo vea un médico hoy (NICE, Reino Unido).', 'No quiere comer o no retiene nada: que lo vea un médico hoy (NHS, Reino Unido).'"]
+    ["'Vomita con fuerza después de cada toma: la AAP indica llamar al pediatra de inmediato.'", "'Vomita a chorro, o con fuerza después de cada toma: la AAP indica llamar al pediatra de inmediato.', 'Vomita con fuerza, aunque sea alguna vez, y tiene menos de 2 meses: que lo vea un médico hoy (NICE, Reino Unido).', 'No quiere comer o no retiene nada: que lo vea un médico hoy (NHS, Reino Unido).', 'Está muy decaído, tiene los ojos hundidos, moja menos pañales o tiene abombada la fontanela (el punto blando de la cabeza): ve a urgencias.', 'Tiene sangre en la caca, la tripa hinchada o dolorida, o más de 3 meses y 38 °C o más: que lo vea un médico hoy.'"]
   ],
   "textosObligatorios": [
     "Última revisión: 2 de enero de 2027",
@@ -47,7 +53,8 @@
     "https://www.healthychildren.org/Spanish/ages-stages/baby/feeding-nutrition/Paginas/why-babies-spit-up.aspx",
     "https://www.aepap.org/sites/default/files/documento/archivos-adjuntos/congreso2020/451-462_problemas_en_la_lactancia.pdf",
     "https://www.nhs.uk/conditions/reflux-in-babies/",
-    "https://www.nice.org.uk/guidance/ng1/chapter/recommendations"
+    "https://www.nice.org.uk/guidance/ng1/chapter/recommendations",
+    "https://www.healthychildren.org/English/tips-tools/symptom-checker/Pages/symptomviewer.aspx?symptom=Crying+Child+-+3+Months+and+Older"
   ],
   "metaSoloEnGenerado": [],
   "cssExacto": false,

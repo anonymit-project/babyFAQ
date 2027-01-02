@@ -1,9 +1,14 @@
 {
   "sustituciones": [
-    ["Vómitos biliosos como signo de alarma (tabla 1)", "Vómitos biliosos como signo de alarma (tabla 1) 📖 NHS (Reino Unido), «Reflux in babies» (en inglés, 2025) — Bebés con vómito verde o amarillo, que no retienen nada o no quieren comer"],
+    ["Vómitos biliosos como signo de alarma (tabla 1)", "Vómitos biliosos y fontanela abombada como signos de alarma (tabla 1) 📖 NHS (Reino Unido), «Reflux in babies» (en inglés, 2025) — Bebés con vómito verde o amarillo, que no retienen nada o no quieren comer, con sangre en el vómito o la caca, tripa hinchada o diarrea de más de una semana 📖 NICE (Reino Unido), guía NG1 sobre el reflujo en niños (en inglés) — Vómitos con fuerza antes de los 2 meses"],
     ["Última revisión: 1 de enero de 2027", "Última revisión: 2 de enero de 2027"]
   ],
   "jsSustituciones": [
+    ["        'Vómitos persistentes tras un golpe en la cabeza: mira", "        'En un bebé, vómitos y fontanela abombada (el punto blando de la cabeza): la AEP la incluye entre los signos de alarma en su protocolo sobre el reflujo. Ir a urgencias es un criterio prudente de babyFAQ.',\n        'Vómitos persistentes tras un golpe en la cabeza: mira"],
+    ["        'La AEP no da cifras de número de vómitos", "        'Bebé con sangre en el vómito, que vomita con fuerza a menudo, o que vomita con fuerza alguna vez y tiene menos de 2 meses: que lo vea un médico hoy (NHS y NICE, Reino Unido).',\n        'La AEP no da cifras de número de vómitos"],
+    ["suele ir mezclada con moco y heces.'", "suele ir mezclada con moco y heces. Si es un bebé con sangre en la caca, que lo vea un médico hoy (NHS, Reino Unido).'"],
+    ["no da cifras de número de deposiciones ni de duración de la diarrea. Si dudas, consulta con tu pediatra.'", "no da cifras de número de deposiciones ni de duración de la diarrea. Si dudas, consulta con tu pediatra. Si es un bebé y dura más de una semana, que lo vea un médico hoy (NHS, Reino Unido).'"],
+    ["para manejar el dolor abdominal en casa: si dudas, consulta con tu pediatra.'", "para manejar el dolor abdominal en casa: si dudas, consulta con tu pediatra. Si es un bebé y tiene la tripa hinchada o le duele al tocársela, que lo vea un médico hoy (NHS, Reino Unido).'"],
     ["Ir a urgencias siempre que el vómito sea verde es un criterio prudente de babyFAQ.'", "Ir a urgencias siempre que el vómito sea verde es un criterio prudente de babyFAQ. En un bebé, ve también si es amarillo: puede ser bilis, y el NHS (Reino Unido) pide que se vea con urgencia.'"],
     ["se plantea cuando esta fracasa.'", "se plantea cuando esta fracasa. Si es un bebé y no retiene nada, que lo vea un médico hoy (NHS, Reino Unido).'"],
     ["no dan horas sin comer ni cantidades mínimas.'", "no dan horas sin comer ni cantidades mínimas. Si es un bebé que regurgita o vomita y no quiere comer, que lo vea un médico hoy (NHS, Reino Unido).'"]
@@ -45,7 +50,8 @@
     "https://static.aeped.es/5_sinusitis_8fc49e4057.pdf",
     "https://static.aeped.es/38_0_702f0d52ca.pdf",
     "https://www.healthychildren.org/Spanish/health-issues/injuries-emergencies/Paginas/seizures.aspx",
-    "https://www.nhs.uk/conditions/reflux-in-babies/"
+    "https://www.nhs.uk/conditions/reflux-in-babies/",
+    "https://www.nice.org.uk/guidance/ng1/chapter/recommendations"
   ],
   "metaSoloEnGenerado": [],
   "cssExacto": false,

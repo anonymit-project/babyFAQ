@@ -21,6 +21,7 @@ const FUENTES = [
   'https://lactanciamaterna.aeped.es/contenido-app/llanto-colico-del-lactante/',
   'https://www.healthychildren.org/Spanish/tips-tools/symptom-checker/Paginas/symptomviewer.aspx?symptom=Reflejos+y+comportamiento+del+reci%C3%A9n+nacido',
   'https://www.healthychildren.org/Spanish/tips-tools/symptom-checker/Paginas/symptomviewer.aspx?symptom=Llanto+de+Ni%C3%B1os+Menores+de+3+Meses+de+Edad',
+  'https://www.healthychildren.org/English/tips-tools/symptom-checker/Pages/symptomviewer.aspx?symptom=Crying+Child+-+3+Months+and+Older',
   'https://www.healthychildren.org/Spanish/ages-stages/baby/feeding-nutrition/Paginas/why-babies-spit-up.aspx',
   'https://www.nhs.uk/conditions/reflux-in-babies/',
   'https://www.nice.org.uk/guidance/ng1/chapter/recommendations',
@@ -117,6 +118,7 @@ test('regurgitación: cifras de la AEP, sin consejo de postura y con sangre o fu
   for (const s of ['color verde', 'Hay sangre en lo que regurgita o vomita', 'con fuerza después de cada toma', '3 meses o menos y fiebre de 38 °C o más']) expect(urgente).toContain(s);
   // Igualado con reflujo-bebe (D133a): amarillo a urgencias; no comer, no retener y con fuerza antes de los 2 meses, médico hoy
   for (const s of ['verde o amarillo: ve a urgencias', 'a chorro', 'tiene menos de 2 meses: que lo vea un médico hoy', 'No quiere comer o no retiene nada: que lo vea un médico hoy']) expect(urgente).toContain(s);
+  for (const s of ['abombada la fontanela (el punto blando de la cabeza): ve a urgencias', 'más de 3 meses y 38 °C o más: que lo vea un médico hoy']) expect(urgente).toContain(s);
   const consulta = await bloque(f, 'watch');
   expect(consulta).toContain('con fuerza alguna vez y ya ha cumplido 2 meses');
   expect(consulta).not.toMatch(/Deja de comer|con esfuerzo/);
@@ -134,11 +136,23 @@ test('disquecia: menores de 9 meses, 10–20 minutos y 5 días sin caca', async 
   expect(await bloque(f, 'urgent')).toContain('sangre en las heces y dolor de tipo cólico');
 });
 
+test('caca y gases: sangre en las heces y tripa hinchada, médico hoy y no consulta (D134a)', async ({ page }) => {
+  await open(page);
+  for (const nombre of ['Gruñidos y esfuerzo', 'Gases y ruidos']) {
+    const f = await ficha(page, nombre);
+    expect(await bloque(f, 'watch')).not.toMatch(/sangre|hinchada/);
+    const urgente = await bloque(f, 'urgent');
+    expect(urgente).toContain('la tripa sigue hinchada o le duele al tocársela: que lo vea un médico hoy');
+    expect(urgente).toContain('sangre en las heces y dolor de tipo cólico: ve a urgencias');
+  }
+});
+
 test('llanto: 2 horas sin parar en rojo y 3 horas al día en ámbar', async ({ page }) => {
   await open(page);
   const f = await ficha(page, 'Llanto con diferentes tonos');
   expect(await bloque(f, 'urgent')).toContain('menos de 3 meses y llora sin parar más de 2 horas');
   expect(await bloque(f, 'urgent')).toContain('más de 8 horas');
+  expect(await bloque(f, 'urgent')).toContain('3 meses o más, llora a gritos y no hay forma de consolarlo: ve a urgencias');
   expect(await bloque(f, 'watch')).toContain('más de 3 horas al día');
   await expect(f).toContainText('Nunca lo sacudas');
 });
