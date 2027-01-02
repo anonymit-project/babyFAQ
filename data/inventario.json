@@ -7206,6 +7206,218 @@
         "cuando-urgencias"
       ],
       "afiliados_prioridad": false
+    },
+    {
+      "slug": "alimentacion-embarazo",
+      "archivo": "alimentacion-embarazo.html",
+      "url": "https://babyfaq.es/alimentacion-embarazo.html",
+      "titulo": "¿Puedo comerlo embarazada?",
+      "categoria": "Embarazo",
+      "nivel_riesgo": 1,
+      "prioridad_seo": "P2",
+      "metricas_90d_google_organico": {
+        "clics": 0,
+        "impresiones": 0,
+        "posicion_media": null,
+        "periodo": "sin datos (creada el 2027-01-02)"
+      },
+      "organismos_candidatos": [
+        "AESAN",
+        "EFSA",
+        "SEGO",
+        "NHS"
+      ],
+      "fuentes": [
+        {
+          "fuente_organismo": "AESAN: Alimentación segura durante el embarazo (2.ª edición, 2024; PDF)",
+          "fuente_url": "https://www.aesan.gob.es/dam/jcr:6f57a77f-541c-4c54-a124-543d65b1aaf1/alimentacion_segura_embarazo.pdf",
+          "fecha_consulta": "2027-01-02",
+          "cita_literal_breve": "Si no estás inmunizada frente a la toxoplasmosis"
+        },
+        {
+          "fuente_organismo": "AESAN: Alimentación segura durante el embarazo (2.ª edición, 2024; PDF)",
+          "fuente_url": "https://www.aesan.gob.es/dam/jcr:6f57a77f-541c-4c54-a124-543d65b1aaf1/alimentacion_segura_embarazo.pdf",
+          "fecha_consulta": "2027-01-02",
+          "cita_literal_breve": "a más de 70 ºC durante 2 minutos en el centro del producto"
+        },
+        {
+          "fuente_organismo": "AESAN: Alimentación segura durante el embarazo (2.ª edición, 2024; PDF)",
+          "fuente_url": "https://www.aesan.gob.es/dam/jcr:6f57a77f-541c-4c54-a124-543d65b1aaf1/alimentacion_segura_embarazo.pdf",
+          "fecha_consulta": "2027-01-02",
+          "cita_literal_breve": "Pez espada o emperador, atún rojo"
+        },
+        {
+          "fuente_organismo": "AESAN: Alimentación segura durante el embarazo (2.ª edición, 2024; PDF)",
+          "fuente_url": "https://www.aesan.gob.es/dam/jcr:6f57a77f-541c-4c54-a124-543d65b1aaf1/alimentacion_segura_embarazo.pdf",
+          "fecha_consulta": "2027-01-02",
+          "cita_literal_breve": "Carne de caza silvestre"
+        },
+        {
+          "fuente_organismo": "AESAN: Alimentación segura durante el embarazo (2.ª edición, 2024; PDF)",
+          "fuente_url": "https://www.aesan.gob.es/dam/jcr:6f57a77f-541c-4c54-a124-543d65b1aaf1/alimentacion_segura_embarazo.pdf",
+          "fecha_consulta": "2027-01-02",
+          "cita_literal_breve": "Quita la corteza de todos los quesos"
+        },
+        {
+          "fuente_organismo": "AESAN: Alimentación segura durante el embarazo (2.ª edición, 2024; PDF)",
+          "fuente_url": "https://www.aesan.gob.es/dam/jcr:6f57a77f-541c-4c54-a124-543d65b1aaf1/alimentacion_segura_embarazo.pdf",
+          "fecha_consulta": "2027-01-02",
+          "cita_literal_breve": "Cualquier consumo conlleva un riesgo para el desarrollo del feto"
+        },
+        {
+          "fuente_organismo": "AESAN: Alimentación segura durante el embarazo (2.ª edición, 2024; PDF)",
+          "fuente_url": "https://www.aesan.gob.es/dam/jcr:6f57a77f-541c-4c54-a124-543d65b1aaf1/alimentacion_segura_embarazo.pdf",
+          "fecha_consulta": "2027-01-02",
+          "cita_literal_breve": "Evita bebidas azucaradas y energéticas"
+        },
+        {
+          "fuente_organismo": "AESAN: Alimentación segura durante el embarazo (2.ª edición, 2024; PDF)",
+          "fuente_url": "https://www.aesan.gob.es/dam/jcr:6f57a77f-541c-4c54-a124-543d65b1aaf1/alimentacion_segura_embarazo.pdf",
+          "fecha_consulta": "2027-01-02",
+          "cita_literal_breve": "Modera el consumo de cafeína de cualquier fuente"
+        },
+        {
+          "fuente_organismo": "AESAN: Alimentación segura durante el embarazo (2.ª edición, 2024; PDF)",
+          "fuente_url": "https://www.aesan.gob.es/dam/jcr:6f57a77f-541c-4c54-a124-543d65b1aaf1/alimentacion_segura_embarazo.pdf",
+          "fecha_consulta": "2027-01-02",
+          "cita_literal_breve": "Come pescado 3 o 4 veces a la semana, principalmente pescado azul"
+        },
+        {
+          "fuente_organismo": "AESAN: Evita la listeriosis, consejos para grupos de riesgo (2026; PDF)",
+          "fuente_url": "https://www.aesan.gob.es/dam/jcr:b8fc1e69-c7a5-4d6c-98c0-e3b9fec5c4d6/Folleto_LISTERIOSIS.pdf",
+          "fecha_consulta": "2027-01-02",
+          "cita_literal_breve": "Productos cárnicos crudos curados (chorizo, salchichón, salami, jamón curado)"
+        },
+        {
+          "fuente_organismo": "AESAN: Evita la listeriosis, consejos para grupos de riesgo (2026; PDF)",
+          "fuente_url": "https://www.aesan.gob.es/dam/jcr:b8fc1e69-c7a5-4d6c-98c0-e3b9fec5c4d6/Folleto_LISTERIOSIS.pdf",
+          "fecha_consulta": "2027-01-02",
+          "cita_literal_breve": "Jamón cocido y fiambres recalentados"
+        },
+        {
+          "fuente_organismo": "AESAN: Evita la listeriosis, consejos para grupos de riesgo (2026; PDF)",
+          "fuente_url": "https://www.aesan.gob.es/dam/jcr:b8fc1e69-c7a5-4d6c-98c0-e3b9fec5c4d6/Folleto_LISTERIOSIS.pdf",
+          "fecha_consulta": "2027-01-02",
+          "cita_literal_breve": "Cualquier tipo de queso elaborado con leche no pasteurizada (cruda)"
+        },
+        {
+          "fuente_organismo": "AESAN: Evita la listeriosis, consejos para grupos de riesgo (2026; PDF)",
+          "fuente_url": "https://www.aesan.gob.es/dam/jcr:b8fc1e69-c7a5-4d6c-98c0-e3b9fec5c4d6/Folleto_LISTERIOSIS.pdf",
+          "fecha_consulta": "2027-01-02",
+          "cita_literal_breve": "Pescado ahumado refrigerado o marinado"
+        },
+        {
+          "fuente_organismo": "AESAN: Evita la listeriosis, consejos para grupos de riesgo (2026; PDF)",
+          "fuente_url": "https://www.aesan.gob.es/dam/jcr:b8fc1e69-c7a5-4d6c-98c0-e3b9fec5c4d6/Folleto_LISTERIOSIS.pdf",
+          "fecha_consulta": "2027-01-02",
+          "cita_literal_breve": "Ensaladas consumidas fuera de casa"
+        },
+        {
+          "fuente_organismo": "AESAN: Evita la listeriosis, consejos para grupos de riesgo (2026; PDF)",
+          "fuente_url": "https://www.aesan.gob.es/dam/jcr:b8fc1e69-c7a5-4d6c-98c0-e3b9fec5c4d6/Folleto_LISTERIOSIS.pdf",
+          "fecha_consulta": "2027-01-02",
+          "cita_literal_breve": "Brotes cocinados"
+        },
+        {
+          "fuente_organismo": "AESAN: Evita la listeriosis, consejos para grupos de riesgo (2026; PDF)",
+          "fuente_url": "https://www.aesan.gob.es/dam/jcr:b8fc1e69-c7a5-4d6c-98c0-e3b9fec5c4d6/Folleto_LISTERIOSIS.pdf",
+          "fecha_consulta": "2027-01-02",
+          "cita_literal_breve": "puede alargarse hasta los 90 días"
+        },
+        {
+          "fuente_organismo": "AESAN: Recomendaciones de consumo de pescado por presencia de mercurio (2019; PDF)",
+          "fuente_url": "https://www.aesan.gob.es/dam/jcr:37655af5-1ba6-4a9e-a756-79a51810aac7/RECOMENDACIONES_consumo_pescado_MERCURIO_AESAN_WEB.pdf",
+          "fecha_consulta": "2027-01-02",
+          "cita_literal_breve": "Las demás especies de productos de la pesca no mencionadas específicamente"
+        },
+        {
+          "fuente_organismo": "AESAN: Prevención de la listeriosis durante el embarazo (2023)",
+          "fuente_url": "https://www.aesan.gob.es/actualidad/actualidad-noticias/listeriosis_embarazo",
+          "fecha_consulta": "2027-01-02",
+          "cita_literal_breve": "los listos para el consumo refrigerados, especialmente los que tienen una vida útil superior"
+        },
+        {
+          "fuente_organismo": "AESAN, Comité Científico: informe sobre bebidas energéticas (2021; PDF)",
+          "fuente_url": "https://www.aesan.gob.es/dam/jcr:f94579b3-6cf9-4ba3-84ef-44e89da1593f/BEBIDAS_ENERGETICAS.pdf",
+          "fecha_consulta": "2027-01-02",
+          "cita_literal_breve": "No recomendado para niños ni mujeres embarazadas"
+        },
+        {
+          "fuente_organismo": "EFSA, Unión Europea: Caffeine (en inglés)",
+          "fuente_url": "https://www.efsa.europa.eu/en/topics/topic/caffeine",
+          "fecha_consulta": "2027-01-02",
+          "cita_literal_breve": "Caffeine intakes from all sources up to 200mg per day"
+        },
+        {
+          "fuente_organismo": "SEGO: Control prenatal del embarazo normal (2018; PDF)",
+          "fuente_url": "https://sego.es/documentos/progresos/v61-2018/n5/GAP_Control%20prenatal%20del%20embarazo%20normal_6105.pdf",
+          "fecha_consulta": "2027-01-02",
+          "cita_literal_breve": "congelar la carne durante varios días a -18ºC"
+        },
+        {
+          "fuente_organismo": "SEGO: Control prenatal del embarazo normal (2018; PDF)",
+          "fuente_url": "https://sego.es/documentos/progresos/v61-2018/n5/GAP_Control%20prenatal%20del%20embarazo%20normal_6105.pdf",
+          "fecha_consulta": "2027-01-02",
+          "cita_literal_breve": "temperatura corporal igual o superior a 38ºC"
+        },
+        {
+          "fuente_organismo": "NHS, Reino Unido: Foods to avoid in pregnancy (en inglés)",
+          "fuente_url": "https://www.nhs.uk/pregnancy/keeping-well/foods-to-avoid/",
+          "fecha_consulta": "2027-01-02",
+          "cita_literal_breve": "which can be harmful to your baby"
+        },
+        {
+          "fuente_organismo": "NHS, Reino Unido: Foods to avoid in pregnancy (en inglés)",
+          "fuente_url": "https://www.nhs.uk/pregnancy/keeping-well/foods-to-avoid/",
+          "fecha_consulta": "2027-01-02",
+          "cita_literal_breve": "you should not have more than 200mg of caffeine a day"
+        },
+        {
+          "fuente_organismo": "NHS, Reino Unido: Foods to avoid in pregnancy (en inglés)",
+          "fuente_url": "https://www.nhs.uk/pregnancy/keeping-well/foods-to-avoid/",
+          "fecha_consulta": "2027-01-02",
+          "cita_literal_breve": "you should not eat more than 4 cans"
+        },
+        {
+          "fuente_organismo": "NHS, Reino Unido: Foods to avoid in pregnancy (en inglés)",
+          "fuente_url": "https://www.nhs.uk/pregnancy/keeping-well/foods-to-avoid/",
+          "fecha_consulta": "2027-01-02",
+          "cita_literal_breve": "you should not eat more than 2 portions a week"
+        },
+        {
+          "fuente_organismo": "NHS, Reino Unido: Foods to avoid in pregnancy (en inglés)",
+          "fuente_url": "https://www.nhs.uk/pregnancy/keeping-well/foods-to-avoid/",
+          "fecha_consulta": "2027-01-02",
+          "cita_literal_breve": "avoid drinking more than 4 cups of herbal tea a day"
+        },
+        {
+          "fuente_organismo": "NHS, Reino Unido: Foods to avoid in pregnancy (en inglés)",
+          "fuente_url": "https://www.nhs.uk/pregnancy/keeping-well/foods-to-avoid/",
+          "fecha_consulta": "2027-01-02",
+          "cita_literal_breve": "these must be thoroughly cooked"
+        },
+        {
+          "fuente_organismo": "NHS, Reino Unido: Foods to avoid in pregnancy (en inglés)",
+          "fuente_url": "https://www.nhs.uk/pregnancy/keeping-well/foods-to-avoid/",
+          "fecha_consulta": "2027-01-02",
+          "cita_literal_breve": "unlikely to affect your baby if you did not get ill"
+        },
+        {
+          "fuente_organismo": "NHS, Reino Unido: Vitamins, supplements and nutrition in pregnancy (en inglés)",
+          "fuente_url": "https://www.nhs.uk/pregnancy/keeping-well/vitamins-supplements-and-nutrition/",
+          "fecha_consulta": "2027-01-02",
+          "cita_literal_breve": "Do not take cod liver oil or any supplements containing vitamin A"
+        }
+      ],
+      "estado_verificacion": "verificado",
+      "notas_verificacion": "Creada el 2027-01-02 (D137a–D137c). AESAN y SEGO, leídas por Claude en el original; EFSA y NHS, a través de resúmenes con citas. Si las fuentes no coinciden, manda la más prudente. Poner cada alimento en su grupo es criterio de babyFAQ, dicho en la página. Los pescados con mercurio no pueden contradecir a alimentos-edad ni a introduccion-solidos.",
+      "ultima_revision": "2027-01-02",
+      "relacionadas": [
+        "peso-embarazo",
+        "alimentos-edad",
+        "calculadora-lactancia"
+      ],
+      "afiliados_prioridad": false
     }
   ]
 }

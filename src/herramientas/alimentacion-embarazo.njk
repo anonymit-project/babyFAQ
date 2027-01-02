@@ -1,0 +1,460 @@
+{% extends "layouts/herramienta.njk" %}
+
+{% block jsonld %}{% raw %}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Buscador de alimentos en el embarazo",
+  "description": "Busca un alimento y mira si se puede comer en el embarazo, cómo prepararlo y qué evitar. Orientativo: consulta con tu matrona o tu médico.",
+  "url": "https://babyfaq.es/alimentacion-embarazo.html",
+  "applicationCategory": "HealthApplication",
+  "inLanguage": "es",
+  "isAccessibleForFree": true,
+  "publisher": { "@type": "Organization", "name": "babyFAQ", "url": "https://babyfaq.es" }
+}
+</script>
+{% endraw %}{% endblock %}
+
+{% block css %}{% raw %}
+  :root {
+    --verde: #2f6b3f; --verde-bg: #edf5f0; --verde-borde: #a8d8b0;
+    --ambar: #7a5010; --ambar-bg: #fdf3e0; --ambar-borde: #f0cc8a;
+    --rojo: #a02828; --rojo-bg: #fdf0f0; --rojo-borde: #f0a8a8;
+    --gris: #55555f; --gris-bg: #f2f2f5; --gris-borde: #cfcfd8;
+    --terracota-texto: #a0573c;
+  }
+  header { margin-bottom: 24px; }
+  .subtitle { text-align: center; }
+
+  .buscar { width: 100%; background: var(--cream); border: 1.5px solid var(--soft); border-radius: 14px; padding: 14px 16px; font-size: 16px; font-family: 'DM Sans', sans-serif; color: var(--deep); }
+  .buscar::placeholder { color: var(--mid); opacity: 1; }
+  .buscar:focus { outline: 2px solid var(--terracota); outline-offset: 1px; }
+  /* En el móvil, una sola fila que se desliza: así la respuesta queda en la primera pantalla */
+  .pills { display: flex; gap: 8px; margin: 12px -20px 0; padding: 0 20px 4px; overflow-x: auto; scrollbar-width: none; }
+  .pills::-webkit-scrollbar { display: none; }
+  @media (min-width: 640px) { .pills { flex-wrap: wrap; margin: 12px 0 0; padding: 0; } }
+  .pills-nota { font-size: 12px; color: var(--mid); margin-top: 16px; }
+  .cat-pill { flex-shrink: 0; white-space: nowrap; padding: 8px 13px; border-radius: 20px; border: 1.5px solid rgba(196,168,152,0.5); background: var(--cream); font-family: 'DM Sans', sans-serif; font-size: 13px; color: var(--deep); cursor: pointer; touch-action: manipulation; }
+  .cat-pill[aria-pressed="true"] { background: var(--blush); border-color: var(--terracota); }
+
+  .resumen { font-size: 13px; color: var(--mid); margin: 0 4px 10px; line-height: 1.5; overflow-wrap: anywhere; }
+  .vistazo { border-radius: 16px; border: 1.5px solid; padding: 14px 16px; margin-bottom: 10px; }
+  .vistazo strong { display: block; font-size: 15px; font-weight: 500; margin-bottom: 4px; }
+  .vistazo p { font-size: 14px; line-height: 1.55; color: var(--deep); }
+
+  .alimento { border-radius: 16px; border: 1.5px solid; margin-bottom: 10px; }
+  .alimento summary { display: flex; align-items: center; gap: 12px; padding: 13px 16px; cursor: pointer; list-style: none; }
+  .alimento summary::-webkit-details-marker { display: none; }
+  .alimento .icono { font-size: 20px; flex-shrink: 0; }
+  .alimento .rotulo { flex: 1; min-width: 0; }
+  .alimento .nombre { display: block; font-size: 15px; font-weight: 500; color: var(--deep); line-height: 1.35; }
+  .alimento .titular { display: block; font-size: 14px; font-weight: 500; line-height: 1.4; }
+  .alimento .flecha { flex-shrink: 0; transition: transform 0.2s; }
+  .alimento[open] .flecha { transform: rotate(90deg); }
+  .alimento .cuerpo { padding: 0 16px 15px; }
+  .alimento .cuerpo p { font-size: 14px; line-height: 1.6; color: var(--deep); margin-bottom: 8px; }
+  .alimento .cuerpo p:last-child { margin-bottom: 0; }
+  .alimento .cuerpo strong { font-weight: 500; }
+  .alimento .pie { font-size: 12px !important; }
+  .alimento a { color: inherit; text-decoration: underline; }
+  .s-si { background: var(--verde-bg); border-color: var(--verde-borde); color: var(--verde); }
+  .s-solo { background: var(--ambar-bg); border-color: var(--ambar-borde); color: var(--ambar); }
+  .s-no { background: var(--rojo-bg); border-color: var(--rojo-borde); color: var(--rojo); }
+  .s-info { background: var(--gris-bg); border-color: var(--gris-borde); color: var(--gris); }
+
+  .fila { display: flex; align-items: center; gap: 10px; padding: 9px 0; border-bottom: 1px solid rgba(196,168,152,0.25); }
+  .fila-nombre { flex: 1; min-width: 0; font-size: 14px; color: var(--deep); line-height: 1.35; }
+  .fila-nombre small { display: block; font-size: 12px; color: var(--mid); }
+  .hold-btn { width: 40px; height: 40px; flex-shrink: 0; border-radius: 12px; border: 1.5px solid var(--blush); background: transparent; color: var(--terracota-texto); font-size: 22px; line-height: 1; cursor: pointer; touch-action: manipulation; user-select: none; -webkit-user-select: none; }
+  .hold-btn.pressing { background: var(--blush); color: var(--deep); }
+  .fila output { min-width: 22px; text-align: center; font-size: 16px; font-weight: 500; color: var(--deep); }
+  .total { margin-top: 14px; border-radius: 14px; border: 1.5px solid; padding: 12px 14px; font-size: 14px; line-height: 1.5; }
+  .total strong { display: block; font-size: 16px; font-weight: 500; }
+  .card-texto { font-size: 14px; color: var(--mid); line-height: 1.6; margin-bottom: 10px; }
+  .card-texto strong { color: var(--deep); font-weight: 500; }
+  .card-texto:last-child { margin-bottom: 0; }
+
+  .seo-section a, .card-texto a { color: inherit; text-decoration: underline; }
+  .seo-section ul { padding-left: 18px; margin-bottom: 14px; }
+  .seo-section li { font-size: 14px; color: var(--mid); line-height: 1.7; font-weight: 300; }
+{% endraw %}{% endblock %}
+
+{% block oscuro %}
+    :root {
+      --verde: #a5d9b2; --verde-bg: #203027; --verde-borde: #3f5f49;
+      --ambar: #f0dcb4; --ambar-bg: #3a2c14; --ambar-borde: #6e5626;
+      --rojo: #ffa59c; --rojo-bg: #431d1c; --rojo-borde: #a8443f;
+      --gris: #c3c3cf; --gris-bg: #2a2a31; --gris-borde: #4c4c58;
+      --terracota-texto: #e29b7f;
+    }
+{% endblock %}
+
+{% block contenido %}{% raw %}
+  <header>
+    <span class="badge">Embarazo</span>
+    <h1>¿Puedo comer <em>esto</em> embarazada?</h1>
+    <p class="subtitle">Escribe un alimento y mira si puedes comerlo y con qué cuidado.</p>
+  </header>
+
+  <div class="card">
+    <input class="buscar" id="buscar" type="search" autocomplete="off" placeholder="Jamón, sushi, queso…" aria-label="Buscar un alimento">
+    <div class="pills" id="frecuentes"></div>
+    <p class="pills-nota">O mira un grupo entero:</p>
+    <div class="pills" id="grupos"></div>
+  </div>
+
+  <p class="resumen" id="resumen" aria-live="polite"></p>
+  <div id="resultados"></div>
+
+  <script defer src="/compartir.js"></script>
+
+  <div class="card" id="cafeina" style="margin-top:16px">
+    <div class="section-label">¿Cuánta cafeína llevas hoy?</div>
+    <div id="filas"></div>
+    <div class="total" id="total" aria-live="polite"></div>
+    <p class="card-texto" style="margin-top:12px">Son cantidades aproximadas de la EFSA, la agencia europea de seguridad alimentaria: cambian con la marca, el tamaño y cómo se prepara. Si tu café lleva dos cargas, cuéntalo como dos.</p>
+  </div>
+
+  <div class="card" id="ya-comido">
+    <div class="section-label">¿Ya lo has comido?</div>
+    <p class="card-texto"><strong>Si te encuentras bien:</strong> según el NHS británico, es poco probable que afecte al bebé si no te has puesto mala. Apunta qué fue y cuándo, y coméntalo con tu matrona o tu médico si te preocupa. La listeria puede tardar en dar la cara: suele ser 1 o 2 semanas, pero puede llegar a 90 días (AESAN).</p>
+    <p class="card-texto"><strong>Ve al médico si notas</strong> dolor muscular fuerte, dolor de cabeza, rigidez de cuello o diarrea que no cesa. Cuéntale que estás embarazada y qué comiste.</p>
+    <p class="card-texto"><strong>Con 38 °C o más, o un dolor de cabeza muy intenso, acude de inmediato</strong> a tu médico o al hospital (SEGO).</p>
+  </div>
+
+  <section class="seo-section">
+    <h2>Por qué se evitan algunos alimentos en el embarazo</h2>
+    <p><strong>Listeria.</strong> Es una bacteria que aguanta el frío de la nevera. Es poco frecuente, pero en el embarazo puede causar un aborto, un parto prematuro o una infección grave en el bebé. Está sobre todo en lo que se compra refrigerado y se come sin calentar: fiambres, patés, pescado ahumado o quesos de leche cruda.</p>
+    <p><strong>Toxoplasma.</strong> Es un parásito que puede estar en la carne cruda o poco hecha, en el embutido curado y en la verdura mal lavada. Si lo coges por primera vez en el embarazo, puede pasar al bebé. Un análisis dice si ya lo has pasado: pregunta a tu matrona.</p>
+    <p><strong>Mercurio.</strong> Se acumula en los peces grandes y puede afectar al sistema nervioso del bebé. La AESAN pide evitar cuatro, se preparen como se preparen: pez espada, atún rojo, tiburón y lucio.</p>
+
+    <h2>Cinco reglas que sirven para casi todo</h2>
+    <ul>
+      <li><strong>Cocina a más de 70 °C durante al menos 2 minutos</strong>, también por dentro. La carne y el pescado tienen que cambiar de color en el centro.</li>
+      <li><strong>Lava o pela</strong> las frutas, las verduras y las hierbas frescas. Si usas lejía, que sea apta para alimentos y sigue su etiqueta.</li>
+      <li><strong>Mira la etiqueta</strong> de la leche y los quesos: tiene que decir «pasteurizada».</li>
+      <li><strong>Nevera a 5 °C o menos.</strong> Guarda las sobras antes de 2 horas y recaliéntalas bien, sin comerlas frías.</li>
+      <li><strong>Lávate las manos</strong> antes y después de cocinar, y limpia lo que haya tocado carne, pescado o huevo crudos.</li>
+    </ul>
+    <p>Son las pautas de la AESAN, la agencia española de seguridad alimentaria.</p>
+
+    <h2>Cómo decide esta herramienta</h2>
+    <p>Las respuestas salen sobre todo de dos documentos de la AESAN: su guía para el embarazo (2024) y su folleto sobre la listeria (2026). Lo que no tratan, como el hígado o las infusiones, sale del NHS, el servicio de salud británico, y cada respuesta lo dice. Cuando dos fuentes no coinciden, mostramos la más prudente.</p>
+    <p>Las guías hablan de grupos, no de cada producto. Poner cada alimento en su grupo (por ejemplo, el fuet con el embutido curado) es cosa de babyFAQ. Si ninguna fuente habla de él, lo decimos. No tenemos en cuenta alergias, diabetes gestacional ni otras enfermedades: en esos casos, sigue lo que te diga tu médico.</p>
+    <p>También puedes mirar <a href="/peso-embarazo.html">cuánto peso se suele ganar en el embarazo</a>. Cuando nazca, las pautas cambian: mira <a href="/calculadora-lactancia.html">alcohol y lactancia</a> o <a href="/alimentos-edad.html">qué puede comer tu bebé a cada edad</a>.</p>
+  </section>
+
+  <section class="seo-section">
+    <h2>Preguntas frecuentes sobre la comida en el embarazo</h2>
+{% endraw %}{% for item in faq %}    <div class="faq-item">
+      <h3>{{ item.q }}</h3>
+      <p>{{ item.a | safe }}</p>
+    </div>
+{% endfor %}{% raw %}  </section>
+
+  <section class="sources">
+    <div class="sources-title">Fuentes consultadas</div>
+    <ul>
+      <li><a href="https://www.aesan.gob.es/dam/jcr:6f57a77f-541c-4c54-a124-543d65b1aaf1/alimentacion_segura_embarazo.pdf" target="_blank" rel="noopener">AESAN: Alimentación segura durante el embarazo (2.ª edición, 2024, PDF)</a>: qué evitar, cómo cocinar y cuánto pescado.</li>
+      <li><a href="https://www.aesan.gob.es/dam/jcr:b8fc1e69-c7a5-4d6c-98c0-e3b9fec5c4d6/Folleto_LISTERIOSIS.pdf" target="_blank" rel="noopener">AESAN: Evita la listeriosis, consejos prácticos para grupos de riesgo (2026, PDF)</a>: qué evitar, qué elegir en su lugar y síntomas.</li>
+      <li><a href="https://www.aesan.gob.es/dam/jcr:37655af5-1ba6-4a9e-a756-79a51810aac7/RECOMENDACIONES_consumo_pescado_MERCURIO_AESAN_WEB.pdf" target="_blank" rel="noopener">AESAN: Recomendaciones de consumo de pescado por presencia de mercurio (2019, PDF)</a>: qué pescados tienen más y menos mercurio.</li>
+      <li><a href="https://www.aesan.gob.es/actualidad/actualidad-noticias/listeriosis_embarazo" target="_blank" rel="noopener">AESAN: Prevención de la listeriosis durante el embarazo (2023)</a>: los productos refrigerados listos para comer.</li>
+      <li><a href="https://www.aesan.gob.es/dam/jcr:f94579b3-6cf9-4ba3-84ef-44e89da1593f/BEBIDAS_ENERGETICAS.pdf" target="_blank" rel="noopener">AESAN, Comité Científico: informe sobre bebidas energéticas (2021, PDF)</a>: bebidas energéticas y cafeína.</li>
+      <li><a href="https://www.efsa.europa.eu/en/topics/topic/caffeine" target="_blank" rel="noopener">EFSA, Unión Europea: Caffeine (en inglés)</a>: 200 mg al día y cuánta lleva cada bebida.</li>
+      <li><a href="https://sego.es/documentos/progresos/v61-2018/n5/GAP_Control%20prenatal%20del%20embarazo%20normal_6105.pdf" target="_blank" rel="noopener">SEGO: Control prenatal del embarazo normal (2018, PDF)</a>: congelar la carne y cuándo acudir al médico.</li>
+      <li><a href="https://www.nhs.uk/pregnancy/keeping-well/foods-to-avoid/" target="_blank" rel="noopener">NHS, Reino Unido: Foods to avoid in pregnancy (en inglés)</a>: hígado, infusiones, atún, quesos y qué hacer si ya lo has comido.</li>
+      <li><a href="https://www.nhs.uk/pregnancy/keeping-well/vitamins-supplements-and-nutrition/" target="_blank" rel="noopener">NHS, Reino Unido: Vitamins, supplements and nutrition in pregnancy (en inglés)</a>: vitamina A y aceite de hígado de bacalao.</li>
+    </ul>
+  </section>
+
+  <p class="disclaimer">
+    Última revisión: {% endraw %}{{ ultimaRevision | fechaLarga }}{% raw %}<br><a href="/como-verificamos.html" style="color:var(--mid)">Cómo verificamos la información</a><br>
+    Información orientativa. No sustituye la valoración de un profesional sanitario.<br>
+    Si dudas, consulta con tu matrona o tu médico.
+  </p>
+{% endraw %}{% endblock %}
+
+{% block script %}{% raw %}
+<script>
+const FUENTES = {
+  E: ['AESAN, embarazo', 'https://www.aesan.gob.es/dam/jcr:6f57a77f-541c-4c54-a124-543d65b1aaf1/alimentacion_segura_embarazo.pdf'],
+  L: ['AESAN, listeria', 'https://www.aesan.gob.es/dam/jcr:b8fc1e69-c7a5-4d6c-98c0-e3b9fec5c4d6/Folleto_LISTERIOSIS.pdf'],
+  M: ['AESAN, mercurio', 'https://www.aesan.gob.es/dam/jcr:37655af5-1ba6-4a9e-a756-79a51810aac7/RECOMENDACIONES_consumo_pescado_MERCURIO_AESAN_WEB.pdf'],
+  R: ['AESAN, refrigerados', 'https://www.aesan.gob.es/actualidad/actualidad-noticias/listeriosis_embarazo'],
+  B: ['AESAN, bebidas energéticas', 'https://www.aesan.gob.es/dam/jcr:f94579b3-6cf9-4ba3-84ef-44e89da1593f/BEBIDAS_ENERGETICAS.pdf'],
+  F: ['EFSA (UE)', 'https://www.efsa.europa.eu/en/topics/topic/caffeine'],
+  N: ['NHS (Reino Unido)', 'https://www.nhs.uk/pregnancy/keeping-well/foods-to-avoid/'],
+  V: ['NHS, vitaminas', 'https://www.nhs.uk/pregnancy/keeping-well/vitamins-supplements-and-nutrition/'],
+};
+const C70 = 'a más de 70 °C durante 2 minutos';
+
+// Cada regla: s = color, t = titular, no = así no, si = así sí, vez = en su lugar, por = motivo, f = fuentes
+const REGLAS = {
+  curado: { s: 'solo', t: 'Solo bien cocinado', no: 'Crudo, tal cual: en lonchas, en bocadillo o en tostada.', si: `Cocinado ${C70}: en croquetas, rehogado o dentro de una pizza.`, por: 'Sin cocinar puede llevar toxoplasma y listeria. También si ya has pasado la toxoplasmosis: eso no protege de la listeria.', f: 'EL' },
+  fiambre: { s: 'solo', t: 'Solo bien caliente o de lata', no: 'Frío, en lonchas, del envase o del mostrador.', si: `Recalentado ${C70}, o fiambre en lata.`, por: 'Al cortarlo y guardarlo en la nevera puede coger listeria.', f: 'EL' },
+  pate: { s: 'solo', t: 'Solo en lata y sin hígado', no: 'El que se vende refrigerado, sin calentar. Tampoco el que lleva hígado: mira los ingredientes.', si: 'En lata, de los que se guardan fuera de la nevera. O uno pasteurizado, si lo comes caliente.', por: 'El refrigerado puede llevar listeria (AESAN). El hígado tiene demasiada vitamina A (NHS).', f: 'ELN' },
+  higado: { s: 'no', t: 'Evítalo, también cocinado', vez: 'Otra carne bien hecha.', por: 'El hígado tiene mucha vitamina A, que puede perjudicar al bebé. Lo dice el NHS británico; la AESAN no habla del hígado en sus guías del embarazo.', f: 'N' },
+  carne: { s: 'si', t: 'Sí, bien hecha', no: 'Cruda o poco hecha.', si: 'A la plancha, guisada o asada, sin tonos rojizos ni jugos rosados. Si es picada, bien hecha también por dentro.', por: 'La carne cruda puede llevar toxoplasma y otros gérmenes.', f: 'EL' },
+  carnecruda: { s: 'no', t: 'Evítala cruda', vez: 'La misma carne bien hecha, sin tonos rojizos ni jugos rosados.', por: 'La carne cruda puede llevar toxoplasma y otros gérmenes.', f: 'EL' },
+  caza: { s: 'no', t: 'Evítala, también cocinada', vez: 'Carne de ganadería, bien hecha.', por: 'La AESAN pide evitar la carne de animales abatidos en la caza. El NHS explica que puede contener plomo.', f: 'EN' },
+
+  mercurio: { s: 'no', t: 'Evítalo, también cocinado', vez: 'Merluza, bacalao, salmón, sardina, dorada o trucha, bien hechos.', por: 'Tiene mucho mercurio, que puede afectar al sistema nervioso del bebé. La AESAN pide evitarlo sin distinguir cómo se prepare.', f: 'EM' },
+  pescado: { s: 'si', t: 'Sí, bien hecho', no: 'Crudo, poco hecho, marinado o ahumado de nevera.', si: 'A la plancha, al horno, al vapor o guisado, sin zonas translúcidas. Entre 3 y 4 raciones de pescado a la semana, variando.', por: 'Tiene poco mercurio. Crudo puede llevar listeria.', f: 'ELM' },
+  azul: { s: 'si', t: 'Sí, bien hecho', no: 'Crudo, poco hecho, marinado o ahumado de nevera.', si: 'A la plancha, al horno o guisado, sin zonas translúcidas. Entre 3 y 4 raciones de pescado a la semana y, de ellas, no más de 2 de pescado azul.', por: 'Tiene poco mercurio y aporta omega-3 (AESAN). El máximo de 2 de azul es del NHS, por otros contaminantes.', f: 'ELMN' },
+  medio: { s: 'si', t: 'Sí, bien hecho', no: 'Crudo, poco hecho, marinado o ahumado de nevera.', si: 'A la plancha, al horno, al vapor o guisado, sin zonas translúcidas. Entre 3 y 4 raciones de pescado a la semana, variando.', por: 'La AESAN no lo nombra, así que lo cuenta entre los de mercurio medio, dentro de esas raciones. Crudo puede llevar listeria.', f: 'ELM' },
+  atun: { s: 'solo', t: 'Sí, con un límite', no: 'Crudo o poco hecho. Tampoco el atún rojo, de ninguna forma.', si: 'En lata o bien hecho. El NHS pone el máximo en 4 latas o 2 filetes de atún a la semana.', por: 'La AESAN solo pide evitar el atún rojo; los demás tienen mercurio medio. Si es fresco, pregunta en la pescadería qué atún es.', f: 'EMN' },
+  pescadocrudo: { s: 'no', t: 'Evítalo crudo', vez: 'El mismo plato con pescado o marisco bien cocinado.', por: 'El pescado crudo puede llevar listeria. El NHS pide evitarlo también si se ha congelado antes.', f: 'ELN' },
+  ahumado: { s: 'solo', t: 'Solo cocinado o en conserva', no: 'Frío, tal cual sale del envase de la nevera.', si: `Cocinado ${C70}, por ejemplo en una quiche o una pasta muy caliente. O ahumado en conserva, de la que se guarda fuera de la nevera.`, por: 'El ahumado refrigerado puede llevar listeria.', f: 'ELN' },
+  marinado: { s: 'no', t: 'Evítalo', vez: 'El mismo pescado frito, a la plancha o al horno, bien hecho.', por: 'La AESAN pone los boquerones en vinagre y el pescado marinado entre lo que conviene evitar, por la listeria.', f: 'EL' },
+  marisco: { s: 'si', t: 'Sí, bien cocinado', no: 'Crudo, a medio hacer, o ya cocido y frío del envase.', si: 'Cocinado del todo y recién hecho, o en conserva.', por: 'Crudo o a medio cocer puede llevar listeria y otros gérmenes.', f: 'LMN' },
+  ostras: { s: 'solo', t: 'Solo cocinadas', no: 'Crudas.', si: 'Bien cocinadas.', por: 'Crudas pueden llevar listeria y otros gérmenes.', f: 'ELN' },
+
+  lacteo: { s: 'si', t: 'Sí, de leche pasteurizada', no: 'Hecho con leche cruda.', si: 'Si la etiqueta dice «pasteurizada» o UHT.', por: 'La leche cruda puede llevar listeria.', f: 'LN' },
+  cruda: { s: 'no', t: 'Evítala', vez: 'Leche pasteurizada («fresca») o UHT, la de brik.', por: 'La leche cruda puede llevar listeria.', f: 'EL' },
+  fresco: { s: 'solo', t: 'Solo si es de leche pasteurizada', no: 'De leche cruda, o si la etiqueta no lo aclara.', si: 'Si la etiqueta dice «leche pasteurizada».', por: 'Los quesos frescos y blandos de leche cruda pueden llevar listeria.', f: 'EL' },
+  moho: { s: 'solo', t: 'Solo bien cocinado', no: 'Frío o apenas templado, también con leche pasteurizada.', si: `Fundido y muy caliente, ${C70}: en una salsa o gratinado, sin la corteza.`, por: 'La AESAN lo admite si la leche es pasteurizada. El NHS pide cocinarlo siempre, porque puede llevar listeria. Mostramos lo más prudente.', f: 'ELN' },
+  curadoq: { s: 'solo', t: 'Solo si es de leche pasteurizada', no: 'De leche cruda, ya loncheado o rallado de fábrica, y la corteza de cualquiera.', si: `En cuña, de leche pasteurizada, cortado o rallado en casa y sin corteza. Cualquier queso vale si lo cocinas ${C70}.`, por: 'La leche cruda y el cortado de fábrica aumentan el riesgo de listeria. El NHS admite los quesos duros de leche cruda; la AESAN no.', f: 'ELN' },
+  lonchas: { s: 'solo', t: 'Solo bien cocinado', no: 'Tal cual sale del paquete.', si: `Fundido ${C70}. O compra una cuña de leche pasteurizada y córtala o rállala en el momento.`, por: 'Al cortarlo o rallarlo en la fábrica puede coger listeria.', f: 'EL' },
+  huevo: { s: 'si', t: 'Sí, bien cuajado', no: 'Crudo, con la yema líquida o a medio cuajar.', si: 'Duro, o frito, a la plancha o en tortilla, siempre bien cuajado.', por: 'El huevo poco hecho puede llevar salmonela.', f: 'ELN' },
+  huevocrudo: { s: 'solo', t: 'Solo con huevo pasteurizado', no: 'Casera, o de un bar si no sabes cómo la hacen.', si: 'De bote o hecha con huevo pasteurizado.', por: 'Con huevo crudo puede llevar salmonela.', f: 'ELN' },
+  postrehuevo: { s: 'solo', t: 'Solo con huevo pasteurizado', no: 'Casero, hecho con huevo crudo.', si: `Hecho con huevo pasteurizado o cocinado ${C70}. Mira los ingredientes.`, por: 'Con huevo crudo puede llevar salmonela.', f: 'ELN' },
+
+  hoja: { s: 'si', t: 'Sí, bien lavada', no: 'Sin lavar, en ensalada de bolsa o en una ensalada fuera de casa.', si: 'En casa, lavada con agua potable, o cocinada.', por: 'Cruda y mal lavada puede llevar toxoplasma o listeria.', f: 'EL' },
+  hortaliza: { s: 'si', t: 'Sí, lavada o pelada', no: 'Cruda sin lavar, o cruda fuera de casa.', si: 'En casa, lavada con agua potable o pelada. También cocinada.', por: 'Cruda y mal lavada puede llevar toxoplasma o listeria.', f: 'EL' },
+  cocida: { s: 'si', t: 'Sí, cocinada', si: 'Hervida, al vapor, salteada o al horno.', por: 'La AESAN la pone entre las opciones que elegir.', f: 'EL' },
+  fruta: { s: 'si', t: 'Sí, lavada o pelada', no: 'Sin lavar. Tampoco ya cortada, si lleva más de 2 horas fuera de la nevera o más de una semana dentro.', si: 'Lavada o pelada, y recién cortada. Si la guardas cortada en la nevera, cómela en 1–3 días.', por: 'Mal lavada o cortada hace tiempo puede llevar gérmenes.', f: 'EL' },
+  melon: { s: 'si', t: 'Sí, lavando antes la cáscara', no: 'Ya cortado, si lleva más de 2 horas fuera de la nevera o más de una semana dentro.', si: 'Lava la cáscara antes de abrirlo y cómelo recién cortado. Si lo guardas en la nevera, en 1–3 días.', por: 'La AESAN pide lavar por fuera también la fruta que no se pela, como el melón, por la listeria.', f: 'L' },
+  bolsa: { s: 'no', t: 'Evítala', vez: 'Una ensalada hecha en casa con verduras lavadas, o con ingredientes cocidos.', por: 'La AESAN pide evitar las de bolsa, las preparadas y las que se comen fuera de casa, por la listeria y el toxoplasma.', f: 'EL' },
+  brotes: { s: 'solo', t: 'Solo cocinados', no: 'Crudos o poco hechos, en ensalada o encima de un plato.', si: 'Bien cocinados, por ejemplo en un salteado.', por: 'Crudos pueden llevar listeria. La AESAN no admite lavarlos como alternativa: pide cocinarlos.', f: 'EL' },
+  congelada: { s: 'solo', t: 'Cocínala antes si lo dice la etiqueta', no: 'Directa del congelador a un batido o a una ensalada, si la etiqueta pide cocinarla.', si: 'Cocinada como indique el envase.', por: 'La AESAN pide no comerlas directamente si el envase dice que hay que cocinarlas, por la listeria.', f: 'EL' },
+  conserva: { s: 'si', t: 'Sí, en conserva', si: 'De bote o de lata.', por: 'La AESAN pone las hortalizas en conserva entre las opciones que elegir.', f: 'L' },
+
+  zumo: { s: 'solo', t: 'Recién hecho o pasteurizado', no: 'Exprimido hace rato, o envasado sin pasteurizar.', si: 'Exprimido en el momento, con la fruta lavada, o envasado si la etiqueta dice «pasteurizado».', por: 'Un zumo sin pasteurizar que se guarda puede llevar gérmenes.', f: 'EL' },
+  alcohol: { s: 'no', t: 'Evítalo del todo', vez: 'Agua, o una bebida que no lleve nada de alcohol.', por: 'La AESAN dice que cualquier consumo conlleva un riesgo para el desarrollo del feto.', f: 'E' },
+  sinalcohol: { s: 'solo', t: 'Solo si no lleva nada de alcohol', no: 'La que lleve algo, aunque sea poco. Mira el porcentaje en la etiqueta.', si: 'Si la etiqueta deja claro que no lleva alcohol.', por: 'La AESAN pide evitar también los productos que lleven alcohol.', f: 'E' },
+  azucarada: { s: 'no', t: 'Mejor evítalo', vez: 'Agua.', por: 'La AESAN pone las bebidas azucaradas en su lista de lo que conviene evitar en el embarazo.', f: 'E' },
+  energetica: { s: 'no', t: 'Evítala', vez: 'Agua.', por: 'La AESAN pide evitarlas en el embarazo. Las que llevan mucha cafeína tienen que avisar en la etiqueta de que no se recomiendan a embarazadas.', f: 'EB' },
+  cafeina: { s: 'solo', t: 'Con límite: 200 mg de cafeína al día', por: 'La AESAN pide moderar la cafeína de todas las fuentes. El límite de 200 mg es de la EFSA y del NHS.', f: 'EFN' },
+  infusion: { s: 'solo', t: 'Con límite: 4 tazas al día', no: 'Las que lleven raíz de regaliz.', si: 'Hasta 4 tazas de infusiones al día en total, según el NHS.', por: 'Hay pocos estudios sobre las infusiones en el embarazo. La AESAN no habla de ellas.', f: 'N' },
+  otrainfusion: { s: 'info', t: 'Pregunta antes de tomarla', por: 'El NHS limita las infusiones a 4 tazas al día, porque hay pocos estudios, pero no habla de esta planta. Pregunta a tu matrona o en la farmacia.', f: 'N' },
+  agua: { s: 'si', t: 'Sí', si: 'Entre 2 y 2,5 litros al día, contando la que llevan los alimentos.', por: 'Es la bebida que recomienda la AESAN.', f: 'E' },
+
+  secos: { s: 'si', t: 'Sí', no: 'Si tienes alergia o tu médico te ha dicho que no los tomes.', por: 'La AESAN los incluye entre los alimentos que conviene comer. Si puedes, sin sal ni azúcar añadidos.', f: 'EN' },
+  base: { s: 'si', t: 'Sí', por: 'La AESAN lo incluye entre los alimentos que conviene comer. Los cereales, mejor integrales.', f: 'E' },
+  dulce: { s: 'solo', t: 'De vez en cuando y poco', por: 'La AESAN pide reducir los productos con mucha sal, grasa o azúcar añadido.', f: 'E' },
+  envasado: { s: 'no', t: 'Evítalo', vez: 'El mismo plato hecho en casa con ingredientes cocinados y verduras lavadas, o caliente y recién hecho.', por: 'Lo que se compra refrigerado y listo para comer puede llevar listeria.', f: 'EL' },
+  refrigerado: { s: 'solo', t: 'Mejor hecho en casa', no: 'El de nevera, sobre todo si dura más de 5 días.', si: 'Casero y recién hecho, con los ingredientes lavados.', por: 'Los productos refrigerados listos para comer son los de más riesgo de listeria.', f: 'R' },
+  caliente: { s: 'si', t: 'Sí, bien caliente', no: 'Frío o templado, o con embutido o queso añadidos después de cocinarlo.', si: `Cocinado ${C70}, también por dentro.`, por: 'El calor elimina la listeria y el toxoplasma.', f: 'EL' },
+  sobras: { s: 'si', t: 'Sí, bien recalentadas', no: 'Frías, o si han estado más de 2 horas fuera de la nevera.', si: `Guardadas en la nevera en un recipiente cerrado y recalentadas ${C70}.`, por: 'La listeria crece incluso en la nevera.', f: 'EL' },
+  nada: { s: 'info', t: 'Las guías no lo nombran', por: 'Ni las guías de la AESAN para el embarazo ni la del NHS hablan de este alimento. Pregunta a tu matrona.', f: 'EN' },
+};
+
+// Formato: "Nombre~sinónimo~sinónimo|regla". El reparto en grupos es de babyFAQ
+const GRUPOS = [
+  { g: 'Embutidos y fiambres', i: '🥓', a: [
+    'Jamón serrano~jamón ibérico~jamón curado~jamón de bellota~paletilla~pata negra|curado', 'Jamón cocido~jamón york~jamón dulce|fiambre', 'Chorizo|curado', 'Salchichón|curado', 'Salami~pepperoni|curado',
+    'Fuet~longaniza~espetec|curado', 'Lomo embuchado~caña de lomo~lomo ibérico|curado', 'Cecina|curado', 'Sobrasada|curado', 'Beicon~bacon~panceta|curado', 'Pechuga de pavo en lonchas~fiambre de pavo~pavo en lonchas|fiambre', 'Mortadela~chopped|fiambre',
+    'Lacón|fiambre', 'Salchichas tipo Frankfurt~frankfurt~perrito caliente~hot dog|fiambre', 'Butifarra cocida~butifarra blanca|fiambre', 'Roast beef frío~rosbif|fiambre', 'Paté~mousse de pato|pate', 'Foie gras~foie|higado', 'Morcilla|carne' ] },
+  { g: 'Carnes', i: '🥩', a: [
+    'Pollo|carne', 'Pollo asado para llevar~pollo a l\'ast|sobras', 'Pavo|carne', 'Ternera~filete~entrecot~solomillo~chuletón~buey~vaca|carne', 'Cerdo~lomo fresco~costillas~chuleta|carne', 'Cordero|carne', 'Conejo|carne', 'Pato~magret|carne',
+    'Hamburguesa~carne picada~albóndigas|carne', 'Salchichas frescas~chistorra~butifarra fresca|carne', 'Callos~lengua~riñones~casquería|carne', 'Hígado~higaditos|higado', 'Carpaccio de ternera|carnecruda', 'Steak tartar~tartar de carne~carne cruda|carnecruda',
+    'Jabalí|caza', 'Venado~ciervo~corzo|caza', 'Perdiz~faisán~liebre|caza', 'Codorniz|caza', 'Kebab~döner~shawarma|caliente' ] },
+  { g: 'Pescados', i: '🐟', a: [
+    'Pez espada~emperador|mercurio', 'Atún rojo~toro|mercurio', 'Tiburón~cazón~marrajo~tintorera~mielga~pintarroja~bienmesabe|mercurio', 'Lucio|mercurio',
+    'Atún en lata~atún claro~atún en conserva|atun', 'Atún fresco|atun', 'Bonito del norte~bonito~atún blanco|atun',
+    'Salmón|azul', 'Sardinas|azul', 'Boquerones~anchoa fresca|azul', 'Caballa~verdel|azul', 'Jurel~chicharro|azul', 'Trucha|azul', 'Arenque|azul',
+    'Merluza~pescadilla|pescado', 'Bacalao|pescado', 'Dorada|pescado', 'Lubina|pescado', 'Lenguado|pescado', 'Abadejo~bacaladilla|pescado', 'Palometa~platija|pescado',
+    'Rape|medio', 'Rodaballo|medio', 'Besugo|medio', 'Mero|medio', 'Gallo|medio', 'Salmonete|medio', 'Panga~perca~tilapia|medio',
+    'Sushi~maki~nigiri|pescadocrudo', 'Sashimi~pescado crudo|pescadocrudo', 'Ceviche|pescadocrudo', 'Poke|pescadocrudo', 'Tartar de salmón~tartar de atún~carpaccio de pescado~carpaccio de bacalao|pescadocrudo',
+    'Salmón ahumado~trucha ahumada~bacalao ahumado~palometa ahumada|ahumado', 'Salmón marinado~gravlax~arenque marinado|marinado', 'Boquerones en vinagre|marinado', 'Anchoas en aceite~anchoas en salazón~anchoas en conserva|nada', 'Sardinas en lata~caballa en lata~sardinas en conserva|azul' ] },
+  { g: 'Marisco', i: '🦐', a: [
+    'Gambas~langostinos~camarones~quisquillas|marisco', 'Cigalas~langosta~bogavante|marisco', 'Cangrejo~buey de mar~nécora~centollo|marisco', 'Mejillones|marisco', 'Almejas~chirlas~coquinas|marisco', 'Berberechos~navajas|marisco',
+    'Vieiras~zamburiñas~percebes|marisco', 'Calamares~chipirones~sepia~choco~pota|marisco', 'Pulpo|marisco', 'Ostras|ostras', 'Palitos de cangrejo~surimi~gulas|refrigerado' ] },
+  { g: 'Quesos y lácteos', i: '🧀', a: [
+    'Queso manchego~queso de oveja|curadoq', 'Queso curado~queso semicurado~queso tierno~queso de barra|curadoq', 'Parmesano~grana padano|curadoq', 'Gouda~edam~emmental~gruyer~cheddar~havarti|curadoq', 'Mahón~idiazábal~tetilla|curadoq',
+    'Queso fresco~queso de Burgos|fresco', 'Mozzarella~burrata|fresco', 'Requesón~ricotta~mascarpone|fresco', 'Queso feta|fresco', 'Queso crema~queso de untar~philadelphia|fresco', 'Queso latino~queso blanco|fresco',
+    'Brie~camembert|moho', 'Queso azul~roquefort~gorgonzola~cabrales|moho', 'Queso de cabra con corteza blanca~rulo de cabra|moho', 'Queso de cabra fresco~queso de cabra sin corteza blanca|fresco', 'Queso en lonchas~queso loncheado~tranchetes|lonchas', 'Queso rallado|lonchas',
+    'Leche|lacteo', 'Leche cruda~leche de granja sin pasteurizar|cruda', 'Yogur~kéfir|lacteo', 'Nata~mantequilla|lacteo', 'Cuajada~natillas~flan~arroz con leche|lacteo', 'Helado envasado~helado|lacteo' ] },
+  { g: 'Huevos y salsas', i: '🥚', a: [
+    'Huevo~huevo frito~huevo duro~huevo cocido~huevo a la plancha|huevo', 'Huevo poché~huevo pasado por agua~huevo escalfado|huevo', 'Tortilla de patatas~tortilla francesa~huevos revueltos|huevo', 'Mayonesa~mahonesa~alioli~salsa rosa~salsa tártara|huevocrudo', 'Salsa holandesa~salsa bearnesa~carbonara con huevo|huevocrudo',
+    'Tiramisú|postrehuevo', 'Mousse~merengue|postrehuevo', 'Helado casero|postrehuevo', 'Hummus|refrigerado', 'Guacamole|refrigerado' ] },
+  { g: 'Frutas y verduras', i: '🥗', a: [
+    'Lechuga~rúcula~canónigos~escarola~endibia|hoja', 'Espinacas~kale~col rizada~acelgas|hoja', 'Tomate|hortaliza', 'Zanahoria|hortaliza', 'Pepino~pimiento~cebolla~apio~rábano|hortaliza', 'Aguacate|hortaliza', 'Perejil~cilantro~albahaca~hierbabuena~hierbas frescas|hoja',
+    'Patata~boniato~calabaza~papas|cocida', 'Brócoli~coliflor~repollo~col|cocida', 'Judías verdes~calabacín~berenjena~alcachofa~espárragos~puerro~guisantes~habas|cocida', 'Setas~champiñones~champiñón|cocida', 'Maíz~remolacha|conserva',
+    'Fresas~fresones~frambuesas~arándanos~moras|fruta', 'Manzana~pera|fruta', 'Uvas~cerezas|fruta', 'Plátano~naranja~mandarina~kiwi|fruta', 'Melocotón~albaricoque~ciruela~nectarina~higos|fruta', 'Piña~papaya~mango~granada~caqui~chirimoya|fruta', 'Melón~sandía|melon',
+    'Ensalada de bolsa~ensalada preparada~ensalada envasada|bolsa', 'Ensalada en un restaurante~ensalada fuera de casa|bolsa', 'Brotes de soja~brotes de alfalfa~germinados|brotes', 'Verdura congelada~espinacas congeladas~fruta congelada|congelada', 'Batido verde~smoothie~batido de frutas|zumo',
+    'Aceitunas~pepinillos~encurtidos|conserva', 'Espárragos en lata~pimientos asados~verduras en conserva|conserva', 'Gazpacho~salmorejo|zumo', 'Algas~nori~wakame|nada' ] },
+  { g: 'Bebidas', i: '☕', a: [
+    'Café~expreso~cortado~café con leche~capuchino|cafeina', 'Café de filtro~café americano~café de cafetera|cafeina', 'Café descafeinado~descafeinado|nada', 'Té~té negro~té verde~té matcha~té chai|cafeina', 'Cola~Coca-Cola~Pepsi|azucarada', 'Cola sin azúcar~cola zero~cola light~Coca-Cola Zero|cafeina', 'Yerba mate~mate|cafeina',
+    'Bebida energética~Red Bull~Monster|energetica', 'Refresco~Fanta~limonada~té helado|azucarada', 'Agua|agua', 'Zumo~zumo de naranja~jugo|zumo',
+    'Manzanilla|infusion', 'Infusión de menta~menta|infusion', 'Poleo menta~poleo|otrainfusion', 'Tila~rooibos~hinojo~valeriana|otrainfusion', 'Infusión de jengibre~jengibre|otrainfusion', 'Infusión de regaliz~regaliz|regaliz',
+    'Vino~alcohol~cava~champán~vermut~sangría~tinto de verano|alcohol', 'Cerveza~clara~sidra|alcohol', 'Licores~ginebra~ron~whisky~cóctel~vodka|alcohol', 'Cerveza sin alcohol~cerveza 0,0~vino sin alcohol|sinalcohol', 'Comida cocinada con vino~guiso con vino~salsa al vino|vino', 'Bombones de licor~postres con licor|alcohol', 'Kombucha|nada' ] },
+  { g: 'Legumbres, pan y dulces', i: '🍞', a: [
+    'Lentejas~garbanzos~alubias~judías blancas~legumbres|base', 'Pan~arroz~pasta~avena~cereales~quinoa|base', 'Aceite de oliva|base', 'Frutos secos~nueces~nuez~almendras~avellanas~pistachos~anacardos|secos', 'Cacahuetes~cacahuete~crema de cacahuete|secos', 'Tofu~edamame|nada',
+    'Chocolate~cacao|chocolate', 'Miel|miel', 'Azúcar~caramelos~gominolas~chuches|dulce', 'Bollería~galletas~pasteles~donuts~magdalenas|dulce', 'Patatas fritas de bolsa~snacks|dulce', 'Salsa de soja|nada', 'Canela~especias~picante|nada', 'Edulcorantes~sacarina~estevia|nada', 'Aceite de hígado de bacalao~omega-3 en cápsulas|aceite' ] },
+  { g: 'Platos preparados', i: '🍕', a: [
+    'Sándwich envasado~bocadillo envasado|envasado', 'Ensaladilla rusa~ensalada de pasta|envasado', 'Pizza|caliente', 'Croquetas~empanadillas~empanada|caliente', 'Lasaña~canelones~plato precocinado|caliente', 'Sándwich mixto~bikini|caliente', 'Sobras~tupper~táper|sobras' ] },
+];
+
+// Reglas de un solo alimento
+Object.assign(REGLAS, {
+  regaliz: { s: 'no', t: 'Evita la infusión', vez: 'Manzanilla o menta, hasta 4 tazas al día.', por: 'El NHS pide evitar las infusiones con raíz de regaliz, porque puede perjudicar al desarrollo del bebé. De las golosinas de regaliz no habla.', f: 'N' },
+  vino: { s: 'info', t: 'Ante la duda, sin vino', por: 'La AESAN pide evitar los productos que lleven alcohol, pero no aclara qué pasa con el vino que se cocina. Puedes cambiarlo por caldo.', f: 'E' },
+  chocolate: { s: 'solo', t: 'Con moderación: lleva cafeína', si: 'Cuenta unos 25 mg de cafeína por cada 50 g de chocolate negro y 10 mg por cada 50 g de chocolate con leche.', por: 'Suma para el límite de 200 mg de cafeína al día. Además suele llevar mucho azúcar, que la AESAN pide reducir.', f: 'EF' },
+  miel: { s: 'solo', t: 'De vez en cuando y poco', por: 'La AESAN pide reducir los azúcares añadidos. Otra cosa es el bebé: no debe tomar miel antes de los 12 meses.', f: 'E' },
+  aceite: { s: 'no', t: 'Solo si te lo manda tu médico', vez: 'Pescado azul bien hecho, 2 veces a la semana.', por: 'El aceite de hígado de bacalao lleva mucha vitamina A: el NHS pide no tomarlo. La AESAN pide tomar solo los complementos que te indique tu médico.', f: 'EV' },
+});
+
+// Matices de un alimento concreto: cambian solo lo que se indica
+const MATICES = {
+  'Morcilla': { t: 'Sí, bien cocinada', no: 'Cruda, poco hecha o la curada en lonchas.', por: 'El NHS la admite bien cocinada, sin partes crudas.', f: 'LN' },
+  'Callos': { no: 'Crudos o poco hechos. Ojo: el hígado es distinto, se evita siempre.' },
+  'Pollo asado para llevar': { t: 'Sí, recién hecho y caliente', no: 'Frío, o si lleva más de 2 horas fuera de la nevera.', si: `Cómelo cuanto antes. Si sobra, a la nevera y recaliéntalo ${C70}.` },
+  'Codorniz': { s: 'solo', t: 'Solo si es de granja', no: 'La de caza, tampoco cocinada.', si: 'La de granja, bien hecha, sin jugos rosados.', vez: undefined },
+  'Sushi': { vez: 'Sushi con pescado o marisco cocinado.' },
+  'Roast beef frío': { no: 'Frío en lonchas, y menos si está rojo por dentro.', si: 'Recién hecho, sin partes rojas.' },
+  'Huevo poché': { t: 'Solo con la yema cuajada' , s: 'solo' },
+  'Parmesano': { no: 'De leche cruda sin cocinar, o ya rallado de fábrica. Mira la etiqueta: los hay de leche cruda.', si: `Cocinado ${C70}. Sin cocinar, solo si la etiqueta dice «leche pasteurizada».` },
+  'Palitos de cangrejo': { t: 'Solo bien calientes', si: `Cocinados ${C70}.` },
+  'Cola': { por: 'La AESAN pone las bebidas azucaradas en su lista de lo que conviene evitar. Además, una lata de 355 ml lleva unos 40 mg de cafeína (EFSA).', f: 'EF' },
+  'Cola sin azúcar': { si: 'Una lata de cola de 355 ml lleva unos 40 mg de cafeína.' },
+  'Café': { si: 'Un expreso de 60 ml lleva unos 80 mg. Dos al día son 160 mg; con tres te pasas. El café con leche y el cortado cuentan como el expreso que llevan.' },
+  'Café de filtro': { si: 'Una taza de 200 ml lleva unos 90 mg. Dos al día son 180 mg; con tres te pasas.' },
+  'Té': { si: 'Una taza de té negro de 220 ml lleva unos 50 mg: cuatro al día llegan al límite. El té verde y el matcha también llevan cafeína.' },
+  'Yerba mate': { si: 'La EFSA no dice cuánta cafeína lleva. Tómalo poco y cuéntalo junto al café y al té.' },
+  'Café descafeinado': { t: 'Las guías no dan una cifra', por: 'La AESAN, la EFSA y el NHS no dicen cuántos descafeinados se pueden tomar. Mira la etiqueta y pregunta a tu matrona si tomas muchos.', f: 'EFN' },
+  'Pizza': { no: 'Fría, o con jamón curado, rúcula sin lavar o queso puestos al salir del horno.' },
+  'Sándwich mixto': { si: 'Recién hecho, con el jamón cocido y el queso muy calientes, no solo templados.' },
+  'Gazpacho': { no: 'Hecho hace rato fuera de casa, o envasado sin pasteurizar.', si: 'Casero y recién hecho, con la verdura lavada, o envasado si la etiqueta dice «pasteurizado».' },
+  'Helado envasado': { no: 'De leche cruda o con huevo crudo.' },
+  'Maíz': { t: 'Sí, cocinado o en conserva', si: 'De bote o de lata, o cocinado.' },
+  'Aceite de oliva': { por: 'La AESAN lo recomienda, mejor virgen, en lugar de los fritos.' },
+  'Lentejas': { por: 'La AESAN incluye las legumbres entre los alimentos que conviene comer.' },
+  'Sardinas en lata': { t: 'Sí', no: undefined, si: 'Cuenta dentro de las 3–4 raciones de pescado a la semana y de las 2 de pescado azul.' },
+};
+
+const ICONO = { si: '✅', solo: '⚠️', no: '⛔', info: 'ℹ️' };
+const PEOR = { no: 0, solo: 1, info: 2, si: 3 };
+const $ = id => document.getElementById(id);
+const esc = s => s.replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const plano = s => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+const raiz = w => w.length > 3 ? w.replace(/([nrldj])es$/, '$1').replace(/s$/, '') : w;
+const VACIAS = new Set('a al la el los las un una de del con en y o que se puede puedo comer tomar beber plancha horno embarazada embarazo'.split(' '));
+const palabras = s => plano(s).split(/[^a-z0-9ñ]+/).filter(Boolean);
+const claves = s => palabras(s).filter(w => !VACIAS.has(w) && (w.length > 1 || /\d/.test(w))).map(raiz);
+
+const ALIMENTOS = GRUPOS.flatMap(({ g, i, a }) => a.map(x => {
+  const [nombres, regla] = x.split('|');
+  const [n, ...sin] = nombres.split('~');
+  const todos = [n, ...sin];
+  return { g, i, n, sin, regla, ...REGLAS[regla], ...MATICES[n], todos, frases: todos.map(t => claves(t).join(' ')), pal: todos.map(claves) };
+}));
+
+// Palabras generales: enseñan el grupo entero
+const GENERALES = { embutido: 0, fiambre: 0, carne: 1, pescado: 2, marisco: 3, lacteo: 4, fruta: 6, verdura: 6, hortaliza: 6, bebida: 7, legumbre: 8, dulce: 8 };
+
+// Devuelve los alimentos que encajan y si son la respuesta o solo «lo más parecido»
+function buscar(q) {
+  const k = claves(q);
+  if (!k.length || k.join('').length < 2) return null;
+  const frase = k.join(' ');
+  if (frase in GENERALES) return { grupo: GRUPOS[GENERALES[frase]].g };
+  const exactos = ALIMENTOS.filter(f => f.frases.includes(frase));
+  // «té» o «pan» no deben traer «ternera» o «panga»: las palabras cortas que existen tal cual se buscan enteras
+  const corta = w => w.length <= 3 && exactos.length;
+  const cuenta = (p, k) => k.filter(w => p.some(x => corta(w) ? x === w : x.startsWith(w))).length;
+  const puntos = f => Math.max(...f.pal.map(p => cuenta(p, k)));
+  // Se titula con el nombre que se ha buscado: quien escribe «bogavante» ve «Bogavante»
+  const titulo = f => {
+    const n = f.frases.includes(frase) ? f.frases.indexOf(frase) : f.pal.findIndex(p => cuenta(p, k) === puntos(f));
+    return { ...f, ver: f.todos[n][0].toUpperCase() + f.todos[n].slice(1), otros: f.todos.filter((_, i) => i !== n) };
+  };
+  const todas = ALIMENTOS.filter(f => !exactos.includes(f) && puntos(f) === k.length);
+  if (exactos.length || todas.length) return { lista: [...exactos, ...todas].map(titulo), exactos: exactos.length, parecido: false };
+  const max = Math.max(...ALIMENTOS.map(puntos));
+  if (!max) return { lista: [], exactos: 0, parecido: false };
+  // Nada encaja del todo: primero lo que más se debe evitar, para no dar un «sí» equivocado
+  return { lista: ALIMENTOS.filter(f => puntos(f) === max).sort((a, b) => PEOR[a.s] - PEOR[b.s]).map(titulo), exactos: 0, parecido: true };
+}
+
+const tarjeta = (f, abierta) => `<details class="alimento s-${f.s}"${abierta ? ' open' : ''}>
+  <summary><span class="icono" aria-hidden="true">${ICONO[f.s]}</span><span class="rotulo"><span class="nombre">${esc(f.ver ?? f.n)}</span><span class="titular">${f.t}</span></span><span class="flecha" aria-hidden="true">›</span></summary>
+  <div class="cuerpo">${(f.otros ?? f.sin).length ? `<p class="pie">Igual que: ${esc((f.otros ?? f.sin).join(', '))}.</p>` : ''}
+    ${f.no ? `<p><strong>❌ Así no:</strong> ${f.no}</p>` : ''}${f.si ? `<p><strong>✅ Así sí:</strong> ${f.si}</p>` : ''}${f.vez ? `<p><strong>🔄 En su lugar:</strong> ${f.vez}</p>` : ''}
+    <p><strong>Por qué:</strong> ${f.por}</p>
+    ${f.regla === 'cafeina' || f.regla === 'chocolate' || f.n === 'Cola' ? '<p><a href="#cafeina">Suma la cafeína que llevas hoy</a></p>' : ''}${f.s === 'no' || f.s === 'solo' && !['cafeina', 'chocolate', 'dulce', 'miel', 'infusion', 'atun'].includes(f.regla) ? '<p><a href="#ya-comido">¿Ya lo has comido?</a></p>' : ''}
+    <p class="pie">Fuente: ${[...f.f].map(x => `<a href="${FUENTES[x][1]}" target="_blank" rel="noopener">${FUENTES[x][0]}</a>`).join(' · ')}</p></div>
+</details>`;
+
+const VISTAZO = `
+  <div class="vistazo s-no"><strong>⛔ Evita siempre</strong><p>Alcohol, pez espada, atún rojo, tiburón (cazón), lucio, hígado, carne de caza, leche cruda y bebidas energéticas.</p></div>
+  <div class="vistazo s-solo"><strong>⚠️ Solo bien cocinado</strong><p>Jamón y embutidos, fiambres, salmón ahumado, quesos azules y de corteza blanca, y brotes. Nada de carne, pescado, marisco o huevo crudos.</p></div>
+  <div class="vistazo s-si"><strong>✅ Sí</strong><p>Carne, pescado y huevo bien hechos, fruta y verdura lavadas, legumbres, pan, frutos secos y lácteos de leche pasteurizada.</p></div>`;
+const GENERAL = '<div class="vistazo s-info"><strong>Mientras tanto, mira estas tres cosas</strong><p>¿Lleva carne, pescado, marisco o huevo crudos? ¿Lleva leche o queso sin pasteurizar? ¿Es de nevera y se come sin calentar? Si alguna es que sí, mejor no lo tomes hasta preguntar a tu matrona.</p></div>';
+
+let grupo = null;
+function render() {
+  const q = $('buscar').value.trim();
+  const r = q && buscar(q);
+  document.querySelectorAll('#grupos .cat-pill').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.g === (q ? r?.grupo : grupo))));
+  document.querySelectorAll('#frecuentes .cat-pill').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.q === q)));
+  if (q && r && !r.grupo) {
+    const { lista, exactos, parecido } = r;
+    $('resumen').textContent = !lista.length ? `No tenemos «${q}» en la lista.`
+      : parecido ? `No tenemos «${q}» tal cual. Esto es lo más parecido:`
+      : lista.length === 1 ? 'Toca para abrir o cerrar.' : `${lista.length} resultados. Toca uno para ver el detalle.`;
+    $('resultados').innerHTML = lista.length ? lista.map((f, n) => tarjeta(f, !parecido && (n < exactos || lista.length === 1))).join('') : GENERAL;
+  } else if (r?.grupo || !q && grupo) {
+    const ver = r?.grupo || grupo;
+    const lista = ALIMENTOS.filter(f => f.g === ver).sort((a, b) => PEOR[a.s] - PEOR[b.s]);
+    $('resumen').textContent = `${ver}: ${lista.length} alimentos. Toca uno para ver el detalle.`;
+    $('resultados').innerHTML = lista.map(f => tarjeta(f, false)).join('');
+  } else {
+    $('resumen').textContent = 'De un vistazo:';
+    $('resultados').innerHTML = VISTAZO;
+  }
+}
+
+$('frecuentes').innerHTML = ['Jamón serrano', 'Sushi', 'Queso', 'Café', 'Atún', 'Huevo', 'Salmón ahumado'].map(t => `<button type="button" class="cat-pill" data-q="${t}" aria-label="Buscar ${t}">${t}</button>`).join('');
+$('grupos').innerHTML = GRUPOS.map(({ g, i }) => `<button type="button" class="cat-pill" data-g="${g}" aria-label="Ver ${g}" aria-pressed="false">${i} ${g}</button>`).join('');
+$('frecuentes').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { grupo = null; $('buscar').value = $('buscar').value === b.dataset.q ? '' : b.dataset.q; render(); } });
+$('grupos').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { const otro = $('buscar').value || grupo !== b.dataset.g; $('buscar').value = ''; grupo = otro ? b.dataset.g : null; render(); } });
+$('buscar').addEventListener('input', () => { grupo = null; render(); });
+
+// Cafeína: mg por ración (EFSA)
+const LIMITE = 200;
+const TAZAS = [
+  { n: 'Café expreso', d: '60 ml, también en cortado o con leche', mg: 80 },
+  { n: 'Café de filtro', d: 'taza de 200 ml', mg: 90 },
+  { n: 'Té negro', d: 'taza de 220 ml', mg: 50 },
+  { n: 'Cola', d: 'lata de 355 ml', mg: 40 },
+  { n: 'Chocolate negro', d: 'tableta pequeña de 50 g', mg: 25 },
+  { n: 'Chocolate con leche', d: 'tableta pequeña de 50 g', mg: 10 },
+].map(t => ({ ...t, c: 0 }));
+$('filas').innerHTML = TAZAS.map((t, i) => `<div class="fila"><span class="fila-nombre">${t.n}<small>${t.d} · ${t.mg} mg</small></span><button type="button" class="hold-btn" data-i="${i}" data-dir="-1" aria-label="Quitar ${t.n}">−</button><output id="c${i}">0</output><button type="button" class="hold-btn" data-i="${i}" data-dir="1" aria-label="Añadir ${t.n}">+</button></div>`).join('');
+function sumar() {
+  const mg = TAZAS.reduce((s, t, i) => { $(`c${i}`).textContent = t.c; return s + t.c * t.mg; }, 0);
+  const caja = $('total');
+  caja.className = 'total ' + (!mg ? 's-info' : mg > LIMITE ? 's-no' : mg === LIMITE ? 's-solo' : 's-si');
+  caja.innerHTML = !mg ? 'Añade lo que has tomado hoy. El límite es de 200 mg al día en total.'
+    : mg > LIMITE ? `<strong>Unos ${mg} mg: te pasas del límite</strong>El máximo es de 200 mg al día. Hoy no tomes más cafeína y mañana baja la cantidad. Si te pasas a menudo, coméntalo con tu matrona.`
+    : mg === LIMITE ? '<strong>Unos 200 mg: has llegado al límite</strong>Por hoy, no tomes más cafeína.'
+    : `<strong>Unos ${mg} mg de 200</strong>Te quedan unos ${LIMITE - mg} mg para hoy, según el límite de la EFSA.`;
+}
+document.querySelectorAll('.hold-btn').forEach(el => {
+  const t = TAZAS[el.dataset.i], dir = +el.dataset.dir;
+  let espera, repite;
+  const mover = () => { t.c = Math.min(10, Math.max(0, t.c + dir)); sumar(); };
+  const parar = () => { clearTimeout(espera); clearInterval(repite); el.classList.remove('pressing'); };
+  const empezar = () => { parar(); el.classList.add('pressing'); mover(); espera = setTimeout(() => { repite = setInterval(mover, 180); }, 450); };
+  el.addEventListener('touchstart', e => { e.preventDefault(); empezar(); }, { passive: false });
+  for (const ev of ['touchend', 'touchcancel', 'mouseup', 'mouseleave']) el.addEventListener(ev, parar);
+  el.addEventListener('mousedown', empezar);
+  el.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); mover(); } });
+});
+
+render();
+sumar();
+</script>
+{% endraw %}{% endblock %}
