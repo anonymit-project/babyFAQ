@@ -1,7 +1,8 @@
 {
+  "tituloSustitucion": ["Bolsa del hospital para el parto · Checklist completo · babyFAQ", "Lista para el hospital: qué llevar al parto · babyFAQ"],
   "zonaHasta": "Consejos para preparar la bolsa",
   "sustituciones": [],
-  "metaSustituciones": [
+  "metaSustituciones": [["property=\"og:title\" content=\"Bolsa del hospital para el parto · Checklist completo · babyFAQ\"", "property=\"og:title\" content=\"Lista para el hospital: qué llevar al parto · babyFAQ\""], 
     [
       "Lista completa para la bolsa del hospital: qué llevar al parto para mamá, bebé y acompañante. Checklist interactivo con progreso guardado.",
       "Lista completa para la bolsa del hospital: qué llevar al parto para mamá, bebé y acompañante. Marca lo que tienes y guarda tu progreso en el navegador."
