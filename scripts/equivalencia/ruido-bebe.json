@@ -1,10 +1,18 @@
 {
-  "sustituciones": [],
+  "sustituciones": [
+    ["Eructos y vómitos que hay que consultar de inmediato.", "Eructos y vómitos que hay que consultar de inmediato. 📖 NHS (Reino Unido), «Reflux in babies» (en inglés, 2025) — Vómito verde o amarillo, y bebés que no quieren comer o no retienen nada. 📖 NICE (Reino Unido), guía NG1 sobre el reflujo en niños (en inglés) — Vómitos con fuerza antes de los 2 meses."],
+    ["Última revisión: 27 de diciembre de 2026", "Última revisión: 2 de enero de 2027"]
+  ],
   "jsSustituciones": [
-    ["Más sobre sueño seguro en <a href=\"/temperatura-habitacion.html\" style=\"color:inherit;text-decoration:underline\">temperatura de la habitación</a>.'", "Más sobre sueño seguro en <a href=\"/temperatura-habitacion.html\" style=\"color:inherit;text-decoration:underline\">temperatura de la habitación</a>. Para revisar paso a paso lo que echa, usa <a href=\"/reflujo-bebe.html\" style=\"color:inherit;text-decoration:underline\">Reflujo del bebé</a>.'"]
+    ["Más sobre sueño seguro en <a href=\"/temperatura-habitacion.html\" style=\"color:inherit;text-decoration:underline\">temperatura de la habitación</a>.'", "Más sobre sueño seguro en <a href=\"/temperatura-habitacion.html\" style=\"color:inherit;text-decoration:underline\">temperatura de la habitación</a>. Para revisar paso a paso lo que echa, usa <a href=\"/reflujo-bebe.html\" style=\"color:inherit;text-decoration:underline\">Reflujo del bebé</a>.'"],
+    ["'Vomita de color verde (bilis): la AEP lo incluye entre las señales de alarma.'", "'Vomita de color verde o amarillo: ve a urgencias. Puede ser bilis, que la AEP incluye entre las señales de alarma.'"],
+    ["'Vomita de color verde (bilis): la AEP lo incluye entre las señales de alarma.'", "'Vomita de color verde o amarillo: ve a urgencias. Puede ser bilis, que la AEP incluye entre las señales de alarma.'"],
+    ["'Vomita de color verde (bilis): la AEP lo incluye entre las señales de alarma.'", "'Vomita de color verde o amarillo: ve a urgencias. Puede ser bilis, que la AEP incluye entre las señales de alarma.'"],
+    ["'Vomita con esfuerzo (AEP).', 'Deja de comer, no gana peso o está muy irritable, sobre todo al comer o al acostarlo (AEP).'", "'Vomita con fuerza alguna vez y ya ha cumplido 2 meses (AEP).', 'No gana peso o está muy irritable, sobre todo al comer o al acostarlo (AEP).'"],
+    ["'Vomita con fuerza después de cada toma: la AAP indica llamar al pediatra de inmediato.'", "'Vomita a chorro, o con fuerza después de cada toma: la AAP indica llamar al pediatra de inmediato.', 'Vomita con fuerza, aunque sea alguna vez, y tiene menos de 2 meses: que lo vea un médico hoy (NICE, Reino Unido).', 'No quiere comer o no retiene nada: que lo vea un médico hoy (NHS, Reino Unido).'"]
   ],
   "textosObligatorios": [
-    "Última revisión: 27 de diciembre de 2026",
+    "Última revisión: 2 de enero de 2027",
     "Fuentes consultadas",
     "Llama al 112 si ves esto",
     "Si tu bebé tiene 3 meses o menos y 38 °C o más, ve a urgencias",
@@ -37,7 +45,9 @@
     "https://www.healthychildren.org/Spanish/tips-tools/symptom-checker/Paginas/symptomviewer.aspx?symptom=Reflejos+y+comportamiento+del+reci%C3%A9n+nacido",
     "https://www.healthychildren.org/Spanish/tips-tools/symptom-checker/Paginas/symptomviewer.aspx?symptom=Llanto+de+Ni%C3%B1os+Menores+de+3+Meses+de+Edad",
     "https://www.healthychildren.org/Spanish/ages-stages/baby/feeding-nutrition/Paginas/why-babies-spit-up.aspx",
-    "https://www.aepap.org/sites/default/files/documento/archivos-adjuntos/congreso2020/451-462_problemas_en_la_lactancia.pdf"
+    "https://www.aepap.org/sites/default/files/documento/archivos-adjuntos/congreso2020/451-462_problemas_en_la_lactancia.pdf",
+    "https://www.nhs.uk/conditions/reflux-in-babies/",
+    "https://www.nice.org.uk/guidance/ng1/chapter/recommendations"
   ],
   "metaSoloEnGenerado": [],
   "cssExacto": false,
