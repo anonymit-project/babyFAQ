@@ -103,5 +103,8 @@
       "'Edulcorantes~stevia~sacarina|R0'",
       "'Edulcorantes~stevia~sacarina|R9e'"
     ]
+  ],
+  "cssSustituciones": [
+    [".no-results { text-align: center; padding: 40px 20px; color: var(--soft); font-size: 14px; }", ".no-results { text-align: center; padding: 40px 20px; color: var(--soft); font-size: 14px; overflow-wrap: anywhere; }"]
   ]
 }

@@ -36,5 +36,8 @@
   "cssExacto": false,
   "cssSelectoresAdmitidos": [
     "*"
+  ],
+  "cssSustituciones": [
+    [".age-selector {\n      background: var(--cream); border-radius: 14px;\n      border: 1.5px solid rgba(138,196,222,0.38);\n      display: flex; align-items: center; height: 72px; padding: 0 6px;\n    }", ".age-selector {\n      background: var(--cream); border-radius: 14px;\n      border: 1.5px solid rgba(138,196,222,0.38);\n      display: flex; align-items: center; min-height: 72px; padding: 4px 6px;\n    }"]
   ]
 }

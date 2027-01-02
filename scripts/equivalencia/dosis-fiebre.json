@@ -37,5 +37,13 @@
   "cssExacto": false,
   "cssSelectoresAdmitidos": [
     "*"
+  ],
+  "cssSustituciones": [
+    [".inputs-grid {\n      display: grid; grid-template-columns: 1fr 1fr; gap: 10px;\n    }", ".inputs-grid {\n      display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px;\n    }"],
+    [".hold-sel {\n      background: var(--cream); border-radius: 13px;\n      border: 1.5px solid rgba(196,168,152,0.35);\n      display: flex; align-items: center; height: 66px; padding: 0 2px;\n    }", ".hold-sel {\n      background: var(--cream); border-radius: 13px;\n      border: 1.5px solid rgba(196,168,152,0.35);\n      display: flex; align-items: center; min-height: 66px; padding: 4px 2px;\n    }"],
+    [".hold-btn:active, .hold-btn.pressing { background: var(--blush); }", ".hold-btn:active, .hold-btn.pressing { background: var(--blush); } .hold-btn { width: 30px; } .hold-sub { white-space: normal; }"]
+  ],
+  "mediaSoloEnGenerado": [
+    "@media (max-width: 359px)"
   ]
 }

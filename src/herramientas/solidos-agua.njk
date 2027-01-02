@@ -70,7 +70,7 @@
   .section-label { font-size: 11px; font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase; color: var(--soft); margin-bottom: 14px; }
 
   .age-selector { background: var(--cream); border-radius: 16px; border: 1.5px solid rgba(196,168,136,0.35);
-    display: flex; align-items: center; height: 72px; padding: 0 6px; }
+    display: flex; align-items: center; min-height: 72px; padding: 4px 6px; }
   .hold-btn { width: 50px; height: 54px; flex-shrink: 0; border-radius: 12px; border: none;
     background: transparent; color: var(--terracota); font-size: 28px; font-weight: 300;
     cursor: pointer; display: flex; align-items: center; justify-content: center;
@@ -226,7 +226,7 @@
       <button class="hold-btn" id="age-minus" data-dir="-1" aria-label="Reducir edad en un mes">−</button>
       <div class="age-display">
         <span class="age-value" id="age-val">6</span>
-        <span class="age-unit">meses</span>
+        <span class="age-unit" id="age-unit">meses</span>
         <span class="age-sub" id="age-sub"></span>
       </div>
       <button class="hold-btn" id="age-plus" data-dir="1" aria-label="Aumentar edad en un mes">+</button>
@@ -526,8 +526,9 @@ function render() {
   const stageIdx = STAGES.indexOf(stage);
 
   document.getElementById('age-val').textContent = month;
+  document.getElementById('age-unit').textContent = month === 1 ? 'mes' : 'meses';
   document.getElementById('age-sub').textContent = month < 24
-    ? (month === 1 ? 'mes' : '')
+    ? ''
     : `(${Math.floor(month / 12)} años)`;
 
   const card = document.getElementById('stage-card');

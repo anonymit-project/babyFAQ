@@ -38,7 +38,7 @@ test('la cuenta es edad menos (40 − semanas) en todas las combinaciones, sin t
       if (ve('notice-exceeded') !== corr > 24 * 365.25 / 84) out.push(caso + ' aviso 2 años');
       if (ve('alert-block') !== corr >= 0) out.push(caso + ' cuándo consultar');
       if (corr < 0 && +document.getElementById('pre-week').textContent !== Math.floor(40 + corr + 1e-6)) out.push(caso + ' semana');
-      if (ve('main-results') && !document.getElementById('corr-sub').textContent.startsWith(`(${Math.floor(corr + 1e-6)} semanas`)) out.push(caso + ' cálculo');
+      if (ve('main-results') && !document.getElementById('corr-sub').textContent.startsWith(`(${Math.floor(corr + 1e-6)} ${Math.floor(corr + 1e-6) === 1 ? 'semana corregida' : 'semanas corregidas'}`)) out.push(caso + ' cálculo');
       if (/undefined|NaN|null/.test(document.getElementById('result-card').textContent)) out.push(caso + ' texto');
     }
     return out;

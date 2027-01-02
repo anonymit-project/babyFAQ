@@ -287,7 +287,7 @@
     .bar-seg.seg-awake { background: #f0e8a0; }
     .bar-seg.seg-nap   { background: #a888d8; }
     .bar-seg.seg-night { background: #2a1a5a; }
-    .bar-seg-label { font-size: 9px; font-weight: 500; color: white; white-space: nowrap; overflow: hidden; padding: 0 3px; }
+    .bar-seg-label { font-size: 9px; font-weight: 500; color: white; white-space: nowrap; overflow: hidden; padding: 0 1px; }
     .bar-seg.seg-awake .bar-seg-label { color: #7a6a10; }
 
     .bar-ticks { display: flex; justify-content: space-between; }
@@ -789,6 +789,7 @@ function renderBar(d, wake) {
   segs.push({ type: 'awake', ini: pos, fin: d.acostarse }, { type: 'night', ini: d.acostarse, fin: d.despertar + 1440, label: '🌙' });
   document.getElementById('day-bar').innerHTML = segs.map(x =>
     `<div class="bar-seg seg-${x.type}" style="left:${(x.ini - d.despertar) / 14.4}%;width:${(x.fin - x.ini) / 14.4}%">${x.label ? `<span class="bar-seg-label">${x.label}</span>` : ''}</div>`).join('');
+  document.querySelectorAll('#day-bar .bar-seg-label').forEach(l => { if (l.scrollWidth > l.clientWidth) l.remove(); });
   [0, 6, 12, 18].forEach((h, i) => { document.getElementById(`tick-${i}`).textContent = hora(d.despertar + h * 60); });
   document.getElementById('tick-4').textContent = `${wake.label}+1`;
 }

@@ -121,18 +121,24 @@
     [
       "señala que retrasar la introducción de alimentos potencialmente alergénicos más allá de los 6 meses no previene la alergia",
       "señala que no hay evidencia de que retrasar la introducción de alimentos potencialmente alergénicos más allá de los 6 meses prevenga la alergia"
-    ]
+    ],
+    ["document.getElementById('age-val').textContent = month;", "document.getElementById('age-val').textContent = month;\n  document.getElementById('age-unit').textContent = month === 1 ? 'mes' : 'meses';"],
+    ["? (month === 1 ? 'mes' : '')", "? ''"]
   ],
   "cssSustituciones": [
     [
       ".block-water .info-block-label { color: #3a6a9a; }",
       ".block-water .info-block-label { color: #3a6a9a; }\n  .dia-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 10px; }\n  .dia-dato { background: var(--warm-white); border-radius: 12px; padding: 12px; }\n  .dia-label { display: block; font-size: 12px; font-weight: 500; color: var(--mid); margin-bottom: 4px; }\n  .dia-valor { display: block; font-family: 'Fraunces', serif; font-size: 21px; line-height: 1.2; color: var(--deep); margin-bottom: 4px; }\n  .dia-nota { display: block; font-size: 12px; line-height: 1.5; color: var(--mid); }"
-    ]
+    ],
+    [".age-selector { background: var(--cream); border-radius: 16px; border: 1.5px solid rgba(196,168,136,0.35);\n    display: flex; align-items: center; height: 72px; padding: 0 6px; }", ".age-selector { background: var(--cream); border-radius: 16px; border: 1.5px solid rgba(196,168,136,0.35);\n    display: flex; align-items: center; min-height: 72px; padding: 4px 6px; }"]
   ],
   "metaSustituciones": [
     [
       "Guía mes a mes para empezar con los sólidos según la AEP: señales, qué ofrecer en cada etapa y qué evitar. Consulta a tu pediatra ante dudas.",
       "Cuánta agua y cuántas comidas al día según la edad de tu bebé, de 0 a 24 meses. Qué alimentos ofrecer en cada etapa y qué evitar, con fuentes oficiales."
     ]
+  ],
+  "idsSoloEnGenerado": [
+    "age-unit"
   ]
 }

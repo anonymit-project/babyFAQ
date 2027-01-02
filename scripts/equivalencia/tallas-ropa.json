@@ -19,7 +19,8 @@
     ["textContent=WT_VALUES[wtIdx].toFixed(1);", "textContent=num(WT_VALUES[wtIdx].toFixed(1));"],
     ["textContent=`${row.weightMin}–${row.weightMax}`;", "textContent=`${num(row.weightMin)}–${num(row.weightMax)}`;"],
     ["· ${row.weightMin}–${row.weightMax} kg`;", "· ${num(row.weightMin)}–${num(row.weightMax)} kg`;"],
-    ["<td>${row.weightMin}–${row.weightMax}</td>", "<td>${num(row.weightMin)}–${num(row.weightMax)}</td>"]
+    ["<td>${row.weightMin}–${row.weightMax}</td>", "<td>${num(row.weightMin)}–${num(row.weightMax)}</td>"],
+    ["document.getElementById('age-sub').textContent=months===1?'mes':months<24?'':months===24?'2 años':`${Math.floor(months/12)}a ${months%12}m`;", "document.getElementById('age-unit').textContent=months===1?'mes':'meses';\n  document.getElementById('age-sub').textContent=months<24?'':months===24?'2 años':`${Math.floor(months/12)}a ${months%12}m`;"]
   ],
   "textosObligatorios": [
     "Última revisión:",
@@ -50,5 +51,8 @@
   ],
   "enlacesObligatorios": [],
   "metaSoloEnGenerado": [],
-  "cssExacto": false
+  "cssExacto": false,
+  "idsSoloEnGenerado": [
+    "age-unit"
+  ]
 }

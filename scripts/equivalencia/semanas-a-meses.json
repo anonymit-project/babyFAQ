@@ -25,5 +25,13 @@
     "https://pmc.ncbi.nlm.nih.gov/articles/PMC3777570/"
   ],
   "metaSoloEnGenerado": [],
-  "cssExacto": false
+  "cssExacto": false,
+  "jsSustituciones": [
+    ["document.getElementById('week-val').textContent = week;", "document.getElementById('week-val').textContent = week;\n  document.getElementById('week-unit').textContent = week === 1 ? 'semana' : 'semanas';"],
+    ["document.getElementById('baby-val').textContent = babyWeek;", "document.getElementById('baby-val').textContent = babyWeek;\n  document.getElementById('baby-unit').textContent = babyWeek === 1 ? 'semana de edad' : 'semanas de edad';"]
+  ],
+  "idsSoloEnGenerado": [
+    "baby-unit",
+    "week-unit"
+  ]
 }

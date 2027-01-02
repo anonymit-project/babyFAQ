@@ -164,10 +164,10 @@ Actualizar al terminar cada sesión. Última actualización: 2027-01-02.
 - Modo oscuro, fase 3, grupo de desarrollo y salud: `desarrollo`, `edad-corregida`, `revisiones-pediatra`, `vacunas` y `control-esfinteres` pasan a Eleventy y siguen el ajuste del móvil (2027-01-01, D125a). Sin cambios de texto, datos ni cálculos; en claro, idénticas píxel a píxel. El contraste se mide en todas las edades. Actualizados los pasos para cambiar el calendario de vacunas en `docs/10-mantenimiento.md`.
 - Modo oscuro, fase 3, último grupo (cuidados): `llanto-bebe`, `colicos-bebe`, `denticion`, `denticion-alivio`, `masaje-bebe` y `bano-bebe` pasan a Eleventy y siguen el ajuste del móvil (2027-01-01, D126a). Sin cambios de texto, datos ni cálculos; en claro, idénticas píxel a píxel. Terminados el modo oscuro y la migración: todas las páginas publicadas tienen modo oscuro y las 43 herramientas salen de plantilla (un test avisa si se publica una página sin comprobar su modo oscuro).
 - Botón de sol y luna en todas las páginas (2027-01-02, D128a): la web sigue el ajuste del móvil hasta que se toca; la elección se recuerda en ese móvil para toda la web (`tema.js`).
+- Repaso de fallos visuales de toda la web hecho (2027-01-02, D129a): singulares («1 mes», «1 semana»), textos que se salían de su caja y páginas que se movían de lado en móviles estrechos.
 
 ## Siguiente
 - Modo oscuro terminado en toda la web (D119a–D126a). Lo único que sigue con colores claros es la pantalla de arranque de la app instalada.
-- Corregidos «1 meses» en `fiebre` y el texto que se salía en `bano-bebe` (D127a). Queda por proponer: «1 meses» en `tallas-ropa` y el «mes» fijo de `tomas-leche`.
 - Hacia el 2027-01-28, mirar si «48/50/60 semanas cuántos meses son» (puesto ~11) sube tras D94a. Medir «tabla alcohol lactancia» del 2027-01-28 al 2027-02-11.
 0. Recuperar utilidad (propuesta del repaso D70a; hechas la 1, `calculadora-lactancia`, la 2, agua y comidas al día, la 3, `contracciones`, la 4, `temperatura-habitacion`, la 5, `porteo`, y la 6, `masaje-bebe` y `ruido-bebe`): lista terminada.
    Las demás auditadas conservan su parte interactiva.

@@ -4,7 +4,8 @@
     [
       ".faq-item { border-radius: 13px; border: 1.5px solid rgba(122,170,136,0.2); overflow: hidden; }",
       ".faq-item { border-radius: 13px; border: 1.5px solid rgba(122,170,136,0.2); overflow: hidden; margin-bottom: 0; }"
-    ]
+    ],
+    [".age-selector {\n      background: var(--cream);\n      border-radius: 14px;\n      border: 1.5px solid rgba(122,170,136,0.38);\n      display: flex; align-items: center;\n      height: 76px; padding: 0 6px;\n    }", ".age-selector {\n      background: var(--cream);\n      border-radius: 14px;\n      border: 1.5px solid rgba(122,170,136,0.38);\n      display: flex; align-items: center;\n      min-height: 76px; padding: 4px 6px;\n    }"]
   ],
   "textosObligatorios": [
     "Última revisión: 31 de diciembre de 2026",
