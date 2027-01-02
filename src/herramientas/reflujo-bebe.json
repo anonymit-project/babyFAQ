@@ -1,0 +1,30 @@
+{
+  "permalink": "/reflujo-bebe.html",
+  "oscuro": true,
+  "title": "Reflujo del bebé: ¿regurgita o hay que consultar? · babyFAQ",
+  "description": "¿Tu bebé regurgita mucho o echa la leche con fuerza? Responde tres preguntas y mira si puedes seguir en casa, pedir cita o ir ya al médico o a urgencias.",
+  "ogDescription": "Tres preguntas rápidas para saber si lo que echa tu bebé es la regurgitación habitual o conviene que lo vea un médico. Con fuentes de la AEP, la AAP, el NHS y NICE.",
+  "ultimaRevision": "2027-01-02",
+  "faq": [
+    {
+      "q": "¿Hasta cuándo regurgitan los bebés?",
+      "a": "Según la AEP, el pico llega a los 4–5 meses y suele resolverse solo entre los 12 y los 24 meses. El NICE, el instituto que hace las guías médicas del Reino Unido, calcula que 9 de cada 10 bebés dejan de regurgitar antes de cumplir un año. Si tu bebé ya lo ha cumplido y sigue, coméntalo con tu pediatra."
+    },
+    {
+      "q": "¿En qué se diferencia regurgitar de vomitar?",
+      "a": "Al regurgitar, la leche sale sola, sin esfuerzo, como una bocanada. Al vomitar, el cuerpo empuja: la leche sale con fuerza. La AEP pide consultar con el pediatra si hay vómitos con esfuerzo."
+    },
+    {
+      "q": "¿Puede ahogarse si regurgita mientras duerme boca arriba?",
+      "a": "La AAP (Estados Unidos) dice que es una idea falsa: los bebés tienen un reflejo que protege sus vías respiratorias. Boca arriba sigue siendo la postura recomendada para dormir, también con reflujo."
+    },
+    {
+      "q": "¿Sirve una leche antirregurgitación (AR)?",
+      "a": "Según la AEP, reduce las veces que regurgita, pero no el reflujo ácido, y su uso no debe generalizarse. Si tu bebé está contento y come bien, no la necesita. No cambies de leche ni la espeses por tu cuenta: pregúntalo antes a tu pediatra."
+    },
+    {
+      "q": "¿Necesita medicinas para el reflujo?",
+      "a": "Si está contento, come bien y no tiene otros síntomas, no: la AEP indica que no necesita tratamiento. También dice que los protectores de estómago no han demostrado servir en los bebés que regurgitan. No le des ninguno sin que lo mande su pediatra."
+    }
+  ]
+}

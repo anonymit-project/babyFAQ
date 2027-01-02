@@ -39,8 +39,8 @@ async function preparar(context, { menu } = {}) {
 }
 const boton = page => page.getByRole('button', { name: 'Compartir esta herramienta' });
 
-test('las 43 herramientas lo llevan una vez y se publica', () => {
-  expect(slugs.length).toBe(43);
+test('las 44 herramientas lo llevan una vez y se publica', () => {
+  expect(slugs.length).toBe(44);
   expect(slugs.filter(s => readFileSync(fichero(s), 'utf8').split(ETIQUETA).length !== 2)).toEqual([]);
   expect(readFileSync('.github/workflows/pages.yml', 'utf8')).toContain('compartir.js');
 });
