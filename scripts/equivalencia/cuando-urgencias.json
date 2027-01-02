@@ -1,7 +1,9 @@
 {
   "sustituciones": [
     ["Vómitos biliosos como signo de alarma (tabla 1)", "Vómitos biliosos y fontanela abombada como signos de alarma (tabla 1) 📖 NHS (Reino Unido), «Reflux in babies» (en inglés, 2025) — Bebés con vómito verde o amarillo, que no retienen nada o no quieren comer, con sangre en el vómito o la caca, tripa hinchada o diarrea de más de una semana 📖 NICE (Reino Unido), guía NG1 sobre el reflujo en niños (en inglés) — Vómitos con fuerza antes de los 2 meses"],
-    ["Última revisión: 1 de enero de 2027", "Última revisión: 2 de enero de 2027"]
+    ["Última revisión: 1 de enero de 2027", "Última revisión: 2 de enero de 2027"],
+    ["cuántos signos bastan para ir a urgencias. En la ficha", "cuántos signos bastan para ir a urgencias. En los bebés, la AAP (Estados Unidos) y el NHS (Reino Unido) sí dan uno: si lleva más de 8 horas sin mojar el pañal , ve a urgencias. En la ficha"],
+    ["📖 NICE (Reino Unido)", "📖 AAP, «Preguntas sobre la lactancia» (en español) — Más de 8 horas sin orinar o mamando muy poco 📖 AAP, «Llanto de niños menores de 3 meses de edad» (en español) — Más de 8 horas bebiendo muy poco 📖 NHS (Reino Unido), «Soothing a crying baby» (en inglés) — Más de 8 horas sin mojar el pañal 📖 NICE (Reino Unido)"]
   ],
   "jsSustituciones": [
     ["        'Vómitos persistentes tras un golpe en la cabeza: mira", "        'En un bebé, vómitos y fontanela abombada (el punto blando de la cabeza): la AEP la incluye entre los signos de alarma en su protocolo sobre el reflujo. Ir a urgencias es un criterio prudente de babyFAQ.',\n        'Vómitos persistentes tras un golpe en la cabeza: mira"],
@@ -11,7 +13,9 @@
     ["para manejar el dolor abdominal en casa: si dudas, consulta con tu pediatra.'", "para manejar el dolor abdominal en casa: si dudas, consulta con tu pediatra. Si es un bebé y tiene la tripa hinchada o le duele al tocársela, que lo vea un médico hoy (NHS, Reino Unido).'"],
     ["Ir a urgencias siempre que el vómito sea verde es un criterio prudente de babyFAQ.'", "Ir a urgencias siempre que el vómito sea verde es un criterio prudente de babyFAQ. En un bebé, ve también si es amarillo: puede ser bilis, y el NHS (Reino Unido) pide que se vea con urgencia.'"],
     ["se plantea cuando esta fracasa.'", "se plantea cuando esta fracasa. Si es un bebé y no retiene nada, que lo vea un médico hoy (NHS, Reino Unido).'"],
-    ["no dan horas sin comer ni cantidades mínimas.'", "no dan horas sin comer ni cantidades mínimas. Si es un bebé que regurgita o vomita y no quiere comer, que lo vea un médico hoy (NHS, Reino Unido).'"]
+    ["no dan horas sin comer ni cantidades mínimas.'", "no dan horas sin comer ni cantidades mínimas. Si es un bebé que regurgita o vomita y no quiere comer, que lo vea un médico hoy (NHS, Reino Unido).'"],
+    ["        'Fiebre con mal aspecto: mira las fichas de fiebre según la edad.',\n        'Lactante con bronquiolitis que toma", "        'Bebé que lleva más de 8 horas sin mojar el pañal, desde el quinto día de vida: puede estar deshidratado (AAP, Estados Unidos, y NHS, Reino Unido).',\n        'Fiebre con mal aspecto: mira las fichas de fiebre según la edad.',\n        'Lactante con bronquiolitis que toma"],
+    ["        'Si rechaza las tomas y no sabes por qué,", "        'Bebé que mama, o que tiene menos de 3 meses, y lleva más de 8 horas sin querer beber o bebiendo muy poco: llama ahora a tu pediatra y, si no puede verlo, ve a urgencias (AAP).',\n        'Si rechaza las tomas y no sabes por qué,"]
   ],
   "textosObligatorios": [
     "Última revisión: 2 de enero de 2027",
@@ -51,7 +55,10 @@
     "https://static.aeped.es/38_0_702f0d52ca.pdf",
     "https://www.healthychildren.org/Spanish/health-issues/injuries-emergencies/Paginas/seizures.aspx",
     "https://www.nhs.uk/conditions/reflux-in-babies/",
-    "https://www.nice.org.uk/guidance/ng1/chapter/recommendations"
+    "https://www.nice.org.uk/guidance/ng1/chapter/recommendations",
+    "https://www.healthychildren.org/Spanish/tips-tools/symptom-checker/Paginas/symptomviewer.aspx?symptom=Preguntas+Sobre+La+Lactancia",
+    "https://www.healthychildren.org/Spanish/tips-tools/symptom-checker/Paginas/symptomviewer.aspx?symptom=Llanto+de+Ni%C3%B1os+Menores+de+3+Meses+de+Edad",
+    "https://www.nhs.uk/baby/caring-for-a-newborn/soothing-a-crying-baby/"
   ],
   "metaSoloEnGenerado": [],
   "cssExacto": false,

@@ -239,7 +239,10 @@ test('rechazo del alimento: remite a deshidratación, bronquiolitis y otitis seg
   for (const s of ['Signos de deshidratación', 'lista completa de la ficha «Vómitos»', 'Fiebre con mal aspecto', 'menos del 50 % de lo habitual',
     'ficha «Bronquiolitis»', 'síntoma inespecífico de otitis', 'ficha «Dolor de oídos»', 'fuera de la bronquiolitis', 'regurgita o vomita y no quiere comer, que lo vea un médico hoy', 'no debe interrumpirse',
     'nunca debe diluirse']) expect(t, s).toContain(s);
-  expect(t).not.toMatch(/8 h|huelga|dentición|completamente normal|menor de 3 meses|24 h|1–3 días/i);
+  // Las 8 horas se retiraron por no tener fuente; desde D136a vuelven con la AAP y el NHS, y solo en estas dos frases
+  const OCHO = ['Bebé que lleva más de 8 horas sin mojar el pañal, desde el quinto día de vida: puede estar deshidratado (AAP, Estados Unidos, y NHS, Reino Unido).', 'Bebé que mama, o que tiene menos de 3 meses, y lleva más de 8 horas sin querer beber o bebiendo muy poco: llama ahora a tu pediatra y, si no puede verlo, ve a urgencias (AAP).'];
+  for (const s of OCHO) expect(t).toContain(s);
+  expect(OCHO.reduce((a, s) => a.replace(s, ''), t)).not.toMatch(/8 h|huelga|dentición|completamente normal|menor de 3 meses|24 h|1–3 días/i);
   expect(await niv(page, 'red')).toBe(1);
   expect(await niv(page, 'amber')).toBe(1);
   expect(await niv(page, 'green')).toBe(0);

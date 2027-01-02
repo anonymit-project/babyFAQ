@@ -140,7 +140,8 @@
 
     <h2>Cuándo consultar si das el pecho</h2>
     <p><strong>A urgencias:</strong> si está muy decaído o sin fuerza para mamar, si lleva más de 8 horas sin hacer pis, o si tiene 3 meses o menos y 38 °C o más.</p>
-    <p><strong>Consulta hoy:</strong> si lleva más de 8 horas sin mamar o mamando muy poco, si moja menos de 6 pañales al día, si el pis es oscuro o deja manchas naranjas, o si en el primer mes no gana peso. También si tienes una zona del pecho roja y dolorida, o fiebre.</p>
+    <p><strong>Llama ahora a tu pediatra, y si no puede atenderos, ve a urgencias:</strong> si lleva más de 8 horas sin mamar o mamando muy poco, o si en los primeros 2 meses tiene la piel de un amarillo oscuro o anaranjado.</p>
+    <p><strong>Consulta hoy:</strong> si moja menos de 6 pañales al día, si el pis es oscuro o deja manchas naranjas, o si en el primer mes no gana peso. También si tienes una zona del pecho roja y dolorida, o fiebre.</p>
     <p><strong>Pide cita:</strong> si no gana peso, si rechaza casi todas las tomas, si te duele al dar el pecho o si la crisis dura más de lo habitual.</p>
 
     <h2>Cómo decide esta herramienta</h2>
@@ -255,7 +256,7 @@ const SENALES = [
   { id: 'llanto', n: () => mes() >= 3 ? 3 : 2, t: 'Llora sin parar y no hay forma de consolarlo, tampoco al pecho', por: () => mes() >= 3
     ? '<strong>Llora y no se consuela.</strong> La AAP pide que lo vean ya si llora a gritos y no hay forma de calmarlo.'
     : '<strong>Llora y no se consuela.</strong> La AAP pide que lo vean si llora sin parar más de 2 horas.' },
-  { id: 'ocho', n: 2, t: 'Lleva más de 8 horas sin mamar o mamando muy poco', por: '<strong>Lleva más de 8 horas casi sin mamar.</strong> La AAP pide consultarlo de inmediato.' },
+  { id: 'ocho', n: 2, ya: true, t: 'Lleva más de 8 horas sin mamar o mamando muy poco', por: '<strong>Lleva más de 8 horas casi sin mamar.</strong> La AAP pide llamar al médico o ir a que lo vean en ese momento, sin esperar.' },
   { id: 'panales', n: 2, t: () => sem() === 0 ? 'Moja pocos pañales: menos de 1 el primer día, 2 el segundo, 3 el tercero o 6 desde el quinto' : mes() < 6 ? 'Moja menos de 6 pañales al día' : 'Moja bastantes menos pañales que de costumbre',
     por: () => mes() < 6 ? '<strong>Moja pocos pañales.</strong> ' + (sem() === 0 ? 'Según la AEP, lo habitual es 1 el primer día, 2 el segundo, 3 el tercero y, desde el tercer o cuarto día, 6–8.' : 'Lo habitual son 6–8 al día (AEP). La AAP pide consultar en menos de 24 horas si moja menos de 6.')
       : '<strong>Moja menos pañales.</strong> La AEP lo incluye entre las señales de que toma poca leche.' },
@@ -265,7 +266,7 @@ const SENALES = [
     por: () => mes() < 1 ? '<strong>No gana peso.</strong> Lo habitual es recuperar el del nacimiento a las 2 semanas (AEP). La AAP pide consultar en menos de 24 horas si no gana pasados los 5 días.' : '<strong>No gana peso.</strong> Es lo que más cuenta para saber si come bastante. Desde los 3 meses suele ganar más despacio, pero sigue ganando (AEP).' },
   { id: 'duerme', n: () => mes() < 1 ? 2 : 1, hasta: 8, t: 'Se queda dormido a las pocas succiones en casi todas las tomas', por: '<strong>Se duerme al poco de empezar.</strong> La AEP lo incluye entre las señales de que puede estar tomando poca leche.' },
   { id: 'subida', n: 2, hasta: 1, t: 'Han pasado 5 días desde el parto y no has notado la subida de la leche', por: '<strong>No has notado la subida de la leche.</strong> Si pasan 5 días, la AAP pide que pesen al bebé cuanto antes.' },
-  { id: 'color', n: 2, hasta: 8, t: 'Tiene la piel de un amarillo oscuro o anaranjado', por: '<strong>Tiene la piel amarilla.</strong> La AAP pide que lo vean de inmediato si es un amarillo oscuro o anaranjado.' },
+  { id: 'color', n: 2, ya: true, hasta: 8, t: 'Tiene la piel de un amarillo oscuro o anaranjado', por: '<strong>Tiene la piel amarilla.</strong> La AAP pide que lo vean de inmediato si es un amarillo oscuro o anaranjado.' },
   { id: 'vomita', n: () => mes() < 2 || marcadas.has('rechaza') || marcadas.has('ocho') || marcadas.has('caca') ? 2 : 1, t: 'Vomita, no solo regurgita', por: '<strong>Vomita.</strong> Según el color y la fuerza puede ser más urgente: <strong>si es verde o amarillo, ve a urgencias</strong>. Responde también en <a href="/reflujo-bebe.html">reflujo y regurgitación</a>.' },
   { id: 'caca', n: 2, t: 'Tiene sangre en la caca', por: '<strong>Tiene sangre en la caca.</strong> No es propio de una crisis de lactancia: que lo vea un médico.' },
   { id: 'mastitis', n: 2, t: 'Tienes una zona del pecho roja y dolorida, o fiebre', por: '<strong>Puedes tener una infección en el pecho.</strong> La AAP pide consultarlo en menos de 24 horas. Esta consulta es para ti.' },
@@ -340,7 +341,8 @@ function render() {
   }
   titular.className = `titular n${nivel}`;
   if (nivel) {
-    titular.textContent = TITULARES[nivel];
+    // «ya»: la AAP pide llamar en el momento, no a lo largo del día
+    titular.textContent = nivel === 2 && senales.some(x => x.ya) ? '⏰ Llama ahora a tu pediatra' : TITULARES[nivel];
     detalle.innerHTML = `<h2>Por qué</h2>${ul(lista.map(x => x.por))}<h2>Qué hacer</h2>${ul(QUE_HACER[nivel]())}`;
     return;
   }
