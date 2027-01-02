@@ -1,8 +1,8 @@
 {
   "permalink": "/registro-tomas.html",
   "title": "Registro de tomas del bebé: pecho, biberón y pañales · babyFAQ",
-  "description": "Apunta con un toque cada toma del bebé, qué pecho fue, los biberones y los pañales. Mira cuándo fue la última y de qué lado. Gratis y sin crear cuenta.",
-  "ultimaRevision": "2027-01-01",
+  "description": "Apunta con un toque cada toma del bebé, qué pecho fue, los biberones, los pañales y el sueño. Mira cuándo fue la última y de qué lado. Gratis y sin cuenta.",
+  "ultimaRevision": "2027-01-02",
   "oscuro": true,
   "faq": [
     {
@@ -24,6 +24,10 @@
     {
       "q": "¿Cuántas tomas tiene que hacer mi bebé?",
       "a": "El registro no lo valora: solo ordena lo que apuntas. Para orientarte por edad y peso tienes la herramienta <a href=\"/tomas-leche.html\">Tomas de leche</a>. Si te preocupa cuánto come o cuánto moja el pañal, consulta a tu pediatra o a tu matrona: el resumen te ayudará a contárselo."
+    },
+    {
+      "q": "¿Y cuántas horas tiene que dormir?",
+      "a": "El registro tampoco lo valora: solo suma lo que apuntas. Para orientarte por edad tienes la herramienta <a href=\"/sueno-bebe.html\">Sueño por meses</a>. Si te preocupa cómo duerme, consulta a tu pediatra."
     }
   ]
 }
