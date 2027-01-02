@@ -75,6 +75,7 @@ jobs:
           test -f _site/ruido-blanco.html
           test -f _site/registro-tomas.html
           test -f _site/reflujo-bebe.html
+          test -f _site/crisis-lactancia.html
           test -f _site/como-verificamos.html
           test -f _site/privacidad.html
           test -f _site/percentil.html          
