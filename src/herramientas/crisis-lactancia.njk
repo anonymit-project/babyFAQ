@@ -1,0 +1,394 @@
+{% extends "layouts/herramienta.njk" %}
+
+{% block jsonld %}{% raw %}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Crisis de lactancia: ¿es un bache o hay que consultar?",
+  "description": "Edad del bebé y dos preguntas para saber si lo que pasa encaja con una crisis de lactancia, cuánto suele durar, qué hacer y cuándo consultar, con fuentes de la AEP, el Ministerio de Sanidad y la AAP.",
+  "url": "https://babyfaq.es/crisis-lactancia.html",
+  "applicationCategory": "HealthApplication",
+  "inLanguage": "es",
+  "publisher": { "@type": "Organization", "name": "babyFAQ" }
+}
+</script>
+{% endraw %}{% endblock %}
+
+{% block css %}{% raw %}
+  :root {
+    --verde: #2f6b3f; --verde-bg: #edf5f0; --verde-borde: #a8d8b0;
+    --ambar: #7a5010; --ambar-bg: #fdf3e0; --ambar-borde: #f0cc8a;
+    --naranja: #8f3f14; --naranja-bg: #fdeadd; --naranja-borde: #eda878;
+    --rojo: #a02828; --rojo-bg: #fdf0f0; --rojo-borde: #f0a8a8;
+    --vivo: #c62f2f; --terracota-texto: #a0573c;
+  }
+  header { margin-bottom: 24px; }
+  .subtitle { text-align: center; }
+
+  .age-selector { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+  .hold-btn { width: 50px; height: 50px; flex-shrink: 0; border-radius: 14px; border: 1.5px solid var(--blush); background: transparent; color: var(--terracota); font-size: 26px; line-height: 1; cursor: pointer; touch-action: manipulation; user-select: none; -webkit-user-select: none; }
+  .hold-btn.pressing { background: var(--blush); color: var(--deep); }
+  .age-display { text-align: center; font-family: 'Fraunces', serif; font-weight: 300; font-size: 26px; color: var(--deep); line-height: 1.2; }
+
+  .tramo { margin-top: 18px; padding-top: 16px; border-top: 1px solid rgba(196,168,152,0.25); text-align: center; }
+  .tramo strong { display: block; font-size: 15px; font-weight: 500; color: var(--terracota-texto); margin-bottom: 4px; }
+  .tramo p { font-size: 14px; color: var(--mid); line-height: 1.6; }
+
+  .tabla-caja { overflow-x: auto; margin-bottom: 14px; }
+  .tabla { width: 100%; border-collapse: collapse; font-size: 13px; color: var(--mid); line-height: 1.45; }
+  .tabla th, .tabla td { text-align: left; vertical-align: top; padding: 10px 8px; border-bottom: 1px solid rgba(196,168,152,0.3); }
+  .tabla th { color: var(--deep); font-weight: 500; }
+
+  .pregunta { border: 0; min-width: 0; }
+  .pregunta legend { font-size: 15px; font-weight: 500; color: var(--deep); margin-bottom: 12px; line-height: 1.4; }
+  .pregunta-nota { font-size: 12px; color: var(--mid); line-height: 1.5; margin: -6px 0 12px; }
+  .opciones { display: flex; flex-direction: column; gap: 8px; }
+  .opcion { display: flex; align-items: flex-start; gap: 10px; width: 100%; text-align: left; font-family: 'DM Sans', sans-serif; font-size: 14px; line-height: 1.45; color: var(--deep); background: var(--cream); border: 1.5px solid rgba(196,168,152,0.4); border-radius: 14px; padding: 12px 14px; cursor: pointer; touch-action: manipulation; }
+  .opcion::before { content: ''; flex-shrink: 0; width: 16px; height: 16px; margin-top: 2px; border: 1.5px solid var(--soft); border-radius: 50%; }
+  .varias .opcion::before { border-radius: 5px; }
+  .opcion[aria-pressed="true"] { border-color: var(--terracota); background: var(--blush); }
+  .opcion[aria-pressed="true"]::before { border-color: var(--deep); background: var(--deep); box-shadow: inset 0 0 0 3px var(--blush); }
+  .opcion[hidden] { display: none; }
+  .opcion.nada { font-weight: 500; }
+
+  /* El titular se queda pegado abajo mientras se responde y descansa encima del detalle */
+  .titular { position: sticky; bottom: 10px; z-index: 2; display: block; text-decoration: none; text-align: center; font-size: 15px; font-weight: 500; line-height: 1.4; padding: 14px 16px; border-radius: 16px; border: 1.5px solid var(--soft); background: var(--warm-white); color: var(--mid); box-shadow: 0 4px 18px rgba(61,43,31,0.16); margin-bottom: 12px; }
+  .detalle { scroll-margin-top: 90px; }
+  .n0 { background: var(--verde-bg); border-color: var(--verde-borde); color: var(--verde); }
+  .n1 { background: var(--ambar-bg); border-color: var(--ambar-borde); color: var(--ambar); }
+  .n2 { background: var(--naranja-bg); border-color: var(--naranja-borde); color: var(--naranja); }
+  .n3 { background: var(--rojo-bg); border-color: var(--rojo-borde); color: var(--rojo); }
+  .n4 { background: var(--vivo); border-color: var(--vivo); color: #fff; }
+  .detalle h2 { font-family: 'Fraunces', serif; font-weight: 400; font-size: 19px; color: var(--deep); margin: 20px 0 10px; line-height: 1.3; }
+  .detalle h2:first-child { margin-top: 0; }
+  .detalle p, .detalle li { font-size: 14px; color: var(--mid); line-height: 1.6; }
+  .detalle ul { padding-left: 18px; }
+  .detalle li { margin-bottom: 8px; }
+  .detalle strong { color: var(--deep); font-weight: 500; }
+  .detalle a, .seo-section a { color: inherit; text-decoration: underline; }
+
+  @media (min-width: 640px) {
+    .varias .opciones { display: grid; grid-template-columns: 1fr 1fr; }
+    .varias .nada { grid-column: 1 / -1; }
+  }
+{% endraw %}{% endblock %}
+
+{% block oscuro %}
+    :root {
+      --verde: #a5d9b2; --verde-bg: #203027; --verde-borde: #3f5f49;
+      --ambar: #f0dcb4; --ambar-bg: #3a2c14; --ambar-borde: #6e5626;
+      --naranja: #ffc09a; --naranja-bg: #47260f; --naranja-borde: #8f5228;
+      --rojo: #ffa59c; --rojo-bg: #431d1c; --rojo-borde: #a8443f;
+      --terracota-texto: #e29b7f;
+    }
+{% endblock %}
+
+{% block contenido %}{% raw %}
+  <header>
+    <span class="badge">0–24 meses</span>
+    <h1>Crisis de <em>lactancia</em>: ¿es un bache?</h1>
+    <p class="subtitle">¿Pide pecho a todas horas o se pone nervioso al mamar? Mira si encaja con su edad, cuánto suele durar y cuándo consultar.</p>
+  </header>
+
+  <div class="card">
+    <div class="section-label">Edad del bebé</div>
+    <div class="age-selector">
+      <button type="button" class="hold-btn" id="age-minus" data-dir="-1" aria-label="Reducir la edad">−</button>
+      <div class="age-display" id="age-val" aria-live="polite">3 semanas</div>
+      <button type="button" class="hold-btn" id="age-plus" data-dir="1" aria-label="Aumentar la edad">+</button>
+    </div>
+    <div class="tramo" aria-live="polite"><strong id="tramo-nombre"></strong><p id="tramo-texto"></p></div>
+  </div>
+
+  <div class="card">
+    <fieldset class="pregunta varias" id="q-notas">
+      <legend>1. ¿Qué estás notando?</legend>
+      <p class="pregunta-nota">Marca todo lo que veas.</p>
+      <div class="opciones"></div>
+    </fieldset>
+  </div>
+
+  <div class="card">
+    <fieldset class="pregunta varias" id="q-senales">
+      <legend>2. ¿Pasa además algo de esto?</legend>
+      <p class="pregunta-nota">Son las señales para consultar. Si no hay ninguna, toca el último botón.</p>
+      <div class="opciones"></div>
+    </fieldset>
+  </div>
+
+  <a class="titular" id="titular" href="#detalle" aria-live="polite"></a>
+  <div class="card detalle" id="detalle"></div>
+
+  <script defer src="/compartir.js"></script>
+
+  <section class="seo-section">
+    <h2>Qué es una crisis de lactancia</h2>
+    <p>Son días en los que el bebé parece no quedarse satisfecho con el pecho: pide más veces, se pone nervioso o llora mientras mama. La Asociación Española de Pediatría (AEP) los llama también «baches» o brotes de crecimiento, y dice que forman parte del ciclo natural de la lactancia.</p>
+    <p>La producción de leche depende de lo que mama el bebé: cuanto más mama, más leche se produce. Por eso, al pedir más a menudo consigue que suba. <strong>Una crisis no significa que te hayas quedado sin leche.</strong> Lo que dice si come bastante son los pañales y, sobre todo, el peso.</p>
+
+    <h2>A qué edad llegan y cuánto duran</h2>
+    <div class="tabla-caja"><table class="tabla">
+      <thead><tr><th scope="col">Crisis</th><th scope="col">Cuánto dura</th><th scope="col">Qué se nota</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">3 semanas</th><td>3–4 días</td><td>Pide pecho muy a menudo</td></tr>
+        <tr><th scope="row">Mes y medio</th><td>Alrededor de una semana</td><td>Pide más, da tirones y llora mientras mama</td></tr>
+        <tr><th scope="row">3 meses</th><td>De 3 semanas a un mes</td><td>Tomas de unos 5 minutos, se distrae, llora al poco de empezar y el pecho se nota blando</td></tr>
+      </tbody>
+    </table></div>
+    <p>Son las tres que describe la AEP. <strong>Las edades son aproximadas y las fuentes no coinciden del todo.</strong> Los pediatras de atención primaria (AEPap) ponen la primera a los 10–15 días. El Ministerio de Sanidad añade otra a los 6 meses y dice que se resuelven en unos días. Otra página de la AEP habla de estirones a los 7–14 días y a los 2, 4 y 6 meses. La AEPap y la guía de Castilla y León describen también una al año y otra a los 2 años.</p>
+
+    <h2>Cuándo consultar si das el pecho</h2>
+    <p><strong>A urgencias:</strong> si está muy decaído o sin fuerza para mamar, si lleva más de 8 horas sin hacer pis, o si tiene 3 meses o menos y 38 °C o más.</p>
+    <p><strong>Consulta hoy:</strong> si lleva más de 8 horas sin mamar o mamando muy poco, si moja menos de 6 pañales al día, si el pis es oscuro o deja manchas naranjas, o si en el primer mes no gana peso. También si tienes una zona del pecho roja y dolorida, o fiebre.</p>
+    <p><strong>Pide cita:</strong> si no gana peso, si rechaza casi todas las tomas, si te duele al dar el pecho o si la crisis dura más de lo habitual.</p>
+
+    <h2>Cómo decide esta herramienta</h2>
+    <p>Las edades y lo que se nota salen de la AEP, la AEPap, el Ministerio y la Junta de Castilla y León. Las señales para consultar salen de la AEP y, cuando no dice con cuánta prisa, de la AAP, los pediatras de Estados Unidos. Hasta qué semanas llega cada crisis en el selector, cuándo se está alargando demasiado y el reparto en «urgencias», «hoy» y «pide cita» son un criterio de babyFAQ. No sustituyen lo que te diga un profesional.</p>
+    <p>Para otros síntomas, mira <a href="/cuando-urgencias.html">cuándo ir a urgencias</a>, <a href="/reflujo-bebe.html">si regurgita o vomita</a> o <a href="/llanto-bebe.html">por qué llora</a>. Si te sacas leche, puedes ver <a href="/tomas-leche.html">cuánta suele tomar a su edad</a>.</p>
+  </section>
+
+  <section class="seo-section">
+    <h2>Preguntas frecuentes sobre las crisis de lactancia</h2>
+{% endraw %}{% for item in faq %}    <div class="faq-item">
+      <h3>{{ item.q }}</h3>
+      <p>{{ item.a | safe }}</p>
+    </div>
+{% endfor %}{% raw %}  </section>
+
+  <section class="sources">
+    <div class="sources-title">Fuentes consultadas</div>
+    <ul>
+      <li><a href="https://www.aeped.es/enfamilia/salud-en-familia/crisis-lactancia-baches-durante-lactancia-materna" target="_blank" rel="noopener">AEP, En Familia: Crisis de lactancia, los «baches»</a>: edades, duración, qué se nota y qué hacer.</li>
+      <li><a href="https://www.aeped.es/enfamilia/salud-en-familia/esta-mi-bebe-aumentando-bien-peso" target="_blank" rel="noopener">AEP, En Familia: ¿Está mi bebé aumentando bien de peso?</a>: estirones, peso y señales de que toma poca leche.</li>
+      <li><a href="https://www.aeped.es/enfamilia/salud-en-familia/lactancia-materna-el-bebe-se-esta-alimentando-bien" target="_blank" rel="noopener">AEP, En Familia: ¿El bebé se está alimentando bien?</a>: pañales, cacas y tomas de los primeros días.</li>
+      <li><a href="https://www.aeped.es/enfamilia/salud-en-familia/lactancia-materna-demanda" target="_blank" rel="noopener">AEP, En Familia: Lactancia materna a demanda</a>: cuánto duran las tomas, tomas agrupadas y no pasar de 3 horas en recién nacidos.</li>
+      <li><a href="https://lactanciamaterna.aeped.es/problemas-mas-frecuentes/" target="_blank" rel="noopener">AEP, Comité de Lactancia Materna: Problemas más frecuentes</a>: los «baches» a las 3 y 6 semanas y a los 3 meses, y el peso como mejor guía.</li>
+      <li><a href="https://www.aeped.es/enfamilia/salud-en-familia/rechazo-pecho-huelga-lactancia" target="_blank" rel="noopener">AEP, En Familia: Rechazo del pecho, huelga de lactancia</a>: por qué lo rechaza y qué hacer.</li>
+      <li><a href="https://static.aeped.es/11_lactante_febril_4b1d3aeef7.pdf" target="_blank" rel="noopener">AEP, protocolo «Lactante febril» (2020, PDF)</a>: 38 °C o más en los más pequeños.</li>
+      <li><a href="https://static.aeped.es/17_deshidratacion_1a2da41a4c.pdf" target="_blank" rel="noopener">AEP/SEUP, protocolo «Deshidratación aguda» (2020, PDF)</a>: señales de deshidratación.</li>
+      <li><a href="https://static.aeped.es/capitulo_5_0_b962064ae5.pdf" target="_blank" rel="noopener">AEP, capítulo «Primeros auxilios» (PDF)</a>: dificultad para respirar y mal color.</li>
+      <li><a href="https://estilosdevidasaludable.sanidad.gob.es/alimentacionSaludable/lactancia/lactanciaMaterna/fases/home.htm" target="_blank" rel="noopener">Ministerio de Sanidad: Fases de la lactancia materna</a>: edades, también los 6 meses.</li>
+      <li><a href="https://www.familiaysalud.es/vivimos-sanos/lactancia-materna/resolviendo-dudas/las-crisis-de-lactancia" target="_blank" rel="noopener">AEPap, Familia y Salud: Las crisis de lactancia (2023)</a>: 10–15 días, el año, los 2 años y pedir ayuda.</li>
+      <li><a href="https://www.saludcastillayleon.es/es/protege-salud/salud-materno-infantil/lactancia-materna/guia-lactancia-madres-padres-edicion-2026.ficheros/3429953-Guia_Lactancia_edici%C3%B3n_2026.pdf" target="_blank" rel="noopener">Junta de Castilla y León: Guía de lactancia para madres y padres (2026, PDF)</a>: el año, los 2 años y consultar antes de dar un suplemento.</li>
+      <li><a href="https://www.healthychildren.org/Spanish/tips-tools/symptom-checker/Paginas/symptomviewer.aspx?symptom=Preguntas+Sobre+La+Lactancia" target="_blank" rel="noopener">AAP, EE. UU.: Preguntas sobre la lactancia (en español)</a>: con cuánta prisa consultar, pañales, cacas y peso.</li>
+      <li><a href="https://www.healthychildren.org/Spanish/ages-stages/baby/breastfeeding/Paginas/warning-signs-of-breastfeeding-problems.aspx" target="_blank" rel="noopener">AAP, EE. UU.: Signos de advertencia de problemas con la lactancia (en español)</a>: tomas muy cortas, subida de la leche y dolor.</li>
+      <li><a href="https://www.healthychildren.org/Spanish/tips-tools/symptom-checker/Paginas/symptomviewer.aspx?symptom=Llanto+de+Ni%C3%B1os+Menores+de+3+Meses+de+Edad" target="_blank" rel="noopener">AAP, EE. UU.: Llanto de niños menores de 3 meses (en español)</a>: llanto sin parar.</li>
+      <li><a href="https://www.healthychildren.org/English/tips-tools/symptom-checker/Pages/symptomviewer.aspx?symptom=Crying+Child+-+3+Months+and+Older" target="_blank" rel="noopener">AAP, EE. UU.: Crying Child, 3 Months and Older (en inglés)</a>: llanto sin consuelo.</li>
+    </ul>
+  </section>
+
+  <p class="disclaimer">
+    Última revisión: {% endraw %}{{ ultimaRevision | fechaLarga }}{% raw %}<br><a href="/como-verificamos.html" style="color:var(--mid)">Cómo verificamos la información</a><br>
+    Información orientativa. No sustituye la valoración de un profesional sanitario ni da un diagnóstico.<br>
+    Si dudas, consulta con tu pediatra o tu matrona. En una emergencia, llama al 112.
+  </p>
+{% endraw %}{% endblock %}
+
+{% block script %}{% raw %}
+<script>
+// Edad: semanas 0–16 y, después, meses 4–24
+const PASOS = [...Array.from({ length: 17 }, (_, s) => ({ s, m: Math.floor(s * 3 / 13) })), ...Array.from({ length: 21 }, (_, i) => ({ s: null, m: i + 4 }))];
+let paso = 3;
+const sem = () => PASOS[paso].s ?? 99;
+const mes = () => PASOS[paso].m;
+
+// Niveles: 0 en casa · 1 pedir cita · 2 médico hoy · 3 urgencias · 4 112
+const TITULARES = [
+  null,
+  '📅 Pide cita con tu pediatra o tu matrona',
+  '⏰ Consulta hoy con un médico',
+  '🚨 Ve a urgencias ahora',
+  '🆘 Llama al 112 ahora',
+];
+
+// Hasta qué paso llega cada tramo es criterio de babyFAQ. «cuadra»: lo que las fuentes describen a esa edad
+const SEM = n => n, MES = n => n + 13;
+const TRAMOS = [
+  { hasta: SEM(1), nombre: 'Los primeros días', encaja: 'los primeros días de lactancia', cuadra: ['pide'],
+    texto: 'Mamar 12 veces o más al día es lo habitual (AEP). Entre los 7 y los 15 días puede llegar el primer estirón.' },
+  { hasta: SEM(4), nombre: 'Crisis de las 3 semanas', encaja: 'la crisis de las 3 semanas', cuadra: ['pide', 'nervioso'], limite: 'una semana',
+    texto: 'Pide pecho muy a menudo durante 3–4 días, hasta que sube la producción de leche (AEP).' },
+  { hasta: SEM(7), nombre: 'Crisis del mes y medio', encaja: 'la crisis del mes y medio', cuadra: ['pide', 'nervioso'], limite: 'dos semanas',
+    texto: 'Pide más tomas y se pone nervioso: da tirones o llora mientras mama. Suele pasar en una semana (AEP).' },
+  { hasta: SEM(10), nombre: 'Estirón de los 2 meses', encaja: 'un estirón', cuadra: ['pide'], limite: 'una semana',
+    texto: 'No todas las fuentes ponen aquí una crisis, pero la AEP habla de un estirón hacia los 2 meses, con más hambre.' },
+  { hasta: SEM(16), nombre: 'Crisis de los 3 meses', encaja: 'la crisis de los 3 meses', cuadra: ['pide', 'nervioso', 'corto', 'blandos'], limite: 'un mes',
+    texto: 'Tomas más cortas, se distrae, llora al poco de empezar y el pecho se nota blando. Es la más larga: de 3 semanas a un mes (AEP).' },
+  { hasta: MES(4), nombre: 'Final de la crisis de los 3 meses', encaja: 'el final de la crisis de los 3 meses', cuadra: ['pide', 'nervioso', 'corto', 'blandos'], limite: 'un mes',
+    texto: 'La crisis de los 3 meses puede durar hasta un mes, así que aún puedes notarla. La AEP habla también de un estirón hacia los 4 meses.' },
+  { hasta: MES(5), limite: 'una semana' },
+  { hasta: MES(6), nombre: 'Estirón de los 6 meses', encaja: 'un estirón', cuadra: ['pide'], limite: 'una semana',
+    texto: 'El Ministerio de Sanidad y la AEP sitúan otro hacia los 6 meses, con más tomas. Suele durar unos días.' },
+  { hasta: MES(10), limite: 'una semana' },
+  { hasta: MES(18), nombre: 'Crisis del año', encaja: 'la crisis del año', cuadra: ['pide'],
+    texto: 'Algunos bebés pierden interés por la comida y solo quieren mamar. Suele mejorar hacia los 15–18 meses (AEPap).' },
+  { hasta: MES(21) },
+  { hasta: MES(24), nombre: 'Crisis de los 2 años', encaja: 'la crisis de los 2 años', cuadra: ['pide'],
+    texto: 'Vuelve a pedir mucho pecho, a veces también de noche. Es su refugio (AEPap) y puede durar unos meses (Junta de Castilla y León).' },
+];
+const SIN_CRISIS = { nombre: 'Sin una crisis descrita a esta edad', texto: 'Las fuentes no sitúan aquí ninguna crisis, pero los estirones pueden llegar en cualquier momento (AEP).' };
+const tramo = () => TRAMOS.find(t => paso <= t.hasta);
+
+const NOTAS = [
+  { id: 'pide', t: 'Pide pecho a todas horas', que: () => sem() <= 1
+    ? '<strong>Pide mucho.</strong> Puede hacer varias tomas muy seguidas y después pasar un rato largo sin comer, sobre todo por la tarde y la noche (AEP).'
+    : '<strong>Pide mucho.</strong> Cuanto más mama, más leche se produce: al pedir más a menudo, consigue que suba (AEP).' },
+  { id: 'nervioso', t: 'Se pone nervioso, da tirones o llora mientras mama', que: () => '<strong>Se pone nervioso al mamar.</strong> La AEP lo describe sobre todo hacia el mes y medio y los 3 meses. Ayuda un sitio tranquilo, con poca luz y sin ruido.' },
+  { id: 'corto', t: 'Hace tomas muy cortas, de menos de 10 minutos, o se distrae', n: () => mes() < 2 ? 1 : 0,
+    por: () => '<strong>Las tomas son muy cortas para su edad.</strong> En los primeros meses, si casi todas duran menos de 10 minutos, puede que no esté tomando bastante leche (AAP). Conviene que miren cómo se agarra.',
+    que: () => '<strong>Hace tomas cortas.</strong> Desde los 3 meses mama con más fuerza y puede bastarle con unos 5 minutos (AEP). También se distrae más con lo que pasa alrededor.' },
+  { id: 'blandos', t: 'Notas el pecho más blando o menos lleno', que: () => '<strong>Notas el pecho blando.</strong> Por sí solo no quiere decir que tengas menos leche. ' + (sem() < 11
+    ? 'Que esté más blando después de una toma es una de las señales de que ha mamado (AEP).'
+    : 'Desde los 3 meses la producción se ajusta a lo que necesita y el bebé lo vacía más rápido (AEP).') },
+  { id: 'rechaza', t: 'No quiere mamar en casi ninguna toma', n: () => mes() < 1 ? 2 : 1, por: () => '<strong>Rechaza casi todas las tomas.</strong> Puede ser una «huelga de lactancia», que suele ser pasajera, pero también puede venir de mocos, dolor en la boca o una infección (AEP). ' + (mes() < 1 ? 'En el primer mes hay que mirarlo sin esperar.' : 'Conviene que lo vea su pediatra.') },
+];
+
+const SENALES = [
+  { id: 'nores', n: 4, t: 'No responde, está flojo, cuesta mucho despertarlo o tiene una convulsión', por: '<strong>No responde bien o tiene una convulsión.</strong> Es una emergencia.' },
+  { id: 'respira', n: 4, t: 'Le cuesta respirar, o tiene la piel, los labios o la lengua azulados, grises o muy pálidos', por: '<strong>Le cuesta respirar o tiene mal color.</strong> Es una emergencia.' },
+  { id: 'deshid', n: 3, t: 'Está más decaído que de costumbre, no tiene fuerza para mamar, o tiene los ojos hundidos o la boca seca', por: '<strong>Está decaído o puede estar deshidratado.</strong> La AAP manda a urgencias si está demasiado débil para mamar, y la AEP incluye los ojos hundidos y la boca seca entre los signos de deshidratación.' },
+  { id: 'sinpis', n: 3, t: () => sem() === 0 ? 'Ya tiene 5 días y lleva más de 8 horas sin hacer pis' : 'Lleva más de 8 horas sin hacer pis', por: '<strong>Lleva más de 8 horas sin hacer pis.</strong> Puede estar deshidratado: la AAP pide que lo vean de inmediato.' },
+  { id: 'fiebre', n: () => mes() <= 3 ? 3 : 2, t: 'Tiene 38 °C o más', por: () => mes() <= 3
+    ? '<strong>Tiene 3 meses o menos y 38 °C o más.</strong> A esta edad hay que ir a urgencias por la fiebre (AEP).'
+    : '<strong>Tiene fiebre.</strong> No se explica por una crisis de lactancia. Mira también <a href="/fiebre.html">qué hacer con la fiebre a su edad</a>.' },
+  { id: 'llanto', n: () => mes() >= 3 ? 3 : 2, t: 'Llora sin parar y no hay forma de consolarlo, tampoco al pecho', por: () => mes() >= 3
+    ? '<strong>Llora y no se consuela.</strong> La AAP pide que lo vean ya si llora a gritos y no hay forma de calmarlo.'
+    : '<strong>Llora y no se consuela.</strong> La AAP pide que lo vean si llora sin parar más de 2 horas.' },
+  { id: 'ocho', n: 2, t: 'Lleva más de 8 horas sin mamar o mamando muy poco', por: '<strong>Lleva más de 8 horas casi sin mamar.</strong> La AAP pide consultarlo de inmediato.' },
+  { id: 'panales', n: 2, t: () => sem() === 0 ? 'Moja pocos pañales: menos de 1 el primer día, 2 el segundo, 3 el tercero o 6 desde el quinto' : mes() < 6 ? 'Moja menos de 6 pañales al día' : 'Moja bastantes menos pañales que de costumbre',
+    por: () => mes() < 6 ? '<strong>Moja pocos pañales.</strong> ' + (sem() === 0 ? 'Según la AEP, lo habitual es 1 el primer día, 2 el segundo, 3 el tercero y, desde el tercer o cuarto día, 6–8.' : 'Lo habitual son 6–8 al día (AEP). La AAP pide consultar en menos de 24 horas si moja menos de 6.')
+      : '<strong>Moja menos pañales.</strong> La AEP lo incluye entre las señales de que toma poca leche.' },
+  { id: 'orina', n: 2, t: 'El pis es oscuro o deja manchas naranjas en el pañal', por: '<strong>El pis es oscuro o deja manchas naranjas.</strong> Puede ser que esté tomando poco líquido: la AEP pide consultarlo.' },
+  { id: 'cacas', n: 2, hasta: 3, t: () => sem() === 0 ? 'Ya tiene 5 días y hace menos de 3 cacas amarillas al día' : 'Hace menos de 3 cacas amarillas al día', por: '<strong>Hace pocas cacas.</strong> En las primeras 4 semanas, la AAP pide consultar en menos de 24 horas si son menos de 3 al día. Después es habitual que haga menos.' },
+  { id: 'peso', n: () => mes() < 1 ? 2 : 1, t: () => sem() === 0 ? 'Sigue perdiendo peso después del quinto día' : sem() === 2 || sem() === 3 ? 'No gana peso o aún no ha recuperado el que tuvo al nacer' : 'No gana peso o lo está perdiendo',
+    por: () => mes() < 1 ? '<strong>No gana peso.</strong> Lo habitual es recuperar el del nacimiento a las 2 semanas (AEP). La AAP pide consultar en menos de 24 horas si no gana pasados los 5 días.' : '<strong>No gana peso.</strong> Es lo que más cuenta para saber si come bastante. Desde los 3 meses suele ganar más despacio, pero sigue ganando (AEP).' },
+  { id: 'duerme', n: () => mes() < 1 ? 2 : 1, hasta: 8, t: 'Se queda dormido a las pocas succiones en casi todas las tomas', por: '<strong>Se duerme al poco de empezar.</strong> La AEP lo incluye entre las señales de que puede estar tomando poca leche.' },
+  { id: 'subida', n: 2, hasta: 1, t: 'Han pasado 5 días desde el parto y no has notado la subida de la leche', por: '<strong>No has notado la subida de la leche.</strong> Si pasan 5 días, la AAP pide que pesen al bebé cuanto antes.' },
+  { id: 'color', n: 2, hasta: 8, t: 'Tiene la piel de un amarillo oscuro o anaranjado', por: '<strong>Tiene la piel amarilla.</strong> La AAP pide que lo vean de inmediato si es un amarillo oscuro o anaranjado.' },
+  { id: 'vomita', n: () => mes() < 2 || marcadas.has('rechaza') || marcadas.has('ocho') || marcadas.has('caca') ? 2 : 1, t: 'Vomita, no solo regurgita', por: '<strong>Vomita.</strong> Según el color y la fuerza puede ser más urgente: <strong>si es verde o amarillo, ve a urgencias</strong>. Responde también en <a href="/reflujo-bebe.html">reflujo y regurgitación</a>.' },
+  { id: 'caca', n: 2, t: 'Tiene sangre en la caca', por: '<strong>Tiene sangre en la caca.</strong> No es propio de una crisis de lactancia: que lo vea un médico.' },
+  { id: 'mastitis', n: 2, t: 'Tienes una zona del pecho roja y dolorida, o fiebre', por: '<strong>Puedes tener una infección en el pecho.</strong> La AAP pide consultarlo en menos de 24 horas. Esta consulta es para ti.' },
+  { id: 'dolor', n: 1, t: 'Te duele al dar el pecho o tienes grietas', por: '<strong>Te duele al dar el pecho.</strong> Suele tener arreglo si alguien mira cómo se agarra. Tu matrona puede ayudarte.' },
+  { id: 'hambre', n: 1, hasta: 1, t: 'Parece que se queda con hambre después de casi todas las tomas', por: '<strong>Parece que se queda con hambre.</strong> La AAP pide consultarlo y revisar su peso.' },
+  { id: 'dura', n: 1, t: () => `Lleva así más de ${tramo().limite}`, por: () => `<strong>Lleva así más de ${tramo().limite}.</strong> Es más de lo que suele durar a esta edad. Que lo pesen y miren una toma.` },
+];
+
+const sale = x => x.id === 'dura' ? !!tramo().limite : (x.hasta === undefined || sem() <= x.hasta);
+
+const PECHO = '<strong>Ofrécele el pecho siempre que lo pida</strong>, de día y de noche. Así sube la producción de leche (AEP).';
+const SIN_FORZAR = '<strong>No lo fuerces a mamar.</strong> Busca un sitio tranquilo, con poca luz y sin ruido (AEP). Si está nervioso, prueba cuando esté adormilado (AEPap).';
+const SUPLEMENTO = '<strong>No empieces con biberones por tu cuenta.</strong> La AEP lo desaconseja en una crisis, porque forma parte de la lactancia. Si crees que le hace falta, habla antes con tu pediatra. Si ya te ha mandado un suplemento, sigue dándoselo.';
+const AYUDA = '<strong>Pide ayuda para poder descansar.</strong> Que otra persona se ocupe de la casa, de la comida o del bebé entre toma y toma (AEPap).';
+
+function casa() {
+  if (mes() >= 11) return [
+    '<strong>Ofrécele el pecho si lo pide, y sigue ofreciéndole comida sin obligarle.</strong> Quitarle el pecho para que coma más no suele funcionar (Junta de Castilla y León).',
+    SIN_FORZAR, AYUDA,
+  ];
+  const a = [PECHO, SIN_FORZAR, SUPLEMENTO, AYUDA];
+  if (sem() <= 3) a.splice(1, 0, '<strong>Si duerme mucho, no dejes pasar más de 3 horas</strong> entre tomas, tampoco de noche (AEP).');
+  return a;
+}
+function comeBien() {
+  if (mes() >= 6) return 'Gana peso en las revisiones, moja los pañales de siempre y está activo.';
+  return (sem() === 0 ? 'Desde el cuarto día, moja 6 pañales o más al día' : 'Moja 6 pañales o más al día') + ', con el pis claro, se queda tranquilo después de casi todas las tomas y va ganando peso (AEP). Puedes apuntarlo en el <a href="/registro-tomas.html">registro de tomas</a>.';
+}
+
+const ul = a => `<ul>${a.map(x => `<li>${x}</li>`).join('')}</ul>`;
+const HUELGA = '<strong>Mientras tanto, ofrécele el pecho sin forzarlo</strong>, con piel con piel o cuando esté adormilado. Si no mama, sácate leche y dásela con cuchara o vaso, para que coma y no baje la producción (AEP).';
+const QUE_HACER = {
+  1: () => ['Pide que pesen al bebé y que alguien mire una toma entera. Para el dolor o el agarre, puedes empezar por tu matrona.', marcadas.has('rechaza') ? HUELGA : 'Mientras tanto, sigue ofreciéndole el pecho siempre que lo pida.', 'Lleva apuntadas las tomas y los pañales: te puede ayudar el <a href="/registro-tomas.html">registro de tomas</a>.', 'Si aparece otra señal de la lista, vuelve a responder: puede que no convenga esperar a la cita.'],
+  2: () => ['Llama ahora a tu pediatra o a tu centro de salud y cuéntale lo que has marcado.', '<strong>Si hoy no pueden atenderos, o está cerrado, ve a urgencias.</strong>', marcadas.has('rechaza') ? HUELGA : 'Mientras tanto, sigue ofreciéndole el pecho.', 'Si se pone muy decaído, le cuesta respirar o no responde, llama al 112.'],
+  3: () => ['No esperes a la cita del pediatra.', 'Si se pone peor por el camino, le cuesta respirar o no responde, llama al 112.'],
+  4: () => ['Llama al 112 y sigue sus instrucciones. No cuelgues hasta que te lo digan.', 'Si no respira o se atraganta, mira <a href="/primeros-auxilios.html">primeros auxilios</a> mientras llega la ayuda.'],
+};
+
+let nadaNotas = false, nada = false;
+const marcadas = new Set();
+const $ = id => document.getElementById(id);
+const val = x => typeof x === 'function' ? x() : x;
+
+function render() {
+  for (const x of SENALES) if (!sale(x)) marcadas.delete(x.id);
+  const t = tramo(), n = PASOS[paso];
+  $('age-val').textContent = n.s === 0 ? 'Menos de 1 semana' : n.s === 1 ? '1 semana' : n.s !== null ? `${n.s} semanas` : n.m === 24 ? '2 años' : `${n.m} meses`;
+  $('tramo-nombre').textContent = (t.nombre ? t : SIN_CRISIS).nombre;
+  $('tramo-texto').textContent = (t.nombre ? t : SIN_CRISIS).texto;
+  document.querySelectorAll('.opcion').forEach(b => {
+    const { q, id } = b.dataset;
+    b.setAttribute('aria-pressed', id !== 'nada' ? marcadas.has(id) : q === 'notas' ? nadaNotas : nada);
+    const x = SENALES.find(y => y.id === id);
+    if (!x) return;
+    b.hidden = !sale(x);
+    if (!b.hidden) { b.textContent = val(x.t); b.setAttribute('aria-label', val(x.t)); }
+  });
+
+  const notas = NOTAS.filter(x => marcadas.has(x.id));
+  const senales = SENALES.filter(x => marcadas.has(x.id));
+  const lista = [...senales, ...notas].map(x => ({ n: val(x.n) || 0, por: val(x.por) })).filter(x => x.n).sort((a, b) => b.n - a.n);
+  const nivel = lista.length ? lista[0].n : 0;
+  const faltan = [!notas.length && !nadaNotas && 'qué notas', !senales.length && !nada && 'si pasa algo más'].filter(Boolean);
+  const titular = $('titular'), detalle = $('detalle');
+
+  // Lo urgente sale al momento. Lo tranquilizador y la cita, solo con todo respondido.
+  if (faltan.length && nivel < 2) {
+    titular.className = 'titular';
+    titular.textContent = faltan.length === 2 ? '👆 Responde las 2 preguntas' : `👆 Falta por responder: ${faltan[0]}`;
+    detalle.innerHTML = '<p>Aquí saldrá qué hacer según lo que respondas. Si está muy flojo, no responde o le cuesta respirar, no sigas: <strong>llama al 112</strong>.</p>';
+    return;
+  }
+  titular.className = `titular n${nivel}`;
+  if (nivel) {
+    titular.textContent = TITULARES[nivel];
+    detalle.innerHTML = `<h2>Por qué</h2>${ul(lista.map(x => x.por))}<h2>Qué hacer</h2>${ul(QUE_HACER[nivel]())}`;
+    return;
+  }
+  const encaja = t.encaja && notas.some(x => t.cuadra.includes(x.id));
+  titular.textContent = encaja ? `✅ Encaja con ${t.encaja}` : '✅ No has marcado señales de alarma';
+  detalle.innerHTML = (notas.length ? `<h2>Qué significa</h2>${ul(notas.map(x => x.que()))}` : '')
+    + `<h2>Qué puedes hacer</h2>${ul(casa())}<h2>Cómo saber si come bastante</h2><p>${comeBien()}</p>`
+    + `<h2>Cuándo volver a mirarlo</h2><p>${t.limite ? `Si sigue así más de ${t.limite}, pide que lo pesen. ` : ''}Si moja menos pañales, está más decaído o te duele al dar el pecho, responde otra vez. Y si te quedas con la duda, consulta con tu pediatra o tu matrona.</p>`;
+}
+
+function pintar(q, opciones, alTocar) {
+  const caja = document.querySelector(`#q-${q} .opciones`);
+  for (const o of opciones) {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = o.id === 'nada' ? 'opcion nada' : 'opcion';
+    b.textContent = val(o.t);
+    b.setAttribute('aria-label', val(o.t));
+    Object.assign(b.dataset, { q, id: o.id });
+    b.addEventListener('click', () => { alTocar(o.id); render(); });
+    caja.append(b);
+  }
+}
+const tocar = (id, otras) => {
+  if (id === 'nada') { otras.forEach(x => marcadas.delete(x.id)); return true; }
+  marcadas.has(id) ? marcadas.delete(id) : marcadas.add(id);
+  return false;
+};
+pintar('notas', [...NOTAS, { id: 'nada', t: 'Nada de esto' }], id => { nadaNotas = tocar(id, NOTAS) && !nadaNotas; });
+pintar('senales', [...SENALES, { id: 'nada', t: 'Nada de esto' }], id => { nada = tocar(id, SENALES) && !nada; });
+
+function mantener(el) {
+  let espera, repite, n = 0;
+  const mover = () => { paso = Math.min(PASOS.length - 1, Math.max(0, paso + Number(el.dataset.dir))); render(); };
+  const parar = () => { clearTimeout(espera); clearInterval(repite); el.classList.remove('pressing'); };
+  const empezar = () => {
+    parar(); el.classList.add('pressing'); mover(); n = 1;
+    espera = setTimeout(() => {
+      repite = setInterval(() => { mover(); if (++n === 10) { clearInterval(repite); repite = setInterval(mover, 60); } }, 150);
+    }, 350);
+  };
+  el.addEventListener('touchstart', e => { e.preventDefault(); empezar(); }, { passive: false });
+  for (const ev of ['touchend', 'touchcancel', 'mouseup', 'mouseleave']) el.addEventListener(ev, parar);
+  el.addEventListener('mousedown', empezar);
+  el.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); mover(); } });
+}
+mantener($('age-minus'));
+mantener($('age-plus'));
+render();
+</script>
+{% endraw %}{% endblock %}

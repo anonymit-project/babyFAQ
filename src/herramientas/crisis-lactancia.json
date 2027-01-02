@@ -1,0 +1,30 @@
+{
+  "permalink": "/crisis-lactancia.html",
+  "oscuro": true,
+  "title": "Crisis de lactancia: edades, cuánto duran y qué hacer · babyFAQ",
+  "description": "¿Tu bebé pide pecho a todas horas? Mira si encaja con la crisis de las 3 semanas, el mes y medio o los 3 meses, cuánto dura, qué hacer y cuándo consultar.",
+  "ogDescription": "Elige la edad, marca lo que notas y mira si encaja con una crisis de lactancia, cuánto suele durar y cuándo conviene consultar. Con fuentes de la AEP y el Ministerio de Sanidad.",
+  "ultimaRevision": "2027-01-02",
+  "faq": [
+    {
+      "q": "¿Cómo sé si es una crisis o si tengo poca leche?",
+      "a": "Mira los pañales y el peso, no el pecho. Según la AEP, desde el tercer o cuarto día lo habitual es que moje entre 6 y 8 pañales al día, con el pis claro, y que vaya ganando peso. Si moja menos de 6 o no gana peso, consulta. Notar el pecho blando no quiere decir, por sí solo, que tengas menos leche."
+    },
+    {
+      "q": "¿Le doy un biberón de fórmula para que aguante más?",
+      "a": "La AEP aconseja no empezar con suplementos por una crisis: lo que hace subir la leche es que mame más. La guía de la Junta de Castilla y León pide que, antes de decidirlo, el pediatra o la enfermera valoren al bebé y miren una toma. Si tu pediatra ya te ha mandado un suplemento, sigue sus indicaciones."
+    },
+    {
+      "q": "¿Por qué la crisis de los 3 meses es distinta?",
+      "a": "Porque el bebé no siempre pide más: hace tomas de unos 5 minutos, se distrae y puede llorar al poco de empezar. Según la AEP, a esa edad saca la leche más rápido, el pecho se nota blando y engorda más despacio que antes. Puede durar de 3 semanas a un mes, y es cuando muchas familias empiezan con la leche de fórmula."
+    },
+    {
+      "q": "¿Es lo mismo una crisis que una huelga de lactancia?",
+      "a": "No. En una crisis suele pedir más o mamar inquieto. En una huelga rechaza el pecho, a veces desde el principio de la toma. La AEP la relaciona con mocos, dolor en la boca, infecciones, biberones y chupetes, o cambios en la rutina. Suele ser pasajera: ofrécele el pecho sin forzarlo y sácate leche para dársela. Si rechaza casi todas las tomas, consulta con tu pediatra."
+    },
+    {
+      "q": "¿Y si en plena crisis hace menos cacas?",
+      "a": "Depende de la edad. En el primer mes, la AEP dice que lo habitual son 4 o más cacas amarillas al día; si hace menos de 3, la AAP (Estados Unidos) pide consultar en menos de 24 horas. A partir de las 3 o 4 semanas, algunos bebés que toman pecho pasan varios días sin hacer caca. Lo que no debe bajar son los pañales mojados."
+    }
+  ]
+}
