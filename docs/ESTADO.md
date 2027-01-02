@@ -172,6 +172,7 @@ Actualizar al terminar cada sesión. Última actualización: 2027-01-02.
 - Herramienta nueva `alimentacion-embarazo` (Nivel 1, 2027-01-02, D137a–D137c): buscador de unos 190 alimentos con 500 nombres (sí, solo bien cocinado, evítalo), cómo prepararlos y una suma de la cafeína del día. Fuentes AESAN, EFSA, SEGO y NHS. Sin probar en un móvil real.
 - La ficha de regurgitación de `ruido-bebe` enlaza a `reflujo-bebe` (D132a, 2027-01-02). Sin cambios en datos de salud.
 - Señales de alarma iguales en `reflujo-bebe`, `ruido-bebe` y `cuando-urgencias` (2027-01-02, D133a–D134c). Van a la par (un test los compara): cambiar las tres a la vez.
+- Enlaces a las tres herramientas nuevas (D138a, 2027-01-02): `peso-embarazo` → `alimentacion-embarazo`; `tomas-leche` y `llanto-bebe` → `crisis-lactancia` y `reflujo-bebe`. Sin cambios en datos de salud.
 
 ## Siguiente
 - Modo oscuro terminado en toda la web (D119a–D126a). Lo único que sigue con colores claros es la pantalla de arranque de la app instalada.
