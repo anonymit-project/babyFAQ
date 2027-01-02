@@ -1,5 +1,7 @@
 {
-  "sustituciones": [],
+  "sustituciones": [
+    ["qué suplementos necesitas y en qué dosis.", "qué suplementos necesitas y en qué dosis. Para mirar un alimento concreto, usa el buscador de alimentos en el embarazo ."]
+  ],
   "cssSustituciones": [
     [
       ".subtitle { font-size: 13px; color: var(--mid); max-width: 340px; margin: 0 auto; line-height: 1.6; text-align: justify; }",

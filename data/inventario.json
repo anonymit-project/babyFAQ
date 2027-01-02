@@ -1227,7 +1227,8 @@
       "relacionadas": [
         "fecha-parto",
         "semanas-a-meses",
-        "tamano-bebe"
+        "tamano-bebe",
+        "alimentacion-embarazo"
       ],
       "afiliados_prioridad": false
     },
@@ -1335,7 +1336,7 @@
       "estado_verificacion": "verificado",
       "notas_verificacion": "Interpolación aprobada por el autor (09-decisiones 2026-11-08): tomas de fórmula meses 2-5 y ml de materna. Fórmula 7-12 meses: solo referencia de 6 meses. Cubierto por validador de Capa 1 y tests Playwright desde 2026-11-09. Aprobada por el autor el 2026-11-20 (lote 2, D20a-D20b). Aprobados sin comprobar en la AAP: recién nacido de fórmula (30-60 ml la primera semana, 8-12 tomas, cada 2-3 h), «5-6 pañales mojados desde el día 4-5» y «despertarlo si duerme más de 4-5 h» (no vistos en el texto de la AAP recuperado el 2026-11-20; las cifras del recién nacido sí salen en una página de los CDC, fuera de la lista de 05). «6-8 tomas» del mes 1 es un cálculo de babyFAQ (24 h entre 3-4 h): rotulado como estimación de babyFAQ en pantalla el 2026-11-22 (D27a), con test; ningún valor cambió y la fecha de revisión refleja ese cambio de etiquetado, no una nueva comprobación en la AAP. La cita «rougly» es una errata literal de la fuente. Migrada a Eleventy 2027-01-01 (D103a; original en legacy/tomas-leche.original.html): sin cambios de datos, textos ni JS; «Última revisión» no cambia. 2027-01-01 (D115a): datos del recién nacido, pañales y despertar comprobados en las dos páginas de la AAP; coinciden. 2027-01-02 (D136a): Pañales mojados: 6 al día desde el quinto día, no «5–6»; lo habitual, 6–8 (AEP).",
       "ultima_revision": "2027-01-02",
-      "relacionadas": ["calculadora-lactancia", "percentil", "introduccion-solidos"],
+      "relacionadas": ["calculadora-lactancia", "percentil", "introduccion-solidos", "crisis-lactancia", "reflujo-bebe"],
       "afiliados_prioridad": false
     },
     {
@@ -4547,7 +4548,9 @@
       "relacionadas": [
         "colicos-bebe",
         "sueno-bebe",
-        "masaje-bebe"
+        "masaje-bebe",
+        "reflujo-bebe",
+        "crisis-lactancia"
       ],
       "afiliados_prioridad": false
     },
