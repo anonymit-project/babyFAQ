@@ -177,6 +177,7 @@ Actualizar al terminar cada sesión. Última actualización: 2027-01-02.
 - Repaso completo de documentación (2027-01-02, D139a): guía anual, roadmap, pendientes del autor y notas del inventario al día. Sin cambios en la web.
 
 ## Siguiente
+- Hacia el 2027-02-08, con un CSV de Search Console por páginas y consultas, comparar los 7 títulos de D141a (base, 30-sep a 29-dic: `percentil` 979 impresiones, puesto 48,6; `tomas-leche` 876, 17,2; `talla-panal` 873, 31,3; `bolsa-hospital` 174, 35,4; `alimentos-edad` 154, 9,7, 0 clics; las dos nuevas, sin datos).
 - Hacia el 2027-01-30, comparar en GoatCounter las visitas a `registro-tomas` y `crisis-lactancia` con las de antes del 2027-01-02 (enlaces desde la calculadora, D140a). Es orientativo: no distingue de dónde vienen.
 - Hacia el 2027-01-25, revisar respuestas y enlaces de los 4 correos de backlinks (Fase 4), enviados el 2026-12-28.
 - Hacia el 2027-01-28, mirar si «48/50/60 semanas cuántos meses son» (puesto ~11) sube tras D94a. Medir «tabla alcohol lactancia» del 2027-01-28 al 2027-02-11.
@@ -192,6 +193,7 @@ Ninguna decisión ni aprobación. Cosas que solo puede hacer el autor (sin confi
 2. Probar en un móvil real el sueño de `registro-tomas`, `reflujo-bebe`, `crisis-lactancia` y `alimentacion-embarazo`.
 3. Probar la instalación como app en un iPhone.
 4. Borrar la copia antigua de la web en Netlify.
+5. En Search Console, pedir la indexación de `registro-tomas`, `reflujo-bebe`, `crisis-lactancia` y `alimentacion-embarazo` (pegar la dirección en la barra de arriba y «Solicitar indexación»).
 
 No queda ninguna decisión abierta sin tarea, salvo las que dependen de encontrar una fuente (bloque 4).
 

@@ -1,4 +1,5 @@
 {
+  "tituloSustitucion": ["Calculadora percentil bebé peso y altura · Tablas OMS · babyFAQ", "Percentil del bebé: calculadora de peso y altura · babyFAQ"],
   "zonaHasta": "¿Qué es el percentil y cómo se interpreta?",
   "sustituciones": [
     ["Peso − 7.9 kg + Altura / longitud − 67.0 cm", "Peso − 7,9 kg + Altura / longitud − 67,0 cm"],
@@ -7,7 +8,7 @@
       "Esta herramienta es orientativa y no sustituye la valoración de un profesional sanitario. Ante cualquier duda, consulta con tu pediatra."
     ]
   ],
-  "metaSustituciones": [
+  "metaSustituciones": [["property=\"og:title\" content=\"Calculadora percentil bebé peso y altura · Tablas OMS · babyFAQ\"", "property=\"og:title\" content=\"Percentil del bebé: calculadora de peso y altura · babyFAQ\""], 
     [
       "Calcula el percentil de peso y talla de tu bebé según las tablas de la OMS. Para niños y niñas de 0 a 5 años.",
       "Calcula el percentil de peso y altura de tu bebé con los patrones de crecimiento de la OMS 2006, de 0 a 5 años. Con las tablas oficiales enlazadas."
