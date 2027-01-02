@@ -6479,12 +6479,13 @@
       "organismos_candidatos": [],
       "fuentes": [],
       "estado_verificacion": "pendiente",
-      "notas_verificacion": "Creada el 2027-01-01 (D111a–D111c). Solo ordena lo que apunta la persona: sin cifras, avisos ni consejos de salud, por eso es Nivel 3 y no lleva fuentes. Si se añadiera alguna referencia de tomas o pañales, pasa a Nivel 1. Datos en localStorage, clave babyfaq_tomas_v1. Modo oscuro desde el 2027-01-01 (D119a). Estado «pendiente», como el resto de Nivel 3.",
-      "ultima_revision": "2027-01-01",
+      "notas_verificacion": "Creada el 2027-01-01 (D111a–D111c). Solo ordena lo que apunta la persona: sin cifras, avisos ni consejos de salud, por eso es Nivel 3 y no lleva fuentes. Si se añadiera alguna referencia de tomas o pañales, pasa a Nivel 1. Datos en localStorage, clave babyfaq_tomas_v1. Modo oscuro desde el 2027-01-01 (D119a). Sueño desde el 2027-01-02 (D130a): solo suma horas, sin referencias; si se añadiera alguna, pasa a Nivel 1. Estado «pendiente», como el resto de Nivel 3.",
+      "ultima_revision": "2027-01-02",
       "relacionadas": [
         "tomas-leche",
         "calculadora-lactancia",
-        "contracciones"
+        "contracciones",
+        "sueno-bebe"
       ],
       "afiliados_prioridad": false
     }

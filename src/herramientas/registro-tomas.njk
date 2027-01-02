@@ -6,7 +6,7 @@
   "@context": "https://schema.org",
   "@type": "WebApplication",
   "name": "Registro de tomas del bebé",
-  "description": "Apunta con un toque las tomas de pecho, los biberones y los pañales, y consulta cuándo fue la última toma y de qué lado.",
+  "description": "Apunta con un toque las tomas de pecho, los biberones, los pañales y el sueño, y consulta cuándo fue la última toma y de qué lado.",
   "url": "https://babyfaq.es/registro-tomas.html",
   "applicationCategory": "LifestyleApplication",
   "operatingSystem": "Web",
@@ -45,11 +45,18 @@
   .pecho strong { display: block; font-family: 'Fraunces', serif; font-weight: 400; font-size: 26px; }
   .pecho-izq { background: var(--blush); }
   .pecho-der { background: #c5ddcc; }
-  .pecho:active, .otro:active { filter: brightness(0.93); }
+  .pecho:active, .otro:active, .sueno:active { filter: brightness(0.93); }
   .pecho.es-ultimo { border-color: var(--deep); }
   .otros { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-bottom: 12px; }
   .otro { min-height: 72px; padding: 6px 2px; border-radius: 16px; border: 1px solid var(--soft); background: var(--warm-white); font-size: 13px; line-height: 1.25; }
   .otro span { display: block; font-size: 22px; line-height: 1.3; }
+
+  .sueno { width: 100%; min-height: 64px; display: flex; align-items: center; gap: 12px; padding: 8px 16px; margin-bottom: 12px; text-align: left; line-height: 1.3; border-radius: 16px; border: 1px solid var(--soft); background: var(--warm-white); }
+  .sueno-icono { font-size: 24px; }
+  .sueno strong { display: block; font-weight: 500; font-size: 16px; }
+  .sueno-mas { display: block; font-size: 13px; color: var(--mid); }
+  .sueno.durmiendo { background: #e3def2; border-color: #8f84b8; }
+  .sueno.durmiendo .sueno-mas { color: var(--deep); }
 
   /* Lo que se acaba de apuntar */
   .apuntado { border: 2px solid var(--sage); }
@@ -102,7 +109,8 @@
   @media screen and (prefers-color-scheme: dark) {
     .card.apuntado { border-color: var(--sage); } /* la regla común de .card no debe apagar el borde verde */
     .pecho-der { background: #2b4534; }
-    .pecho:active, .otro:active { filter: brightness(1.25); }
+    .sueno.durmiendo { background: #38314f; border-color: #8f84b8; }
+    .pecho:active, .otro:active, .sueno:active { filter: brightness(1.25); }
     .aviso-guardar { background: #4a1f1c; color: #ffd0cb; }
     dialog::backdrop { background: rgba(0,0,0,0.65); }
   }
@@ -135,6 +143,7 @@
         <button type="button" class="otro" data-apuntar="caca" aria-label="Apuntar pañal con caca"><span aria-hidden="true">💩</span>Caca</button>
         <button type="button" class="otro" data-apuntar="ambos" aria-label="Apuntar pañal con pis y caca"><span aria-hidden="true">💧💩</span>Las dos</button>
       </div>
+      <button type="button" class="sueno" id="sueno" aria-label="Apuntar: se ha dormido"><span class="sueno-icono" id="sueno-icono" aria-hidden="true">🌙</span><span><strong id="sueno-que">Se ha dormido</strong><span class="sueno-mas" id="sueno-mas"></span></span></button>
 
       <div class="card apuntado" id="apuntado" hidden>
         <p class="apuntado-txt" id="apuntado-txt" role="status"></p>
@@ -148,6 +157,7 @@
           <button type="button" class="boton hold-btn" id="antes" aria-label="Poner la hora 5 minutos antes" style="flex:1">5 min antes</button>
           <button type="button" class="boton hold-btn" id="despues" aria-label="Poner la hora 5 minutos después" style="flex:1">5 min después</button>
         </div>
+        <button type="button" class="boton boton-ancho" id="otra-hora" aria-label="Poner otra hora al sueño" style="margin-bottom:10px">Poner otra hora</button>
         <button type="button" class="boton boton-ancho" id="deshacer" aria-label="Deshacer lo último apuntado">Deshacer</button>
       </div>
     </div>
@@ -176,7 +186,7 @@
   <dialog id="editor" aria-labelledby="editor-titulo">
     <form id="editor-form" novalidate>
       <h2 id="editor-titulo">Corregir</h2>
-      <label>Qué fue
+      <label id="ed-tipo-fila">Qué fue
         <select id="ed-tipo">
           <option value="izq">Pecho izquierdo</option>
           <option value="der">Pecho derecho</option>
@@ -186,7 +196,8 @@
           <option value="ambos">Pañal con pis y caca</option>
         </select>
       </label>
-      <label>Día y hora <input type="datetime-local" id="ed-hora"></label>
+      <label><span id="ed-hora-que">Día y hora</span> <input type="datetime-local" id="ed-hora"></label>
+      <label id="ed-fin-fila">Se despertó (vacío si sigue durmiendo) <input type="datetime-local" id="ed-fin"></label>
       <label id="ed-ml-fila">Cantidad en ml (opcional) <input type="number" id="ed-ml" inputmode="numeric" min="0" max="500"></label>
       <label id="ed-min-fila">Duración en minutos (opcional) <input type="number" id="ed-min" inputmode="numeric" min="0" max="180"></label>
       <p class="estado" id="ed-error" role="alert"></p>
@@ -203,6 +214,10 @@
     <p>Está pensado para usarlo con una mano y de madrugada. Cuando el bebé empiece a mamar, toca <strong>Izquierdo</strong> o <strong>Derecho</strong>, contando desde quien da el pecho. La hora se apunta sola. Si quieres guardar también cuánto ha durado, toca <strong>Terminó ahora</strong> al acabar. No hace falta: la toma queda apuntada igual. Si en la misma toma mama de los dos lados, toca también el otro botón cuando cambies.</p>
     <p>Arriba verás siempre cuánto hace de la última toma, a qué hora empezó y de qué lado fue. El botón de ese lado queda marcado con un borde oscuro, para que lo encuentres de un vistazo.</p>
     <p>Con el biberón puedes añadir los mililitros: deja pulsado el botón para ir más rápido. La cantidad es opcional. El primer toque recupera la del último biberón. Los pañales tienen tres botones, según lo que lleven.</p>
+
+    <h2>¿Cómo apunto el sueño?</h2>
+    <p>Toca <strong>Se ha dormido</strong> cuando se duerma y el mismo botón, que pasa a decir <strong>Se ha despertado</strong>, cuando abra los ojos. Puedes cerrar la página entre medias: el sueño sigue abierto. El resumen suma lo que ha dormido en las últimas 24 horas, también si empezó antes de medianoche.</p>
+    <p>¿Se te pasó tocarlo al despertar? Hazlo cuando te acuerdes y ajusta la hora con <strong>5 min antes</strong> o <strong>Poner otra hora</strong>. Si ha pasado mucho rato, el botón te pedirá la hora y ese sueño no se sumará hasta que la pongas.</p>
 
     <h2>¿Y si me equivoco de botón?</h2>
     <p>Toca <strong>Deshacer</strong>, justo debajo de los botones. Para corregir algo más antiguo, toca su línea en el registro: puedes cambiar el lado, el día, la hora, la duración o la cantidad, o borrarla. Si tocas dos veces seguidas el mismo botón sin querer, solo se apunta una.</p>
@@ -225,7 +240,7 @@
 {% endfor %}
   </div>
 
-  <p class="disclaimer">Última revisión: {{ ultimaRevision | fechaLarga }}<br>Esta herramienta solo ordena lo que apuntas. No valora si tu bebé come lo suficiente y no sustituye a tu pediatra ni a tu matrona.</p>
+  <p class="disclaimer">Última revisión: {{ ultimaRevision | fechaLarga }}<br>Esta herramienta solo ordena lo que apuntas. No valora si tu bebé come o duerme lo suficiente y no sustituye a tu pediatra ni a tu matrona.</p>
 {% endblock %}
 
 {% block script %}{% raw %}
@@ -233,16 +248,18 @@
 const CLAVE = 'babyfaq_tomas_v1';
 const TIPOS = {
   izq: 'Pecho izquierdo', der: 'Pecho derecho', bib: 'Biberón',
-  pis: 'Pañal con pis', caca: 'Pañal con caca', ambos: 'Pañal con pis y caca'
+  pis: 'Pañal con pis', caca: 'Pañal con caca', ambos: 'Pañal con pis y caca',
+  sue: 'Sueño'
 };
 const TOMAS = ['izq', 'der', 'bib'];
 const MIN = 60000, DIA = 24 * 60 * MIN;
 const ML_MAX = 500, MIN_MAX = 180;
 const esPecho = l => l.tipo === 'izq' || l.tipo === 'der';
 const DOBLE_TOQUE = 2000;
+const OLVIDO = 14 * 60 * MIN; // un sueño abierto más tiempo se trata como olvido: no suma y se pide la hora
 const $ = id => document.getElementById(id);
 
-let lineas = [];          // { id, tipo, hora (ms), ml?, min? }, de la más antigua a la más nueva
+let lineas = [];          // { id, tipo, hora (ms), ml?, min?, fin? (ms, solo sueño; sin él, sigue abierto) }, de la más antigua a la más nueva
 let reciente = null;      // id de lo último apuntado en esta visita
 let ultimoToque = { tipo: null, cuando: 0 };
 let diasVistos = 3;
@@ -254,6 +271,7 @@ function leer() {
   let v;
   try { v = JSON.parse(localStorage.getItem(CLAVE)); } catch { return; }
   lineas = (Array.isArray(v) ? v : []).filter(l => l && TIPOS[l.tipo] && Number.isFinite(l.hora) && Number.isFinite(l.id)).sort(orden);
+  for (const l of lineas) if ('fin' in l && !(l.fin >= l.hora)) delete l.fin;
 }
 function guardar() {
   lineas.sort(orden);
@@ -265,6 +283,18 @@ function guardar() {
 // Si no se puede guardar, lo que manda es lo que hay en pantalla
 function releer() { if ($('aviso-guardar').hidden) leer(); }
 const buscar = id => lineas.find(l => l.id === id);
+
+// ── Sueño ──
+const suenos = () => lineas.filter(l => l.tipo === 'sue');
+const abierto = () => suenos().filter(l => !l.fin).pop();
+const olvidado = l => !l.fin && Date.now() - l.hora > OLVIDO;
+// Minutos de reloj, para que la duración cuadre con las horas que se ven
+const minutos = (desde, hasta) => Math.max(0, Math.floor(hasta / MIN) - Math.floor(desde / MIN));
+function duracion(m) {
+  if (m < 1) return 'menos de 1 min';
+  const h = Math.floor(m / 60);
+  return h ? `${h} h${m % 60 ? ` ${m % 60} min` : ''}` : `${m} min`;
+}
 
 // ── Textos ──
 const hhmm = ms => new Date(ms).toLocaleTimeString('es-ES', { hour: '2-digit', minute: '2-digit' });
@@ -285,21 +315,32 @@ function hace(ms) {
   const d = Math.floor(h / 24);
   return d === 1 ? 'Hace 1 día' : `Hace ${d} días`;
 }
-const texto = l => TIPOS[l.tipo] + (l.tipo === 'bib' && l.ml ? `, ${l.ml} ml` : esPecho(l) && l.min ? `, ${l.min} min` : '');
+const textoSueno = l => l.fin ? `Sueño hasta las ${hhmm(l.fin)} (${duracion(minutos(l.hora, l.fin))})` : 'Sueño sin terminar';
+const texto = l => l.tipo === 'sue' ? textoSueno(l) : TIPOS[l.tipo] + (l.tipo === 'bib' && l.ml ? `, ${l.ml} ml` : esPecho(l) && l.min ? `, ${l.min} min` : '');
 
 function resumen24() {
-  const ult = lineas.filter(l => l.hora > Date.now() - DIA);
+  const ahora = Date.now(), desde = ahora - DIA;
+  // Un sueño que empezó antes entra si terminó (o sigue) dentro de las 24 horas
+  const hasta = l => l.tipo !== 'sue' || olvidado(l) ? l.hora : l.fin || ahora;
+  const ult = lineas.filter(l => hasta(l) > desde);
   const n = (...t) => ult.filter(l => t.includes(l.tipo)).length;
   const ml = ult.reduce((s, l) => s + (l.tipo === 'bib' && l.ml || 0), 0);
   const sinMl = ult.filter(l => l.tipo === 'bib' && !l.ml).length;
   const panales = n('pis', 'caca', 'ambos');
+  const sue = ult.filter(l => l.tipo === 'sue'), contados = sue.filter(l => !olvidado(l));
+  const dormido = contados.reduce((s, l) => s + minutos(Math.max(l.hora, desde), hasta(l)), 0);
+  const notas = [];
+  if (contados.length) notas.push(contados.length === 1 ? '1 vez' : `${contados.length} veces`);
+  if (contados.some(l => !l.fin)) notas.push('sigue durmiendo');
+  if (sue.length > contados.length) notas.push(`${sue.length - contados.length} sin hora de despertar`);
   return {
     ult,
     filas: [
       ['Pecho izquierdo', String(n('izq'))],
       ['Pecho derecho', String(n('der'))],
       ['Biberones', `${n('bib')}${ml ? ` (${ml} ml${sinMl ? `, ${sinMl} sin cantidad` : ''})` : ''}`],
-      ['Pañales', `${panales}${panales ? ` (${n('pis', 'ambos')} con pis, ${n('caca', 'ambos')} con caca)` : ''}`]
+      ['Pañales', `${panales}${panales ? ` (${n('pis', 'ambos')} con pis, ${n('caca', 'ambos')} con caca)` : ''}`],
+      ...(sue.length ? [['Sueño', contados.length ? `${duracion(dormido)} (${notas.join(', ')})` : notas.join(', ')]] : [])
     ]
   };
 }
@@ -318,6 +359,15 @@ function pintarArriba() {
   $('ultima-mas').textContent = mas.join('\n');
   for (const t of ['izq', 'der']) document.querySelector(`[data-apuntar="${t}"]`).classList.toggle('es-ultimo', !!pecho && pecho.tipo === t);
 
+  const ab = abierto(), ultimo = suenos().pop();
+  $('sueno').classList.toggle('durmiendo', !!ab);
+  $('sueno-icono').textContent = ab ? '☀️' : '🌙';
+  $('sueno-que').textContent = ab ? 'Se ha despertado' : 'Se ha dormido';
+  $('sueno-mas').textContent = ab
+    ? olvidado(ab) ? `Sin hora de despertar: se durmió a las ${cuando(ab)}. Toca para ponerla` : `Duerme desde las ${hhmm(ab.hora)} (${duracion(minutos(ab.hora, Date.now()))})`
+    : ultimo ? `Se despertó ${hace(ultimo.fin).toLowerCase()}` : 'Toca otra vez cuando se despierte';
+  $('sueno').setAttribute('aria-label', `Apuntar: ${$('sueno-que').textContent.toLowerCase()}. ${$('sueno-mas').textContent}`);
+
   const r = resumen24();
   $('resumen').innerHTML = r.filas.map(([a, b]) => `<li>${a}<span>${b}</span></li>`).join('');
   $('enviar').disabled = !r.ult.length;
@@ -326,7 +376,9 @@ function pintarReciente() {
   const l = buscar(reciente);
   $('apuntado').hidden = !l;
   if (!l) return;
-  $('apuntado-txt').textContent = `✓ ${TIPOS[l.tipo]}, a las ${hhmm(l.hora)}`;
+  $('apuntado-txt').textContent = l.tipo !== 'sue' ? `✓ ${TIPOS[l.tipo]}, a las ${hhmm(l.hora)}`
+    : l.fin ? `✓ Ha dormido ${duracion(minutos(l.hora, l.fin))}, de ${hhmm(l.hora)} a ${hhmm(l.fin)}` : `✓ Se ha dormido a las ${hhmm(l.hora)}`;
+  $('otra-hora').hidden = l.tipo !== 'sue';
   $('fila-ml').hidden = l.tipo !== 'bib';
   // Pasadas 3 horas, «terminó ahora» ya no daría una duración creíble: se pone al corregir la línea
   $('termino').hidden = !esPecho(l) || (!l.min && Date.now() - l.hora > MIN_MAX * MIN);
@@ -361,6 +413,18 @@ function apuntar(tipo) {
   lineas.push({ id: reciente, tipo, hora: ahora });
   guardar();
 }
+function tocarSueno() {
+  const ahora = Date.now();
+  if (ultimoToque.tipo === 'sue' && ahora - ultimoToque.cuando < DOBLE_TOQUE) return;
+  releer();
+  const l = abierto();
+  if (!l) return apuntar('sue');
+  if (olvidado(l)) { pintar(); return abrirEditor(l); }
+  ultimoToque = { tipo: 'sue', cuando: ahora };
+  l.fin = Math.max(ahora, l.hora);
+  reciente = l.id;
+  guardar();
+}
 function retocar(cambio) {
   releer();
   const l = buscar(reciente);
@@ -370,6 +434,14 @@ function retocar(cambio) {
 }
 // Si ya hay duración, se mueve el principio y el final se queda donde estaba
 const moverHora = min => retocar(l => {
+  if (l.tipo === 'sue') {
+    // Se mueve lo último que se tocó (dormirse o despertar), sin pisar el sueño anterior ni el siguiente
+    const otros = suenos().filter(o => o !== l);
+    const previo = otros.filter(o => o.hora < l.hora).pop(), siguiente = otros.find(o => o.hora > l.hora);
+    if (l.fin) l.fin = Math.max(l.hora, Math.min(l.fin + min * MIN, siguiente ? siguiente.hora : Date.now()));
+    else l.hora = Math.max(previo && previo.fin || 0, Math.min(l.hora + min * MIN, Date.now()));
+    return;
+  }
   const antes = l.hora;
   l.hora = Math.min(l.hora + min * MIN, Date.now());
   if (l.min) l.min = Math.min(MIN_MAX, Math.max(1, l.min + Math.round((antes - l.hora) / MIN)));
@@ -383,9 +455,14 @@ const moverMl = paso => retocar(l => {
 });
 
 document.querySelectorAll('[data-apuntar]').forEach(b => b.addEventListener('click', () => apuntar(b.dataset.apuntar)));
+$('sueno').addEventListener('click', tocarSueno);
+$('otra-hora').addEventListener('click', () => { releer(); const l = buscar(reciente); l ? abrirEditor(l) : pintar(); });
 $('deshacer').addEventListener('click', () => {
   releer();
-  lineas = lineas.filter(l => l.id !== reciente);
+  const ult = buscar(reciente);
+  // Si lo último fue despertar, el sueño vuelve a quedar abierto
+  if (ult && ult.fin && ult === suenos().pop()) delete ult.fin;
+  else lineas = lineas.filter(l => l.id !== reciente);
   reciente = null;
   ultimoToque = { tipo: null, cuando: 0 };
   guardar();
@@ -431,7 +508,11 @@ const paraCampo = ms => {
   return `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())}T${p(d.getHours())}:${p(d.getMinutes())}`;
 };
 const verMl = () => {
-  const tipo = $('ed-tipo').value;
+  const l = buscar(editando), sueno = !!l && l.tipo === 'sue';
+  const tipo = sueno ? 'sue' : $('ed-tipo').value;
+  $('ed-tipo-fila').hidden = sueno;
+  $('ed-fin-fila').hidden = !sueno;
+  $('ed-hora-que').textContent = sueno ? 'Se durmió' : 'Día y hora';
   $('ed-ml-fila').hidden = tipo !== 'bib';
   $('ed-min-fila').hidden = !esPecho({ tipo });
 };
@@ -439,17 +520,38 @@ $('ed-tipo').addEventListener('change', verMl);
 $('registro').addEventListener('click', e => {
   const b = e.target.closest('[data-id]');
   const l = b && buscar(Number(b.dataset.id));
-  if (!l) return;
+  if (l) abrirEditor(l);
+});
+const FALTA_FIN = 'Pon a qué hora se despertó, aunque sea aproximada. Si no te acuerdas, borra la línea.';
+function abrirEditor(l) {
   editando = l.id;
   $('ed-tipo').value = l.tipo;
   $('ed-hora').value = paraCampo(l.hora);
   $('ed-hora').max = paraCampo(Date.now());
+  $('ed-fin').value = l.fin ? paraCampo(l.fin) : '';
+  $('ed-fin').max = paraCampo(Date.now());
   $('ed-ml').value = l.ml || '';
   $('ed-min').value = l.min || '';
-  $('ed-error').textContent = '';
+  $('ed-error').textContent = l.tipo === 'sue' && olvidado(l) ? FALTA_FIN : '';
   verMl();
   $('editor').showModal();
-});
+}
+// Devuelve el error, o nada si las horas del sueño valen
+function corregirSueno(l, hora) {
+  const campo = $('ed-fin').value;
+  const fin = !campo ? undefined : l.fin && campo === paraCampo(l.fin) ? l.fin : new Date(campo).getTime();
+  const ahora = Date.now(), hasta = fin || ahora;
+  if ($('ed-fin').validity.badInput) return 'Completa el día y la hora en que se despertó.';
+  if (fin > ahora) return 'Esa hora de despertar aún no ha llegado. Revisa el día.';
+  if (!fin && ahora - hora > OLVIDO) return FALTA_FIN;
+  if (hasta < hora) return 'Se despertó antes de dormirse. Revisa las horas y el día.';
+  if (hasta - hora > DIA) return 'Son más de 24 horas seguidas. Revisa el día.';
+  // Un minuto de margen: el campo no tiene segundos
+  const otro = suenos().find(o => o !== l && hora < (o.fin || ahora) - MIN && hasta > o.hora + MIN);
+  if (otro) return `Coincide con otro sueño que empezó a las ${hhmm(otro.hora)}. Revisa las horas.`;
+  l.hora = hora;
+  if (fin) l.fin = fin; else delete l.fin;
+}
 $('editor-form').addEventListener('submit', e => {
   e.preventDefault();
   releer();
@@ -461,6 +563,12 @@ $('editor-form').addEventListener('submit', e => {
   const min = Math.round(Number($('ed-min').value));
   if (!Number.isFinite(hora)) { $('ed-error').textContent = 'Pon el día y la hora.'; return; }
   if (hora > Date.now()) { $('ed-error').textContent = 'Esa hora aún no ha llegado. Revisa el día.'; return; }
+  if (l.tipo === 'sue') {
+    const error = corregirSueno(l, campo === paraCampo(l.hora) ? l.hora : hora);
+    if (error) { $('ed-error').textContent = error; return; }
+    $('editor').close();
+    return guardar();
+  }
   if ($('ed-tipo').value === 'bib' && !(ml >= 0 && ml <= ML_MAX)) { $('ed-error').textContent = `Pon una cantidad entre 0 y ${ML_MAX} ml.`; return; }
   if (esPecho({ tipo: $('ed-tipo').value }) && !(min >= 0 && min <= MIN_MAX)) { $('ed-error').textContent = `Pon una duración entre 0 y ${MIN_MAX} minutos.`; return; }
   l.tipo = $('ed-tipo').value;

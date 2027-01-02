@@ -18,7 +18,7 @@
     {
       "name": "Registro de tomas",
       "short_name": "Apuntar toma",
-      "description": "Apuntar pecho, biberón y pañales",
+      "description": "Apuntar pecho, biberón, pañales y sueño",
       "url": "/registro-tomas.html",
       "icons": [{ "src": "/icons/icon-96x96.png", "sizes": "96x96", "type": "image/png" }]
     },

@@ -1,9 +1,10 @@
 import { test, expect } from '@playwright/test';
-import { pathToFileURL } from 'node:url';
 import path from 'node:path';
 
 // Registro de tomas (D111a–D111c). Lee _site: construir antes con Eleventy.
-const PAGINA = pathToFileURL(path.resolve('_site/registro-tomas.html')).href;
+// Con dirección web y no file://: Chromium a veces pierde localStorage al recargar un fichero local.
+const PAGINA = 'http://babyfaq.test/registro-tomas.html';
+const servir = page => page.route(/^https?:/, r => r.request().url() === PAGINA ? r.fulfill({ path: path.resolve('_site/registro-tomas.html') }) : r.abort());
 const CLAVE = 'babyfaq_tomas_v1';
 const MIN = 60000, HORA = 60 * MIN;
 
@@ -13,9 +14,9 @@ const reloj = new Date('2027-01-10T03:20:00+01:00').getTime();
 const linea = (tipo, hace, mas = {}) => ({ id: reloj - hace, tipo, hora: reloj - hace, ...mas });
 
 async function abrir(page, lineas) {
-  await page.route(/^https?:/, r => r.abort());
+  await servir(page);
   await page.clock.install({ time: reloj });
-  if (lineas) await page.addInitScript(([k, v]) => { if (!sessionStorage.puesto) { sessionStorage.puesto = 1; localStorage.setItem(k, v); } }, [CLAVE, JSON.stringify(lineas)]);
+  if (lineas) await page.addInitScript(([k, v]) => { if (localStorage.getItem(k) === null) localStorage.setItem(k, v); }, [CLAVE, JSON.stringify(lineas)]);
   await page.goto(PAGINA, { waitUntil: 'domcontentloaded' });
 }
 const guardado = page => page.evaluate(k => JSON.parse(localStorage.getItem(k)), CLAVE);
@@ -28,7 +29,7 @@ test('vacío: no guarda nada, lo explica y los botones de pecho se ven sin bajar
   await expect(page.locator('#enviar')).toBeDisabled();
   await expect(page.locator('#borrar-todo')).toBeHidden();
   expect(await guardado(page)).toBeNull();
-  for (const b of await page.locator('[data-apuntar]').all()) await expect(b).toBeInViewport({ ratio: 1 });
+  for (const b of await page.locator('[data-apuntar], #sueno').all()) await expect(b).toBeInViewport({ ratio: 1 });
 });
 
 test('un toque apunta la hora y el lado, y sigue ahí al volver', async ({ page }) => {
@@ -154,7 +155,7 @@ test('borrar una línea y borrar todo piden confirmación', async ({ page }) => 
 test('lo apuntado en otra pestaña no se pisa', async ({ page, context }) => {
   await abrir(page);
   const otra = await context.newPage();
-  await otra.route(/^https?:/, r => r.abort());
+  await servir(otra);
   await otra.goto(PAGINA);
   await apuntar(page, 'pecho izquierdo');
   await apuntar(otra, 'pecho derecho');
@@ -250,6 +251,117 @@ test('el aviso de Safari sale solo en iPhone sin instalar', async ({ page, brows
   }
 });
 
+// Sueño (D130a)
+const filaSueno = page => page.locator('#resumen li', { hasText: 'Sueño' });
+const guardar = page => page.getByRole('button', { name: 'Guardar los cambios' }).click();
+
+test('sueño: un toque al dormirse y otro al despertar, también cerrando la página', async ({ page }) => {
+  await abrir(page, [linea('izq', HORA, { min: 12 }), linea('bib', 4 * HORA, { ml: 90 })]);
+  await expect(filaSueno(page)).toHaveCount(0);
+  await page.locator('#sueno').dblclick();
+  await expect(page.locator('#sueno-que')).toHaveText('Se ha despertado');
+  await page.clock.runFor(95 * MIN);
+  await expect(page.locator('#sueno-mas')).toHaveText('Duerme desde las 03:20 (1 h 35 min)');
+  await expect(filaSueno(page)).toHaveText('Sueño1 h 35 min (1 vez, sigue durmiendo)');
+  await page.reload();
+  await page.locator('#sueno').click();
+  await expect(page.locator('#apuntado-txt')).toHaveText('✓ Ha dormido 1 h 35 min, de 03:20 a 04:55');
+  await expect(filaSueno(page)).toHaveText('Sueño1 h 35 min (1 vez)');
+  await expect(page.locator('#sueno-que')).toHaveText('Se ha dormido');
+  // Lo que ya estaba apuntado sigue igual, y la última toma no es el sueño
+  const g = await guardado(page);
+  expect(g.slice(0, 2)).toEqual([linea('bib', 4 * HORA, { ml: 90 }), linea('izq', HORA, { min: 12 })]);
+  expect(g).toHaveLength(3);
+  await expect(page.locator('#ultima-que')).toHaveText('Pecho izquierdo, 12 min · 02:20');
+});
+
+test('sueño: cruza la medianoche y solo suma la parte de las últimas 24 horas', async ({ page }) => {
+  const sueno = (desde, hasta) => linea('sue', desde, { fin: reloj - hasta });
+  await abrir(page, [sueno(40 * HORA, 30 * HORA), sueno(26 * HORA, 22 * HORA), sueno(6 * HORA, HORA)]);
+  await expect(filaSueno(page)).toHaveText('Sueño7 h (2 veces)');
+  await expect(page.locator('.linea-que').first()).toHaveText('Sueño hasta las 02:20 (5 h)');
+  await expect(page.locator('.dia').first()).toHaveText('Ayer, sábado, 9 de enero');
+  await page.evaluate(() => Object.defineProperty(Navigator.prototype, 'share', { configurable: true, value: async d => { window.enviado = d.text; } }));
+  await page.locator('#enviar').click();
+  const t = await page.evaluate(() => window.enviado);
+  expect(t).toContain('Sueño: 7 h (2 veces)');
+  expect(t).toContain('21:20 Sueño hasta las 02:20 (5 h)');
+});
+
+test('sueño: la noche del cambio de hora suma las horas reales', async ({ page }) => {
+  await servir(page);
+  await page.clock.install({ time: new Date('2027-03-28T08:00:00+02:00') });
+  const hora = new Date('2027-03-27T22:00:00+01:00').getTime(), fin = new Date('2027-03-28T07:00:00+02:00').getTime();
+  await page.addInitScript(([k, v]) => localStorage.setItem(k, v), [CLAVE, JSON.stringify([{ id: 1, tipo: 'sue', hora, fin }])]);
+  await page.goto(PAGINA, { waitUntil: 'domcontentloaded' });
+  await expect(filaSueno(page)).toHaveText('Sueño8 h (1 vez)');
+});
+
+test('sueño: olvidar el despertar no infla la suma y el botón pide la hora', async ({ page }) => {
+  await abrir(page, [linea('sue', 15 * HORA)]);
+  await expect(filaSueno(page)).toHaveText('Sueño1 sin hora de despertar');
+  await expect(page.locator('#sueno-mas')).toContainText('se durmió a las 12:20 del 9 de enero');
+  await page.locator('#sueno').click();
+  await expect(page.locator('#ed-error')).toContainText('Pon a qué hora se despertó');
+  await expect(page.locator('#ed-tipo-fila')).toBeHidden();
+  await guardar(page);
+  await expect(page.locator('#editor')).toBeVisible();
+  await page.locator('#ed-fin').fill('2027-01-09T14:00');
+  await guardar(page);
+  await expect(page.locator('#editor')).toBeHidden();
+  await expect(filaSueno(page)).toHaveText('Sueño1 h 40 min (1 vez)');
+  await page.locator('#sueno').click();
+  await expect(page.locator('#sueno')).toHaveClass(/durmiendo/);
+});
+
+test('sueño: ajustar el despertar, deshacerlo y volver a abrirlo', async ({ page }) => {
+  await abrir(page, [linea('sue', 2 * HORA)]);
+  await page.locator('#sueno').click();
+  await page.locator('#antes').click();
+  await page.locator('#antes').click();
+  await expect(page.locator('#apuntado-txt')).toHaveText('✓ Ha dormido 1 h 50 min, de 01:20 a 03:10');
+  for (let i = 0; i < 4; i++) await page.locator('#despues').click();
+  await expect(page.locator('#apuntado-txt')).toContainText('a 03:20');
+  await page.locator('#deshacer').click();
+  await expect(page.locator('#sueno')).toHaveClass(/durmiendo/);
+  expect((await guardado(page))[0].fin).toBeUndefined();
+  // Deshacer el momento de dormirse sí quita la línea
+  await page.locator('#sueno').click();
+  await page.clock.runFor(3000);
+  await page.locator('#sueno').click();
+  await page.locator('#deshacer').click();
+  expect(await guardado(page)).toHaveLength(1);
+  await expect(page.locator('#sueno-que')).toHaveText('Se ha dormido');
+});
+
+test('sueño: al corregir no admite horas imposibles ni dos sueños a la vez', async ({ page }) => {
+  await abrir(page, [linea('sue', 9 * HORA, { fin: reloj - 7 * HORA }), linea('sue', 3 * HORA)]);
+  await page.locator('#sueno').click();
+  await page.locator('#otra-hora').click();
+  const casos = [
+    ['2027-01-10T00:20', '2027-01-10T09:00', 'aún no ha llegado'],
+    ['2027-01-10T00:20', '2027-01-10T00:10', 'antes de dormirse'],
+    ['2027-01-09T01:00', '2027-01-10T02:00', 'más de 24 horas'],
+    ['2027-01-09T19:00', '2027-01-10T02:00', 'Coincide con otro sueño'],
+  ];
+  for (const [hora, fin, error] of casos) {
+    await page.locator('#ed-hora').fill(hora);
+    await page.locator('#ed-fin').fill(fin);
+    await guardar(page);
+    await expect(page.locator('#ed-error')).toContainText(error);
+  }
+  await page.locator('#ed-hora').fill('2027-01-09T23:50');
+  await page.locator('#ed-fin').fill('2027-01-10T02:00');
+  await guardar(page);
+  await expect(page.locator('#apuntado-txt')).toHaveText('✓ Ha dormido 2 h 10 min, de 23:50 a 02:00');
+  await expect(filaSueno(page)).toHaveText('Sueño4 h 10 min (2 veces)');
+  // Al corregir una toma siguen saliendo sus campos
+  await apuntar(page, 'biberón');
+  await page.locator('.linea').first().click();
+  await expect(page.locator('#ed-tipo-fila')).toBeVisible();
+  await expect(page.locator('#ed-fin-fila')).toBeHidden();
+});
+
 // Modo oscuro (D119a): sigue el ajuste del móvil; en claro, todo como antes
 const fondo = page => page.evaluate(() => getComputedStyle(document.body).backgroundColor);
 
@@ -279,10 +391,12 @@ test('en modo oscuro el fondo es oscuro y los textos se leen', async ({ page }) 
   // La barra del navegador, la primera etiqueta que encaja con el ajuste del móvil
   const barra = await page.evaluate(() => [...document.querySelectorAll('meta[name="theme-color"]')].find(m => matchMedia(m.media).matches).content);
   expect(barra).toBe('#1c1512');
+  await page.locator('#sueno').click();
+  expect(await pocoContraste(page, ['.sueno strong', '.sueno-mas'])).toEqual([]);
   await apuntar(page, 'biberón');
   await expect(page.locator('#apuntado')).toHaveCSS('border-top-color', 'rgb(122, 170, 138)');
   const textos = ['h1', 'h1 em', '.subtitle', '.badge', '.back-link', '.section-label', '#ultima-hace', '.ultima-mas',
-    '.pecho span', '.pecho strong', '.otro', '.apuntado-txt', '.fila-val', '.boton:not(:disabled)', '.resumen li', '.resumen span',
+    '.pecho span', '.pecho strong', '.otro', '.sueno strong', '.sueno-mas', '.apuntado-txt', '.fila-val', '.boton:not(:disabled)', '.resumen li', '.resumen span',
     '.linea-que', '.linea-hora', '.dia', '.nota', '.compartir button', '.compartir a', '.seo-section p', '.seo-section a', '.disclaimer'];
   expect(await pocoContraste(page, textos)).toEqual([]);
   await page.locator('.linea').first().click();
