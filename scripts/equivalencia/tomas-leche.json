@@ -1,16 +1,18 @@
 {
-  "sustituciones": [],
+  "sustituciones": [
+    ["pasados los primeros 4–5 días, al menos 5–6 pañales mojados al día .", "a partir del quinto día de vida, al menos 6 pañales mojados al día . Según la AEP, lo habitual son entre 6 y 8. Si moja menos de 6, la AAP pide consultar con el pediatra en menos de 24 horas."],
+    ["— Lactancia materna, pañales, prematuros (revisada por la AAP el 02/04/2024).", "— Lactancia materna, prematuros (revisada por la AAP el 02/04/2024). Sobre los pañales dice «5–6 al día»; usamos 6, la cifra más prudente. 📌 AAP · Preguntas sobre la lactancia (en español) — Cuándo consultar por los pañales mojados. 📌 AEP, En Familia · ¿El bebé se está alimentando bien? — Pañales mojados al día."],
+    ["basada en las dos páginas de la AAP enlazadas arriba (una fuente estadounidense, no normativa española)", "basada en las páginas de la AAP enlazadas arriba (una fuente estadounidense, no normativa española) y, para los pañales, también en la AEP"],
+    ["Última revisión: 22 de noviembre de 2026", "Última revisión: 2 de enero de 2027"]
+  ],
   "textosObligatorios": [
-    "Última revisión: 22 de noviembre de 2026",
+    "Última revisión: 2 de enero de 2027",
     "Fuentes consultadas",
     "es una estimación de babyFAQ (24 horas entre las 3–4 horas que indica la AAP)",
     "una fuente estadounidense, no normativa española",
     "No sustituye"
   ],
-  "retirados": [
-    "150 ml/kg",
-    "900 ml"
-  ],
+  "retirados": ["150 ml/kg", "900 ml"],
   "portadas": [
     "https://www.aeped.es",
     "https://www.who.int",
@@ -18,14 +20,13 @@
   ],
   "enlacesObligatorios": [
     "https://www.healthychildren.org/English/ages-stages/baby/formula-feeding/Pages/Amount-and-Schedule-of-Formula-Feedings.aspx",
-    "https://www.healthychildren.org/English/ages-stages/baby/feeding-nutrition/Pages/how-often-and-how-much-should-your-baby-eat.aspx"
+    "https://www.healthychildren.org/English/ages-stages/baby/feeding-nutrition/Pages/how-often-and-how-much-should-your-baby-eat.aspx",
+    "https://www.healthychildren.org/Spanish/tips-tools/symptom-checker/Paginas/symptomviewer.aspx?symptom=Preguntas+Sobre+La+Lactancia",
+    "https://www.aeped.es/enfamilia/salud-en-familia/lactancia-materna-el-bebe-se-esta-alimentando-bien"
   ],
   "metaSoloEnGenerado": [],
   "cssExacto": false,
-  "cssSelectoresAdmitidos": [
-    ".seo-section h2",
-    ".seo-section h3"
-  ],
+  "cssSelectoresAdmitidos": [".seo-section h2", ".seo-section h3"],
   "cssSustituciones": [
     [".hold-sel-wrap { flex: 1; }", ".hold-sel-wrap { flex: 1; display: flex; flex-direction: column; } .hold-sel-wrap .hold-sel { flex: 1; }"],
     [".hold-sel {\n    background: var(--cream); border-radius: 14px;\n    border: 1.5px solid rgba(196,168,152,0.35);\n    display: flex; align-items: center; height: 64px; padding: 0 4px;\n  }", ".hold-sel {\n    background: var(--cream); border-radius: 14px;\n    border: 1.5px solid rgba(196,168,152,0.35);\n    display: flex; align-items: center; min-height: 64px; padding: 4px 4px;\n  }"]

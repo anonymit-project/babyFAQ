@@ -1,7 +1,10 @@
 {
-  "sustituciones": [],
+  "sustituciones": [
+    ["📌 NHS, Reino Unido: Soothing", "📌 AAP, EE. UU.: Preguntas sobre la lactancia (en español) : horas sin orinar. 📌 NHS, Reino Unido: Soothing"],
+    ["Última revisión: 31 de diciembre de 2026", "Última revisión: 2 de enero de 2027"]
+  ],
   "textosObligatorios": [
-    "Última revisión: 31 de diciembre de 2026",
+    "Última revisión: 2 de enero de 2027",
     "Fuentes consultadas",
     "Llama al 112 si…",
     "Que lo vea un médico cuanto antes si…",
@@ -46,7 +49,8 @@
     "https://www.hey.nhs.uk/patient-leaflet/prolonged-purple-crying-in-babies-information-for-parents-and-carers/",
     "https://www.alderhey.nhs.uk/conditions/symptoms-checker/crying-baby/",
     "https://raisingchildren.net.au/babies/sleep/understanding-sleep/tired-signs",
-    "https://www.lullabytrust.org.uk/baby-safety/baby-product-information/dress-your-baby-for-sleep/"
+    "https://www.lullabytrust.org.uk/baby-safety/baby-product-information/dress-your-baby-for-sleep/",
+    "https://www.healthychildren.org/Spanish/tips-tools/symptom-checker/Paginas/symptomviewer.aspx?symptom=Preguntas+Sobre+La+Lactancia"
   ],
   "metaSoloEnGenerado": [],
   "cssExacto": false,
@@ -55,5 +59,8 @@
   ],
   "cssSustituciones": [
     [".age-selector { background: var(--cream); border-radius: 14px; border: 1.5px solid rgba(196,152,122,0.38); display: flex; align-items: center; height: 76px; padding: 0 6px; }", ".age-selector { background: var(--cream); border-radius: 14px; border: 1.5px solid rgba(196,152,122,0.38); display: flex; align-items: center; min-height: 76px; padding: 4px 6px; }"]
+  ],
+  "jsSustituciones": [
+    ["'Lleva más de 8 horas sin querer beber o bebiendo muy poco, o sin mojar el pañal',", "'Lleva más de 8 horas sin mojar el pañal: a urgencias',\n  'Lleva más de 8 horas sin querer beber o bebiendo muy poco',"]
   ]
 }

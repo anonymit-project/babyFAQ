@@ -11,6 +11,7 @@ test.beforeEach(async ({ page }) => {
 });
 
 const T = [/Encaja con|No has marcado señales de alarma/, 'Pide cita con tu pediatra o tu matrona', 'Consulta hoy con un médico', 'Ve a urgencias ahora', 'Llama al 112 ahora'];
+const YA = 'Llama ahora a tu pediatra';
 const titular = page => page.locator('#titular');
 const tocar = (page, id, q = '') => page.locator(`.opcion[data-id="${id}"]${q && `[data-q="${q}"]`}`).click();
 // Pasos del selector: semanas 0–16 y, después, meses 4–24
@@ -70,8 +71,8 @@ test('«encaja» solo si lo que nota es propio de esa edad', async ({ page }) =>
 const CASOS = [
   ['nores', S(3), 4], ['respira', S(3), 4], ['deshid', S(3), 3], ['sinpis', S(3), 3], ['sinpis', S(0), 3],
   ['fiebre', S(0), 3], ['fiebre', S(16), 3], ['fiebre', M(4), 2], ['llanto', S(12), 2], ['llanto', S(13), 3], ['llanto', M(4), 3],
-  ['ocho', S(3), 2], ['panales', S(0), 2], ['panales', S(3), 2], ['panales', M(8), 2], ['orina', S(3), 2], ['cacas', S(3), 2],
-  ['peso', S(0), 2], ['peso', S(4), 2], ['peso', S(5), 1], ['duerme', S(3), 2], ['duerme', S(6), 1], ['subida', S(1), 2], ['color', S(3), 2],
+  ['ocho', S(3), 'ya'], ['panales', S(0), 2], ['panales', S(3), 2], ['panales', M(8), 2], ['orina', S(3), 2], ['cacas', S(3), 2],
+  ['peso', S(0), 2], ['peso', S(4), 2], ['peso', S(5), 1], ['duerme', S(3), 2], ['duerme', S(6), 1], ['subida', S(1), 2], ['color', S(3), 'ya'],
   ['vomita', S(8), 2], ['vomita', S(9), 1], ['caca', M(6), 2], ['mastitis', S(3), 2], ['dolor', S(3), 1], ['hambre', S(1), 1],
   ['dura', S(3), 1], ['dura', S(13), 1], ['corto', S(8), 1], ['corto', S(9), 0], ['rechaza', S(4), 2], ['rechaza', S(5), 1],
 ];
@@ -84,7 +85,7 @@ test('cada señal da su aviso a cada edad', async ({ page }) => {
     await tocar(page, 'nada', 'senales');
     await expect(titular(page)).toContainText(T[0]);
     await tocar(page, id);
-    await expect(titular(page), `${id} en el paso ${p}`).toContainText(T[nivel]);
+    await expect(titular(page), `${id} en el paso ${p}`).toContainText(nivel === 'ya' ? YA : T[nivel]);
     await expect(page.locator('#detalle')).not.toContainText('undefined');
     await expect(page.locator('#detalle')).not.toContainText('=>');
   }
@@ -94,6 +95,8 @@ test('cada señal da su aviso a cada edad', async ({ page }) => {
 test('lo urgente sale con un toque, manda lo más grave y no mezcla consejos de casa', async ({ page }) => {
   await tocar(page, 'panales');
   await expect(titular(page)).toContainText(T[2]);
+  await tocar(page, 'ocho');
+  await expect(titular(page)).toContainText(YA);
   await tocar(page, 'deshid');
   await expect(titular(page)).toContainText(T[3]);
   await tocar(page, 'respira');
@@ -142,12 +145,20 @@ test('el selector va de 0 semanas a 2 años, no se sale y se puede mantener puls
 
 test('no contradice a reflujo-bebe, llanto-bebe, cuando-urgencias, ruido-bebe ni tomas-leche', () => {
   const lee = p => readFileSync(`_site/${p}.html`, 'utf8');
-  const reflujo = lee('reflujo-bebe'), llanto = lee('llanto-bebe');
-  for (const s of ["id: 'fiebre', n: m => m <= 3 ? 3 : 2", "id: 'llanto', n: m => m >= 3 ? 3 : 2", "id: 'deshid', n: 3", "id: 'caca', n: 2", "id: 'nocome', n: 2"]) expect(reflujo).toContain(s);
-  expect(llanto).toContain('Lleva más de 8 horas sin querer beber o bebiendo muy poco, o sin mojar el pañal');
+  const reflujo = lee('reflujo-bebe');
+  for (const s of ["id: 'fiebre', n: m => m <= 3 ? 3 : 2", "id: 'llanto', n: m => m >= 3 ? 3 : 2", "id: 'deshid', n: 3", "id: 'caca', n: 2", "id: 'nocome', n: 2", "id: 'peso', n: m => m < 1 ? 2 : 1"]) expect(reflujo).toContain(s);
+  for (const p of ['llanto-bebe', 'colicos-bebe']) {
+    expect(lee(p)).toContain('Lleva más de 8 horas sin mojar el pañal: a urgencias');
+    expect(lee(p)).toContain('Lleva más de 8 horas sin querer beber o bebiendo muy poco');
+  }
+  expect(lee('colicos-bebe')).toContain('en el primer mes, que lo vean hoy');
+  expect(lee('ruido-bebe')).toContain('Si no gana peso en el primer mes, que lo vea un médico hoy');
+  expect(lee('cuando-urgencias')).toContain('Bebé que lleva más de 8 horas sin mojar el pañal');
+  expect(lee('cuando-urgencias')).toContain('lleva más de 8 horas sin querer beber o bebiendo muy poco: llama ahora a tu pediatra');
   expect(lee('cuando-urgencias')).toContain('Si rechaza las tomas y no sabes por qué, consulta con tu pediatra');
   expect(lee('ruido-bebe')).toContain('Te duele el pecho o el pezón.');
-  expect(lee('tomas-leche')).toMatch(/5–6 pañales mojados al día/);
+  expect(lee('tomas-leche')).toContain('6 pañales mojados al día');
+  expect(lee('tomas-leche')).not.toContain('5–6 pañales mojados al día');
 });
 
 test('no se sale de la pantalla en móviles estrechos', async ({ page }) => {

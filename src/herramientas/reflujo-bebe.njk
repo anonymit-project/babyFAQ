@@ -125,8 +125,8 @@
 
     <h2>Cuándo consultar si tu bebé regurgita o vomita</h2>
     <p><strong>A urgencias:</strong> si lo que echa es verde o amarillo, si está muy decaído o parece deshidratado, si tiene la fontanela abombada, si vomita después de un golpe en la cabeza o si tiene 3 meses o menos y 38 °C o más.</p>
-    <p><strong>Que lo vea un médico hoy:</strong> si hay sangre, si vomita con fuerza a menudo, si no retiene nada, si no quiere comer, si tiene la barriga hinchada o si hay sangre en la caca. Antes de los 2 meses, cualquier vómito con fuerza.</p>
-    <p><strong>Pide cita:</strong> si no gana peso, si llora o se arquea al comer, si tose o respira con ruidos a menudo, si empezó después de los 6 meses o si ya ha cumplido un año y sigue igual.</p>
+    <p><strong>Que lo vea un médico hoy:</strong> si hay sangre, si vomita con fuerza a menudo, si no retiene nada, si no quiere comer, si tiene la barriga hinchada o si hay sangre en la caca. Antes de los 2 meses, cualquier vómito con fuerza. Y en el primer mes, si no gana peso.</p>
+    <p><strong>Pide cita:</strong> si no gana peso (en el primer mes, hoy), si llora o se arquea al comer, si tose o respira con ruidos a menudo, si empezó después de los 6 meses o si ya ha cumplido un año y sigue igual.</p>
 
     <h2>Cómo decide esta herramienta</h2>
     <p>Las señales salen de las fuentes de abajo. La AEP las llama «signos de alarma», pero no siempre dice con cuánta prisa hay que ir. Para eso usamos lo que piden la AAP (Estados Unidos) y el NHS (la sanidad pública británica). Cuando las fuentes no coinciden, elegimos la más prudente. Separar los avisos en «urgencias», «hoy» y «pide cita» es un criterio de babyFAQ, y no sustituye lo que te diga un profesional.</p>
@@ -157,6 +157,7 @@
       <li><a href="https://www.healthychildren.org/Spanish/tips-tools/ask-the-pediatrician/Paginas/What-is-the-safest-sleep-solution-for-my-baby-with-reflux.aspx" target="_blank" rel="noopener">AAP, EE. UU.: Dormir con reflujo (en español)</a>: boca arriba y sin elevar la cuna.</li>
       <li><a href="https://www.healthychildren.org/Spanish/tips-tools/symptom-checker/Paginas/symptomviewer.aspx?symptom=Reflejos+y+comportamiento+del+reci%C3%A9n+nacido" target="_blank" rel="noopener">AAP, EE. UU.: Reflejos y comportamiento del recién nacido (en español)</a>: pausas al respirar.</li>
       <li><a href="https://www.healthychildren.org/English/tips-tools/symptom-checker/Pages/symptomviewer.aspx?symptom=Crying+Child+-+3+Months+and+Older" target="_blank" rel="noopener">AAP, EE. UU.: Crying Child, 3 Months and Older (en inglés)</a>: llanto sin consuelo.</li>
+      <li><a href="https://www.healthychildren.org/Spanish/tips-tools/symptom-checker/Paginas/symptomviewer.aspx?symptom=Preguntas+Sobre+La+Lactancia" target="_blank" rel="noopener">AAP (Estados Unidos): Preguntas sobre la lactancia (en español)</a>: no ganar peso en los primeros días.</li>
       <li><a href="https://www.nhs.uk/conditions/reflux-in-babies/" target="_blank" rel="noopener">NHS, Reino Unido: Reflux in babies (en inglés, 2025)</a>: qué ver con urgencia, qué con cita y no levantar la cuna.</li>
       <li><a href="https://www.nhs.uk/baby/caring-for-a-newborn/soothing-a-crying-baby/" target="_blank" rel="noopener">NHS, Reino Unido: Soothing a crying baby (en inglés)</a>: señales de emergencia.</li>
       <li><a href="https://www.nice.org.uk/guidance/ng1/chapter/recommendations" target="_blank" rel="noopener">NICE, Reino Unido: guía NG1 sobre el reflujo en niños (en inglés)</a>: señales de alarma, menores de 2 meses y cuántos mejoran antes del año.</li>
@@ -213,7 +214,9 @@ const SENALES = [
   { id: 'noretiene', n: 2, t: 'Vomita una y otra vez y no retiene nada', por: '<strong>No retiene nada.</strong> El NHS pide que lo vean con urgencia: puede deshidratarse.' },
   { id: 'barriga', n: 2, t: 'Tiene la barriga hinchada o le duele al tocársela', por: '<strong>Tiene la barriga hinchada o dolorida.</strong> Es un signo de alarma de la AEP, y el NHS pide que lo vean con urgencia.' },
   { id: 'caca', n: 2, t: 'Tiene sangre en la caca, o diarrea desde hace más de una semana', por: '<strong>Tiene sangre en la caca o una diarrea que no se pasa.</strong> La AEP las incluye entre los signos de alarma, y el NHS pide que lo vean con urgencia.' },
-  { id: 'peso', n: 1, t: 'No gana peso o lo está perdiendo', por: '<strong>No gana peso.</strong> El reflujo habitual no debe afectar al peso (AEP).' },
+  { id: 'peso', n: m => m < 1 ? 2 : 1, t: 'No gana peso o lo está perdiendo', por: m => m < 1
+    ? '<strong>No gana peso en el primer mes.</strong> En bebés que maman, la AAP pide consultar en menos de 24 horas si a partir de los 5 días de vida no gana peso. El reflujo habitual no debe afectar al peso (AEP).'
+    : '<strong>No gana peso.</strong> El reflujo habitual no debe afectar al peso (AEP).' },
   { id: 'arquea', n: 1, t: 'Llora o se arquea al comer o al acostarlo', por: '<strong>Se queja al comer o al tumbarlo.</strong> Puede ser que el reflujo le moleste. La AEP y la AAP piden consultarlo.' },
   { id: 'tos', n: 1, t: 'Tose o respira con pitidos a menudo', por: '<strong>Tose o respira con pitidos.</strong> La AEP pide consultar si el reflujo viene con problemas respiratorios.' },
   { id: 'mas', n: m => m < 2 ? 2 : 1, t: 'Cada vez echa más o con más fuerza', por: m => m < 2

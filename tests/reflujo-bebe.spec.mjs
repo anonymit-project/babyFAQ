@@ -51,7 +51,7 @@ const CASOS = [
   ['nores', 2, 4], ['respira', 2, 4], ['pausa', 2, 3], ['deshid', 2, 3], ['fontanela', 2, 3], ['golpe', 2, 3],
   ['fiebre', 0, 3], ['fiebre', 3, 3], ['fiebre', 4, 2], ['llanto', 2, 2], ['llanto', 3, 3],
   ['nocome', 2, 2], ['noretiene', 2, 2], ['barriga', 2, 2], ['caca', 2, 2],
-  ['peso', 2, 1], ['arquea', 2, 1], ['tos', 2, 1], ['noche', 2, 1], ['mas', 1, 2], ['mas', 2, 1], ['tarde', 6, 1],
+  ['peso', 0, 2], ['peso', 1, 1], ['arquea', 2, 1], ['tos', 2, 1], ['noche', 2, 1], ['mas', 1, 2], ['mas', 2, 1], ['tarde', 6, 1],
   ['alguna', 1, 2], ['alguna', 2, 1], ['mucha', 1, 2], ['mucha', 8, 2], ['verde', 8, 3], ['sangre', 8, 2],
 ];
 test('cada señal da su aviso a cada edad', async ({ page }) => {

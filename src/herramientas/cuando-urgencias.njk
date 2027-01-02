@@ -480,7 +480,7 @@
     <div class="info-section">
       <h2>Deshidratación: <em>cómo reconocerla</em></h2>
       <p>El protocolo AEP/SEUP «Deshidratación aguda» se centra en la deshidratación por gastroenteritis (vómitos y diarrea). Marca como signos de alarma el <strong>aspecto alterado, irritable o decaído</strong>, los <strong>ojos hundidos</strong>, la <strong>respiración o el pulso acelerados</strong> y la <strong>pérdida de turgencia de la piel</strong> (la piel pellizcada tarda en recuperarse). También recoge la <strong>boca y mucosas secas</strong>, <strong>menos orina</strong> y, cuando es grave, la <strong>ausencia de lágrimas</strong> y la <strong>fontanela hundida</strong> en los lactantes.</p>
-      <p>La AEP/SEUP no da un número de horas sin orinar ni cuántos signos bastan para ir a urgencias. En la ficha «Vómitos» tienes la lista completa y qué hacer en cada caso; si dudas, consulta con tu pediatra.</p>
+      <p>La AEP/SEUP no da un número de horas sin orinar ni cuántos signos bastan para ir a urgencias. En los bebés, la AAP (Estados Unidos) y el NHS (Reino Unido) sí dan uno: si lleva <strong>más de 8 horas sin mojar el pañal</strong>, ve a urgencias. En la ficha «Vómitos» tienes la lista completa y qué hacer en cada caso; si dudas, consulta con tu pediatra.</p>
     </div>
 
     <div class="info-section">
@@ -508,6 +508,9 @@
       <li>📖 <a href="https://static.aeped.es/16_abdomen_agudo_52075d0563.pdf" target="_blank" rel="noopener">AEP/SEUP, protocolo «Dolor abdominal agudo (abdomen agudo)»</a> — Signos de alarma, apendicitis, invaginación y gastroenteritis</li>
       <li>📖 <a href="https://static.aeped.es/02_reflujo_ge_3edcdebbeb.pdf" target="_blank" rel="noopener">AEP, protocolo «Reflujo gastroesofágico y esofagitis en niños»</a> — Vómitos biliosos y fontanela abombada como signos de alarma (tabla 1)</li>
       <li>📖 <a href="https://www.nhs.uk/conditions/reflux-in-babies/" target="_blank" rel="noopener">NHS (Reino Unido), «Reflux in babies» (en inglés, 2025)</a> — Bebés con vómito verde o amarillo, que no retienen nada o no quieren comer, con sangre en el vómito o la caca, tripa hinchada o diarrea de más de una semana</li>
+      <li>📖 <a href="https://www.healthychildren.org/Spanish/tips-tools/symptom-checker/Paginas/symptomviewer.aspx?symptom=Preguntas+Sobre+La+Lactancia" target="_blank" rel="noopener">AAP, «Preguntas sobre la lactancia» (en español)</a> — Más de 8 horas sin orinar o mamando muy poco</li>
+      <li>📖 <a href="https://www.healthychildren.org/Spanish/tips-tools/symptom-checker/Paginas/symptomviewer.aspx?symptom=Llanto+de+Ni%C3%B1os+Menores+de+3+Meses+de+Edad" target="_blank" rel="noopener">AAP, «Llanto de niños menores de 3 meses de edad» (en español)</a> — Más de 8 horas bebiendo muy poco</li>
+      <li>📖 <a href="https://www.nhs.uk/baby/caring-for-a-newborn/soothing-a-crying-baby/" target="_blank" rel="noopener">NHS (Reino Unido), «Soothing a crying baby» (en inglés)</a> — Más de 8 horas sin mojar el pañal</li>
       <li>📖 <a href="https://www.nice.org.uk/guidance/ng1/chapter/recommendations" target="_blank" rel="noopener">NICE (Reino Unido), guía NG1 sobre el reflujo en niños (en inglés)</a> — Vómitos con fuerza antes de los 2 meses</li>
       <li>📖 <a href="https://static.aeped.es/12_sepsis_26c79d4497.pdf" target="_blank" rel="noopener">AEP, protocolo «Sepsis»</a> — Sospecha clínica, signos de mala circulación y exantema petequial</li>
       <li>📖 <a href="https://static.aeped.es/07_anafilaxia_1d42a6f8fc.pdf" target="_blank" rel="noopener">AEP, protocolo «Anafilaxia en Urgencias»</a> — Criterios, signos, adrenalina y observación</li>
@@ -893,12 +896,14 @@ const SYMPTOMS = [
     levels: [
       { sev: 'red', title: 'Urgencias ahora', items: [
         'Signos de deshidratación (aspecto decaído, ojos hundidos, boca seca, ausencia de lágrimas, fontanela hundida en los lactantes, menos orina): mira la lista completa de la ficha «Vómitos» (AEP).',
+        'Bebé que lleva más de 8 horas sin mojar el pañal, desde el quinto día de vida: puede estar deshidratado (AAP, Estados Unidos, y NHS, Reino Unido).',
         'Fiebre con mal aspecto: mira las fichas de fiebre según la edad.',
         'Lactante con bronquiolitis que toma aproximadamente menos del 50 % de lo habitual: criterio de ingreso de la AEP. Mira la ficha «Bronquiolitis».',
       ]},
       { sev: 'amber', title: 'Consulta con tu pediatra', items: [
         'Vómitos que no ceden y no tolera los líquidos: mira la ficha «Vómitos».',
         'En lactantes, el rechazo de tomas puede ser un síntoma inespecífico de otitis, junto con irritabilidad, llanto, insomnio, vómitos o diarrea (AEP). Mira la ficha «Dolor de oídos».',
+        'Bebé que mama, o que tiene menos de 3 meses, y lleva más de 8 horas sin querer beber o bebiendo muy poco: llama ahora a tu pediatra y, si no puede verlo, ve a urgencias (AAP).',
         'Si rechaza las tomas y no sabes por qué, consulta con tu pediatra: fuera de la bronquiolitis, los protocolos de la AEP consultados no dan horas sin comer ni cantidades mínimas. Si es un bebé que regurgita o vomita y no quiere comer, que lo vea un médico hoy (NHS, Reino Unido).',
         'En la gastroenteritis, la AEP indica que la lactancia materna no debe interrumpirse y que la leche de fórmula nunca debe diluirse.',
       ]},
