@@ -167,6 +167,7 @@ Actualizar al terminar cada sesión. Última actualización: 2027-01-02.
 - Repaso de fallos visuales de toda la web hecho (2027-01-02, D129a): singulares («1 mes», «1 semana»), textos que se salían de su caja y páginas que se movían de lado en móviles estrechos.
 - Sueño en `registro-tomas` (2027-01-02, D130a): botón de dormirse y despertar, suma en las últimas 24 horas y en el resumen que se envía, corrección de las dos horas y aviso si se olvidó tocar al despertar. Lo ya apuntado se conserva. Privacidad lo menciona. Sin probar en un móvil real.
 - Herramienta nueva `reflujo-bebe` (Nivel 1, 2027-01-02, D131a–D131c): edad y tres preguntas (color, cómo sale y otras señales) para saber si seguir en casa, pedir cita, que lo vea un médico hoy, urgencias o 112. Fuentes AEP, AAP, NHS y NICE. Lo tranquilizador solo sale con las tres respondidas. Sin probar en un móvil real.
+- La ficha de regurgitación de `ruido-bebe` enlaza a `reflujo-bebe` (D132a, 2027-01-02). Sin cambios en datos de salud.
 
 ## Siguiente
 - Modo oscuro terminado en toda la web (D119a–D126a). Lo único que sigue con colores claros es la pantalla de arranque de la app instalada.
