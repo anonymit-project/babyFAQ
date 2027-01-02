@@ -174,26 +174,28 @@ Actualizar al terminar cada sesión. Última actualización: 2027-01-02.
 - Señales de alarma iguales en `reflujo-bebe`, `ruido-bebe` y `cuando-urgencias` (2027-01-02, D133a–D134c). Van a la par (un test los compara): cambiar las tres a la vez.
 - Enlaces a las tres herramientas nuevas (D138a, 2027-01-02): `peso-embarazo` → `alimentacion-embarazo`; `tomas-leche` y `llanto-bebe` → `crisis-lactancia` y `reflujo-bebe`. Sin cambios en datos de salud.
 
+- Repaso completo de documentación (2027-01-02, D139a): guía anual, roadmap, pendientes del autor y notas del inventario al día. Sin cambios en la web.
+
 ## Siguiente
-- Modo oscuro terminado en toda la web (D119a–D126a). Lo único que sigue con colores claros es la pantalla de arranque de la app instalada.
+- Hacia el 2027-01-25, revisar respuestas y enlaces de los 4 correos de backlinks (Fase 4), enviados el 2026-12-28.
 - Hacia el 2027-01-28, mirar si «48/50/60 semanas cuántos meses son» (puesto ~11) sube tras D94a. Medir «tabla alcohol lactancia» del 2027-01-28 al 2027-02-11.
-0. Recuperar utilidad (propuesta del repaso D70a; hechas la 1, `calculadora-lactancia`, la 2, agua y comidas al día, la 3, `contracciones`, la 4, `temperatura-habitacion`, la 5, `porteo`, y la 6, `masaje-bebe` y `ruido-bebe`): lista terminada.
-   Las demás auditadas conservan su parte interactiva.
-1. Auditorías de Nivel 1 y 2 terminadas. Al tocar una, mirar cuáles van a la par: `hora-acostarse` y `sueno-bebe` van a la par (D77a): cambiar las dos a la vez. La edad de «no anda solo» (18 meses) va a la par en `desarrollo`, `edad-corregida` y `revisiones-pediatra`. Los trimestres (14 y 28) van a la par en `fecha-parto`, `tamano-bebe` y `semanas-a-meses` (un test las compara). Las edades de los dientes y la consulta a los 15–16 meses van a la par en `denticion` y `denticion-alivio` (un test las compara). Las señales de alarma van a la par en `llanto-bebe` y `colicos-bebe` (un test las compara). Las de `reflujo-bebe` deben cuadrar con `cuando-urgencias`, `ruido-bebe` y `llanto-bebe`. Las de `crisis-lactancia`, con esas cuatro y con `tomas-leche`. Los pescados con mercurio van a la par en `introduccion-solidos`, `alimentos-edad` y `alimentacion-embarazo` (con test). Los 89 cm de `cuna-a-cama` se comparan por test con las tablas de `percentil`.
-2. Migración a Eleventy terminada: las 43 herramientas que había (`reflujo-bebe`, `crisis-lactancia` y `alimentacion-embarazo` se crearon ya en Eleventy). Fuera de plantilla solo quedan la portada y `sugerir`.
-3. Fase 4 (backlinks) en paralelo: 4 correos enviados por el autor el 2026-12-28 (textos en el proyecto de Claude). Revisar respuestas y enlaces hacia el 2027-01-25.
-4. Repaso de documentación (D21c): último completo el 2026-12-27; el siguiente, antes del 2027-01-27. Al cerrar cada tarea, repaso corto de lo tocado.
+- Al tocar una herramienta, mirar cuáles van a la par: `hora-acostarse` y `sueno-bebe` van a la par (D77a): cambiar las dos a la vez. La edad de «no anda solo» (18 meses) va a la par en `desarrollo`, `edad-corregida` y `revisiones-pediatra`. Los trimestres (14 y 28) van a la par en `fecha-parto`, `tamano-bebe` y `semanas-a-meses` (un test las compara). Las edades de los dientes y la consulta a los 15–16 meses van a la par en `denticion` y `denticion-alivio` (un test las compara). Las señales de alarma van a la par en `llanto-bebe` y `colicos-bebe` (un test las compara). Las de `reflujo-bebe` deben cuadrar con `cuando-urgencias`, `ruido-bebe` y `llanto-bebe`. Las de `crisis-lactancia`, con esas cuatro y con `tomas-leche`. Los pescados con mercurio van a la par en `introduccion-solidos`, `alimentos-edad` y `alimentacion-embarazo` (con test). Los 89 cm de `cuna-a-cama` se comparan por test con las tablas de `percentil`.
+- Repaso de documentación (D21c): último completo el 2027-01-02 (D139a); el siguiente, antes del 2027-02-01. Al cerrar cada tarea, repaso corto de lo tocado.
 
 ## Por confirmar
 Reestructurada el 2026-11-19 (D18b) en 4 bloques.
 
 ### 0. Pendientes del autor (se preguntan con botones en la conversación principal; la más importante primero)
-1. Nada obligatorio. Las citas en PDF ya están cotejadas por Claude en los originales (bloque 2, D115a).
+Ninguna decisión ni aprobación. Cosas que solo puede hacer el autor (sin confirmar que estén hechas):
+1. Activar la renovación automática del dominio en CDmon: si caduca, la web desaparece (`10-mantenimiento.md`).
+2. Probar en un móvil real el sueño de `registro-tomas`, `reflujo-bebe`, `crisis-lactancia` y `alimentacion-embarazo`.
+3. Probar la instalación como app en un iPhone.
+4. Borrar la copia antigua de la web en Netlify.
 
 No queda ninguna decisión abierta sin tarea, salvo las que dependen de encontrar una fuente (bloque 4).
 
 ### 1. Aprobaciones del autor (ronda por lotes, D18a)
-Un hilo por lote, en este orden (Nivel 1 por tráfico). Cada lote trae una tabla «dato / fuente / enlace» y una respuesta por decisión: OK o ajustar. Nivel 1 nunca se fusiona sin aprobación.
+Ronda cerrada: los 8 lotes, aprobados. Queda como registro.
 
 | Lote | Herramienta | Qué se aprueba | Decisiones de `09` |
 |---|---|---|---|
@@ -205,8 +207,6 @@ Un hilo por lote, en este orden (Nivel 1 por tráfico). Cada lote trae una tabla
 | 6 ✓ | cuando-urgencias (33 decisiones) | Aprobada el 2026-11-21, por sublotes | D8a–D8e (con D5e), D9a–D9c, D10a–D10e, D11a–D11e, D12a–D12g, D13a–D13d y D15a–D15e (D24a–D24c). Citas comprobadas el 2026-12-31 (D96a) |
 | 7 ✓ | temperatura-habitacion | Aprobada el 2026-11-22 | D25a (D16e; D16b–D16d ya confirmadas). Frases sin cita comprobadas el 2027-01-01 (D115a) |
 | 8 ✓ | talla-zapato (Nivel 3) | Aprobada el 2026-11-22 | D26a–D26c. Limpieza hecha el 2026-11-22 (D26e–D26h), aprobada el 2026-11-26 |
-
-Tras cada lote se actualizan `09` (quitar «pendiente de confirmación») y las notas de verificación del inventario que digan «pendiente de aprobación».
 
 ### 2. Citas en PDF
 Cotejadas por Claude el 2027-01-01 (D115a): se descargaron todos los PDF que cita el inventario y se buscó cada cita en su texto. Aparecen todas; las que un programa no encuentra (una partida entre dos páginas en `ruido-bebe` y otra dentro de una figura en `cuando-urgencias`) se leyeron en la página. El autor no las ha repasado.
@@ -235,6 +235,8 @@ Cada diciembre, mirar si ya está el calendario de vacunas del año siguiente y 
 | 14–28 dic 2026 (propuesta) | talla-panal | 168 impresiones, posición 37,2 (la limpieza del 23 nov retiró secciones: vigilar caída) |
 | 14–28 dic 2026 | fiebre | 16 impresiones, posición 5,6 |
 | 4–18 ene 2027 | temperatura-habitacion | 18 impresiones, posición 26,3 |
+
+Las ventanas de diciembre ya pasaron y no consta la comparación herramienta por herramienta: hace falta un CSV de Search Console por páginas (lo adjunta el autor).
 
 ### 4. Cautelas
 - **Protección de rama de `main`: el autor decide no activarla de momento (D55b).** Hasta que exista, `pages.yml` publica con cada push aunque el validador falle. Pasos: GitHub → Settings → Branches (o Rules → Rulesets) → regla para `main` → exigir Pull Request y los checks `estatico` y `fuentes-y-tests` (aparecen en la lista tras ejecutarse una vez). Cuando esté activa, borrar este punto.
