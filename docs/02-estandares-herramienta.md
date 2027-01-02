@@ -37,5 +37,7 @@ La gracia de la web es interpretar los datos: metes tu caso y sales con algo que
 - Instalable (D89a): manifest, icono de iPhone, metas de app y registro de `sw.js`, como en cualquier otra página (lo comprueba `tests/instalar.spec.mjs`).
 - `aria-label` en todos los controles interactivos (botones +/−, toggles).
 - Disclaimer médico al pie en toda herramienta de salud.
+- Modo claro y oscuro con el botón de sol y luna (D119a, D128a): `"oscuro": true` en el `.json` y los colores propios en el bloque `oscuro` de la plantilla (lo comprueba `tests/modo-oscuro.spec.mjs`).
+- Botón «Compartir esta herramienta»: `<script src="/compartir.js">` debajo de la herramienta.
 - Tipos de letra propios: `<link href="/fonts/letras.css" rel="stylesheet">` (D117a); nada de Google Fonts (lo comprueba `tests/fuentes.spec.mjs`).
 - Sin dependencias de JS externo.

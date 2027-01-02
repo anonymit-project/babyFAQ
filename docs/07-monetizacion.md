@@ -1,7 +1,7 @@
 # Monetización — Amazon Afiliados
 
 ## Estado
-Aplazada. Con ~9 sesiones/mes en la línea base (ver `ESTADO.md`) no hay audiencia para que el afiliado genere ingresos relevantes. Reevaluar cuando haya tráfico sostenido; el antiguo umbral de 500 sesiones/mes sigue siendo una referencia para empezar a probar, no una promesa de ingresos.
+Aplazada. Las visitas subieron en diciembre de 2026 (ver `ESTADO.md`), pero fue un pico y casi todas van a `calculadora-lactancia`, de Nivel 1, donde no puede haber afiliados. Reevaluar cuando haya tráfico sostenido; el antiguo umbral de 500 sesiones/mes sigue siendo una referencia para empezar a probar, no una promesa de ingresos.
 
 ## Reglas
 - Bloques de afiliados siempre **después** del contenido principal, nunca interrumpiendo la herramienta.
