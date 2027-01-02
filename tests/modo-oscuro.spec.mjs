@@ -4,7 +4,7 @@ import path from 'node:path';
 import { readdirSync } from 'node:fs';
 
 // Modo oscuro (D119a). Las páginas con plantilla se leen de _site: construir antes con Eleventy.
-const SALUD = ['alimentos-edad', 'calculadora-lactancia', 'contracciones', 'cuando-urgencias', 'dosis-fiebre', 'fiebre', 'introduccion-solidos', 'percentil', 'primeros-auxilios', 'ruido-bebe', 'ruido-blanco', 'silla-coche', 'solidos-agua', 'temperatura-habitacion', 'tomas-leche'];
+const SALUD = ['alimentos-edad', 'calculadora-lactancia', 'contracciones', 'cuando-urgencias', 'dosis-fiebre', 'fiebre', 'introduccion-solidos', 'percentil', 'primeros-auxilios', 'reflujo-bebe', 'ruido-bebe', 'ruido-blanco', 'silla-coche', 'solidos-agua', 'temperatura-habitacion', 'tomas-leche'];
 const EMBARAZO = ['fecha-parto', 'semanas-a-meses', 'tamano-bebe', 'peso-embarazo', 'patadas'];
 const SUENO = ['sueno-bebe', 'hora-acostarse', 'regresiones-sueno', 'cuna-a-cama'];
 const DESARROLLO = ['desarrollo', 'edad-corregida', 'revisiones-pediatra', 'vacunas', 'control-esfinteres'];
