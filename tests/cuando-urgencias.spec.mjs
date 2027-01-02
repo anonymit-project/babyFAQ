@@ -118,6 +118,7 @@ test('vómitos: bilis, shock y signos de alarma de deshidratación, 5 ml cada 2�
   const t = await ficha(page, 'vómitos');
   for (const s of ['Vómito de color verde (bilis), aunque no sea abundante ni frecuente', 'entre los signos de alarma', 'criterio prudente de babyFAQ', 'patología orgánica importante', 'piel pálida o moteada',
     'El shock descompensado es una urgencia vital', 'ausencia de lágrimas', 'fontanela hundida en los lactantes', 'respiración o pulso acelerados', 'pérdida de turgencia de la piel', 'boca y mucosas secas', 'cuando es grave',
+    'En un bebé, ve también si es amarillo', 'Si es un bebé y no retiene nada, que lo vea un médico hoy',
     'Vómitos persistentes tras un golpe en la cabeza', 'vómitos incoercibles', 'contraindicación relativa', 'no da cifras de número de vómitos',
     'deshidratación leve no detectable clínicamente', '5 ml de solución de rehidratación oral cada 2–5 minutos', 'no debe interrumpirse',
     'nunca debe diluirse', 'ni para preparar biberones']) expect(t, s).toContain(s);
@@ -236,7 +237,7 @@ test('rechazo del alimento: remite a deshidratación, bronquiolitis y otitis seg
   await open(page);
   const t = await ficha(page, 'rechazo del alimento');
   for (const s of ['Signos de deshidratación', 'lista completa de la ficha «Vómitos»', 'Fiebre con mal aspecto', 'menos del 50 % de lo habitual',
-    'ficha «Bronquiolitis»', 'síntoma inespecífico de otitis', 'ficha «Dolor de oídos»', 'fuera de la bronquiolitis', 'no debe interrumpirse',
+    'ficha «Bronquiolitis»', 'síntoma inespecífico de otitis', 'ficha «Dolor de oídos»', 'fuera de la bronquiolitis', 'regurgita o vomita y no quiere comer, que lo vea un médico hoy', 'no debe interrumpirse',
     'nunca debe diluirse']) expect(t, s).toContain(s);
   expect(t).not.toMatch(/8 h|huelga|dentición|completamente normal|menor de 3 meses|24 h|1–3 días/i);
   expect(await niv(page, 'red')).toBe(1);
@@ -282,7 +283,7 @@ test('convulsión febril: pasos y criterios de llamada de la AAP, atipicidad de 
   expect(await niv(page, 'amber')).toBe(1);
   expect(await niv(page, 'green')).toBe(0);
   const body = (await page.locator('body').innerText()).replace(/\s+/g, ' ');
-  expect(body).toContain('Última revisión: 1 de enero de 2027');
+  expect(body).toContain('Última revisión: 2 de enero de 2027');
   expect(body).toContain('una guía de la AAP (Estados Unidos)');
 });
 

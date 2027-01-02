@@ -22,6 +22,8 @@ const FUENTES = [
   'https://www.healthychildren.org/Spanish/tips-tools/symptom-checker/Paginas/symptomviewer.aspx?symptom=Reflejos+y+comportamiento+del+reci%C3%A9n+nacido',
   'https://www.healthychildren.org/Spanish/tips-tools/symptom-checker/Paginas/symptomviewer.aspx?symptom=Llanto+de+Ni%C3%B1os+Menores+de+3+Meses+de+Edad',
   'https://www.healthychildren.org/Spanish/ages-stages/baby/feeding-nutrition/Paginas/why-babies-spit-up.aspx',
+  'https://www.nhs.uk/conditions/reflux-in-babies/',
+  'https://www.nice.org.uk/guidance/ng1/chapter/recommendations',
   'https://www.aepap.org/sites/default/files/documento/archivos-adjuntos/congreso2020/451-462_problemas_en_la_lactancia.pdf',
 ];
 
@@ -103,7 +105,7 @@ test('fuentes: documentos concretos, sin portadas ni aviso de «falta por revisa
   const hrefs = await page.locator('.sources-section a').evaluateAll(as => as.map(a => a.getAttribute('href')));
   expect(hrefs).toEqual(FUENTES);
   await expect(page.locator('body')).not.toContainText('todavía no están revisados');
-  await expect(page.locator('.disclaimer')).toContainText('Última revisión: 27 de diciembre de 2026');
+  await expect(page.locator('.disclaimer')).toContainText('Última revisión: 2 de enero de 2027');
 });
 
 test('regurgitación: cifras de la AEP, sin consejo de postura y con sangre o fuerza en rojo', async ({ page }) => {
@@ -113,6 +115,12 @@ test('regurgitación: cifras de la AEP, sin consejo de postura y con sangre o fu
   for (const s of ['50 % de los menores de 3 meses', '4–5 meses', 'entre los 12 y los 24 meses', 'siempre boca arriba']) expect(t).toContain(s);
   const urgente = await bloque(f, 'urgent');
   for (const s of ['color verde', 'Hay sangre en lo que regurgita o vomita', 'con fuerza después de cada toma', '3 meses o menos y fiebre de 38 °C o más']) expect(urgente).toContain(s);
+  // Igualado con reflujo-bebe (D133a): amarillo a urgencias; no comer, no retener y con fuerza antes de los 2 meses, médico hoy
+  for (const s of ['verde o amarillo: ve a urgencias', 'a chorro', 'tiene menos de 2 meses: que lo vea un médico hoy', 'No quiere comer o no retiene nada: que lo vea un médico hoy']) expect(urgente).toContain(s);
+  const consulta = await bloque(f, 'watch');
+  expect(consulta).toContain('con fuerza alguna vez y ya ha cumplido 2 meses');
+  expect(consulta).not.toMatch(/Deja de comer|con esfuerzo/);
+  expect(await page.content()).not.toContain('Vomita de color verde (bilis)');
   expect(await page.content()).not.toMatch(/70 ?%|20–30 minutos|incorporado/);
 });
 

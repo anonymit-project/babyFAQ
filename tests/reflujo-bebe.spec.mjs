@@ -118,6 +118,11 @@ test('no contradice a cuando-urgencias ni a ruido-bebe', () => {
   expect(ruido).toContain('Tiene 3 meses o menos y fiebre de 38 °C o más.');
   expect(ruido).toContain('Empieza a regurgitar o a vomitar después de los 6 meses (AEP).');
   expect(ruido).toContain('La pausa dura más de 10 segundos');
+  // Mismos plazos en las tres páginas (D133a)
+  expect(urg).toContain('En un bebé, ve también si es amarillo');
+  expect(ruido.match(/Vomita de color verde o amarillo: ve a urgencias/g)).toHaveLength(3);
+  for (const s of ['tiene menos de 2 meses: que lo vea un médico hoy', 'No quiere comer o no retiene nada: que lo vea un médico hoy']) expect(ruido).toContain(s);
+  for (const s of ['no retiene nada, que lo vea un médico hoy', 'no quiere comer, que lo vea un médico hoy']) expect(urg).toContain(s);
 });
 
 test('no se sale de la pantalla en móviles estrechos', async ({ page }) => {

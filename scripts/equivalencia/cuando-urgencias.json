@@ -1,7 +1,15 @@
 {
-  "sustituciones": [],
+  "sustituciones": [
+    ["Vómitos biliosos como signo de alarma (tabla 1)", "Vómitos biliosos como signo de alarma (tabla 1) 📖 NHS (Reino Unido), «Reflux in babies» (en inglés, 2025) — Bebés con vómito verde o amarillo, que no retienen nada o no quieren comer"],
+    ["Última revisión: 1 de enero de 2027", "Última revisión: 2 de enero de 2027"]
+  ],
+  "jsSustituciones": [
+    ["Ir a urgencias siempre que el vómito sea verde es un criterio prudente de babyFAQ.'", "Ir a urgencias siempre que el vómito sea verde es un criterio prudente de babyFAQ. En un bebé, ve también si es amarillo: puede ser bilis, y el NHS (Reino Unido) pide que se vea con urgencia.'"],
+    ["se plantea cuando esta fracasa.'", "se plantea cuando esta fracasa. Si es un bebé y no retiene nada, que lo vea un médico hoy (NHS, Reino Unido).'"],
+    ["no dan horas sin comer ni cantidades mínimas.'", "no dan horas sin comer ni cantidades mínimas. Si es un bebé que regurgita o vomita y no quiere comer, que lo vea un médico hoy (NHS, Reino Unido).'"]
+  ],
   "textosObligatorios": [
-    "Última revisión: 1 de enero de 2027",
+    "Última revisión: 2 de enero de 2027",
     "Fuentes consultadas",
     "¿Voy a",
     "Emergencia vital: llama ya",
@@ -36,7 +44,8 @@
     "https://static.aeped.es/6_otitis_b893c53b12.pdf",
     "https://static.aeped.es/5_sinusitis_8fc49e4057.pdf",
     "https://static.aeped.es/38_0_702f0d52ca.pdf",
-    "https://www.healthychildren.org/Spanish/health-issues/injuries-emergencies/Paginas/seizures.aspx"
+    "https://www.healthychildren.org/Spanish/health-issues/injuries-emergencies/Paginas/seizures.aspx",
+    "https://www.nhs.uk/conditions/reflux-in-babies/"
   ],
   "metaSoloEnGenerado": [],
   "cssExacto": false,
