@@ -1,0 +1,30 @@
+{
+  "permalink": "/alimentacion-embarazo.html",
+  "oscuro": true,
+  "title": "¿Puedo comerlo embarazada? Buscador de alimentos · babyFAQ",
+  "description": "¿Jamón, sushi, queso o café en el embarazo? Escribe un alimento y mira si puedes comerlo, cómo prepararlo y qué evitar, según la AESAN y otras fuentes.",
+  "ogDescription": "Escribe un alimento y mira si puedes comerlo en el embarazo, cómo prepararlo y qué evitar. Con las guías de la AESAN y otras fuentes oficiales.",
+  "ultimaRevision": "2027-01-02",
+  "faq": [
+    {
+      "q": "¿Puedo comer jamón serrano si lo congelo antes?",
+      "a": "La AESAN no da la congelación como alternativa: pide cocinarlo a más de 70 °C durante 2 minutos. Los ginecólogos de la SEGO dicen que congelar la carne varios días a −18 °C reduce significativamente el riesgo de toxoplasma, pero no hablan de la listeria. Por eso aquí solo sale como opción el jamón cocinado."
+    },
+    {
+      "q": "Ya pasé la toxoplasmosis, ¿puedo comer embutido?",
+      "a": "La guía del embarazo de la AESAN solo pide evitar el embutido curado crudo si no estás inmunizada. Pero su folleto de listeria de 2026 lo pone en la lista de evitar para todas las embarazadas, y haber pasado la toxoplasmosis no protege de la listeria. Nos quedamos con lo más prudente: cocinado. Si quieres otra pauta, háblalo con tu matrona o tu médico."
+    },
+    {
+      "q": "¿Cuánto café puedo tomar?",
+      "a": "La AESAN pide moderar la cafeína sin dar una cifra. La EFSA, la agencia europea, y el NHS británico ponen el límite en 200 mg al día sumando café, té, cola y chocolate. Dos cafés expresos son unos 160 mg. Un informe del Comité Científico de la AESAN cita estudios que llegan a 300 mg; aquí usamos la cifra más baja."
+    },
+    {
+      "q": "¿Cuánto pescado conviene comer?",
+      "a": "La AESAN recomienda 3 o 4 raciones a la semana, sobre todo de pescado azul, y evitar el pez espada, el atún rojo, el tiburón y el lucio. El NHS pide no pasar de 2 raciones de pescado azul a la semana por los contaminantes. Con 2 de azul y 1 o 2 de blanco cuadran las dos."
+    },
+    {
+      "q": "¿Por qué un queso pone «pasteurizado» y aun así no se recomienda?",
+      "a": "Pasa con los de corteza blanca y los azules. La AESAN los admite si la etiqueta dice que la leche es pasteurizada, y pide quitar la corteza a todos los quesos. El NHS pide cocinarlos siempre, porque pueden llevar listeria aunque la leche sea pasteurizada. Cuando las fuentes no coinciden, mostramos la más prudente."
+    }
+  ]
+}
