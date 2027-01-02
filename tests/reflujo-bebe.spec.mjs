@@ -122,6 +122,11 @@ test('no contradice a cuando-urgencias ni a ruido-bebe', () => {
   expect(urg).toContain('En un bebé, ve también si es amarillo');
   expect(ruido.match(/Vomita de color verde o amarillo: ve a urgencias/g)).toHaveLength(3);
   for (const s of ['tiene menos de 2 meses: que lo vea un médico hoy', 'No quiere comer o no retiene nada: que lo vea un médico hoy']) expect(ruido).toContain(s);
+  // Resto de señales de alarma (D134a–D134b)
+  expect(ruido.match(/la tripa sigue hinchada o le duele al tocársela: que lo vea un médico hoy/g)).toHaveLength(2);
+  for (const s of ['En un bebé, vómitos y fontanela abombada', 'tiene menos de 2 meses: que lo vea un médico hoy', 'con sangre en la caca, que lo vea un médico hoy',
+    'dura más de una semana, que lo vea un médico hoy', 'le duele al tocársela, que lo vea un médico hoy']) expect(urg).toContain(s);
+  for (const pag of ['llanto-bebe', 'colicos-bebe']) expect(readFileSync(`_site/${pag}.html`, 'utf8')).toContain('Tiene sangre en la caca o vomita una y otra vez');
   for (const s of ['no retiene nada, que lo vea un médico hoy', 'no quiere comer, que lo vea un médico hoy']) expect(urg).toContain(s);
 });
 
